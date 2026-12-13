@@ -1,0 +1,4 @@
+first_error,case_runs,share,util
+not found / no results,277,46.166666666666664,38.98916967509025
+no failure,197,32.833333333333336,63.95939086294416
+wrong arguments (TypeError),126,21.0,47.61904761904762

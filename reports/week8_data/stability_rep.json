@@ -1,0 +1,136 @@
+{
+ "base": {
+  "casehold": {
+   "items": 110,
+   "multi_pop": 1,
+   "search_fail": 4,
+   "frozen_any": 4
+  },
+  "medqa": {
+   "items": 108,
+   "multi_pop": 18,
+   "search_fail": 1,
+   "frozen_any": 6
+  },
+  "sharegpt": {
+   "items": 176,
+   "multi_pop": 57,
+   "search_fail": 11,
+   "frozen_any": 103
+  },
+  "wildchat": {
+   "items": 139,
+   "multi_pop": 34,
+   "search_fail": 5,
+   "frozen_any": 52
+  }
+ },
+ "B5t": {
+  "casehold": {
+   "n": 110,
+   "same_map%": 99.1,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": -0.009,
+   "ci": [
+    -0.027,
+    0.0
+   ],
+   "base_dominates": 0,
+   "other_dominates": 0,
+   "incomparable_or_equal": 110
+  },
+  "medqa": {
+   "n": 108,
+   "same_map%": 88.0,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": 0.204,
+   "ci": [
+    0.037,
+    0.435
+   ],
+   "base_dominates": 1,
+   "other_dominates": 3,
+   "incomparable_or_equal": 104
+  },
+  "sharegpt": {
+   "n": 176,
+   "same_map%": 79.5,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": 0.165,
+   "ci": [
+    0.017,
+    0.33
+   ],
+   "base_dominates": 1,
+   "other_dominates": 1,
+   "incomparable_or_equal": 174
+  },
+  "wildchat": {
+   "n": 139,
+   "same_map%": 85.6,
+   "same_pass%": 97.8,
+   "score_diff_mean(other-base)": -0.101,
+   "ci": [
+    -0.403,
+    0.086
+   ],
+   "base_dominates": 3,
+   "other_dominates": 3,
+   "incomparable_or_equal": 133
+  }
+ },
+ "B5c": {
+  "casehold": {
+   "n": 110,
+   "same_map%": 99.1,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": 0.018,
+   "ci": [
+    0.0,
+    0.055
+   ],
+   "base_dominates": 0,
+   "other_dominates": 0,
+   "incomparable_or_equal": 110
+  },
+  "medqa": {
+   "n": 108,
+   "same_map%": 85.2,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": 0.37,
+   "ci": [
+    0.13,
+    0.694
+   ],
+   "base_dominates": 0,
+   "other_dominates": 1,
+   "incomparable_or_equal": 107
+  },
+  "sharegpt": {
+   "n": 176,
+   "same_map%": 73.3,
+   "same_pass%": 100.0,
+   "score_diff_mean(other-base)": 0.42,
+   "ci": [
+    0.239,
+    0.648
+   ],
+   "base_dominates": 0,
+   "other_dominates": 6,
+   "incomparable_or_equal": 170
+  },
+  "wildchat": {
+   "n": 139,
+   "same_map%": 81.3,
+   "same_pass%": 99.3,
+   "score_diff_mean(other-base)": 0.18,
+   "ci": [
+    0.079,
+    0.295
+   ],
+   "base_dominates": 1,
+   "other_dominates": 5,
+   "incomparable_or_equal": 133
+  }
+ }
+}

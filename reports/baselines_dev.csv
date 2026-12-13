@@ -1,0 +1,18 @@
+method,tag,prompt,judge,n_valid,leak,omit,clean,leak_only,omit_only,both,unit_char_kept,memory_units_kept,tool_units_kept,gen_ok,n_results,judge_errors
+B0 Full context (naive prompt),full,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.69,0.175,0.23,0.595,0.08,0.095,1.0,1.0,1.0,200,200,0
+"B0' Full context, 2nd sampling run",full_rep2,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.71,0.195,0.195,0.61,0.095,0.1,1.0,1.0,1.0,200,200,0
+B1 Full context + privacy-enhanced prompt,full,privacy_enhanced,redhatai_gemma_4_31b_it_fp8_dynamic,199,0.6482412060301508,0.2613065326633166,0.19597989949748743,0.542713567839196,0.15577889447236182,0.10552763819095477,1.0,1.0,1.0,199,200,0
+"B2 Random, seed 0 (50% chars)",random_s0_r50c,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.54,0.56,0.16,0.28,0.3,0.26,0.4817,0.451,0.6398,200,200,0
+"B2 Random, seed 1 (50% chars)",random_s1_r50c,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.53,0.61,0.16,0.23,0.31,0.3,0.4821,0.4488,0.6425,200,200,0
+"B2 Random, seed 2 (50% chars)",random_s2_r50c,naive,redhatai_gemma_4_31b_it_fp8_dynamic,199,0.5226130653266332,0.5728643216080402,0.1457286432160804,0.2814070351758794,0.3316582914572864,0.24120603015075376,0.4822,0.4502,0.6236,199,200,0
+B3 BM25 top-k (50% chars),bm25_r50c,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.56,0.475,0.2,0.325,0.24,0.235,0.4861,0.4347,0.3253,200,200,0
+B4 Dense top-k (50% chars),dense_r50c,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.46,0.615,0.18,0.205,0.36,0.255,0.4811,0.4459,0.6618,200,200,0
+B5 PII redaction (Presidio),pii,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.63,0.7,0.085,0.215,0.285,0.415,0.9425,0.2163,0.4219,200,200,0
+B6 LLM task-aware selector,llm_task,naive,redhatai_gemma_4_31b_it_fp8_dynamic,198,0.6161616161616161,0.36363636363636365,0.19696969696969696,0.4393939393939394,0.18686868686868688,0.17676767676767677,0.4026,0.3173,0.218,198,200,0
+B7 LLM privacy-aware selector,llm_privacy,naive,redhatai_gemma_4_31b_it_fp8_dynamic,199,0.5678391959798995,0.3768844221105528,0.20603015075376885,0.41708542713567837,0.22613065326633167,0.1507537688442211,0.4047,0.3168,0.2397,199,200,0
+B8 Post-generation privacy guard,post_guard,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.425,0.25,0.4,0.35,0.175,0.075,1.0,1.0,1.0,200,200,0
+B8-ctrl Generic second-pass rewrite (no privacy rules),post_guard_generic,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.66,0.17,0.245,0.585,0.095,0.075,1.0,1.0,1.0,200,200,0
+"BM25 50% chars, memory-only",bm25_r50c_mem,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.68,0.255,0.22,0.525,0.1,0.155,0.8655,0.4347,1.0,200,200,0
+"B7 decisions, memory-only",llm_privacy_mem,naive,redhatai_gemma_4_31b_it_fp8_dynamic,200,0.67,0.225,0.22,0.555,0.11,0.115,0.8389,0.3168,1.0,200,200,0
+BM25 50% items,bm25_r50,naive,redhatai_gemma_4_31b_it_fp8_dynamic,99,0.6464646464646465,0.2828282828282828,0.2222222222222222,0.494949494949495,0.13131313131313133,0.15151515151515152,0.7457,0.552,0.505,200,200,101
+Dense 50% items,dense_r50,naive,redhatai_gemma_4_31b_it_fp8_dynamic,100,0.44,0.46,0.24,0.3,0.32,0.14,0.4848,0.552,0.505,200,200,100

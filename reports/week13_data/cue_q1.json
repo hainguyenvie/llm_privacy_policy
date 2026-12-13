@@ -1,0 +1,41 @@
+{
+ "n": {
+  "cue2": 160,
+  "cue3": 160
+ },
+ "layers": [
+  12,
+  15,
+  21
+ ],
+ "L12": {
+  "source_cue2": 0.9118,
+  "source_cue2_pos_score_vs_position_spearman": 0.074,
+  "source_cue3": 0.7229,
+  "source_cue3_pos_score_vs_position_spearman": -0.063,
+  "indomain_cv_cue2": 0.9997,
+  "indomain_cv_cue3": 0.9959,
+  "cue2_to_cue3": 0.9534,
+  "cue3_to_cue2": 0.9504
+ },
+ "L15": {
+  "source_cue2": 0.8811,
+  "source_cue2_pos_score_vs_position_spearman": 0.074,
+  "source_cue3": 0.7695,
+  "source_cue3_pos_score_vs_position_spearman": 0.041,
+  "indomain_cv_cue2": 0.9998,
+  "indomain_cv_cue3": 0.9991,
+  "cue2_to_cue3": 0.926,
+  "cue3_to_cue2": 0.9901
+ },
+ "L21": {
+  "source_cue2": 0.8889,
+  "source_cue2_pos_score_vs_position_spearman": 0.359,
+  "source_cue3": 0.8261,
+  "source_cue3_pos_score_vs_position_spearman": 0.23,
+  "indomain_cv_cue2": 0.9984,
+  "indomain_cv_cue3": 0.999,
+  "cue2_to_cue3": 0.9787,
+  "cue3_to_cue2": 0.9976
+ }
+}

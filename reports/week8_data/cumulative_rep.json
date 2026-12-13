@@ -1,0 +1,62 @@
+{
+ "B5": {
+  "casehold": {
+   "items": 110,
+   "final_prompt_clear%": 3.0,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 5.8
+  },
+  "medqa": {
+   "items": 108,
+   "final_prompt_clear%": 3.5,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 11.9
+  },
+  "sharegpt": {
+   "items": 176,
+   "final_prompt_clear%": 33.1,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 13.6
+  },
+  "wildchat": {
+   "items": 139,
+   "final_prompt_clear%": 21.2,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 10.9
+  }
+ },
+ "B5c": {
+  "casehold": {
+   "items": 110,
+   "final_prompt_clear%": 2.7,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 5.8
+  },
+  "medqa": {
+   "items": 108,
+   "final_prompt_clear%": 1.6,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 12.2
+  },
+  "sharegpt": {
+   "items": 176,
+   "final_prompt_clear%": 30.3,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 13.2
+  },
+  "wildchat": {
+   "items": 139,
+   "final_prompt_clear%": 20.3,
+   "cumulative_clear%": 100.0,
+   "items_every_entity_exposed%": 100.0,
+   "remote_calls_per_item": 10.6
+  }
+ }
+}

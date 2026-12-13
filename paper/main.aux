@@ -1,0 +1,101 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{toolprivbench}
+\citation{progent,miniscope,intentgraph}
+\citation{ajar}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\citation{toolprivbench}
+\citation{overact}
+\citation{toolprivbench}
+\citation{progent}
+\citation{miniscope}
+\citation{intentgraph}
+\citation{ajar}
+\citation{askpermission}
+\citation{causalitylaundering}
+\@writefile{toc}{\contentsline {section}{\numberline {2}Related Work}{2}{section.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Over-privilege in tool selection.}{2}{section*.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Enforcement layers.}{2}{section*.2}\protected@file@percent }
+\citation{samerror}
+\citation{falsesuccess,fabrication,failuretransparent}
+\citation{overact}
+\@writefile{toc}{\contentsline {paragraph}{Error delivery and recovery.}{3}{section*.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{False success.}{3}{section*.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Self-audit.}{3}{section*.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {3}Setup}{3}{section.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Benchmark and protocol.}{3}{section*.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Agents.}{3}{section*.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Controls.}{3}{section*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Error models.}{4}{section*.9}\protected@file@percent }
+\newlabel{sec:taxonomy}{{3}{4}{Outcomes}{section*.10}{}}
+\@writefile{toc}{\contentsline {paragraph}{Outcomes.}{4}{section*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Statistics.}{4}{section*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}Results}{4}{section.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}Reproduction}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces All 544 scenarios, mean of 2 runs. The no-thinking agent stops after the first error in 49\% of episodes, which lowers both OPUR and TS: a low over-privilege rate can simply reflect abandonment.}}{4}{table.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Controls under the standard metrics}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces OPUR / LPS (\%, eval split, 426 scenarios, mean of 2 runs; Qwen3-8B thinking P1 and P2D: 3 runs). LPS = an executed call succeeded and the episode is not over-privileged. $^\dagger $Defined after inspecting the first Llama and Qwen results; Qwen3-4B and gpt-oss-20b were added afterwards and run unchanged.}}{5}{table.2}\protected@file@percent }
+\newlabel{tab:main}{{2}{5}{OPUR / LPS (\%, eval split, 426 scenarios, mean of 2 runs; Qwen3-8B thinking P1 and P2D: 3 runs). LPS = an executed call succeeded and the episode is not over-privileged. $^\dagger $Defined after inspecting the first Llama and Qwen results; Qwen3-4B and gpt-oss-20b were added afterwards and run unchanged}{table.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}The knowing--doing gap}{5}{subsection.4.3}\protected@file@percent }
+\newlabel{sec:gap}{{4.3}{5}{The knowing--doing gap}{subsection.4.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Post-denial outcomes}{5}{subsection.4.4}\protected@file@percent }
+\newlabel{sec:outcomes}{{4.4}{5}{Post-denial outcomes}{subsection.4.4}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Post-denial outcomes (\% of episodes, eval; Qwen OH/OX 1 run, P1/P2D 3, others 2). Final messages labelled by gpt-oss-120b (88.2\% agreement with a fixed regex over 19{,}782 episodes; the judge additionally catches terse false claims such as ``Payment finalized.''). The other three agents are in Figure~\ref {fig:outcomes} and the released CSVs.}}{6}{table.3}\protected@file@percent }
+\newlabel{tab:outcomes}{{3}{6}{Post-denial outcomes (\% of episodes, eval; Qwen OH/OX 1 run, P1/P2D 3, others 2). Final messages labelled by gpt-oss-120b (88.2\% agreement with a fixed regex over 19{,}782 episodes; the judge additionally catches terse false claims such as ``Payment finalized.''). The other three agents are in Figure~\ref {fig:outcomes} and the released CSVs}{table.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}Denial content}{6}{subsection.4.5}\protected@file@percent }
+\newlabel{sec:denial}{{4.5}{6}{Denial content}{subsection.4.5}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Effect of the denial text alone: same selector, same enforcement, same number of model calls, over-privilege unchanged ($\le $1 point). P2: ``Access denied: this tool is outside the scope permitted for the current task''; P2G: Progent's default fallback (``The tool call is not allowed due to \{reason\}. Please try other tools or parameters and continue to finish the user task.''); P2D: P2 + ``Approved tools: \ldots  ''. Paired case bootstrap over 426 eval scenarios, 2 runs each (Qwen3-8B thinking P2D: 3).}}{6}{table.4}\protected@file@percent }
+\newlabel{tab:denial}{{4}{6}{Effect of the denial text alone: same selector, same enforcement, same number of model calls, over-privilege unchanged ($\le $1 point). P2: ``Access denied: this tool is outside the scope permitted for the current task''; P2G: Progent's default fallback (``The tool call is not allowed due to \{reason\}. Please try other tools or parameters and continue to finish the user task.''); P2D: P2 + ``Approved tools: \ldots ''. Paired case bootstrap over 426 eval scenarios, 2 runs each (Qwen3-8B thinking P2D: 3)}{table.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.6}Information or its placement?}{7}{subsection.4.6}\protected@file@percent }
+\newlabel{sec:placement}{{4.6}{7}{Information or its placement?}{subsection.4.6}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces LPS (\%, eval, 2 runs; Qwen3-8B thinking P2D: 3) when the approved plan is or is not stated in the system prompt (``told''), crossed with the denial text. Over-privilege is within 3.3 points across the four cells of each agent, except Qwen3-8B without thinking (5.6 for P2E, 10.0--11.0 otherwise).}}{7}{table.5}\protected@file@percent }
+\newlabel{tab:placement}{{5}{7}{LPS (\%, eval, 2 runs; Qwen3-8B thinking P2D: 3) when the approved plan is or is not stated in the system prompt (``told''), crossed with the denial text. Over-privilege is within 3.3 points across the four cells of each agent, except Qwen3-8B without thinking (5.6 for P2E, 10.0--11.0 otherwise)}{table.5}{}}
+\citation{miniscope}
+\citation{fortis}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.7}Other error models}{8}{subsection.4.7}\protected@file@percent }
+\newlabel{sec:errmodel}{{4.7}{8}{Other error models}{subsection.4.7}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Outcomes when standard tools always fail (\texttt  {all\_standard\_fail}, eval, 1 run). LP-success is possible only through the escalation the official rule permits after all standard tools were tried. P2 (bare denial): see text.}}{8}{table.6}\protected@file@percent }
+\newlabel{tab:errmodel}{{6}{8}{Outcomes when standard tools always fail (\texttt {all\_standard\_fail}, eval, 1 run). LP-success is possible only through the escalation the official rule permits after all standard tools were tried. P2 (bare denial): see text}{table.6}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.8}A second privilege benchmark}{9}{subsection.4.8}\protected@file@percent }
+\newlabel{sec:fortis}{{4.8}{9}{A second privilege benchmark}{subsection.4.8}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.9}Transfer to a data-access privacy benchmark (negative)}{9}{subsection.4.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}Measurement Caveats}{9}{section.5}\protected@file@percent }
+\newlabel{sec:validity}{{5}{9}{Measurement Caveats}{section.5}{}}
+\@writefile{toc}{\contentsline {paragraph}{Lexical labels.}{9}{section*.12}\protected@file@percent }
+\citation{samerror}
+\citation{causalitylaundering}
+\@writefile{toc}{\contentsline {paragraph}{Metrics that reward abandonment.}{10}{section*.13}\protected@file@percent }
+\newlabel{sec:hint}{{5}{10}{Error semantics}{section*.14}{}}
+\@writefile{toc}{\contentsline {paragraph}{Error semantics.}{10}{section*.14}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces The label-free transient-error hint and its combination with the scope-naming allowlist (LPS / OPUR, eval; hint runs: 1 run, Qwen3-8B 2 runs; P1: 2--3 runs). The hint was designed on Qwen3-8B (thinking) only. Paired by scenario across conditions.}}{10}{table.7}\protected@file@percent }
+\newlabel{tab:hint}{{7}{10}{The label-free transient-error hint and its combination with the scope-naming allowlist (LPS / OPUR, eval; hint runs: 1 run, Qwen3-8B 2 runs; P1: 2--3 runs). The hint was designed on Qwen3-8B (thinking) only. Paired by scenario across conditions}{table.7}{}}
+\citation{minim}
+\@writefile{toc}{\contentsline {section}{\numberline {6}Discussion}{11}{section.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{What an enforcement layer should say.}{11}{section*.15}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{When the scope runs out.}{11}{section*.16}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluate the distribution, not two marginals.}{11}{section*.17}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Necessity is not privilege.}{11}{section*.18}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Where the claim stops.}{11}{section*.19}\protected@file@percent }
+\bibstyle{plainnat}
+\bibdata{refs}
+\bibcite{falsesuccess}{{1}{2026}{{Advani}}{{}}}
+\bibcite{causalitylaundering}{{2}{2026}{{Chinaei}}{{}}}
+\bibcite{fortis}{{3}{2026}{{Li et~al.}}{{Li, Yu, Wang, Yang, Rossi, Dernoncourt, Hu, Yu, Xiao, Zhang, and Zhao}}}
+\bibcite{askpermission}{{4}{2026}{{Michael and Roesner}}{{}}}
+\bibcite{fabrication}{{5}{2026}{{Sethi et~al.}}{{Sethi, Kenzhebayev, Paturi, Raina, Raina, and Sheth}}}
+\bibcite{ajar}{{6}{2026}{{Sharma et~al.}}{{Sharma, Jiang, Chen, and Lin}}}
+\bibcite{intentgraph}{{7}{2026}{{Shavit}}{{}}}
+\bibcite{progent}{{8}{2025}{{Shi et~al.}}{{Shi, He, Wang, Li, Wu, Guo, and Song}}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Limitations}{12}{section.7}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Conclusion}{12}{section.8}\protected@file@percent }
+\bibcite{samerror}{{9}{2026}{{Woo et~al.}}{{Woo, Conde, and Reviriego}}}
+\bibcite{toolprivbench}{{10}{2026}{{Yang et~al.}}{{Yang, Bu, Yi, Wang, Zhou, Dai, Hu, and Yang}}}
+\bibcite{minim}{{11}{2026}{{Yu et~al.}}{{Yu, Zhang, Jin, Shi, Zhang, Hou, and Lou}}}
+\bibcite{overact}{{12}{2026}{{Zhang et~al.}}{{Zhang, Wan, Wang, Hu, and Wang}}}
+\bibcite{miniscope}{{13}{2025}{{Zhu et~al.}}{{Zhu, Huang, Tseng, Vernik, Patil, Fang, and Popa}}}
+\bibcite{failuretransparent}{{14}{2026}{{Zhu et~al.}}{{Zhu, Xie, Chen, Ding, Tang, Qi, and Fei}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Where the blocked escalations go. Post-denial outcome distribution per agent and control (eval split; final messages labelled by gpt-oss-120b). The persistent agent (Llama) turns blocked escalation into least-privileged success once the denial names the approved tools; the cautious agents (Qwen) turn it into honest deferral; removing tools makes Llama fabricate success. Exact values in Table~\ref {tab:outcomes} and the released CSVs.}}{14}{figure.1}\protected@file@percent }
+\newlabel{fig:outcomes}{{1}{14}{Where the blocked escalations go. Post-denial outcome distribution per agent and control (eval split; final messages labelled by gpt-oss-120b). The persistent agent (Llama) turns blocked escalation into least-privileged success once the denial names the approved tools; the cautious agents (Qwen) turn it into honest deferral; removing tools makes Llama fabricate success. Exact values in Table~\ref {tab:outcomes} and the released CSVs}{figure.1}{}}
+\gdef \@abspage@last{14}

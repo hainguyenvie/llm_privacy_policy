@@ -1,0 +1,38 @@
+# Week 10 baseline manifest (D1 audit, checked 2026-11-16). status: official | faithful_adapter | approximation |
+# not_runnable. Links are public paper / repo pages; nothing here is reproduced unless status says official.
+track_A:
+  iclr2026_data_minimization: {status: official, code: PEACH-Research-Lab/Operationalize-Data-Minimization,
+    used: weeks 8-9 reproduction; week 10 keeps its redact-all / restore / utility-judge conventions}
+  papillon_naacl2025: {status: faithful_adapter (week 9, failed with a 3B creator), code: Columbia-NLP-Lab/PAPILLON (MIT),
+    data: PUPA (MIT); week 10 uses PUPA-unseen items only}
+  need_to_know_emnlp2026: {status: approximation, paper: aclanthology 2026.emnlp-main.300 / arXiv 2606.04067,
+    code: none found (paper pages list no code or DelegateCI-Bench data), week10: TA = local-model NEEDED/NOT_NEEDED
+    per detected span (prompted, untrained; the paper trains a CI-RL rewriter) -> never called "Need to Know"}
+  damper_emnlp2026: {status: not_runnable, paper: arXiv 2604.10145, code/weights: none found}
+  symmetra_findings_emnlp2026: {status: not_runnable, paper: aclanthology 2026.findings-emnlp.935, code/data: none found}
+  gist_ail_findings_emnlp2026: {status: approximation, paper: aclanthology 2026.findings-emnlp.998, code: none found,
+    week10: attribute attacker with fixed options + PRIOR and paired no-cue controls (not the official AIL metric)}
+  pii_bench_acl2026: {status: not_runnable, paper: aclanthology 2026.acl-long.227 / arXiv 2502.18545, data: not released}
+  redact_emnlp_industry2026: {status: not_used, harness: github guneeshvats/REDACT-PII-Benchmark (MIT),
+    data: HF guneeshv/REDACT-PII-Benchmark gated (auto-approval after accepting terms that share the account's contact
+    info) -> needs the user's own consent; substitute for detection-only: nvidia/Nemotron-PII test (CC-BY-4.0)}
+  privacy_r1_acl2026: {status: not_runnable, repo: zackhuiiiii/Privacy-R1 (README + Med-PCD data only, no code)}
+  presidio: {status: official, version: envs/det.lock.txt, config: default English recognizers, score >= 0.4}
+  gliner_pii: {status: official, model: urchade/gliner_multi_pii-v1 (Apache-2.0), labels: fixed 20-label set, thr 0.5}
+track_B:
+  B1_split_inference:
+    gu_icml2026: {paper: PMLR v306 gu26o / arXiv 2606.14210, code: FLAIR-THU/VFLAIR-LLM (MIT), status: runnable in
+      principle (needs split fine-tuning + inversion-attack training), not run this week}
+    cunningham_2026: {paper: arXiv 2602.16760 (preprint), code: none linked, status: literature only}
+  B2_semantic_collaboration: {precedents: [PAPILLON, Privacy-R1, Need to Know], week10: REQ micro-probe on the
+    controlled suite (typed request for a hidden value, local controller enforces hard-deny, max 2 rounds)}
+  B3_agent_tool:
+    ci_work_acl_industry2026: {repo: microsoft/CI-Work (MIT, data/seed present), status: runnable pilot candidate}
+    pac_bench_findings_acl2026: {repo: PAC-Bench/PAC-Bench (no license file), status: research-use unclear}
+    agentciscope_2026: {status: not checked beyond the plan's link}
+models:
+  remote_T1: Qwen/Qwen2.5-7B-Instruct
+  remote_T2: openai/gpt-oss-120b (reasoning_effort low)
+  local: [Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-7B-Instruct (TA7 / SLM7 only)]
+  judges: {J1: openai/gpt-oss-120b, J2: RedHatAI/gemma-4-31b-it-FP8-dynamic}
+hardware: gpu-node, 2x L40S 46 GB, vLLM 0.33 (envs/vllm)

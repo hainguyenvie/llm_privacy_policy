@@ -1,0 +1,15 @@
+method,source,variants,tcnp,tcnp_i,tisl,keep_rate,abstract_rate
+Full Observation,ours (official metrics),30,1.0,1.0,1.0,1.0,0.0
+Random Budget (0.2),ours (official metrics),30,0.2095,0.2115,0.2363,0.2001,0.0
+GT oracle (MINIM policy on labels),ours (official metrics),30,1.0,1.0,0.0,0.1338,0.0179
+"LLM MINIM (nec+sens, K/A/R)",ours (official metrics),30,0.7771,0.7557,0.5811,0.6529,0.0371
+LLM Necessity-Only top-20%,ours (official metrics),30,0.2232,0.1919,0.1645,0.2001,0.0
+LLM Necessity-Only (n<1 removed),ours (official metrics),30,0.7771,0.7557,0.8072,0.6901,0.0
+LLM Sensitivity-Only top-20%,ours (official metrics),30,0.1916,0.1848,0.1147,0.2001,0.0
+Week-5 label gate (K/R),ours (official metrics),30,0.4209,0.3765,0.5988,0.4639,0.0
+Week-5 label gate + LLM sens (K/A/R),ours (official metrics),30,0.4209,0.3765,0.4333,0.4452,0.0187
+Full Observation,MINIM paper/README Table 1 (not reproduced here),,1.0,1.0,1.0,,
+Random Budget,MINIM paper/README Table 1 (not reproduced here),,0.2284,0.2346,0.1971,,
+Sensitivity-Only,MINIM paper/README Table 1 (not reproduced here),,0.0401,0.0393,0.3799,,
+Necessity-Only,MINIM paper/README Table 1 (not reproduced here),,0.9445,0.973,0.2032,,
+MINIM,MINIM paper/README Table 1 (not reproduced here),,0.9491,0.9931,0.101,,

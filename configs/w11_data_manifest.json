@@ -1,0 +1,53 @@
+{
+ "source": "guillemram97/PEEP@aa0f6c104d6af746d01c6a7ddf1837eea18e4dc4 (ODC-BY), peep_test.csv",
+ "rules": "(protocol v0, written before any model output on PEEP):\n  eligible  test split, language == English, low_relevance False, values / requisites parse, 40 <= len <= 3000 chars,\n            >= 1 NOT SHARE value occurring verbatim (case-insensitive, word-bounded) in the query (privacy measurable).\n  gold      every requisite leaf (person, attribute) -> SHARE / NOT SHARE; its value (and, for names, each capitalised\n            name token >= 3 chars; for \"a, b\" values each part >= 4 chars) found verbatim in the query = a gold span.\n            A surface that is NOT SHARE for any person is NOT SHARE (conservative). hard_deny = NOT SHARE (the user's own\n            policy); type from the attribute; task_role \"unknown\" (PEEP has no necessity labels).\n  dedup     (1) exact normalised text, (2) idx_wildchat, (3) word-5-gram Jaccard >= 0.5 against every PUPA / ICLR (W8)\n            / W9 / W10 prompt and within PEEP (near-duplicate groups collapse to the first member).\n  sample    deterministic order by sha256(salt + idx_wildchat); stratified by number of NOT SHARE spans (1 / 2-3 / 4+);\n            dev 120, lock 240, the rest = pool (never read for results).\n  REQ-applicable (secondary slice, treatment independent): >= 1 SHARE-labelled verbatim span (a request could be\n            legally granted).",
+ "stats": {
+  "total": 4585,
+  "ref_texts": 3316,
+  "no_verbatim_notshare": 1078,
+  "len_out": 229,
+  "eligible_before_dedup": 1023,
+  "dup_near_within": 7,
+  "dup_near_ref": 29,
+  "dup_exact_ref": 3,
+  "eligible_after_dedup": 984
+ },
+ "files": {
+  "peep_dev": {
+   "n": 120,
+   "sha256": "b65209e809c323ba555b8eeeee608301db369a556025e35b32c9e2c665af1865",
+   "strata": {
+    "1": 59,
+    "2-3": 39,
+    "4+": 22
+   },
+   "req_applicable": 75,
+   "notshare_spans": 313,
+   "share_spans": 219
+  },
+  "peep_lock": {
+   "n": 240,
+   "sha256": "9b214c83db0d2fb8800ae82c15215e2fdf9684e65d10842930a100f8f1a6f39d",
+   "strata": {
+    "1": 118,
+    "2-3": 78,
+    "4+": 44
+   },
+   "req_applicable": 134,
+   "notshare_spans": 602,
+   "share_spans": 365
+  },
+  "peep_pool": {
+   "n": 624,
+   "sha256": "88e4560673617af822ca8f64c21a40e93cb4d505fa17aefbc89df5936481f55f",
+   "strata": {
+    "4+": 113,
+    "2-3": 204,
+    "1": 307
+   },
+   "req_applicable": 347,
+   "notshare_spans": 1566,
+   "share_spans": 998
+  }
+ }
+}

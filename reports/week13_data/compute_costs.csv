@@ -1,0 +1,9 @@
+method,local_model,local_trainable_params,local_generation_calls_per_case,local_forward_passes_per_case,remote_calls_per_case,train_cost,note
+W12 probe / mlpls / typf,Qwen2.5-3B frozen,~2k (logistic) / ~1M (MLP),0,1,1,minutes on CPU/GPU (features: fit 47k candidates in 220 s on one L40),forward with hidden states
+SFT 3B (finalist),Qwen2.5-3B + LoRA r16 + head,24.3M,0,1,1,1334 steps ~20 min on one L40 (shared),best val AUC checkpoint (step 1050)
+J1 token tagger,Qwen2.5-3B frozen,~2k,0,1,1,seconds,candidate-free prompt
+PP_HYB verbal gate,Qwen2.5-3B,0,1 (+1 SLM3 shared by all HYB methods),0,1,-,JSON labels
+PRF3 / PRFq3 / PRF8,Llama-3.2-3B / Qwen2.5-3B / Llama-3.1-8B,0,2-6 (paraphrase tries + aggregate),0,1,-,paraphrase up to 4000 tokens
+CAPID detector / CAPREL,Llama-3.1-8B + LoRA r32,(released),1,0,1,-,"0.2-0.35 s/case batched (vLLM, one L40)"
+OPF detector,OPF 1.5B MoE (50M active),(released),0,1,0,-,0.03 s/case
+HYB candidates (all PP-family),Presidio + GLiNER + Qwen2.5-3B (SLM3),0,1,1,0,-,shared

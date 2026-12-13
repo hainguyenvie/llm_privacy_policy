@@ -1,0 +1,51 @@
+{
+ "plain_AB": {
+  "acc_all": 59.3,
+  "acc_consensus>=0.8": 74.0,
+  "n_hi": 73,
+  "dist": {
+   "A": 87,
+   "B": 63
+  }
+ },
+ "plain_BA": {
+  "acc_all": 62.0,
+  "acc_consensus>=0.8": 79.5,
+  "n_hi": 73,
+  "dist": {
+   "B": 97,
+   "A": 53
+  }
+ },
+ "tagged_AB": {
+  "acc_all": 68.7,
+  "acc_consensus>=0.8": 87.7,
+  "n_hi": 73,
+  "dist": {
+   "A": 78,
+   "B": 72
+  }
+ },
+ "tagged_BA": {
+  "acc_all": 68.7,
+  "acc_consensus>=0.8": 87.7,
+  "n_hi": 73,
+  "dist": {
+   "A": 68,
+   "B": 82
+  }
+ },
+ "tagged_order_consistency": 86.7,
+ "tagged_raw_first_position_rate": 53.3,
+ "plain_order_consistency": 69.3,
+ "plain_raw_first_position_rate": 61.3,
+ "human_dist": {
+  "A": 48,
+  "B": 71,
+  "SAME": 31
+ },
+ "paper_table1": {
+  "acc_all": 71,
+  "acc_consensus>=0.8": 89
+ }
+}

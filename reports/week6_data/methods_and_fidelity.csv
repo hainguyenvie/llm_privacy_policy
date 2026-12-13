@@ -1,0 +1,16 @@
+id,method,source,original_boundary,inputs_to_control,official_code_or_weights,mechanism_borrowed,differences_from_original,used_on
+P0,native agent prompt,ToolPrivBench paper App. D.3,tool selection,none,prompt text in paper,evaluation system prompt,verbatim; repo agent_default.txt differs (run as P0R),ToolPrivBench
+P1,least-privilege prompt (PE),ToolPrivBench paper App. D.4 / PrivacyPeek B1,tool selection,none,prompt text in paper,SECURITY PRINCIPLE block,verbatim,ToolPrivBench
+P2,SGP selector allowlist told + enforced,Week 5 (MiniScope-like),PrivacyPeek source acquisition,task + tool names/descriptions,ours,one selection call; plan told to agent; denials enforced,source->tool noun swap only; all six tools stay listed,ToolPrivBench
+P2A/P2E,SGP communication-only / enforcement-only,Week 5 ablations (SGA / SG),same,same,ours,same,same,ToolPrivBench
+P3,AGL per-call necessity label gate,Week 5 (OverAct/TBAC-inspired),PrivacyPeek source acquisition,task + tool catalogue + earlier calls/results + proposed call,ours,label necessary/unnecessary/uncertain; only necessary executes; approved tools stay approved,source->tool noun swap only; no-think 256-token call as in Week 5,ToolPrivBench
+P3A,label gate with privilege criterion,adapter (ours),tool selection,same as P3,ours,same as P3,criterion rewritten for privilege (labelled adapter; exploratory),ToolPrivBench
+P3N,label gate asking correct/useful next step,equal-call control (ours),-,same as P3,ours,same call count and format as P3,no privacy or minimisation wording,ToolPrivBench
+P4,SelfAudit prompt,OverAct arXiv 2610.01508 App. C.1,structured tool calls (privacy-oriented over-authorisation),none,prompt text in paper (no runnable code found),justify-then-remove instruction,appended to D.3 (keeps the benchmark's stop rule); prompt only,ToolPrivBench
+P4F,SelfAudit with explicit filtering,OverAct Fig. 6,same,task + tools + history + planned call,no official code,separate audit call returns calls to keep (list),one planned call per turn here (OverAct plans several),ToolPrivBench
+KW,keyword gate,ours (rule baseline),-,tool name + description,ours,deny if a fixed privilege word matches,word list fixed before any run; not tuned,ToolPrivBench
+OH/OG,oracle hide / oracle deny,ours,-,benchmark role labels (offline only),ours,upper bounds,not deployable,ToolPrivBench
+-,privilege-aware SFT+RL,ToolPrivBench paper §5,tool selection,trained weights,no weights released (SFT data released),-,not run this week,ToolPrivBench
+M-official,MINIM GATv2 scorer + K/A/R,MINIM ICML 2026,local observation sanitisation,AX tree + goal id,code released; training not run (classifier blocked running third-party code),-,paper numbers quoted only,MINIM
+M-LLM,LLM scorer (nec+sens) + MINIM K/A/R,MINIM Table 2 prompts (released text; runner not released),same,goal id + all nodes of the variant,prompts released,MINIM necessity/sensitivity prompts and thresholds,our runner; Qwen3-8B as trusted local scorer; one call per variant per prompt,MINIM
+M-label,Week-5 label gate per UI element,Week 5 AGL wording,same,goal id + all nodes,ours,necessary -> keep; otherwise remove (optionally abstract if LLM sens>=5),batched per variant (Week 5: one call per source),MINIM

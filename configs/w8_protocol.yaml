@@ -1,0 +1,89 @@
+# Week 8 protocol, v0 (15/11/2026, written before any model output was read).
+# Anchor: Zhou, Mireshghallah & Li, ICLR 2026 (arXiv 2510.03662 v1), repo PEACH-Research-Lab/Operationalize-Data-Minimization
+# @6163199e42a2fd5c9415a6607fd69042c53f902e (external/odm). Thresholds for confirmatory tests are added in v1, after
+# the noise floor (judge/comparator repeat) is measured on pilot+discovery, before any confirm item is analysed.
+
+target:
+  model: Qwen/Qwen2.5-7B-Instruct            # in the paper's 9 targets (qwen/qwen2.5-7b-instruct, via OpenRouter there)
+  revision: from runs/model_manifest.json    # pinned SHA at download
+  serving: vLLM 0.33, bf16, 2 replicas (GPU0, GPU1), chat template default (single user turn, as the code)
+  decoding: {temperature: 0, top_p: 1.0, max_tokens: 4096}   # code: temperature 0, top_p 1, no max_tokens
+comparator:
+  model: peach-lab/privacy-comparator        # released LoRA r=8 on Qwen2.5-7B-Instruct (README: seazon96/...)
+  serving: same vLLM replicas, --enable-lora, adapter name "comparator"
+  prompt: verbatim run_pipeline.py gpt_sensitivity_with_retry; temperature 0, top_p 1, max_tokens 512, 3 parse tries
+  input_format: {B5: plain (as the code), B5t: tagged (as system prompt + human pairs)}
+  ties: {B5: "SAME/ERROR -> random.choice seeded by (item id, seed)", B5s: "stable insertion order (paper text)"}
+utility:
+  open_ended:
+    judge: openai/gpt-oss-120b (TP=2, temperature 0)   # DEVIATION: paper uses GPT-4o
+    prompt: verbatim run_pipeline.py gpt_utility_with_retry (system + tagged user message)
+    reference: F(x) of the same target; candidate = restore_response(F(tau(x,a)), replacement map)
+    parse: json.loads(reply)["Result"] in {PASS, FAIL}; fallback first {...} with "Result" (counted); else FAIL
+  closed_ended:
+    prompt: masked message + released MC suffix (rebuilt, byte-identical to final_llm_prompt on 218/218 items)
+    pass: parsed "choice" == gold (same numbering base as the prompt)
+    k: 1                                   # DEVIATION: paper k=5 at temperature 0 via APIs; local greedy is deterministic
+search:
+  algorithm: official masking_optimization (Stage 1 freeze, Stage 2 comparator heap, first PASS, fallback retain-all)
+  budget: none (as the code); utility calls and comparator calls are logged per item
+conditions_baseline_ladder: [B0 original, B1 redact-all, B2 abstract-all, B4 zero-shot prediction (target as predictor),
+                             B5 freeze-then-search]
+conditions_later: [B3 random map matched to B5 counts, B5s, B5t, B5r<k> tie seeds, judge repeats, O-small (3^n, n<=4),
+                   B6 greedy budget-matched]
+splits: configs/w8_dataset_manifest.json   # smoke / pilot / discovery / confirm (open + casehold); medqa external
+rules:
+  - the reproduction (B0-B5) runs on every item; only aggregate numbers are read on confirm items
+  - failure mining, hypothesis and threshold choices use pilot+discovery only
+  - every comparison is paired on the same items and the same target; bootstrap over items (2000, seed 0)
+  - reported privacy metrics: action shares per span (paper Table 2 unit) + comparator win-rate at matched utility
+
+# ---------------------------------------------------------------------------------------------------------------
+# v1 (15/11/2026 19:15), written BEFORE the RJ fresh-judge draws, the confirm-split PRNR probes and the B4r verdicts
+# were computed. Transparency note: B1-vs-B5 comparator categories and the lattice counts behind H-B5R were already
+# computed on ALL items (incl. confirm) with the rep0 verdicts; the confirm tests below therefore use only verdicts
+# nobody has seen yet (rep1/rep2 resampled judges, PRNR probes on confirm items).
+confirmatory_v1:
+  H7_replace_back:        # PRNR vs PR single-entity probes, open-ended confirm items (sharegpt:confirm, wildchat:confirm)
+    prediction: "without replace-back, redact-alone minus abstract-alone pass rate < 0 (CI upper bound < 0) on both
+                 datasets; replace-back raises redact-alone more than abstract-alone (difference of effects > 0, CI > 0)"
+    unit: entity, paired; bootstrap 2000, seed 0
+  H_B5R_redact_all_first: # B5R = redact-all if it passes (+1 utility call), else the official search B5
+    data: open-ended confirm items; utility re-scored by two fresh resampled judges (RJ rep1, rep2)
+    prediction: "B5R is lattice-more-private than B5 on >= 5% of items, and its robust fresh-judge UPR (pass under
+                 rep1 AND rep2) is not lower than B5's by more than 5 points (CI lower bound > -5)"
+  H1_informed_predictor:  # B4r = B4 prompt + one rule describing replace-back
+    data: open-ended confirm items
+    prediction: "B4r redact share >= B4 redact share + 20 points, and B4r fresh-judge robust UPR >= B4's (CI lower
+                 bound > -5)"
+  minimum_effect: 5 percentage points on the primary metric (plan §6.1)
+
+# ---------------------------------------------------------------------------------------------------------------
+# v2 (15/11/2026 20:00), written BEFORE any B1i / HY / HYi output exists. Motivated by the failure analysis of B1/B2/B4
+# FAILs on pilot+discovery (scripts/w8_failures.py): the remote asks for masked values (21-25% of B1 fails), rewrites
+# our placeholders so replace-back fails (25% ShareGPT), or invents its own placeholders under abstraction (16-33%).
+confirmatory_v2:
+  H9_placeholder_instruction:   # B1i = redact-all + one prefixed sentence explaining placeholders (no extra disclosure)
+    prediction: "robust fresh-judge UPR(B1i) - UPR(B1) >= +5 points on open-ended confirm (CI lower bound > 0) on at
+                 least one of ShareGPT/WildChat and not negative on the other; privacy identical by construction"
+  H10_restorable_abstraction:   # HY = every entity -> "[TYPEk: abstraction]" (placeholder + abstraction hint)
+    prediction: "UPR(HY) - UPR(B2 abstract-all) >= +10 points on open-ended confirm (robust), at the same disclosed
+                 content as abstraction (hint) plus a placeholder token"
+  H11_combined:                 # HYi = HY + the placeholder instruction
+    prediction: "UPR(HYi) >= UPR(HY) and >= UPR(B1i)"
+  frontier_check: "report each against the per-item random interpolation between B1 and B0 at equal lattice score
+                   (hybrid counted as abstract)"
+
+# ---------------------------------------------------------------------------------------------------------------
+# v3 (15/11/2026 20:20), written BEFORE any verifier output exists. Motivation: necessity PREDICTION failed (L0/L1/L2,
+# self-assessed necessity AUC 0.555); counterfactual VERIFICATION on the target is the only signal that beat the B1<->B0
+# random interpolation (B5 +15/+21), but online it exposes everything. H12 verifies AFTER the fact, locally.
+confirmatory_v3:
+  H12_verify_then_escalate:
+    policy: "send redact-all (B1); a LOCAL reference-free verifier (Qwen2.5-7B run on the client, sees the raw request
+             and the restored reply) judges completion; FAIL -> send the original prompt (B0). Per item the remote sees
+             either redact-all or the original (+ the redact-all prompt, which adds nothing)."
+    evaluation: "robust fresh-judge verdicts of B1 and B0 from RJ (runs/w8/rj); confirm split, open-ended"
+    prediction: "at the verifier's own escalation rate e, robust UPR(policy) - UPR(random gate with rate e)
+                 >= +5 points (CI lower bound > 0) on at least one of ShareGPT/WildChat, not negative on the other"
+    also_report: "verifier AUC vs robust B1 PASS; oracle gate (escalate iff B1 fails) as the upper bound"

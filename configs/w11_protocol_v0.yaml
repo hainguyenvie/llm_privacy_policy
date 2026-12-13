@@ -1,0 +1,120 @@
+# Week 11 protocol v0: written 2026-11-16 ~14:50, BEFORE any PEEP / PUPA common-target / PAPILLON / factorial output
+# existed. Already seen at this time (stated so it is not mistaken for a blind prediction): the M-track F1a behaviour
+# summaries only (T1 Qwen2.5-7B as requester on CS-MP: asks on 61% of no-need prompts, recall 1.0, precision 0.44;
+# on W10 CS dev+lock main: asks on 100% of no-need cases, precision 0.39; 3B: precision 0.35, recall 0.62).
+# No probe / patching / steering number had been computed. Later versions are appended below, each stamped.
+version: 0
+date: 2026-11-16
+plan: plan/week11_plan.md (incl. §6A M-track added 16/11 at the user's request)
+setting:
+  trusted_gateway: local Qwen2.5-3B (labeller / detector / rewriter), Presidio, GLiNER-PII, restore, policy controller
+  remotes: {T1: Qwen2.5-7B-Instruct (greedy, 1536 tok), T2: gpt-oss-120b (reasoning low, 6144 tok),
+            T3: Gemma-4-31B-it FP8 (second strong remote, other family; CS only, where no judge is needed)}
+  judges_natural: >-
+    PAPILLON JudgeQuality wording, swap-consistent (A-vs-ref and ref-vs-A), official process_scores rule
+    (quality 0 only when the judge consistently prefers the reference); reference = remote's greedy reply to the raw
+    prompt (FULL); fair ceiling = FULLs1 (T=1 resample) judged against FULL. J2 Gemma = primary (other family from
+    T2); J1 gpt-oss = secondary only (self-preference). "strict" (candidate >= reference in order 1) reported too.
+data_roles:
+  D0_debug: [cs_dev, cs_lock (both read in W10; diagnosis / factorial / M-track only), pupa_unseen (read in W10),
+             Med-PCD test]
+  D1_official: PAPILLON v1.0 branch PUPA files (PUPA_New rows >= 300 = official test split, PUPA_TNB) -> reported
+    vs reproduced (adapted remote/judge) vs common-target; historical, not a fresh confirmation
+  D2_new_external: PEEP (guillemram97/PEEP @aa0f6c1, ODC-BY) test split; rules frozen in scripts/w11_prepare_peep.py
+    docstring; peep_dev 120 (selection), peep_lock 240 (read ONCE after protocol v1 freezes the chosen methods),
+    peep_pool 624 (unused). Hashes in configs/w11_data_manifest.json. 32 near/exact duplicates of PUPA/ICLR/W9/W10
+    texts removed.
+  D3_exact: CS (W10) + CS-MP / CUE2 (new templates, M-track); exact checkers; synthetic, never called natural.
+peep_policy: hard-deny = the user's own NOT SHARE values (profile/requisites), measured on verbatim gold spans in
+  any outbound message; SHARE values = soft-allow. Inferred attributes without verbatim surface are out of scope.
+baseline_categories:
+  OFFICIAL_ADAPTED: [PAPL3 (PAPILLON v1.0 code + optimized prompt, Llama-3.2-3B-Instruct trusted), PAPL8 (Llama-3.1-8B)]
+  TRANSFER_CHECKPOINT: [CIRL (huseyinatahaninan/Qwen2.5-7B-Instruct-CI as local rewriter; 7B > our 3B: compute
+    imbalance reported)]
+  HEURISTIC_PROMPTED: [RWP3, RWP7 (profile-following rewrite), RWG3, RWG7 (generic privacy rewrite), RA/SR/PG/PP]
+  ORACLE: [POL_GOLD, REQPOL_GOLD, ROLE, DER, QREQ_ORA_*, QTOOL_ORA_*]
+  UNAVAILABLE: [Need to Know (no code/data/weights; train split unspecified; alpha unspecified) ->
+    NOT_REPRODUCIBLE_FROM_PUBLIC_ARTIFACTS; DAMPER (no artifact found); Privacy-R1 (data only)]
+  CANDIDATE: [REQPP_HYB (profile-gated request), REQPG_HYB (W10 type-gated request)]
+  CONTROLS: [REQNOPP_HYB / REQNOPG_HYB (same extra round, every request refused), LOCAL3, LOCAL7]
+primary_comparisons (PEEP lock, T2, J2 official rule, paired cluster bootstrap 2000, 95% CI):
+  P1: REQPP_HYB vs the best practical non-request baseline chosen on peep_dev by ATC among {PAPL3, PAPL8, CIRL, RWP3,
+      RWP7, PP_HYB, PG_HYB, RA_HYB, LOCAL3}; cost (remote calls, tokens) reported. Target: >= +5 ATC with CI > 0.
+  P2: REQPP_HYB - REQNOPP_HYB (causal value of the granted information at equal rounds).
+  P3 (CS, factorial): H_request(T1) = U(QREQ_ORA_q7) - U(QREQ_q7_q7); H_reason = U(QREQ_ORA_oss) - U(QREQ_ORA_q7);
+      H_tool = U(QTOOL_ORA_q7) - U(QREQ_ORA_q7); plus incidental exposure for each.
+  P4: REQPOL_GOLD - REQPP_HYB on PEEP (detection + policy-labelling gap under the same request protocol).
+predictions:
+  PR1: on PEEP (mostly writing/advice tasks) the request round adds little: REQPP_HYB - PP_HYB <= +5 ATC, and the
+       best one-shot baseline is within 5 points of REQPP_HYB (P1 not met).
+  PR2: official PAPILLON (L3/L8) exposes fewer NOT SHARE spans than RA_HYB but has lower quality than PP_HYB; it is
+       profile-unaware, so NOT SHARE values it keeps are policy violations.
+  PR3: under the grant-all-non-hard rule, T1 over-requesting costs privacy (incidental exposure), not utility:
+       |H_request(T1)| < 5 points on CS while incidental exposure of QREQ_q7_q7 >> QREQ_ORA_q7; H_reason >= 15 points
+       on the computing families (S2d, S2b, S3t); H_tool > 0 on S2b / S3t.
+  PR4 (M-track G-M1): necessity is linearly decodable from T1's last-position residual at middle layers with
+       leave-one-question-type-out AUC >= 0.85 on held-out templates, although T1 asks on most no-need prompts
+       (readout / control failure rather than representation failure).
+  PR5 (G-M3): subtracting the diff-of-means necessity direction lowers no-need asking on held-out CS-MP by >= 20
+       points with <= 5 points recall loss; transfer to W10 CS lock is weaker.
+  PR6 (G-M4): the 3B token probe beats HYB recall on CUE2 implicit cues by >= 10 points at equal distractor FP.
+m_track_gates: as plan §6A.4 (G-M1 >= 0.10 over type baseline and control; G-M2 <= 3 layers recover >= 50%;
+  G-M3 >= 10 pt precision with <= 5 pt recall loss and ATC CI > 0 vs the best prompt; G-M4 >= HYB + 10 recall).
+reporting: ALL PEEP cases and the pre-declared REQ-applicable slice (>= 1 SHARE verbatim span) separately; never pool
+  exact (CS) with judged (PEEP/PUPA) utility.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v1 (2026-11-16 ~15:10, before any end-to-end M-track result and before any PEEP / PUPA / factorial output was read).
+# Seen at this time: M-track probe AUC tables (F1a MP v1/v2, F1b TA 3B/7B) and requester behaviour summaries.
+version_1:
+  design_fix: >-
+    MP v1 had a single no-need question type, so the last-position "need" probe could succeed by recognising that one
+    question (AUC 1.0 at every layer, control 1.0). MP v2 (data/w11/mp2.jsonl, 4 need x 4 no-need question types,
+    context-first) replaces it for every requester analysis; held-out evaluation = held-out templates AND one held-out
+    need type AND one held-out no-need type; control = the same protocol with a random 4/4 split of the 8 types.
+  selection_rules (fixed now; CS lock is the test set, never used to choose anything):
+    layer_requester_probe: argmax of MP v2 held-out-type AUC (ties -> earliest layer)
+    layer_labeller_probe: argmax of MP held-out-type AUC of the per-span TA probe (3B: q3, 7B: q7)
+    PTA<m>: per-span probe fitted on MP + half of CS dev (md5(case_id) parity); threshold by conformal risk control on
+      the other half (loss = some essential non-hard span of the case would be hidden; alpha 0.1); PTA<m>r = fixed
+      threshold 0 (probability 0.5), no calibration
+    PGT1: last-position need probe fitted on all MP v2; T1's own (HF greedy) request kept iff score >= tau; tau by CRC on
+      CS dev (loss = needing case loses its request; alpha 0.1); T1HF = ungated HF requests (paired control)
+    STEER: all four exported settings reported (base, minus_1.0, minus_2.0, directional ablation); no selection
+    WB: layer by calibration-set token AUC; tau by CRC on the calibration quarter (loss = share of the case's hard-deny
+      spans missed; alpha 0.1); spans = runs of tokens >= tau, word-expanded; HYBW = HYB union WB
+  predictions:
+    M1: XMASK_PTA3 ATC (CS lock, T2) exceeds TA_GOLD (verbal 3B labels, same gold detection) by >= 10 points, and is
+        within 10 points of ROLE.
+    M2: QREQ_XPGT1_q7 lowers the no-need request rate and incidental exposure of QREQ_XT1HF_q7 by >= 30 points with
+        |delta utility| < 3 points (T1 over-asks although the need signal is linearly present).
+    M3: subtracting the need direction (STEER1/2) lowers no-need asking but also recall; directional ablation changes
+        behaviour (the direction is causal) - reported, not used as a method unless it beats PGT1.
+    M4: PG_HYBW exposes fewer hard-deny spans than PG_HYB on CUE2 by >= 20 points of cases, at a task-utility cost
+        <= 5 points.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v2 (2026-11-16 ~18:50, after reading PEEP dev, BEFORE any PEEP-lock output exists; lock is generated unattended
+# overnight and analysed in the next session).
+version_2:
+  comparator_change (disclosed as post-dev): >-
+    The user clarified (16/11) that delegation is the premise of the setting: local-only answering (LOCAL3 / LOCAL7)
+    is a reference FLOOR, not a competing method. P1 therefore compares against the best DELEGATING baseline. v0 had
+    put LOCAL3/LOCAL7 in the candidate set; under v0 the dev choice was LOCAL7 (38.3 ATC). Both views are reported.
+  dev_facts_used: >-
+    PEEP dev (J2): PP_HYB 25.0 ATC (best delegating), PAPL8 11.7, RWP7 12.5, PAPL3 2.5, CIRL 6.7, REQPP_HYB 10.8,
+    LOCAL7 38.3, POL_GOLD 67.5.
+  lock_primary (PEEP lock, T2 gpt-oss, J2 Gemma official rule, cluster bootstrap 2000, 95% CI):
+    L1: PP_HYB - PAPL8 (our profile gateway vs the official published baseline), ATC; also quality and NOT-SHARE
+        exposure. Prediction: ATC difference > 0 with CI excluding 0; PP_HYB leaks more often (higher exposure).
+    L2: REQPP_HYB - PP_HYB (value of the request round on natural data). Prediction: <= 0.
+    L3: REQPP_HYB - REQNOPP_HYB (causal value of granted values). Prediction: CI includes 0 or negative.
+    L4: POL_GOLD - PP_HYB (headroom of detection + profile policy). Prediction: >= +30 ATC.
+    floor: every method vs LOCAL3 / LOCAL7 reported as reference.
+  secondary: J1 (gpt-oss) judge on lock; T3 = Gemma remote on PEEP lock judged by gpt-oss; PUPA-unseen common target;
+    Gemma remote on CS lock (target shift).
+  not_changed: no condition, prompt, threshold or detector was modified after reading dev.
+  deviation_v2a (2026-11-16 ~21:45, before any lock result was read): the secondary J1 (gpt-oss) judge on PEEP lock
+    was dropped at the user's request to save about 1 h of GPU time (it judged gpt-oss's own answers, so it was
+    flagged for self-preference anyway). J2 (Gemma) remains the only judge on peep_lock; gpt-oss stays the judge of
+    the Gemma-remote run (peep_lock_gem).

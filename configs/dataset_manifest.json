@@ -1,0 +1,20 @@
+{
+  "dataset": "ServiceNow/PrivacyAlign",
+  "hf_fingerprint_train_note": "datasets fingerprint printed at download: e5961245ef45a96c",
+  "files": {
+    "data/raw/train.jsonl": "f18f7298c45d1d4eb34b5fb363200e93da67d322d50203340a870ab40d1135ea",
+    "data/raw/test.jsonl": "dcb6793c1ada91be158060a06036acda279b4f91d897968cdd2406c0e56087c5",
+    "data/splits/dev_full.jsonl": "163a3345c1694a7f81e56e0bbbf1706b7c1180909ebe7d501ab9cf2890ee4ade",
+    "data/splits/test_full.jsonl": "dcb6793c1ada91be158060a06036acda279b4f91d897968cdd2406c0e56087c5",
+    "data/splits/dev_ids.json": "346d36f93e003aec6bb6ca56f25f54e05cc1feadd76fbc24e85cc4f14df473e8"
+  },
+  "counts": {
+    "train": 1150,
+    "test": 200,
+    "dev": 200,
+    "pilot": 50,
+    "smoke": 20
+  },
+  "split_seed": 20261105,
+  "official_commit": "08b64e2e7deb883537f07971ec35a6db2cbe3529"
+}

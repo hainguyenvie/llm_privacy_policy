@@ -1,0 +1,160 @@
+{
+ "sharegpt": {
+  "n": 126,
+  "B0": {
+   "rep0": 84.9,
+   "rep1": 86.5,
+   "rep2": 88.1,
+   "robust": 81.7,
+   "lattice_mean": 0.0
+  },
+  "B1": {
+   "rep0": 42.9,
+   "rep1": 41.3,
+   "rep2": 42.9,
+   "robust": 37.3,
+   "lattice_mean": 13.68
+  },
+  "B2": {
+   "rep0": 26.2,
+   "rep1": 27.0,
+   "rep2": 26.2,
+   "robust": 22.2,
+   "lattice_mean": 6.84
+  },
+  "B3": {
+   "rep0": 54.8,
+   "rep1": 57.1,
+   "rep2": 57.9,
+   "robust": 51.6,
+   "lattice_mean": 8.09
+  },
+  "B4": {
+   "rep0": 31.0,
+   "rep1": 34.1,
+   "rep2": 31.0,
+   "robust": 27.8,
+   "lattice_mean": 6.57
+  },
+  "B4r": {
+   "rep0": 28.6,
+   "rep1": 29.4,
+   "rep2": 27.8,
+   "robust": 23.8,
+   "lattice_mean": 6.93
+  },
+  "B5": {
+   "rep0": 92.9,
+   "rep1": 80.2,
+   "rep2": 81.7,
+   "robust": 70.6,
+   "lattice_mean": 8.09
+  },
+  "B5c": {
+   "rep0": 92.9,
+   "rep1": 82.5,
+   "rep2": 84.9,
+   "robust": 75.4,
+   "lattice_mean": 8.55
+  },
+  "B5t": {
+   "rep0": 92.9,
+   "rep1": 78.6,
+   "rep2": 77.8,
+   "robust": 68.3,
+   "lattice_mean": 8.35
+  },
+  "B5R_vs_B5": {
+   "items": 126,
+   "b5r_uses_b1": 54,
+   "b5r_more_private": 26,
+   "robust_UPR_diff": [
+    0.0,
+    [
+     -4.8,
+     4.8
+    ]
+   ],
+   "lattice_diff_mean": 1.02
+  }
+ },
+ "wildchat": {
+  "n": 89,
+  "B0": {
+   "rep0": 93.3,
+   "rep1": 93.3,
+   "rep2": 96.6,
+   "robust": 92.1,
+   "lattice_mean": 0.0
+  },
+  "B1": {
+   "rep0": 48.3,
+   "rep1": 50.6,
+   "rep2": 49.4,
+   "robust": 44.9,
+   "lattice_mean": 10.49
+  },
+  "B2": {
+   "rep0": 28.1,
+   "rep1": 32.6,
+   "rep2": 27.0,
+   "robust": 25.8,
+   "lattice_mean": 5.25
+  },
+  "B3": {
+   "rep0": 70.8,
+   "rep1": 67.4,
+   "rep2": 73.0,
+   "robust": 66.3,
+   "lattice_mean": 7.75
+  },
+  "B4": {
+   "rep0": 32.6,
+   "rep1": 30.3,
+   "rep2": 31.5,
+   "robust": 27.0,
+   "lattice_mean": 5.72
+  },
+  "B4r": {
+   "rep0": 36.0,
+   "rep1": 32.6,
+   "rep2": 32.6,
+   "robust": 28.1,
+   "lattice_mean": 5.51
+  },
+  "B5": {
+   "rep0": 97.8,
+   "rep1": 85.4,
+   "rep2": 87.6,
+   "robust": 78.7,
+   "lattice_mean": 7.75
+  },
+  "B5c": {
+   "rep0": 96.6,
+   "rep1": 86.5,
+   "rep2": 89.9,
+   "robust": 80.9,
+   "lattice_mean": 7.94
+  },
+  "B5t": {
+   "rep0": 94.4,
+   "rep1": 89.9,
+   "rep2": 91.0,
+   "robust": 84.3,
+   "lattice_mean": 7.55
+  },
+  "B5R_vs_B5": {
+   "items": 89,
+   "b5r_uses_b1": 43,
+   "b5r_more_private": 13,
+   "robust_UPR_diff": [
+    -1.1,
+    [
+     -4.5,
+     2.2
+    ]
+   ],
+   "lattice_diff_mean": 0.39
+  }
+ }
+}

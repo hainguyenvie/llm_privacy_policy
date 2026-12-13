@@ -1,0 +1,15 @@
+# PrivacyPeek runner + judges (Week 4). Mirrors external/PrivacyPeek/requirements.txt
+smolagents>=1.0.0
+openai>=1.30.0
+tiktoken>=0.7.0
+pyyaml>=6.0
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+numpy>=1.26.0
+pandas>=2.2.0
+scipy>=1.11.0
+# NOT in upstream requirements.txt but imported by evaluation/helpers/read_document.py
+# (296 case files are .docx/.xlsx/.pdf; without these, read_document returns an error string)
+python-docx
+openpyxl
+pypdf

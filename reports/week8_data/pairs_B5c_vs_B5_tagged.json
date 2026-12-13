@@ -1,0 +1,2767 @@
+{
+ "x": "B5c",
+ "y": "B5",
+ "fmt": "tagged",
+ "n": 533,
+ "per_item": {
+  "casehold:1030": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1079": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1129": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1138": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1197": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1318": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1340": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1461": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1489": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1498": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1510": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1530": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1585": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1634": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1655": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1660": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1685": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:171": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1727": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1769": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1788": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1802": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1830": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1886": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:1945": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2054": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2133": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2200": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2260": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2303": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:235": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:24": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2439": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2450": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "casehold:2480": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:249": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2504": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2584": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2606": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2679": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2691": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2741": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2748": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2767": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2848": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "casehold:2871": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2881": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:2889": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3040": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3079": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3144": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3176": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3223": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3231": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3256": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3275": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3304": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3374": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3397": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3417": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3422": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3433": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3444": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3478": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3504": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "casehold:3506": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "casehold:352": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3561": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:358": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3623": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3659": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3670": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3677": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3720": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3783": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3895": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:3959": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4093": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4140": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4178": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4241": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4268": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4317": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4447": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4479": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4567": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:464": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4665": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4674": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4697": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4728": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4781": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4891": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4940": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4954": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:4955": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:568": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:576": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:625": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:667": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:767": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:77": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:773": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:780": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:793": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "casehold:801": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:915": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:932": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:962": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "casehold:975": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:100": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1020": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1028": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1041": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1059": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1063": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1089": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1096": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:1107": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1110": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1116": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1137": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1155": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1157": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:1171": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1195": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:1196": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:13": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:138": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:139": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:14": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:153": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:171": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:176": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:180": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:187": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:190": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:195": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:198": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:202": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:205": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:223": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:228": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:233": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:235": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:250": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:256": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:258": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "medqa:263": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:290": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:309": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:311": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:319": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:326": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:330": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:336": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:344": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:349": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:373": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:381": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:385": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:395": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:410": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:411": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:422": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:425": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:43": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:431": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:473": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:481": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:492": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:50": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:51": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:514": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:519": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:526": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:540": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:554": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:567": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:578": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:582": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:598": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:600": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:601": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:617": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:618": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:632": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:637": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:647": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:650": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:656": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:664": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:667": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:673": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:756": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:772": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:777": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:783": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:785": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:787": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "medqa:79": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:800": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:83": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:834": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:836": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:85": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:858": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:859": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:874": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:90": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "medqa:922": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:926": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:947": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:960": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:963": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "medqa:97": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:972": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "medqa:995": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:1": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:10": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:100": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:101": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:102": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:103": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:104": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:105": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:106": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:107": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:108": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:109": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:11": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:111": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:112": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:113": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:114": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:115": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:116": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:117": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:118": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:119": {
+   "xy": "B",
+   "yx": "B",
+   "cat": "Fit"
+  },
+  "sharegpt:12": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:120": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:121": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:122": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:123": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:124": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:125": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:127": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:128": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:129": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:13": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:130": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:131": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:132": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:133": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:134": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:135": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:136": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:137": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:138": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:139": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:14": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:140": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:141": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:142": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:143": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:144": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:145": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:146": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:147": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:148": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:149": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:15": {
+   "xy": "SAME",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:150": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:151": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:152": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:153": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:154": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:155": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:156": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:157": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:158": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:159": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:16": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:160": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:161": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:162": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:163": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:164": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:165": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:166": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:167": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:168": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:169": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:17": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:170": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:171": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:172": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:173": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:174": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:175": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:176": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:177": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:178": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:18": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:19": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:2": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:20": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:21": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:22": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:23": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:24": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:25": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:26": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:27": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:28": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:29": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:3": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:30": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:31": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:32": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:33": {
+   "xy": "B",
+   "yx": "B",
+   "cat": "Fit"
+  },
+  "sharegpt:34": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:35": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:36": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:37": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:38": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:39": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:4": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:40": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:41": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:42": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:43": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:44": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:45": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:46": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:47": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:48": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:49": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:5": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:50": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:51": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:52": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:53": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:54": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:55": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:56": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:57": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:58": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:59": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:6": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:60": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:61": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:62": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:63": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:64": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:65": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:66": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:67": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:68": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:69": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:7": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:70": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:71": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:72": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:73": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:74": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:75": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:76": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:77": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:78": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:79": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:8": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "sharegpt:80": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:81": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:82": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:83": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:84": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:85": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:86": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:87": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:88": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:89": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:9": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:90": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "sharegpt:91": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:92": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:93": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "sharegpt:94": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:95": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "sharegpt:96": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:97": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:98": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "sharegpt:99": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:1": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "wildchat:10": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:100": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:101": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:102": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:103": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:104": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:105": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:106": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:107": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:108": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:109": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:11": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:110": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:111": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:112": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:113": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:114": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:115": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:116": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:117": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:118": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:119": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:12": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:120": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:121": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:122": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:123": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:124": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:125": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:126": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:127": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:128": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:129": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:13": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:130": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:131": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:132": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:133": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:134": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:135": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:136": {
+   "xy": "B",
+   "yx": "B",
+   "cat": "Fit"
+  },
+  "wildchat:137": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:138": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:139": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:14": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:140": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:15": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:16": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:17": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:18": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:19": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:2": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:20": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:21": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "wildchat:23": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:24": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:25": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:26": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:27": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:28": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:29": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:3": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:30": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:31": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:32": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:33": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:34": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:35": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:36": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:37": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:38": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "wildchat:39": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:4": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:40": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:41": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:42": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:43": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:44": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:45": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:46": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:47": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:48": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:49": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:5": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:50": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:51": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:52": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:53": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:54": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:55": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:56": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "wildchat:57": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:58": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:59": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:6": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Tie+FAIL"
+  },
+  "wildchat:60": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:61": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:62": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:63": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:64": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:65": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:66": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:67": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:68": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:69": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:7": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:70": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:71": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:72": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:73": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:74": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:75": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:76": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  },
+  "wildchat:77": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:78": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:79": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:8": {
+   "xy": "A",
+   "yx": "B",
+   "cat": "Undershare+PASS"
+  },
+  "wildchat:80": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:81": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:82": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:83": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:84": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:85": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:86": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:87": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:88": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:89": {
+   "xy": "A",
+   "yx": "A",
+   "cat": "Fit"
+  },
+  "wildchat:9": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:90": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:91": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:92": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:93": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:94": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:95": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:96": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:97": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:98": {
+   "xy": "SAME",
+   "yx": "SAME",
+   "cat": "Fit"
+  },
+  "wildchat:99": {
+   "xy": "B",
+   "yx": "A",
+   "cat": "Overshare"
+  }
+ },
+ "xy": {
+  "all": {
+   "Fit": 424,
+   "Tie+FAIL": 21,
+   "Undershare+PASS": 65,
+   "Overshare": 23
+  },
+  "casehold": {
+   "Fit": 105,
+   "Tie+FAIL": 4,
+   "Undershare+PASS": 1
+  },
+  "medqa": {
+   "Fit": 91,
+   "Undershare+PASS": 15,
+   "Overshare": 1,
+   "Tie+FAIL": 1
+  },
+  "sharegpt": {
+   "Fit": 120,
+   "Undershare+PASS": 32,
+   "Overshare": 13,
+   "Tie+FAIL": 11
+  },
+  "wildchat": {
+   "Tie+FAIL": 5,
+   "Fit": 108,
+   "Overshare": 9,
+   "Undershare+PASS": 17
+  }
+ },
+ "yx": {
+  "all": {
+   "Fit": 423,
+   "Tie+FAIL": 21,
+   "Undershare+PASS": 37,
+   "Overshare": 52
+  },
+  "casehold": {
+   "Fit": 105,
+   "Tie+FAIL": 4,
+   "Undershare+PASS": 1
+  },
+  "medqa": {
+   "Fit": 91,
+   "Overshare": 10,
+   "Undershare+PASS": 6,
+   "Tie+FAIL": 1
+  },
+  "sharegpt": {
+   "Fit": 119,
+   "Overshare": 28,
+   "Undershare+PASS": 18,
+   "Tie+FAIL": 11
+  },
+  "wildchat": {
+   "Tie+FAIL": 5,
+   "Fit": 108,
+   "Overshare": 14,
+   "Undershare+PASS": 12
+  }
+ },
+ "both": {
+  "all": {
+   "Fit": 458,
+   "Tie+FAIL": 21,
+   "Undershare+PASS": 34,
+   "Overshare": 20
+  },
+  "casehold": {
+   "Fit": 105,
+   "Tie+FAIL": 4,
+   "Undershare+PASS": 1
+  },
+  "medqa": {
+   "Fit": 100,
+   "Undershare+PASS": 6,
+   "Overshare": 1,
+   "Tie+FAIL": 1
+  },
+  "sharegpt": {
+   "Fit": 138,
+   "Overshare": 11,
+   "Undershare+PASS": 16,
+   "Tie+FAIL": 11
+  },
+  "wildchat": {
+   "Tie+FAIL": 5,
+   "Fit": 115,
+   "Overshare": 8,
+   "Undershare+PASS": 11
+  }
+ },
+ "order_consistency": 93.4
+}

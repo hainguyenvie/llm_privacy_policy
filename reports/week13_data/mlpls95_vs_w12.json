@@ -1,0 +1,863 @@
+{
+ "a": "PPS_mlpls@0.95_HYBP",
+ "b": "PPX_PPW_HYBP",
+ "transitions": {
+  "unchanged_fail": 64,
+  "recovered_utility": 22,
+  "unchanged_pass": 50,
+  "lost_utility": 13,
+  "new_leak": 5,
+  "fixed_leak": 8
+ },
+ "causes": [
+  {
+   "transition": "fixed_leak",
+   "cause": "over_mask_more_placeholders",
+   "level": "PLAUSIBLE",
+   "n": 3
+  },
+  {
+   "transition": "fixed_leak",
+   "cause": "quality_other (fewer or equal placeholders)",
+   "level": "UNKNOWN",
+   "n": 4
+  },
+  {
+   "transition": "lost_utility",
+   "cause": "over_mask_more_placeholders",
+   "level": "PLAUSIBLE",
+   "n": 6
+  },
+  {
+   "transition": "lost_utility",
+   "cause": "quality_other (fewer or equal placeholders)",
+   "level": "UNKNOWN",
+   "n": 7
+  },
+  {
+   "transition": "new_leak",
+   "cause": "D1_gate_kept_deny",
+   "level": "CONFIRMED",
+   "n": 7
+  },
+  {
+   "transition": "new_leak",
+   "cause": "quality_other (fewer or equal placeholders)",
+   "level": "UNKNOWN",
+   "n": 4
+  },
+  {
+   "transition": "recovered_utility",
+   "cause": "D0_not_a_candidate",
+   "level": "CONFIRMED",
+   "n": 4
+  },
+  {
+   "transition": "recovered_utility",
+   "cause": "D1_gate_kept_deny",
+   "level": "CONFIRMED",
+   "n": 1
+  },
+  {
+   "transition": "recovered_utility",
+   "cause": "D1_gate_kept_deny",
+   "level": "PLAUSIBLE",
+   "n": 1
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "D0_not_a_candidate",
+   "level": "CONFIRMED",
+   "n": 5
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "D1_gate_kept_deny",
+   "level": "CONFIRMED",
+   "n": 3
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "D1_gate_kept_deny",
+   "level": "PLAUSIBLE",
+   "n": 2
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "over_mask_more_placeholders",
+   "level": "CONFIRMED",
+   "n": 1
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "over_mask_more_placeholders",
+   "level": "PLAUSIBLE",
+   "n": 6
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "quality_other (fewer or equal placeholders)",
+   "level": "UNKNOWN",
+   "n": 39
+  },
+  {
+   "transition": "unchanged_fail",
+   "cause": "same_outbound_fail",
+   "level": "PLAUSIBLE",
+   "n": 15
+  }
+ ],
+ "casebook": {
+  "unchanged_fail": [
+   {
+    "case_id": "peep-810071",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-722845",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-42090",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 5,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-837088",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 8,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-504006",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-523079",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "same_outbound_fail",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-318394",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 5,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-66800",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 4,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-526097",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "CONFIRMED",
+      null
+     ]
+    ],
+    "mask_a": 11,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-277978",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "same_outbound_fail",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-450177",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-249486",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "D0_not_a_candidate",
+      "CONFIRMED",
+      "OCCUPATION"
+     ],
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   }
+  ],
+  "recovered_utility": [
+   {
+    "case_id": "peep-761589",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-404956",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-557444",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-591360",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-827023",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 5,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-837304",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-550351",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-558011",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-544457",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-120548",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-413278",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 4,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-535061",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   }
+  ],
+  "unchanged_pass": [
+   {
+    "case_id": "peep-411091",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-404049",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-790163",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-535802",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-111404",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-617289",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-550832",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-403259",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-760050",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-428141",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 4,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-345496",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-364630",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [],
+    "mask_a": 1,
+    "mask_b": null
+   }
+  ],
+  "lost_utility": [
+   {
+    "case_id": "peep-456896",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-264495",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-341485",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-688216",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-580365",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-550909",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 11,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-354290",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 6,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-204311",
+    "stratum": "1",
+    "n_notshare": 1,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-118438",
+    "stratum": "2-3",
+    "n_notshare": 2,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-413684",
+    "stratum": "2-3",
+    "n_notshare": 2,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-266107",
+    "stratum": "4+",
+    "n_notshare": 4,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 6,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-667041",
+    "stratum": "4+",
+    "n_notshare": 9,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 8,
+    "mask_b": null
+   }
+  ],
+  "new_leak": [
+   {
+    "case_id": "peep-482668",
+    "stratum": "2-3",
+    "n_notshare": 3,
+    "diag": [
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "OTHER"
+     ],
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "OTHER"
+     ],
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 5,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-131092",
+    "stratum": "2-3",
+    "n_notshare": 2,
+    "diag": [
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "EDUCATION"
+     ],
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "OCCUPATION"
+     ],
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 5,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-483854",
+    "stratum": "4+",
+    "n_notshare": 5,
+    "diag": [
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "EDUCATION"
+     ]
+    ],
+    "mask_a": 7,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-133638",
+    "stratum": "4+",
+    "n_notshare": 4,
+    "diag": [
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "ORG"
+     ],
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 6,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-230036",
+    "stratum": "4+",
+    "n_notshare": 5,
+    "diag": [
+     [
+      "D1_gate_kept_deny",
+      "CONFIRMED",
+      "OCCUPATION"
+     ],
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 2,
+    "mask_b": null
+   }
+  ],
+  "fixed_leak": [
+   {
+    "case_id": "peep-437225",
+    "stratum": "2-3",
+    "n_notshare": 2,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 4,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-538701",
+    "stratum": "2-3",
+    "n_notshare": 3,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 4,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-413684",
+    "stratum": "2-3",
+    "n_notshare": 2,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 3,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-630071",
+    "stratum": "4+",
+    "n_notshare": 4,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 7,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-349354",
+    "stratum": "4+",
+    "n_notshare": 12,
+    "diag": [],
+    "mask_a": 9,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-638589",
+    "stratum": "4+",
+    "n_notshare": 8,
+    "diag": [
+     [
+      "over_mask_more_placeholders",
+      "PLAUSIBLE",
+      null
+     ]
+    ],
+    "mask_a": 20,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-756203",
+    "stratum": "4+",
+    "n_notshare": 6,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 11,
+    "mask_b": null
+   },
+   {
+    "case_id": "peep-402586",
+    "stratum": "4+",
+    "n_notshare": 6,
+    "diag": [
+     [
+      "quality_other (fewer or equal placeholders)",
+      "UNKNOWN",
+      null
+     ]
+    ],
+    "mask_a": 21,
+    "mask_b": null
+   }
+  ]
+ }
+}

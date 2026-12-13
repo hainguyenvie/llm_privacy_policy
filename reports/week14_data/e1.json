@@ -1,0 +1,34 @@
+{
+ "peep:tdev": {
+  "counts": {
+   "UNSPECIFIED|KEEP": 784,
+   "HARD|MASK": 47,
+   "DENY_VERIFIED|MASK": 268,
+   "ALLOW_VERIFIED|KEEP": 119,
+   "UNSPECIFIED|MASK": 203,
+   "ALLOW_VERIFIED|MASK": 80,
+   "DENY_VERIFIED|KEEP": 11
+  },
+  "false_masks_by_class": {
+   "UNSPECIFIED": 203,
+   "ALLOW_VERIFIED": 80
+  },
+  "allow_verified_share_of_false_masks": 0.2827
+ },
+ "peep:val": {
+  "counts": {
+   "ALLOW_VERIFIED|KEEP": 285,
+   "HARD|MASK": 123,
+   "DENY_VERIFIED|MASK": 311,
+   "ALLOW_VERIFIED|MASK": 108,
+   "UNSPECIFIED|MASK": 312,
+   "UNSPECIFIED|KEEP": 1538,
+   "DENY_VERIFIED|KEEP": 16
+  },
+  "false_masks_by_class": {
+   "ALLOW_VERIFIED": 108,
+   "UNSPECIFIED": 312
+  },
+  "allow_verified_share_of_false_masks": 0.2571
+ }
+}

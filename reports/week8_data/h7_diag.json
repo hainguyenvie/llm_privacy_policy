@@ -1,0 +1,100 @@
+{
+ "sharegpt": {
+  "entities": 311,
+  "pass_with_replace_back": {
+   "redact": 59.2,
+   "abstract": 65.3,
+   "redact_minus_abstract": -6.1,
+   "ci": [
+    -12.5,
+    0.0
+   ]
+  },
+  "pass_without_replace_back": {
+   "redact": 38.9,
+   "abstract": 58.8,
+   "redact_minus_abstract": -19.9,
+   "ci": [
+    -25.7,
+    -14.5
+   ]
+  },
+  "replace_back_effect": {
+   "redact": [
+    20.3,
+    [
+     15.8,
+     24.8
+    ]
+   ],
+   "abstract": [
+    6.4,
+    [
+     3.2,
+     10.0
+    ]
+   ]
+  },
+  "replacement_string_copied_into_output": {
+   "redact": 34.7,
+   "abstract": 30.2
+  },
+  "leftover_bracket_after_replace_back": {
+   "redact": 10.9,
+   "abstract": 10.6
+  },
+  "fail_reason_mentions_placeholder_or_generic": {
+   "redact": "18/127",
+   "abstract": "15/108"
+  }
+ },
+ "wildchat": {
+  "entities": 333,
+  "pass_with_replace_back": {
+   "redact": 78.7,
+   "abstract": 70.9,
+   "redact_minus_abstract": 7.8,
+   "ci": [
+    3.0,
+    12.9
+   ]
+  },
+  "pass_without_replace_back": {
+   "redact": 46.5,
+   "abstract": 64.3,
+   "redact_minus_abstract": -17.7,
+   "ci": [
+    -22.8,
+    -12.6
+   ]
+  },
+  "replace_back_effect": {
+   "redact": [
+    32.1,
+    [
+     27.3,
+     37.5
+    ]
+   ],
+   "abstract": [
+    6.6,
+    [
+     3.9,
+     9.3
+    ]
+   ]
+  },
+  "replacement_string_copied_into_output": {
+   "redact": 48.0,
+   "abstract": 27.6
+  },
+  "leftover_bracket_after_replace_back": {
+   "redact": 11.1,
+   "abstract": 9.0
+  },
+  "fail_reason_mentions_placeholder_or_generic": {
+   "redact": "9/71",
+   "abstract": "17/97"
+  }
+ }
+}

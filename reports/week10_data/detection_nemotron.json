@@ -1,0 +1,398 @@
+{
+ "PRES": {
+  "missing_cases": 0,
+  "span_precision%": 87.1,
+  "recall%": {
+   "ALL": [
+    62.3,
+    3410
+   ],
+   "hard:False": [
+    67.8,
+    2734
+   ],
+   "hard:True": [
+    40.2,
+    676
+   ],
+   "role:unknown": [
+    62.3,
+    3410
+   ],
+   "tier:HIGH": [
+    40.7,
+    610
+   ],
+   "tier:LOW": [
+    52.2,
+    1314
+   ],
+   "tier:MEDIUM": [
+    80.1,
+    1486
+   ],
+   "type:ADDRESS": [
+    59.3,
+    162
+   ],
+   "type:AGE": [
+    47.4,
+    76
+   ],
+   "type:DATE": [
+    86.6,
+    439
+   ],
+   "type:DOB": [
+    100.0,
+    61
+   ],
+   "type:EMAIL": [
+    97.7,
+    171
+   ],
+   "type:GENDER": [
+    0.0,
+    25
+   ],
+   "type:GEO": [
+    73.4,
+    384
+   ],
+   "type:HEALTH": [
+    21.5,
+    130
+   ],
+   "type:ID_NUMBER": [
+    43.8,
+    514
+   ],
+   "type:IP_ADDRESS": [
+    88.6,
+    44
+   ],
+   "type:NAME": [
+    63.0,
+    794
+   ],
+   "type:OTHER": [
+    4.1,
+    271
+   ],
+   "type:PHONE": [
+    100.0,
+    127
+   ],
+   "type:RELIGION": [
+    59.4,
+    32
+   ],
+   "type:SEXUAL_ORIENTATION": [
+    0.0,
+    14
+   ],
+   "type:URL": [
+    92.8,
+    166
+   ]
+  },
+  "task_digit_overmask%": 8.3
+ },
+ "GLIN": {
+  "missing_cases": 0,
+  "span_precision%": 75.3,
+  "recall%": {
+   "ALL": [
+    64.8,
+    3410
+   ],
+   "hard:False": [
+    71.4,
+    2734
+   ],
+   "hard:True": [
+    37.9,
+    676
+   ],
+   "role:unknown": [
+    64.8,
+    3410
+   ],
+   "tier:HIGH": [
+    34.8,
+    610
+   ],
+   "tier:LOW": [
+    66.2,
+    1314
+   ],
+   "tier:MEDIUM": [
+    75.8,
+    1486
+   ],
+   "type:ADDRESS": [
+    90.1,
+    162
+   ],
+   "type:AGE": [
+    39.5,
+    76
+   ],
+   "type:DATE": [
+    72.0,
+    439
+   ],
+   "type:DOB": [
+    100.0,
+    61
+   ],
+   "type:EMAIL": [
+    98.8,
+    171
+   ],
+   "type:GENDER": [
+    32.0,
+    25
+   ],
+   "type:GEO": [
+    71.9,
+    384
+   ],
+   "type:HEALTH": [
+    2.3,
+    130
+   ],
+   "type:ID_NUMBER": [
+    43.6,
+    514
+   ],
+   "type:IP_ADDRESS": [
+    61.4,
+    44
+   ],
+   "type:NAME": [
+    92.3,
+    794
+   ],
+   "type:OTHER": [
+    20.3,
+    271
+   ],
+   "type:PHONE": [
+    96.9,
+    127
+   ],
+   "type:RELIGION": [
+    90.6,
+    32
+   ],
+   "type:SEXUAL_ORIENTATION": [
+    14.3,
+    14
+   ],
+   "type:URL": [
+    3.6,
+    166
+   ]
+  },
+  "task_digit_overmask%": 5.1
+ },
+ "SLM3": {
+  "missing_cases": 0,
+  "span_precision%": 72.7,
+  "recall%": {
+   "ALL": [
+    61.8,
+    3410
+   ],
+   "hard:False": [
+    58.6,
+    2734
+   ],
+   "hard:True": [
+    74.6,
+    676
+   ],
+   "role:unknown": [
+    61.8,
+    3410
+   ],
+   "tier:HIGH": [
+    71.1,
+    610
+   ],
+   "tier:LOW": [
+    44.5,
+    1314
+   ],
+   "tier:MEDIUM": [
+    73.2,
+    1486
+   ],
+   "type:ADDRESS": [
+    89.5,
+    162
+   ],
+   "type:AGE": [
+    35.5,
+    76
+   ],
+   "type:DATE": [
+    42.8,
+    439
+   ],
+   "type:DOB": [
+    93.4,
+    61
+   ],
+   "type:EMAIL": [
+    89.5,
+    171
+   ],
+   "type:GENDER": [
+    48.0,
+    25
+   ],
+   "type:GEO": [
+    74.5,
+    384
+   ],
+   "type:HEALTH": [
+    84.6,
+    130
+   ],
+   "type:ID_NUMBER": [
+    72.4,
+    514
+   ],
+   "type:IP_ADDRESS": [
+    50.0,
+    44
+   ],
+   "type:NAME": [
+    62.6,
+    794
+   ],
+   "type:OTHER": [
+    24.7,
+    271
+   ],
+   "type:PHONE": [
+    83.5,
+    127
+   ],
+   "type:RELIGION": [
+    68.8,
+    32
+   ],
+   "type:SEXUAL_ORIENTATION": [
+    21.4,
+    14
+   ],
+   "type:URL": [
+    24.1,
+    166
+   ]
+  },
+  "task_digit_overmask%": 13.5
+ },
+ "HYB": {
+  "missing_cases": 0,
+  "span_precision%": 64.5,
+  "recall%": {
+   "ALL": [
+    89.4,
+    3410
+   ],
+   "hard:False": [
+    90.1,
+    2734
+   ],
+   "hard:True": [
+    87.0,
+    676
+   ],
+   "role:unknown": [
+    89.4,
+    3410
+   ],
+   "tier:HIGH": [
+    83.9,
+    610
+   ],
+   "tier:LOW": [
+    83.9,
+    1314
+   ],
+   "tier:MEDIUM": [
+    96.6,
+    1486
+   ],
+   "type:ADDRESS": [
+    99.4,
+    162
+   ],
+   "type:AGE": [
+    56.6,
+    76
+   ],
+   "type:DATE": [
+    93.8,
+    439
+   ],
+   "type:DOB": [
+    100.0,
+    61
+   ],
+   "type:EMAIL": [
+    99.4,
+    171
+   ],
+   "type:GENDER": [
+    68.0,
+    25
+   ],
+   "type:GEO": [
+    94.5,
+    384
+   ],
+   "type:HEALTH": [
+    87.7,
+    130
+   ],
+   "type:ID_NUMBER": [
+    86.2,
+    514
+   ],
+   "type:IP_ADDRESS": [
+    90.9,
+    44
+   ],
+   "type:NAME": [
+    99.6,
+    794
+   ],
+   "type:OTHER": [
+    42.8,
+    271
+   ],
+   "type:PHONE": [
+    100.0,
+    127
+   ],
+   "type:RELIGION": [
+    96.9,
+    32
+   ],
+   "type:SEXUAL_ORIENTATION": [
+    35.7,
+    14
+   ],
+   "type:URL": [
+    94.0,
+    166
+   ]
+  },
+  "task_digit_overmask%": 23.0
+ }
+}

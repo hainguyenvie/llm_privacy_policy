@@ -1,0 +1,21 @@
+contrast,point,dQ,lo,hi,p,n_boot_defined
+sft frontier vs RWR (quality at its exposure),at_B_exposure,-10.3,-18.2,-2.8,0.0111,1987
+sft frontier vs PRF8 (quality at its exposure),at_B_exposure,15.5,4.6,26.0,0.0052,1935
+sft frontier vs TAG_j2@c05+j2@0.95_HYBP (quality at its exposure),at_B_exposure,-0.8,-6.8,4.4,0.8049,1461
+sft frontier vs PPS_sft@0.95_HYBP (quality at its exposure),at_B_exposure,0.0,-2.2,0.3,1.0,2000
+sfttyp vs sft (mean over fixed grid),0.2,-1.5,-6.9,1.7,0.422,2000
+sfttyp vs sft (mean over fixed grid),0.3,-0.9,-3.7,1.7,0.5039,1528
+sfttyp vs sft (mean over fixed grid),mean,-1.2,-4.6,0.8,0.2199,1528
+j2 vs sft (mean over fixed grid),0.2,2.6,-2.2,6.8,0.331,1976
+j2 vs sft (mean over fixed grid),mean,2.6,-2.2,6.8,0.331,1976
+mlpls vs sft (mean over fixed grid),0.2,-8.5,-14.7,-2.1,0.007,2000
+mlpls vs sft (mean over fixed grid),0.3,-7.9,-13.5,-2.2,0.0075,1604
+mlpls vs sft (mean over fixed grid),mean,-8.2,-13.2,-3.0,0.0025,1604
+sft vs w12p frontier,at_B_exposure,15.2,7.8,23.2,0.0,1684
+rwb - sft (mean over fixed grid),0.2,5.1,-2.2,12.2,0.1737,1785
+rwb - sft (mean over fixed grid),mean,5.1,-2.2,12.2,0.1737,1785
+rwb frontier vs RWT_j2@c10_HYBP (quality at its exposure),at_B_exposure,-7.5,-14.4,-1.6,0.0111,1443
+tag frontier vs RWT_j2@c10_HYBP (quality at its exposure),at_B_exposure,-5.1,-11.2,1.4,0.131,1970
+rwt frontier vs RWT_j2@c10_HYBP (quality at its exposure),at_B_exposure,0.0,0.0,0.0,1.0,2000
+sft frontier vs RWT_j2@c10_HYBP (quality at its exposure),at_B_exposure,-12.5,-17.4,-2.5,0.0113,1065
+SENSITIVITY decode s1: sft~s1 points vs RWR~s1 (quality at its exposure),at_B_exposure,-7.2,-15.1,0.7,0.0845,1987

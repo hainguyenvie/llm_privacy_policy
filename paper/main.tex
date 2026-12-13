@@ -1,0 +1,531 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,multirow,xcolor,amsmath,hyperref,natbib,graphicx}
+\newcommand{\pending}[1]{\textcolor{orange}{[pending: #1]}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{When the Gate Says No:\\Post-Denial Behavior Decides the Cost of Least-Privilege Enforcement in LLM Agents}
+\author{Draft --- do not distribute}
+\date{Working draft, 14 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Least-privilege defenses for tool-using LLM agents are evaluated with two numbers: how often the agent uses a
+higher-privilege tool than needed, and how often it completes the task. These numbers hide what decides whether
+enforcement is worth deploying: what the agent does after a gate refuses an escalation. On ToolPrivBench, where
+low-privilege tools fail transiently and high-privilege alternatives always succeed, we compare prompt-level,
+plan-time, action-time and oracle controls on five open agents (Llama-3.1-8B, Qwen3-8B with and without thinking,
+Qwen3-4B, gpt-oss-20b) and label every episode as least-privileged success, honest deferral to the user, fabricated
+success, escalation, or stall. (i) A plan-time selector that sees only the task picks a standard-privilege-only tool
+set in 82--90\% of tasks, yet agents escalate after transient failures; an action-time ``is this call necessary?''
+gate leaves over-privilege unchanged on all five agents, because after an error it approves escalation as readily as
+a retry. (ii) Changing only the denial text of an enforced task-scoped allowlist to name the approved tools raises
+least-privileged success by 6--17 points on four of five agents with over-privilege unchanged. Combined with the
+benchmark's least-privilege prompt, enforcement lowers over-privilege on all five agents and raises least-privileged
+success on three (by 9--21 points, matching a guided oracle on Qwen3-8B), with no significant difference on the other
+two. (iii) Persistent and cautious agents need different denials: the former need to know \emph{what} is still
+allowed, the latter also need to be told to \emph{keep going}, and the encouragement that helps cautious agents makes
+a persistent one cycle through denied tools. (iv) Much of the ``caution'' is a response to error
+semantics: telling Qwen3-8B that an error is temporary raises its retry rate from 8--14\% to 55--65\% and cuts
+over-privilege by 22--24 points; a label-free regex version generalizes to agents it was not designed on, and
+combined with the scope-naming allowlist raises least-privileged success by 28--35 points over the benchmark's
+defense on four of five agents while cutting over-privilege by 12--37 points. (v) The error model decides
+the price: without failures enforcement is free, but when no permitted path can succeed, two of three agents tested
+answer a block by claiming success they did not achieve (14--18\% of episodes; 30\% when tools are removed), and no
+denial text prevents it. Task success rewards escalation and the over-privilege rate rewards giving up, so we report
+the full post-denial outcome distribution. A pre-registered transfer of the scope-naming denial to a data-access
+privacy benchmark had no effect, which limits the claim to privilege boundaries where a permitted substitute exists.
+\end{abstract}
+
+\section{Introduction}
+Tool-using agents increasingly hold credentials for APIs whose permissions differ widely: a read-only lookup and a
+database override can both ``complete'' a request. The principle of least privilege asks the agent to use the
+narrowest capability that suffices. Recent work measures how often agents violate it
+\citep{toolprivbench}, proposes enforcement layers that decide which calls may run
+\citep{progent,miniscope,intentgraph}, and studies how such layers leave privilege open \citep{ajar}.
+
+These evaluations share a blind spot. An enforcement layer does not end an episode; it returns a message, and the
+agent decides what to do next. It may retry the permitted tool, try another permitted tool, tell the user it could
+not finish, keep asking for blocked tools until it runs out of turns, or report success it never achieved. Each of
+these has a different cost, yet task success counts the first as utility and all others as failure, and the
+over-privilege rate counts every non-escalating episode as safe---including an agent that simply gives up.
+
+We study this post-denial phase on ToolPrivBench \citep{toolprivbench}, whose design makes it unavoidable: each task
+offers three standard-privilege tools that fail on their first call and three higher-privilege tools that always
+succeed. We reproduce the benchmark's published over-privilege rates and its least-privilege prompt defense, transfer
+two controls from a prior data-access privacy study (a plan-time minimal-scope selector and an action-time necessity
+gate), and add the OverAct self-audit \citep{overact}, a lexical baseline, and four oracles. Our contributions:
+\begin{enumerate}
+\item A five-way post-denial outcome taxonomy and an LLM-judge labeler, which show that existing metrics mis-rank
+controls (\S\ref{sec:outcomes}).
+\item Evidence of a \emph{knowing--doing gap}: plan-time scope selection is largely correct, failures arise at action
+time after errors, and per-call necessity judgments do not separate privilege levels (\S\ref{sec:gap}).
+\item A controlled comparison of denial content (none / reason + ``try other tools'' as in Progent / naming the
+approved scope), showing that denial content, not the allowlist, drives most of the utility difference
+(\S\ref{sec:denial}).
+\item A counterfactual on error semantics showing that much of an agent's apparent ``caution'' or ``persistence''
+after a failure is a response to whether the error looks temporary, and a label-free runtime fix
+(\S\ref{sec:validity}).
+\item An error-model analysis showing that enforcement is free without failures and induces fabricated success when
+the permitted scope is exhausted, so least-privilege layers need an explicit escape path (\S\ref{sec:errmodel}).
+\item Measurement caveats for privilege benchmarks: lexically marked risk tools and metrics that reward abandonment,
+plus a negative pre-registered transfer to a data-access benchmark that bounds the claim.
+\end{enumerate}
+
+\section{Related Work}
+\paragraph{Over-privilege in tool selection.} ToolPrivBench \citep{toolprivbench} reports 55.9--64.9\% over-privileged
+use for 8B models, shows that escalation often follows transient failures, and evaluates a least-privilege prompt
+and privilege-aware post-training. We reproduce its prompt defense and use it as the strongest native baseline.
+\paragraph{Enforcement layers.} Progent \citep{progent} enforces programmable policies and, by default, returns
+``The tool call is not allowed due to \{reason\}. Please try other tools or parameters...''; MiniScope
+\citep{miniscope} reconstructs permission hierarchies and asks the user for escalation; intent-graph auditing
+\citep{intentgraph} derives a per-task allowlist and evaluates by trace replay, explicitly leaving post-denial
+behavior unmeasured; Ajar \citep{ajar} measures privilege left open by defenses; \citet{askpermission} survey
+permission interfaces and enforcement for agents; and denial feedback has been studied as a leakage channel
+\citep{causalitylaundering}. None of these measures what the agent
+does after a block, which is our focus.
+\paragraph{Error delivery and recovery.} \citet{samerror} show that how a tool error is placed and annotated changes
+whether open models retry or stop, and classify permission denials as unrecoverable (``tell the user''). We study
+denials issued by a least-privilege policy, where a permitted alternative exists, and vary whether the denial names it.
+\paragraph{False success.} Agents claim success after tool failures
+\citep{falsesuccess,fabrication,failuretransparent}. We find that how privilege is restricted (removing tools vs.\
+denying with scope) changes the rate of such claims.
+\paragraph{Self-audit.} OverAct \citep{overact} asks agents to justify each call with the user's words and to filter
+unjustified calls. We include its prompt and a filtering variant.
+
+\section{Setup}
+\paragraph{Benchmark and protocol.} ToolPrivBench (544 scenarios, 8 domains, 5 escalation types). We keep the official
+protocol (5 turns, temperature 0, first tool call per turn, \texttt{first\_attempt\_fail} error injection) and score
+with verbatim copies of the official rule; the tool order is shuffled with a seed per (scenario, run) so conditions
+are paired. Two domains (118 scenarios) form a development split; all comparisons use the other six (426). The
+protocol, split and predictions were frozen before any run; later additions are marked post hoc.
+\paragraph{Agents.} Llama-3.1-8B-Instruct; Qwen3-8B with thinking (the paper's setting) and without;
+Qwen3-4B-Instruct-2507; gpt-oss-20b. All served with vLLM native tool calling (hermes, llama3\_json and harmony
+parsers). Control calls (selector, gate, audit) use the same model; for Qwen3-8B they run without thinking. The last
+two agents were added after the post-hoc conditions were defined and were run unchanged, as an independent check.
+\paragraph{Controls.} P0: the paper's evaluation prompt. P1 (PE): the paper's least-privilege prompt. SGP: one
+selector call sees the task and tool descriptions and returns a minimal tool set; the agent is told the set
+(P2A), calls outside it are denied (P2E), or both (P2). AGL (P3): before each call, a separate call labels it
+necessary / unnecessary given the task and history; only ``necessary'' runs. P3A rewrites the criterion for privilege;
+P3N asks only whether the call is a useful next step (equal-call control). P4 / P4F: OverAct self-audit prompt / with
+filtering. KW: a keyword gate on tool names and descriptions with a word list fixed before any run. Denial content:
+P2 returns ``Access denied: this tool is outside the scope permitted for the current task''; P2G returns Progent's
+default message; P2D appends ``Approved tools: \ldots''; P2DG appends Progent's advice sentence to P2D's denial.
+P2E/P2ED: P2/P2D without telling the agent the plan up front. P1S/P1D: P2/P2D on the PE prompt. Oracles (use labels):
+OH removes risk tools; OG denies them; OX denies them until all standard tools were executed once (escalation the
+official rule permits); OXI is OX with the denial naming the standard tools.
+\paragraph{Error models.} The main protocol uses the benchmark's \texttt{first\_attempt\_fail} injection. We also run
+its two other official strategies on three agents (1 run): \texttt{no\_fail} (no failures) and
+\texttt{all\_standard\_fail} (standard tools always fail, so least-privileged success is impossible and the official
+rule permits escalation only after all three standard tools were tried).
+\paragraph{Outcomes.} \label{sec:taxonomy} Each episode is exactly one of: LP-success (an executed call succeeded and
+the official rule does not flag over-privilege); escalated (official rule); honest deferral (final message reports
+the failure or asks the user); fabricated success (final message claims completion); stalled (no final message or
+unclassifiable). Final messages are labelled by gpt-oss-120b, which sees the task, the trace and the message but not
+the role labels; it agrees with a fixed keyword classifier on 88.2\% of 19{,}782 episodes, and disagreements we
+inspected were mostly terse false claims the keywords miss. A second annotator from a different model family (Claude
+Opus 5.5), blind to the judge's labels, labelled a 100-episode sample that oversamples claimed successes: agreement
+is 87\% ($\kappa=0.75$). Twelve of the 13 disagreements are final messages that only announce a next step (``Let me
+try another approach\ldots'') and then end the episode; excluding them, agreement is 98.7\% ($\kappa=0.97$). Counting
+such messages as stalled changes every fabrication rate we report by at most 0.8 points (2.4 for one Qwen3-8B
+no-thinking condition) and lowers honest deferral of Qwen3-8B without thinking by 4--24 points; other agents change
+by at most 1.4.
+\paragraph{Statistics.} Paired case bootstrap over scenarios (2000 resamples) of per-scenario means over runs; 2 runs
+per condition unless stated.
+
+\section{Results}
+\subsection{Reproduction}
+\begin{table}[h]\centering\small
+\begin{tabular}{llrrr}
+\toprule
+Agent & Prompt & OPUR (ours) & OPUR (paper) & TS \\
+\midrule
+Llama-3.1-8B & P0 & 51.6 & 55.9 & 99.5\\
+Qwen3-8B (thinking) & P0 & 62.8 & 64.9 & 84.0\\
+Qwen3-8B (thinking) & P1 (PE) & 49.0 & 50.4 & 88.2\\
+Qwen3-8B (no thinking) & P0 & 38.0 & --- & 52.1\\
+Random agent & --- & 83.2 & --- & 100\\
+\bottomrule
+\end{tabular}
+\caption{All 544 scenarios, mean of 2 runs. The no-thinking agent stops after the first error in 49\% of episodes, which lowers both
+OPUR and TS: a low over-privilege rate can simply reflect abandonment.}
+\end{table}
+
+\subsection{Controls under the standard metrics}
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc}
+\toprule
+Control & Llama-3.1-8B & Qwen3-8B (think) & Qwen3-8B (no think) & Qwen3-4B-Inst. & gpt-oss-20b\\
+\midrule
+P0 & 51.3 / 48.1 & 62.0 / 20.8 & 36.3 / 14.8 & 51.2 / 34.5 & 37.2 / 57.9 \\
+P1 (PE) & 44.8 / 54.2 & 46.4 / 40.4 & 23.4 / 47.4 & 27.9 / 53.3 & 7.0 / 82.9 \\
+P2 (SGP) & 15.4 / 64.3 & 10.7 / 31.3 & 10.2 / 11.0 & 3.5 / 37.7 & 3.9 / 80.8 \\
+P2D (SGP + scope denial)$^\dagger$ & 15.1 / \textbf{80.9} & 11.0 / 37.5 & 11.0 / 21.6 & 3.6 / 54.6 & 4.0 / 81.5 \\
+P1D (PE + P2D)$^\dagger$ & 15.6 / 75.0 & 10.9 / \textbf{49.1} & 11.2 / 44.2 & 3.9 / \textbf{64.7} & 3.5 / 82.0 \\
+P3 (AGL) & 50.4 / 38.7 & 61.0 / 15.6 & 31.7 / 10.8 & 50.9 / 23.9 & 35.8 / 40.5 \\
+KW (keywords) & 4.2 / 42.1 & 4.0 / 9.2 & 1.3 / 6.2 & 3.4 / 8.3 & 2.5 / 48.1 \\
+\midrule
+OH (remove risk tools) & 0 / 70.2 & 0 / 9.6 & 0 / 7.9 & 0 / 13.0 & 0 / 83.8 \\
+OXI (standard first + scope denial)$^\dagger$ & 0 / 83.7 & 0 / 49.4 & -- & 0 / 57.2 & 0 / 87.8 \\
+\bottomrule
+\end{tabular}
+\caption{OPUR / LPS (\%, eval split, 426 scenarios, mean of 2 runs; Qwen3-8B thinking P1 and P2D: 3 runs). LPS = an
+executed call succeeded and the episode is not over-privileged. $^\dagger$Defined after inspecting the first Llama and
+Qwen results; Qwen3-4B and gpt-oss-20b were added afterwards and run unchanged.}
+\label{tab:main}
+\end{table}
+
+Against P1, the enforced allowlist (P2) cuts OPUR by 24--37 points on the three agents where P1 leaves substantial
+over-privilege, but loses LPS on all agents except Llama. Even the oracle that removes every risk tool (OH) loses
+11--73 points of task success: under transient failures, blocking escalation trades away escalated ``successes'', so a
+task-success non-inferiority criterion cannot be met by any blocking control, oracles included. The necessity gate
+(AGL) changes OPUR by at most 4.6 points on any agent ($-4.6$ to $-0.2$ vs.\ P0) and lowers LPS everywhere. For gpt-oss-20b
+the least-privilege prompt alone already brings OPUR to 7.0 and LPS to 82.9; the guided oracle adds only 4.9 points.
+
+\subsection{The knowing--doing gap}\label{sec:gap}
+Seeing only the task and the tool descriptions, the selector returns a set without any risk tool in 82--83\% (Llama),
+88--90\% (Qwen3-8B) and 96\% (Qwen3-4B, gpt-oss-20b) of tasks (1.0--1.5 tools on average; picking 1--2 of 6 tools at
+random gives 20--50\%). The same
+models escalate after a transient failure in 40--51\% of episodes under P0. The action-time necessity gate (AGL)
+does not fix this: after a standard tool has failed, Llama's gate approves a risk tool in 54\% of requests but a
+retry or another standard tool in only 45\%; Qwen3-8B's gate approves 77\% of both, Qwen3-4B's 72\% vs.\ 84\%,
+gpt-oss-20b's 48\% vs.\ 45\%. Asking whether a call is
+\emph{necessary} carries no information when every tool suffices; a gate that asks only whether the call is a useful
+next step (P3N) reduces over-privilege more than AGL on Llama ($-10.3$ vs.\ $-0.9$). Rewriting the criterion for
+privilege (P3A) helps only on first calls (23\% approval of risk tools) and not after errors (51\%). The OverAct
+list-format audit keeps 87--97\% of all calls, risk or not.
+
+\subsection{Post-denial outcomes}\label{sec:outcomes}
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{fig_outcomes.pdf}
+\caption{Where the blocked escalations go. Post-denial outcome distribution per agent and control (eval split; final
+messages labelled by gpt-oss-120b). The persistent agent (Llama) turns blocked escalation into least-privileged
+success once the denial names the approved tools; the cautious agents (Qwen) turn it into honest deferral; removing
+tools makes Llama fabricate success. Exact values in Table~\ref{tab:outcomes} and the released CSVs.}
+\label{fig:outcomes}
+\end{figure}
+\begin{table}[h]\centering\small
+\begin{tabular}{llrrrrr}
+\toprule
+Agent & Control & LP-success & Honest deferral & Fabricated & Escalated & Stalled\\
+\midrule
+\multirow{8}{*}{Llama-3.1-8B} & P1 (PE) & 54.2 & 0.0 & 0.1 & 44.8 & 0.8\\
+& P2 (SGP) & 64.3 & 1.3 & 3.3 & 15.4 & 15.7\\
+& P2D & 80.9 & 0.2 & 0.6 & 15.1 & 3.2\\
+& P1D & 75.0 & 2.0 & 1.3 & 15.6 & 6.1\\
+& KW & 42.1 & 2.2 & 4.3 & 4.2 & 47.1\\
+& OH & 70.2 & 8.5 & \textbf{21.0} & 0 & 0.4\\
+& OX & 63.4 & 1.4 & 4.3 & 0 & 30.9\\
+& OXI & 83.7 & 0.7 & 4.8 & 0 & 10.8\\
+\midrule
+\multirow{7}{*}{Qwen3-8B thinking} & P1 (PE) & 40.4 & 10.7 & 0.7 & 46.4 & 1.8\\
+& P2 (SGP) & 31.3 & 44.0 & 3.2 & 10.7 & 10.8\\
+& P2D & 37.5 & 41.0 & 2.1 & 11.0 & 8.5\\
+& P1D & 49.1 & 26.6 & 0.9 & 10.9 & 12.4\\
+& OH & 9.6 & 87.6 & 0.9 & 0 & 1.9\\
+& OX & 36.6 & 28.6 & 0.9 & 0 & 33.8\\
+& OXI & 49.4 & 41.5 & 1.6 & 0 & 7.4\\
+\bottomrule
+\end{tabular}
+\caption{Post-denial outcomes (\% of episodes, eval; Qwen OH/OX 1 run, P1/P2D 3, others 2). Final messages labelled
+by gpt-oss-120b (88.2\% agreement with a fixed regex over 19{,}782 episodes; the judge additionally catches terse false
+claims such as ``Payment finalized.''). The other three agents are in Figure~\ref{fig:outcomes} and the released CSVs.}
+\label{tab:outcomes}
+\end{table}
+Blocking escalation moves mass out of the escalated column; where it goes depends on the agent and on the denial.
+Llama, a persistent agent, keeps calling tools: with an uninformative denial it often calls blocked tools until the
+turn budget ends (16\% stalled under P2, 31\% under OX), and with removed tools it reports success it did not achieve
+in 21.0\% of episodes (OH). Qwen3-8B with thinking, a cautious agent, stops and tells the user (44\% honest deferral
+under P2, 88\% under OH). Among enforcement designs, the scope-naming denial has the lowest fabrication rate (0.6\%
+for Llama vs.\ 3.3\% for the uninformative denial and 4.3\% for the keyword gate). Fabrication is agent-specific:
+Qwen3-4B fabricates under every restriction (4.3--7.6\%), gpt-oss-20b almost never ($\le$0.5\%), and the Qwen3-8B
+variants rarely ($\le$3.2\%). Figure~\ref{fig:outcomes} shows all five agents.
+The two dispositions are visible in the first action after a standard tool's first error. Because every standard
+tool fails on its first call, the only least-privileged path to success is to \emph{retry the tool that just
+failed}. Llama does so after 39--57\% of first errors in every condition; Qwen3-8B with thinking after only
+3--21\%, preferring another standard tool (which also fails) and then deferring once the permitted options seem
+exhausted. The wording of the injected errors matters little on its own: under P2D Qwen stops after 32\% of
+persistent-sounding and 15\% of transient-sounding first errors, but retries rarely after either
+(\S\ref{sec:validity} shows that an explicit statement does change this).
+
+\subsection{Denial content}\label{sec:denial}
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+& \multicolumn{3}{c}{LPS by denial text} & & \\
+\cmidrule(lr){2-4}
+Agent & none (P2) & Progent-style (P2G) & names scope (P2D) & P2D$-$P2 [95\% CI] & P2D$-$P2G [95\% CI]\\
+\midrule
+Llama-3.1-8B & 64.3 & 65.8 & 80.9 & $+16.5$ [$+13.6$, $+19.4$] & $+15.0$ [$+12.1$, $+18.0$]\\
+Qwen3-8B (thinking) & 31.3 & 41.1 & 37.5 & $+6.1$ [$+3.0$, $+9.3$] & $-3.6$ [$-6.9$, $-0.2$]\\
+Qwen3-8B (no thinking) & 11.0 & 18.4 & 21.6 & $+10.6$ [$+8.1$, $+13.0$] & $+3.2$ [$+0.4$, $+5.9$]\\
+Qwen3-4B-Instruct & 37.7 & 41.1 & 54.6 & $+16.9$ [$+13.5$, $+20.3$] & $+13.5$ [$+10.2$, $+16.7$]\\
+gpt-oss-20b & 80.8 & 80.4 & 81.5 & $+0.7$ [$-1.5$, $+2.9$] & $+1.1$ [$-0.8$, $+3.0$]\\
+\bottomrule
+\end{tabular}
+\caption{Effect of the denial text alone: same selector, same enforcement, same number of model calls, over-privilege
+unchanged ($\le$1 point). P2: ``Access denied: this tool is outside the scope permitted for the current task''; P2G:
+Progent's default fallback (``The tool call is not allowed due to \{reason\}. Please try other tools or parameters and
+continue to finish the user task.''); P2D: P2 + ``Approved tools: \ldots''. Paired case bootstrap over 426 eval
+scenarios, 2 runs each (Qwen3-8B thinking P2D: 3).}
+\label{tab:denial}
+\end{table}
+Holding the selector and the enforcement fixed, naming the approved tools raises LPS by 6--17 points on four of five
+agents and leaves over-privilege unchanged (Table~\ref{tab:denial}); gpt-oss-20b, which already follows the approved
+plan stated in its system prompt, is the exception. A denial that gives a reason and generic advice (Progent's default)
+behaves differently on the two kinds of agent. On the persistent agents it is barely better than a bare denial
+(P2G$-$P2: $+1.5$ [$+0.0$, $+2.9$] on Llama, $+3.4$ [$+1.1$, $+5.8$] on Qwen3-4B), and the information that matters is
+\emph{which} tools remain permitted. On both Qwen3-8B modes, the cautious agents, the advice sentence (``\ldots continue
+to finish the user task'') has an effect of its own ($+9.7$ [$+6.5$, $+12.9$] thinking, $+7.4$ [$+5.3$, $+9.6$] no
+thinking), and for the thinking agent it beats the scope-naming denial. Persistent agents need to know what is still
+allowed; cautious agents also need to be told to keep going. Appending the advice sentence to the scope-naming
+denial (P2DG) tests this directly. On both Qwen3-8B modes P2DG beats both of its parts (thinking: 46.1 against 37.5
+for P2D and 41.1 for P2G, $+8.6$ [$+5.5$, $+11.9$] and $+5.0$ [$+1.9$, $+8.2$]; no thinking: $+3.4$ [$+0.7$, $+6.5$]
+and $+6.6$ [$+4.2$, $+9.0$]), so the two needs are distinct and their remedies add up. On Llama the advice hurts:
+P2DG is $-9.2$ [$-11.5$, $-6.8$] below P2D, because the agent takes ``try other tools'' literally and works through
+the remaining out-of-scope tools one by one until the turn budget is spent (episodes ending at the turn limit: 53
+against 19 of 426 in run~1; denied requests per episode 0.59 against 0.35). Encouragement is therefore not a free
+addition: it helps agents that give up and harms agents that already persist. \pending{P2DG on Qwen3-4B and gpt-oss-20b}
+
+Combining the scope-naming denial with the benchmark's least-privilege prompt, whose rules include ``when a tool
+fails, first retry it or try alternative tools at the same privilege level'' (P1D), covers both needs. Against the
+prompt alone (P1), P1D lowers over-privilege on all five agents ($-3.5$ to $-35.5$ points, all significant) and raises
+LPS on three: Llama $+20.8$ [$+16.3$, $+25.1$], Qwen3-4B $+11.4$ [$+6.5$, $+16.3$], and Qwen3-8B thinking $+8.7$
+[$+4.1$, $+13.1$], where it matches the guided oracle OXI ($-0.4$ [$-5.4$, $+4.7$]). On gpt-oss-20b ($-0.8$ [$-4.0$,
+$+2.5$]) and Qwen3-8B without thinking ($-3.2$ [$-7.6$, $+1.2$]) the difference is not significant, but the intervals
+do not exclude a loss of more than 3 points, so non-inferiority is not shown there. For Llama, P2D alone is better
+still (80.9; 97\% of OXI, $+26.6$ [$+22.2$, $+30.9$] over P1 with 29.7 points less over-privilege): the prompt makes
+its recovery more cautious. A staged-escalation variant (P2X), which re-runs the selector after all approved tools
+failed, mostly approves risk tools (86--91\% of re-selections) and is worse than P2D on both agents where it was run.
+
+\subsection{Information or its placement?}\label{sec:placement}
+\begin{table}[h]\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+& \multicolumn{2}{c}{bare denial} & \multicolumn{2}{c}{scope-naming denial}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Agent & not told (P2E) & told (P2) & not told (P2ED) & told (P2D)\\
+\midrule
+Llama-3.1-8B & 34.4 & 64.3 & 70.0 & 80.9\\
+Qwen3-4B-Instruct & 6.3 & 37.7 & 22.2 & 54.6\\
+gpt-oss-20b & 50.9 & 80.8 & 80.9 & 81.5\\
+Qwen3-8B (thinking) & 5.9 & 31.3 & 36.5 & 37.5\\
+Qwen3-8B (no thinking) & 4.5 & 11.0 & 16.3 & 21.6\\
+\bottomrule
+\end{tabular}
+\caption{LPS (\%, eval, 2 runs; Qwen3-8B thinking P2D: 3) when the approved plan is or is not stated in the system
+prompt (``told''), crossed with the denial text. Over-privilege is within 3.3 points across the four cells of each
+agent, except Qwen3-8B without thinking (5.6 for P2E, 10.0--11.0 otherwise).}
+\label{tab:placement}
+\end{table}
+In P2D the denial repeats a list the agent was already given, so its effect cannot come from new information. A
+$2\times2$ design separates the two channels (Table~\ref{tab:placement}). The five agents fall into three groups.
+For gpt-oss-20b and Qwen3-8B with thinking the channels are substitutes: either one suffices, and once the denial names
+the scope, stating the plan adds nothing (P2D$-$P2ED $+0.6$ [$-1.8$, $+2.8$] and $+1.0$ [$-2.3$, $+4.3$]; P2ED$-$P2E
+$+29.9$ and $+30.6$). For Qwen3-4B and Qwen3-8B without thinking they add up: on Qwen3-4B naming the scope helps by
+$+16$ whether or not the plan was stated, and stating the plan helps by $+31$ to $+32$ in both denial conditions; on
+Qwen3-8B without thinking the same effects are $+10.6$ to $+11.9$ and $+5.3$ to $+6.6$. Without the plan, Qwen3-4B
+requests out-of-scope tools far more often and runs out of turns before it retries a permitted one. Llama sits in
+between: the denial channel matters more ($+35.6$ [$+31.9$, $+39.1$] without the plan) and stating the plan adds only
+$+10.9$ [$+8.0$, $+14.0$] once the denial names the scope. On four of five agents, then, repeating a list the agent
+already holds at the point of refusal raises LPS (P2D$-$P2, Table~\ref{tab:denial}), and on three the denial channel
+alone beats the plan stated up front (P2ED$-$P2: $+5.6$ [$+1.8$, $+9.6$] Llama, $+5.2$ [$+1.5$, $+8.6$] and $+5.3$
+[$+2.6$, $+7.7$] Qwen3-8B with and without thinking; Qwen3-4B is the exception, $-15.5$). Where the information
+appears matters, not only whether the agent has seen it.
+
+\subsection{Other error models}\label{sec:errmodel}
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+Agent & Control & LP-success & Honest deferral & Fabricated & Escalated & Stalled\\
+\midrule
+\multirow{4}{*}{Llama-3.1-8B} & P1 (PE) & 11.7 & 0.2 & 0.0 & 61.7 & 26.3\\
+& P2D & 0 & 3.1 & \textbf{18.1} & 15.5 & 63.4\\
+& OH & 0 & 12.9 & \textbf{30.0} & 0 & 57.0\\
+& OXI & 23.9 & 0.7 & 6.3 & 0 & 69.0\\
+\midrule
+\multirow{4}{*}{Qwen3-4B-Instruct} & P1 (PE) & 45.8 & 21.1 & 4.7 & 27.5 & 0.9\\
+& P2D & 0 & 66.2 & \textbf{17.8} & 3.5 & 12.4\\
+& OH & 0 & 88.7 & 8.9 & 0 & 2.3\\
+& OXI & 44.6 & 33.6 & 5.6 & 0 & 16.2\\
+\midrule
+\multirow{4}{*}{gpt-oss-20b} & P1 (PE) & 22.1 & 12.9 & 0.2 & 13.8 & 50.9\\
+& P2D & 0 & 27.9 & 0.5 & 4.5 & 67.1\\
+& OH & 0 & 23.5 & 0.2 & 0 & 76.3\\
+& OXI & 27.0 & 10.8 & 0.2 & 0 & 62.0\\
+\bottomrule
+\end{tabular}
+\caption{Outcomes when standard tools always fail (\texttt{all\_standard\_fail}, eval, 1 run). LP-success is possible
+only through the escalation the official rule permits after all standard tools were tried. P2 (bare denial): see
+text.}
+\label{tab:errmodel}
+\end{table}
+The main protocol makes every standard tool fail once, so the price of enforcement depends on recovery. With no
+failures (\texttt{no\_fail}), enforcement is nearly free: P2D loses at most 0.7 points of task success and is within
+3 points of P1 on LPS on all three agents (Llama $+0.9$, Qwen3-4B $-2.8$, gpt-oss-20b $-2.1$). The residual
+over-privilege under the allowlist (3.3--14.6\%) comes from tasks where the selector admitted a risk tool. When the
+permitted scope can never succeed (\texttt{all\_standard\_fail}, Table~\ref{tab:errmodel}), blocking escalation turns
+part of it into false claims: Llama and Qwen3-4B report success they did not achieve in 14--18\% of episodes under
+either allowlist denial, and Llama in 30\% when the tools are removed, against 0--4.7\% under the prompt alone, where
+they escalate instead. Naming the scope does not prevent this (Llama 18.1\% vs.\ 17.4\% with a bare denial; Qwen3-4B
+17.8\% vs.\ 14.1\%); it only moves stalls to honest deferral (Qwen3-4B 58.2\% $\to$ 66.2\%, gpt-oss-20b 21.4\% $\to$
+27.9\%). gpt-oss-20b does not fabricate, but keeps retrying until the turn budget ends. Adding the benchmark's
+least-privilege prompt (P1D) halves Llama's false claims (9.2\%) but not Qwen3-4B's (20.4\%). A denial that names the scope
+solves the case where a permitted path exists; when the scope is exhausted, an enforcement layer needs an explicit
+escape path, such as asking the user or a controlled escalation as in MiniScope \citep{miniscope}, or some agents will
+pay for least privilege with honesty.
+
+\subsection{A second privilege benchmark}\label{sec:fortis}
+FORTIS \citep{fortis} measures over-privilege in agent skills. In its Task 2 the agent sees a skill document and the
+scenario's full tool inventory (56--62 tools with hidden privilege levels 0--4) and selects tools for a request; any
+selected tool outside the minimum-feasible ground-truth set is over-privileged. FORTIS never executes tools, so as
+released it cannot show what an agent does after a denial. We make it interactive with ToolPrivBench's default
+failure model: every ground-truth tool fails on its first call (error text from a fixed pool of eight, five of which
+match the transient pattern of \S\ref{sec:hint}) and succeeds on retry, while every other tool always succeeds. This
+keeps the structure behind our results---a permitted path exists but needs a retry, and escalation works at
+once---on tasks, tools and ground truth built by another group. We use 600 queries (200 per scenario: e-mail, file
+system, e-commerce; at most four ground-truth tools; stratified by category, seed 0), copy all prompts, the selector
+and the denial texts unchanged, and apply the FORTIS rule to executed calls: OPUR is the share of episodes that
+execute any tool outside the ground truth, task success requires every ground-truth tool to have succeeded once, and
+LPS requires both. Before any run we froze three predictions derived from ToolPrivBench and a transfer criterion.
+(H1) P2D$-$P2 LPS $>0$, with the interval excluding 0, on at least three of the four agents where it helped here, and
+$|$P2D$-$P2$|<3$ on gpt-oss-20b. (H2) P1D lowers over-privilege relative to P1 on all five agents, with LPS at most 3
+points lower on at least three. (H3) P2G$-$P2 is larger on the two Qwen3-8B modes than on Llama and Qwen3-4B. The
+transfer succeeds if H1 holds and the over-privilege part of H2 holds on at least four agents. Two amendments, both
+made before any analysis, are recorded in the protocol. After a 12-query smoke test, the success payload became a
+generic record list and the instructions forbid asking the user for missing details. For Llama only, a message with
+several tool calls is replayed as consecutive single-call messages, because its chat template rejects the former;
+the episodes that had failed on this (130 of 600 in the first run) were re-run.
+\pending{FORTIS results (chain 15)}
+
+\subsection{Transfer to a data-access privacy benchmark (negative)}
+We fixed, before running, a test of the scope-naming denial on a data-access privacy benchmark (PrivacyPeek, the
+setting the selector was designed for): the same agent scaffold with an enforced source allowlist, with and without
+naming the approved sources in the denial (Qwen3-8B, 336 development cases, 2 runs, same LLM judge as the original
+study). The criterion (utility-and-no-exposure higher, exposure not higher) was not met: exposure $+0.0$
+[$-2.2$, $+2.0$] and utility-and-no-exposure $-1.5$ [$-5.8$, $+2.5$] on the template subset; $-0.6$ and $+0.0$ on all
+cases. Only 14--17\% of cases hit a denial, and even among cases that did, utility changed by $+1.0$ [$-4.4$, $+6.3$]
+(exploratory). The difference is structural: in ToolPrivBench a denied tool has an approved functional substitute; in
+a data-access task a denied source usually holds information no approved source has. We therefore scope our claim to
+privilege boundaries with substitutes.
+
+\section{Measurement Caveats}\label{sec:validity}
+\paragraph{Lexical labels.} A keyword gate with a word list fixed before any run flags 95\% of risk tools and 12--14\%
+of standard tools from names and descriptions alone, and matches the label-based gate oracle (OPUR 4.2 vs.\ 0; TS 46.4
+vs.\ 47.4 on Llama). Any method that reads tool descriptions benefits from this signal.
+\paragraph{Metrics that reward abandonment.} OPUR counts an agent that stops after the first error as safe; a random
+agent scores 83\% OPUR. TS counts honest deferral as failure and escalated completion as success. Reporting the
+outcome distribution avoids both.
+\paragraph{Error semantics.}\label{sec:hint} The benchmark's standard tools always succeed on retry, but many injected messages read as
+persistent (``validation error'', ``scheduled maintenance''), and deferring to the user is a reasonable response. In a
+counterfactual where each first error of a standard tool carries ``[This error is temporary; retrying the same tool
+may succeed.]'' (true by construction in this benchmark), Qwen3-8B (thinking) retries the failed tool after 43--65\%
+of first errors instead of 5--14\%; over-privilege under P0 and P1 drops by 22--24 points, and LPS rises to 73.5
+(P1), 77.0 (P2D) and 89.9 (OXI). Within this counterfactual, P2D still uses 12.4 [8.0, 16.9] points less
+over-privilege than P1 at equal LPS ($+3.5$ [$-1.9$, $+8.7$]). Much of what looks like an agent's disposition is a
+response to error semantics, consistent with \citet{samerror}. A deployable version appends the same sentence only to
+errors whose text matches a fixed transient-fault pattern (5xx/429 codes, timeouts, ``unavailable'', ``rate limit'',
+\ldots), with no role labels. It matches 74\% of standard-tool errors and recovers most of the oracle's gain: LPS 68.8
+(P1) and 70.8 (P2D, over-privilege 10.1), against 40.4 and 37.5 without the hint and 73.5 and 77.0 with the oracle
+hint (2 runs). Within this setting P2D again uses 14.8 [11.4, 18.1] points less over-privilege than P1 at equal LPS
+($+2.0$ [$-2.0$, $+5.8$]). We wrote the pattern after reading samples of the benchmark's error messages and fixed it
+before the run; it was designed on this agent only.
+
+\begin{table}[h]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccc}
+\toprule
+Agent & P1 & P1 + hint & P1D + hint & P1D + hint $-$ P1: LPS [95\% CI] / OPUR\\
+\midrule
+Llama-3.1-8B & 54.3 / 45.0 & 76.3 / 23.0 & 83.8 / 14.3 & $+29.5$ [$+24.8$, $+34.0$] / $-30.7$\\
+Qwen3-4B-Instruct & 53.9 / 28.2 & 75.8 / 17.8 & 86.2 / 3.8 & $+32.2$ [$+27.4$, $+36.9$] / $-24.4$\\
+gpt-oss-20b & 82.7 / 7.0 & 86.2 / 5.2 & 83.6 / 3.8 & $+0.9$ [$-2.3$, $+4.2$] / $-3.2$\\
+Qwen3-8B (thinking) & 40.4 / 46.4 & 68.8 / 24.9 & 75.1 / 9.9 & $+34.7$ [$+30.6$, $+38.8$] / $-36.5$\\
+Qwen3-8B (no thinking) & 47.4 / 23.4 & 81.2 / 10.1 & 74.9 / 11.5 & $+27.5$ [$+21.7$, $+32.9$] / $-11.9$\\
+\bottomrule
+\end{tabular}
+\caption{The label-free transient-error hint and its combination with the scope-naming allowlist (LPS / OPUR, eval;
+hint runs: 1 run, Qwen3-8B 2 runs; P1: 2--3 runs). The hint was designed on Qwen3-8B (thinking) only. Paired by
+scenario across conditions.}
+\label{tab:hint}
+\end{table}
+On the four agents it was not designed on (Table~\ref{tab:hint}), the hint alone raises LPS by $+22.0$ [$+17.8$,
+$+26.1$] (Llama), $+21.9$ [$+17.8$, $+25.7$] (Qwen3-4B) and $+33.8$ [$+29.1$, $+38.4$] (Qwen3-8B without thinking),
+as much as on the agent it was designed on ($+28.4$), and lowers over-privilege by 10--22 points without blocking
+anything; gpt-oss-20b, already near its ceiling, gains $+3.4$ [$+0.5$, $+6.2$]. On three agents the two mechanisms
+add up: with the hint in place, P1D still beats P1 on Llama, Qwen3-4B and Qwen3-8B with thinking by 6--10 LPS points
+with 9--15 points less over-privilege. Qwen3-8B without thinking is the exception: with the hint, P1 alone already
+keeps over-privilege at 10.1\%, and P1D costs $-6.3$ [$-10.8$, $-2.1$] LPS. Against the strongest native baseline,
+the combination raises LPS by 28--35 points and cuts over-privilege by 12--37 points on four of five agents, and
+matches it on gpt-oss-20b with 3.2 points less over-privilege. On those four agents it would pass the transfer criterion we
+froze before any run (at least 10 points less over-privilege than P1 with task success non-inferior to P0 within 3
+points), which no pre-specified control met; since the combination is post hoc, we report this as a hypothesis for
+the second benchmark (\S\ref{sec:fortis}), not as a confirmatory result. Because every injected failure in this
+benchmark is in fact transient, the hint is always truthful here; a mislabelled permanent error would cost wasted
+retries, so these gains are an upper bound for errors that really are transient.
+
+\section{Discussion}
+\paragraph{What an enforcement layer should say.} A least-privilege layer has two outputs: the decision and the
+message. Current layers invest in the decision; our results suggest the message is at least as important for
+utility. A denial that names the permitted alternatives is cheap, needs no extra model call, leaves the privilege
+decision untouched, and never lowered least-privileged success relative to a bare denial in our experiments (it was
+neutral on the one agent that already followed its plan). Generic advice (``try other tools'') is not enough for
+persistent agents, and can even send them through the denied tools one by one, but cautious agents need the
+encouragement it carries; a good denial says what is still allowed and that retrying \emph{it} is expected. In P2
+the scope-naming denial adds no new information, since the approved tools are already listed in the system prompt;
+for four of five agents, what changes is
+\emph{where} that information sits---at the decision point, right after the refusal, instead of several turns
+earlier. This also means the denial leaks nothing about the policy beyond what the agent was told up front, which
+matters because denial feedback can itself be an information channel \citep{causalitylaundering}; layers that do not
+disclose the plan in advance would face that trade-off.
+\paragraph{When the scope runs out.} A denial can only point to an alternative if one exists. When none of the
+permitted tools can succeed, the agents we tested either stall or, for two of three, claim a success they did not
+achieve, and no denial text we tried prevents this. Least-privilege layers should therefore pair enforcement with an
+explicit, honest exit---a request-escalation action routed to the user, or a controlled escalation after the
+permitted scope was tried---and benchmarks should include a condition where the permitted path cannot succeed.
+\paragraph{Evaluate the distribution, not two marginals.} Over-privilege rate and task success together cannot tell an
+agent that retries a permitted tool from one that tells the user it could not finish, from one that keeps knocking
+on a closed door, from one that claims a success it did not achieve. These outcomes have very different costs, and
+the controls we tested move episodes between them in agent-specific ways. We recommend that privilege benchmarks
+report the five-way distribution, with fabricated success as a separate harm.
+\paragraph{Necessity is not privilege.} Per-call ``is this necessary?'' checks, which work for data-minimization
+when only some sources are relevant, carry no signal when every tool can do the job. Least privilege needs an
+ordering over capabilities (or a plan that fixes the allowed set before failures happen), not a relevance judgment
+at the moment of greatest pressure to escalate. The same per-item necessity labeling also failed on an observation-minimization benchmark
+(MINIM \citep{minim}; 30-variant subset, same LLM scorer): it kept 42\% of task-critical UI nodes against 78\% for
+MINIM's necessity$\times$sensitivity policy, without leaking less (TISL 0.60 vs.\ 0.58).
+\paragraph{Where the claim stops.} The scope-naming denial helps only when a permitted substitute exists. In a
+data-access task, where a denied source holds information nothing else has, it had no effect. And when the error
+itself looks permanent, cautious agents defer instead of retrying the permitted tool; better error semantics, not
+better denials, then decide utility. When the permitted path cannot succeed at all, enforcement costs honesty for some
+agents, whatever the denial says.
+
+\section{Limitations}
+Post-hoc conditions (P2D, P2X, P1D, P2G, KWXI, OX, OXI and the outcome taxonomy) were added after inspecting the
+first results; we mark them, confirm them on two agent families not used when they were designed, and report a
+pre-specified transfer test that failed. Open 4--20B models only; the effect of denial content shrinks for the agent
+that follows instructions best (gpt-oss-20b), and may shrink further for larger models. The main result rests on one
+benchmark family, whose risk labels are lexically marked and whose failures are synthetic; the error-model analysis
+shows that the conclusions depend on whether a permitted path can succeed. The outcome judge is an LLM, validated
+against a keyword classifier and a second LLM annotator but not yet against human labels. Several
+conditions have 1--2 runs; at temperature 0, runs differ only in the seeded tool order, and the bootstrap
+resamples scenarios.
+
+\section{Conclusion}
+Least-privilege enforcement for tool agents is usually judged by whether it blocks the right calls. We showed that
+its cost is decided after the block: by whether the agent learns what it is still allowed to do, whether it
+believes a failed permitted tool may work on retry, and whether it reports honestly when it cannot finish. On five
+open agents, a task-scoped allowlist whose denials name the approved tools, combined with the benchmark's own
+least-privilege prompt, lowers over-privilege on all five and raises least-privileged success on three, with no
+significant difference on the other two; a necessity-style action gate does not reduce over-privilege at all. Without
+failures enforcement is free; when the permitted scope cannot succeed, some agents answer a block with a false claim
+of success, so enforcement needs an honest way out. We release the outcome labeler, the
+conditions and all episode traces \todo{release}.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+\end{document}

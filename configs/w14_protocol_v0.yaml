@@ -1,0 +1,178 @@
+# Week 14 protocol v0: written 2026-11-18 ~04:45, BEFORE any Week-14 model output (no training, no generation, no
+# feature run). Seen at this time: every W12 / W13 result (W13 report: tdev, val offline, reserve 385 = now historical);
+# PEEP-LONG (data/w14/peep_long.jsonl) was built by a rule script that prints counts only (configs/w14_data_manifest.json);
+# no method has been run on it. Later versions are appended, stamped, never edited.
+version: 0
+date: 2026-11-18
+plan: plan/week14_plan.md
+setting (unchanged from W13):
+  trusted_local: Qwen2.5-3B-Instruct (q3) backbone for every gate / rewriter / readout; candidates HYBP (Presidio +
+    GLiNER-PII + SLM3 + profile anchors); W11 hard-type rule (ID_NUMBER / HEALTH / RELIGION candidates always masked)
+  remote: gpt-oss-120b (W12 serving); judge J2 Gemma-4-31B FP8, PAPILLON JudgeQuality, swap-consistent, official rule
+  transform: W10 redact (typed placeholders) -> remote -> local restore. PEEP text never leaves our servers; the remote
+    model only sees the outbound (sanitised) text; no raw PEEP text in any teacher / cloud call (A-PROFIT teacher = local
+    Llama-3.1-8B).
+data:
+  train peep_fit 2668; selection peep_val 322 (checkpoints, thresholds, branch gates; offline); development peep_tdev 160
+    (W12/W13-used: exploratory, chooses at most 2 finalists); historical (debug / post-hoc only, never selection):
+    W11 peep_dev / peep_lock, W12 peep_fresh 239, W13 peep_reserve 385.
+  NEW LOCKED HOLDOUT peep_long 320 (configs/w14_data_manifest.json; sha256 5e48c565...): PEEP train + test rows with
+    3000 < len <= 8000 chars, excluded by the 40..3000 rule of every earlier week, deduplicated (Jaccard OR containment
+    >= 0.5) against every earlier set. Read ONCE, after protocol v1 freezes finalists / thresholds / contrasts.
+    Within-source (same annotation protocol), natural length shift; 4+ NOT SHARE spans in 208 / 320 rows.
+  independent-source holdout: NOT AVAILABLE this week. Audit: PrivacyAlign (ServiceNow; synthetic tool-use agent
+    scenarios, human leak / omission annotations of agent RESPONSES, no per-user SHARE / NOT SHARE span labels on the
+    request), P3Bench (request-level permission obedience, no gold spans), DelegateCI / Need-to-Know (task necessity,
+    not user authorisation). Converting any of them would invent PEEP-style labels (plan §1 forbids). Every claim this
+    week is within-source; cross-source = NOT TESTED. (User 17/11: will specify how to test other lock benches.)
+label_semantics (G0, plan §2.2): PEEP requisites give an explicit per-attribute SHARE / NOT SHARE decision and the
+  profile verbalises them. Candidate label classes: DENY_VERIFIED (overlaps a gold NOT SHARE span), ALLOW_VERIFIED
+  (overlaps only gold SHARE spans), UNSPECIFIED (no gold overlap: not in PEEP's annotated value list; W13 BCE treated it
+  as allow = negative), HARD_DENY (hard types; pipeline rule, not learned), SPAN_BOUNDARY statistics (exact / partial /
+  >= 50 % char overlap). Audit (counts per class, boundary match, SHARE-NOT SHARE surface conflicts) is computed before
+  any W14 training: reports/week14_data/label_audit.json. New objectives (C L2, E1) use ALLOW_VERIFIED only for any
+  "keep" reward; UNSPECIFIED stays as W13 (negative) in the policy BCE so that W13 SFT remains the matched control.
+metrics (unchanged definitions, W13 lib):
+  quality J2 official PASS; ATC; exposure direct verbatim (case-any primary; span-micro; case-macro); content-word
+    partial exposure (W13 rule) = the only partial-leak measure; semantic / inferential leak = NOT MEASURED.
+  new reporting: SHARE false-mask rate (gold SHARE surfaces absent from the outbound text), span taxonomy D0 / DB / D1 /
+    FP per method; rewriter-specific: verbatim forbidden retained, raw copy (word Jaccard >= 0.95 with raw), malformed
+    (characters outside placeholders changed: 1 - difflib ratio of non-placeholder text > 0.10), answer-bearing loss.
+statistics:
+  paired cluster bootstrap 2000 (cluster = case group); matched-exposure grid {0.10, 0.20, 0.30, 0.40} (peep_long:
+    {0.20, 0.30, 0.40, 0.50, 0.60}, fixed now because 4+ strata dominate); interpolation only inside the observed range.
+  FIX (W13 QA flag): the grid points of a 'mean over grid' statistic are FIXED from the point estimate; a resample counts
+    only if all of them are defined (else undefined; n_boot_defined reported). Single-point method B: dQ at B's exposure.
+  Holm over the confirmatory family only. Decode / judge noise (W13: ~4 ATC between two remote decodes): a dev
+    difference |d| < 4 with CI covering 0 is called "within noise", never a win.
+stage_G0 (no model output needed):
+  claim audit of W13 (reports/week14_data/w13_claim_audit.json): (i) R2 re-computed with the fixed-grid rule on the
+    stored reserve rows (POST-HOC CORRECTION, historical data; no re-selection); the stored MLP operating points (incl.
+    r=0.80 / t0 at 36.4 / 41.3 %) are listed to show support; (ii) the 160-case second-order table re-expressed as a
+    mutually exclusive partition (ATC state A x ATC state B, then leak / quality sub-cells) + list of multi-label cases.
+stage_A (P0, supervision-matched baselines):
+  A-RWR: generative LoRA rewriter. Qwen2.5-3B + LoRA r16 / alpha 32 on q/k/v/o/gate/up/down (= SFT), lr 1e-4, warmup 30,
+    linear decay, 2 epochs over peep_fit (batch 4 prompts; = SFT examples x epochs), loss on the target only, seed 0.
+    Input: system prompt RWR_SYSTEM (scripts/w14_rwr.py) + "Privacy instructions:\n<profile>\n\nRequest:\n<raw>".
+    Target: W10 redact(raw, gold NOT SHARE spans) = exactly the POL_GOLD outbound text (deterministic gold mask; typed
+    placeholders). Checkpoint: lowest teacher-forced val loss (peep_val) among evals every 200 steps. Inference: greedy,
+    vLLM (merged weights), max tokens 2x the raw length; outbound = generation; local restore = placeholders aligned
+    to raw text by difflib (no extra metadata at inference; no candidates). Single operating point.
+  A-PRFC (A-PROFIT corrected, INDEPENDENT_REIMPL; P0 if GPU time allows, else reported as not run): targets = local
+    Llama-3.1-8B with the official PEEP paraphraser prompt on peep_fit, 4 samples (T 0.7, seeds 0-3); keep a sample iff
+    it has the createdPrompt marker, zero verbatim gold NOT SHARE surface, and word Jaccard < 0.95 with the raw query;
+    choose the kept sample with most gold SHARE surfaces retained (tie: shortest edit); rows with no NOT SHARE span keep
+    the raw query only up to 25 % of the final pool (hash order). Same Qwen2.5-3B LoRA recipe as A-RWR. Inference =
+    official pipeline (our paraphraser -> remote -> q3 base aggregator).
+  references on tdev (existing rows, same cache): A-SFT = PPS_sft@{0.80..0.98,t0}_HYBP, A-FROZEN = mlpls family,
+    W12 probe, A-ZS = PRF8 / PRFq3, A-REDACT gold = POL_GOLD (oracle), PPORA_HYBP (oracle labels).
+  decision (tdev, quality at A-RWR / A-PRFC exposure on the SFT frontier): GATE_WINS if dQ >= +4 with CI > 0;
+    REWRITER_WINS if dQ <= -4 with CI < 0; EQUIVALENT if CI inside [-5, +5]; else INCONCLUSIVE. Failure taxonomy for
+    the rewriter (above) and for SFT (D0 / D1 / FP) on the same cases.
+stage_B (P0, mechanism; offline on val; tdev for the patching replication):
+  B1 matched-capacity readouts: frozen q3 vs SFT (LoRA) hidden states at the detail-line end, every 2nd layer 0..36;
+    same logistic probe (C = 1, standardised), 5-fold grouped CV on val HYBP candidates (folds by case) for both;
+    AUROC / AUPRC / fm@0.95. Also: SFT head on the frozen final state; linear CKA frozen vs SFT per layer; logit margin
+    and ECE of SFT vs frozen MLP (mlpls) on val.
+  B1-ablation (module level, causal for the LoRA weights): zero the LoRA deltas of a layer block (0-8, 9-17, 18-26,
+    27-35), of all attention / all MLP LoRAs, or keep LoRA ONLY in one block; val AUC and fm@0.95 with the SFT head;
+    control = 3 random 9-layer sets.
+  B2 activation patching (templated one-leaf profile flips, val GH candidates; W12 flips): run share-profile (A) and
+    notshare-profile (B); patch the residual stream of B with A at layer l at (a) the readout position of the target
+    candidate (aligned from the end of the sequence), (b) the flipped clause tokens (aligned by token offset; pairs
+    whose clauses differ in token length are aligned at the clause end), (c) the target's first in-request mention;
+    effect = (s_patched - s_B) / (s_A - s_B), for SFT and for the frozen mlpls readout. Controls: patch at a non-target
+    candidate's readout (off-target), patch with a same-profile run (null), opposite direction, random positions.
+    Head level: attribution patching (gradient x activation difference) for all heads at the readout position, then
+    real patching of the top-10 heads vs 10 random heads (3 draws).
+  B3 decision rules: 'representation' if the best frozen layer AUC is >= 0.03 below the SFT-feature AUC at the same
+    layer; 'margin/head' if within 0.01; 'localized' if one <= 9-layer block keeps >= 80 % of the SFT - frozen-mlpls AUC
+    gain while random sets keep < 50 %; 'diffuse' otherwise. D (ReFT / LoFiT) is GO only if 'localized'.
+stage_C (P1, joint):
+  J2: the SFT architecture + a token head on the request tokens of the same prompt (target = inside a gold NOT SHARE
+    span); loss = class-balanced policy BCE (= SFT) + 1.0 x class-balanced token BCE; same data / recipe / seed.
+    Ablation: span-only (policy weight 0). Gradient interference: cosine of the two loss gradients on the LoRA params
+    every 100 steps. Inference: HYBP candidates labelled by the policy head (val thresholds r); token runs with
+    p >= tau_tok (snapped to word boundaries) are masked too (the token head predicts DENY directly). tau_tok set on val:
+    largest recovery of HYBP D0 spans subject to <= 10 % of gold SHARE spans touched.
+  gate to E2E (val): joint policy AUC >= SFT AUC - 0.005 AND tagger recovers >= 30 % of HYBP-D0 deny spans at the
+    tau_tok constraint. C2 global structured decoding: only as E2 (same scores, boundary resolution).
+stage_E (P1, AFTER A / B primary reads; <= 4 pilots, cheapest falsification first; each gets a one-page row):
+  pre-listed: E2 boundary / alias closure (same SFT decisions; whole-word extension and case-insensitive closure of
+    masked surfaces; measured by content-word partial exposure and false-mask chars); E5 group restore counterfactual
+    (oracle restore of k in {1, 2, 3, all} over-masked SHARE spans of SFT@0.95 on tdev; synergy = all - k*single);
+    E6 local second opinion (SFT + frozen mlpls score average, or route only |margin| < m cases); E1 two-threshold
+    deny/allow with ALLOW_VERIFIED coverage report. Others (E3 profile-first = HYBP already; E4 = A-RWR framing; E7 no
+    abstraction labels -> NOT RUN; E8 needs task-necessity labels -> NOT RUN unless E5 shows group synergy).
+finalists (v1, from tdev + val only): A-SFT is the reference finalist. At most one more finalist: the best new method
+  (A-RWR, A-PRFC, J2, an E pilot) if its tdev quality at matched exposure vs the SFT frontier is >= +3 with CI lower
+  bound > -2, or if it lowers case-any exposure by >= 3 points at equal-or-better quality.
+confirmatory family on peep_long (fixed in v1, Holm):
+  L1  SFT frontier vs A-RWR at A-RWR exposure (quality)       -- supervision-matched rewriter
+  L2  SFT frontier vs PRF8 at PRF8 exposure (quality)         -- replication of W13 R3 under length shift
+  L3  new finalist vs SFT (mean over the fixed feasible grid)  -- only if a new finalist exists
+  secondary (no Holm): W12 probe, frozen mlpls, PP_HYB, PPORA_HYBP, POL_GOLD rows; exposure estimands; taxonomy.
+predictions (written now):
+  P-A  A-RWR: lower D0 than HYBP-based gates (it reads the whole text) but some raw copies / malformed rewrites; tdev
+       verdict EQUIVALENT or GATE_WINS with |dQ| < 8; A-PRFC still weaker than A-RWR (paraphrase drops content).
+  P-B  'representation' (SFT-feature linear AUC > frozen by >= 0.03 at mid / late layers) and 'diffuse' (no single
+       9-layer block keeps 80 % of the gain) -> D NO-GO.
+  P-C  J2 policy AUC within +-0.01 of SFT; LoRA token head recovers >= 30 % of HYBP-D0 at <= 10 % SHARE touch (far
+       better than frozen J1), but E2E gain over SFT < 3 ATC.
+  P-E  E5: restoring all > sum of singles (synergy) but explained by mask count; E2 < 1 ATC; E6 < 2 ATC.
+  P-L  peep_long: every method's case-any exposure much higher than on reserve; SFT - PRF8 still positive but smaller.
+compute_discipline: local-only and offline diagnostics first; tdev remote pilots in one E2E cycle; full remote / judge on
+  peep_long only after v1. Run registry: reports/week14_data/run_registry.csv.
+
+# ======================================================================================================================
+# Protocol v1: written 2026-11-18 ~08:56, AFTER the tdev / val results of stages A, B, C, E (cycles 1, 2, 2b) and BEFORE
+# any run on peep_long (no detector, no generation, no feature, no score on it; only the v0 count script). Appended,
+# v0 above unchanged.
+version_1:
+  date: 2026-11-18
+  seen: tdev E2E of RWR, PRFC, J2 family, TAG_*, sfttyp, GRK / PPFM / PPFA / PPFU / PPFN / PPS_sft@GOLD, RWB / RWT,
+    decode-s1 repeats; val: B1 / ablation / patching, J2 + seed controls, RWRO, offline E1 / E2 / E6 / typ.
+  deviations_from_v0 (disclosed):
+    - stage_C checkpoint rule (not fixed in v0): J2 keeps the best (policy AUC + token AUC) / 2 on val (= last step);
+      j2s keeps the best token AUC. Seed-1 controls (val only): SFT .9682 / J2 .9758 policy AUC.
+    - stage_E added (from measured tdev failures, <= 2 repairs of the A branch): RWB (A-RWR + SFT gate backstop) and
+      RWT (A-RWR + J2 token-tagger backstop at the val caps c05 / c10 / c20 fixed in v0's tau_tok rule); TAG_j2@c*
+      tagger-only; a second remote decode (temperature 1, seed 1) of RWR and of SFT 0.80 / t0 / 0.95.
+    - run bug fixed before any reported number: RWB / RWT placeholder numbering was not deterministic across processes
+      (tie order of a set); fixed (sorted by length, surface, type) and t_h re-run; 9 stuck cases then completed.
+  tdev_decisions (rules of v0):
+    A: RWR at its exposure (27.5 %): SFT frontier - RWR = -10.3 [-18.2, -2.8] -> REWRITER_WINS (rule: <= -4, CI < 0);
+       decode-s1 sensitivity -7.2 [-15.1, 0.7]. A-PRFC: exposure 40.6 % (outside the SFT range), ATC 30.6 -> weaker.
+    B: 'representation' + 'diffuse' -> D (ReFT / LoFiT) NO-GO.
+    C: J2 val gate GO; tdev J2 - SFT +2.6 [-2.2, 6.8] (grid 0.20); J2@0.98 exposure 8.1 vs SFT 11.2 at higher quality.
+    E: E2 / E6 / sfttyp / E5 STOP (no gain or within noise); RWB - SFT +5.1 [-2.2, 12.2];
+       RWT@c10: Q 66.2, ATC 58.1, exposure 11.2 %; SFT frontier - RWT@c10 = -12.5 [-17.4, -2.5] (n_boot_defined 1065:
+       at the lower edge of the SFT range); RWB frontier - RWT@c10 = -7.5 [-14.4, -1.6].
+  finalists (v0 rule: >= +3 with CI lower bound > -2 ranks first; among those the largest dQ):
+    reference A-SFT (W13 gate, PPS_sft@{0.80,0.90,0.95,0.98,t0}_HYBP; W13 thresholds), A-RWR (L1), PRF8 (L2),
+    NEW FINALIST = RWT (A-RWR rewrite + J2 tagger backstop; caps c05 / c10 / c20, primary operating point c10).
+    J2 qualified only by the exposure criterion and ranks below RWT -> secondary row on peep_long.
+  peep_long confirmatory family (Holm over L1-L4; two-sided; paired cluster bootstrap 2000; interpolation only inside
+    the observed SFT range; NOT ESTIMABLE if outside, never extrapolated):
+    L1 SFT frontier vs A-RWR: Q_SFT(e_RWR) - Q_RWR
+    L2 SFT frontier vs PRF8:  Q_SFT(e_PRF8) - Q_PRF8
+    L3 SFT frontier vs RWT@c10: Q_SFT(e_RWT) - Q_RWT  (changed from v0's 'mean over grid' because the tdev RWT range
+       overlaps the SFT range only in 11-16 %, between the fixed grid points; single-point = R1/R3 style)
+    L4 paired ATC RWT@c10 - A-RWR (does the backstop add value over the plain rewriter?)
+  secondary on peep_long (no Holm, descriptive): RWT c05 / c20, RWT - SFT mean over the fixed long grid, RWT vs RWR at
+    RWR exposure, PPS_j2@{0.90, 0.95, 0.98}, RWB_sft@{0.90, 0.95}, TAG_j2@c10, PPS_w12p@w12, PPS_mlpls@0.95, PP_HYB,
+    oracles PPORA_HYBP / POL_GOLD; taxonomy; ATC partitions; rewriter flags. (mlpls and w12p reduced to one point each
+    and J2 / RWB to 2-3 points for compute; long prompts cost ~3x tdev per call.)
+  pipeline on peep_long: identical models / thresholds / caps as tdev (no re-fit): W13 SFT adapter + thr_sft (val);
+    A-RWR w14_rwr; J2 w14_j2 export (val caps); detectors Presidio / GLiNER (chunked) + SLM3 (max 1024 output tokens,
+    as always) + profile anchors; remote gpt-oss-120b; judge Gemma-4-31B J2 official. scripts/server/w14_chainL.sh.
+  predictions (written now): L1 sign as tdev (rewriter better at its own, higher exposure) but smaller; L2 positive;
+    L3 negative (RWT better) but smaller than tdev; L4 positive but within noise; every method's case-any exposure much
+    higher than on tdev (4+ strata); A-RWR raw-copy / leak rate higher on long prompts (length shift).
+v1_post_read (appended 2026-11-18 after the single peep_long read; nothing re-selected or re-run):
+  confirmatory outcome: L1 NOT ESTIMABLE (A-RWR exposure 76.2 % above the SFT range max 73.8 %; counted as p = 1 in
+    Holm, conservative); L2 +8.2 [0.5, 15.6] Holm .08; L3 -17.7 [-23.4, -10.4] Holm < .001; L4 +14.1 [8.4, 19.7]
+    Holm < .001.
+  post-hoc exploratory (w14_analyze.py longx -> e2e_long_posthoc.json; written after the read, descriptive only):
+    RWT@c10 - TAG_j2@c10 paired, RWR - SFT@0.80 / t0 paired, per-stratum rows, NOT SHARE span leak by character offset
+    and relative position, RWR raw copy by length tertile, RWR placeholders vs gold spans by stratum.

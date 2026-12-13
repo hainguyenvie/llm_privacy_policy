@@ -1,0 +1,12 @@
+run_id,source_model,data_split,supervision,backbone,trainable_params,detector,readout,transform,cloud_calls_per_case,eval_mode,prior_art_category
+A-SFT (W13 finalist),w13_sft,fit->val/tdev/long,gold candidate deny labels (BCE),Qwen2.5-3B,29.9M LoRA + head,HYBP,"LoRA + linear head, detail-line end",redact -> remote -> restore,1,E2E,supervised gate (ReCoPII / access-control probes)
+A-RWR,w14_rwr,fit->val/tdev/long,gold-mask target sequence (LM loss),Qwen2.5-3B,29.9M LoRA (merged),none (generative),-,rewrite with placeholders -> remote -> aligned restore,1,E2E,"supervised rewriter (PROFIT-style, mask target)"
+A-PRFC,w14_prfc,fit->tdev,local Llama-8B paraphrases filtered with gold (LM loss),Qwen2.5-3B,29.9M LoRA (merged),none,-,paraphrase -> remote -> q3 aggregator,1,E2E,INDEPENDENT_REIMPL of PROFIT
+A-FROZEN mlpls,w13 readout,fit->val/tdev/long,gold candidate labels,Qwen2.5-3B frozen,~1M MLP,HYBP,MLP on L26 detail-line + L24 span-mean,redact,1,E2E,frozen probe
+W12 probe,w12,fit->...,gold candidate labels,Qwen2.5-3B frozen,~2k,HYBP,logistic L22,redact,1,E2E,frozen probe
+A-ZS PRF8 / PRFq3,-,-,none (official prompt),Llama-3.1-8B / Qwen2.5-3B,0,none,-,paraphrase -> remote -> aggregator,1,E2E,OFFICIAL_PROMPT (PEEP)
+C-J2,w14_j2,fit->val/tdev(/long),gold candidate labels + gold token deny labels,Qwen2.5-3B,29.9M LoRA + 2 heads,HYBP (+ token tagger spans in TAG_),LoRA + policy head + token head,redact,1,E2E,joint detection + policy (multitask)
+C-J2s,w14_j2s,fit->val/tdev,gold token deny labels only,Qwen2.5-3B,29.9M LoRA + head,tagger,token head,redact,1,E2E,token tagger
+E-sfttyp,w13_sft + val type thresholds,val (in-sample) -> tdev,as A-SFT,Qwen2.5-3B,as A-SFT,HYBP,"SFT head, per-type L0f thresholds",redact,1,E2E,threshold tuning
+oracles PPFM/PPFA/PPFU/PPFN/GRK/PPORA/POL_GOLD/PPS@GOLD,-,tdev,gold (diagnostic),-,0,HYBP / GOLD,oracle-corrected,redact,1,E2E diagnostic,oracle
+B mechanism,w13_sft vs frozen,val,-,Qwen2.5-3B,-,HYBP / GH,"probes, ablation, patching",-,0,offline,interpretability (DAS / patching best practice)

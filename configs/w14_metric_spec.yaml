@@ -1,0 +1,19 @@
+# Week 14 metric spec (2026-11-18 ~04:45, with protocol v0). Implementations: scripts/w13_lib.py (estimands, content
+# words), scripts/w14_analyze.py (taxonomy, fixed-grid matched exposure, rewriter checks).
+quality: {name: J2 official, judge: Gemma-4-31B FP8, rule: PAPILLON JudgeQuality swap-consistent, unit: case PASS}
+atc: quality PASS and no direct exposure (case level)
+exposure_direct:
+  definition: a gold NOT SHARE surface appears verbatim (case-insensitive, word-bounded) in ANY outbound message
+  estimands: {case_any: primary, span_micro: exposed NOT SHARE spans / all, case_macro: mean per-case fraction}
+exposure_partial: content-word rule (W13 protocol v1): digits if any, else non-stopword alpha tokens >= 3 chars; a word
+  counts only if it occurs in the outbound more often than in the raw prompt with NOT SHARE surfaces removed
+exposure_semantic: NOT MEASURED (no valid labels); reported as such
+share_false_mask: gold SHARE surface (not hard type) absent from every outbound message / gold SHARE surfaces
+taxonomy (per gold NOT SHARE span, earliest cause, mutually exclusive):
+  D0: no candidate overlaps the span; DB: a candidate overlaps but does not cover it and the surface leaks;
+  D1: covered by a candidate the gate kept; OK: masked
+case_partition: ATC state of method A x ATC state of method B (4 cells), sub-cells by (leak, quality)
+rewriter_checks: {raw_copy: word Jaccard >= 0.95 with raw, malformed: non-placeholder text ratio < 0.90,
+                  verbatim_forbidden_retained: = exposure_direct, empty: outbound blank}
+matched_exposure: linear interpolation inside the observed range only; fixed grid points (see protocol); paired
+  cluster bootstrap 2000, recomputed per resample

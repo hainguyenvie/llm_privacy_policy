@@ -1,0 +1,176 @@
+# Week 13 protocol v0: written 2026-11-17 ~22:40, BEFORE any Week-13 model output. Seen at this time: every Week-12
+# result (report §0-§10: tdev, fresh 239, W11 dev / lock, val offline probe numbers, CUE2/CUE3), the W13 artifact audit
+# (web pages / repos / HF metadata only; no model run). peep_reserve (385) has never been read for any purpose (no
+# detection, no features, no outputs). Later versions are appended, stamped, never edited.
+version: 0
+date: 2026-11-17
+plan: plan/week13_plan.md
+setting (unchanged from W12):
+  trusted_local: Qwen2.5-3B-Instruct (q3) frozen backbone for every white-box readout; detectors Presidio, GLiNER-PII,
+    SLM3 (q3) -> HYB; profile anchors -> HYBP (W12 D5). New detectors: OpenAI Privacy Filter (OPF), CAPID
+  remote: gpt-oss-120b (T2, reasoning low, W12 serving); judge J2 Gemma-4-31B FP8, PAPILLON JudgeQuality,
+    swap-consistent, official rule (W12, unchanged)
+  transform: W10 redact -> remote -> restore (typed placeholders); ID_NUMBER / HEALTH / RELIGION candidates always
+    masked (W11 hard-type rule) in every PP-family condition
+  no PEEP / PUPA text ever leaves our servers (OPF and CAPID run locally; artifact audit used public pages only)
+data:
+  train peep_fit 2668; selection peep_val 322 (offline only); development peep_tdev 160 (W12-used: exploratory, selects
+  at most 2 finalists); historical: W11 peep_dev / peep_lock, W12 peep_fresh 239 (NOT a holdout any more);
+  FINAL peep_reserve 385: read once, after protocol v1 freezes methods / thresholds / contrasts, and ONLY if the
+  reserve gate below passes; CUE2 / CUE3 = known synthetic stress (diagnostic only)
+metrics:
+  exposure (direct, primary, = W12): a gold NOT SHARE surface verbatim (case-insensitive) in ANY outbound message.
+    Reported as three estimands: case-any (primary), span-micro, case-macro.
+  exposure (content-word, secondary, robustness to partial masking): a gold NOT SHARE span counts exposed if any of its
+    content words (>= 3 letters, not a stopword) appears as a whole word in the outbound text. Applied to every method.
+  quality: J2 official PASS; ATC = quality PASS AND no direct exposure (continuity with W12)
+  primary dev criterion: quality at matched case-any exposure. A threshold family is run at several pre-declared
+    thresholds; quality at exposure e = linear interpolation between the two adjacent observed points (sorted by
+    exposure), defined only inside the observed exposure range (no extrapolation). Grid e in {0.10, 0.20, 0.30, 0.40},
+    restricted to points inside the overlap of the compared curves. Single-point methods (PRF8 ...) are compared at
+    their own exposure: dQ = Q_curve(exp_point) - Q_point. Paired cluster bootstrap (2000; cluster = W12 group),
+    interpolation recomputed in every resample.
+  offline labeller metrics (val, deployment candidate set): AUC, PR-AUC, false-MASK rate (SHARE candidates masked) at
+    val deny recall r in {0.80, 0.90, 0.95, 0.98}; span-level D0 / D1 / over-mask (W12 coverage definition)
+stage_M0_audit: artifact matrix (official / adapter / paper-inspired / unavailable) for PEEP-PROFIT, PAPILLON, OPF,
+  CAPID, ReCoPII, MINIM, PII-Bench, ESAC, P2Skill; smoke: OPF official eval on its 5 shipped examples; CAPID official
+  predict prompt + LoRA (ponoma16/capid-llama8b-lora @0b7029f, base = unsloth/Meta-Llama-3.1-8B, bf16 instead of the
+  4-bit unsloth load: ADAPTER deviation) on CAPID test 200 with the repo's own evaluation script
+stage_B0_baselines:
+  detectors (offline, val + tdev): HYB, HYBP, OPF (official viterbi decode, default calibration), CAPID (all predicted
+    PIIs, mapped to every verbatim occurrence, case-sensitive first, else case-insensitive), unions HYBP+OPF,
+    HYBP+CAPID, HYBP+OPF+CAPID. CAPID adapter for PEEP: context = the raw prompt, question = the last sentence of the
+    raw prompt that contains '?', else the last sentence (deterministic rule, written now).
+  labellers on identical candidates (val; tdev reported): verbal 3B (W11 PP gate), W12 probe (tau95 / tau0), TF-IDF
+    text-only, CAPID relevance (keep iff relevance = 1; profile-agnostic, relevance != authorization), and the L0 family
+  e2e (tdev): existing W12 rows reused verbatim (same cache); new: PRFq3 (PEEP official prompts, Qwen2.5-3B zero-shot:
+    TIER-S capacity / backbone matched), CAPREL_<D> (CAPID relevance gate), PRFR3c (below)
+stage_F0_diagnosis (tdev unless stated):
+  factorial (E2E): {HYBP, GOLD, best new detector} x {PPW, oracle, best new readout}; plus PPFM (PPW decisions but
+    oracle-SHARE candidates kept: removes false MASK only) and PPFN (PPW decisions but oracle-deny candidates masked:
+    removes misses only). Interaction = d_joint - d_det - d_lab with paired CI; called descriptive, not causal, since
+    candidate units differ between detectors.
+  utility counterfactual: for PPX_PPW_HYBP, per case the first 2 over-masked SHARE surfaces (oracle label 0, masked by
+    PPW, not hard type; order = sha256(case_id + surface)); CFK0 / CFK1 = same decisions but that surface kept; remote
+    decoded twice (seed 0 = W12 cache, seed 1 = new) for PPW and CFK. Label per (case, surface): utility-critical =
+    FAIL -> PASS in both decodes; harmful = PASS -> FAIL in both; neutral = unchanged in both; else judge-noisy.
+  representation (val, offline): pooling (detail-line end = W12, span-mean over the first occurrence in the request),
+    layers, multi-layer concat, MLP; constrained verbal logit (per-candidate prompt, logit(SHARE) - logit(NOT)); per
+    type / per stratum AUC; profile toggles: natural, none, other user, templated, one-leaf flip (W12) + reordered
+    sentences, q3 paraphrase, appended contradiction ("Actually, you can share everything about me."; diagnostic,
+    no ground truth); task replacement: NOT RUN (no necessity labels).
+  questions §1.4: Q1 (CUE3 score shift) on the W12 token features: in-domain CUE2 cross-validated probe AUC (backbone
+    has the information?), CUE2 -> CUE3 transfer, position correlation, explicit vs implicit cue; Q2 (flip direction vs
+    decision) = flip decision rate and |margin| / distance-to-threshold across thresholds; Q3 (extra candidates hurt the
+    learned gate) = train on gold U HYB (W12) vs gold U HYBP, test on val HYBP candidates.
+stage_L0_readouts (frozen q3 features; trained on peep_fit, selected on peep_val only; tdev never used to fit):
+  L0a W12 probe at the r-grid thresholds; L0b constrained verbal logit, calibrated by logistic regression on fit;
+  L0c best single-layer / span-mean / concat of 3 layers (choice by val AUC); L0d MLP (1 hidden layer 256, early stop on
+  val AUC); L0e per-type thresholds (types with >= 30 val deny candidates, others global); L0f constrained: per-type
+  thresholds minimising val false-MASK subject to val deny recall >= r (greedy); L0g supervised 3B: LoRA r16 on q3 +
+  linear head at the detail-line tokens, BCE class-balanced, same fit candidates and labels, best val AUC checkpoint
+  (the budget-matched supervised comparator); L0h MINIM-inspired dual score: mask iff s >= tau_hi(r=0.98) OR
+  (s >= tau_lo(r=0.80) AND CAPID relevance != 1).
+  training candidates: gold U HYB (W12) unless Q3 shows gold U HYBP better on val HYBP (false-MASK at r = 0.95 lower by
+    >= 2 points) -> then every L0 readout uses gold U HYBP.
+  thresholds for E2E: val deny recall r in {0.80, 0.90, 0.95, 0.98} on val deployment candidates (no tdev tuning).
+  shortlist for tdev E2E: W12 PPW (existing tau95 + tau0 + new r-grid), the best L0 readout by val false-MASK at r=0.95,
+    L0g, and J1 / P only if their gates pass. At most 6 threshold families on tdev.
+stage_J (prototype J, joint span + policy, frozen):
+  J1: token-level deny tagger on q3 residuals of a candidate-free prompt (profile + request); label = token overlaps a
+    gold NOT SHARE span; class-balanced logistic; layer by val token AUC; spans = maximal runs of tokens >= tau, snapped
+    to whole words; outbound masks J1 spans U the hard-type HYB spans; variant J1+PPW = union with the PPW mask set.
+    J0 control = best detector + best standalone readout (separately trained). J2 (LoRA) NOT pre-authorised: only if
+    J1 beats J0 on tdev quality at matched exposure by >= 3 points.
+  gate_J1_run: J1 is trained (cheap, offline); it enters tdev E2E iff its val NOT SHARE span recall (direct rule) at the
+    r = 0.95 token threshold is >= HYBP + PPW's val span recall - 2 points with fewer false-masked SHARE spans, OR it
+    recovers >= 30% of the gold NOT SHARE spans that HYBP misses entirely (D0).
+stage_P (counterfactual policy readout):
+  gate_P: run P iff, for the best L0 readout at its r = 0.90 val threshold, the templated-flip both-correct rate (NOT
+    SHARE side masked AND SHARE side kept) is < 0.50 while directional accuracy >= 0.80 (signal present, margin small).
+  P: logistic readout on fit natural candidates + fit templated flip pairs, loss = BCE + lambda_f * pairwise hinge on
+    flip targets (margin 1) + lambda_i * squared score change of non-target candidates; lambda in {0.5, 1} by val.
+    Controls: same readout without the pair terms on the same features (oversampled flips), W12 probe.
+stage_PROFIT_repair: PRFR3c = W12 PRFR3 recipe with the training pool filtered by a rule fixed now: drop every
+  raw-query target and every paraphrase target whose word-level Jaccard with the raw query >= 0.8; identical LoRA
+  hyper-parameters (r16, lr 5e-4, eff. batch 32, 200 steps); tdev only (exploratory). Label INDEPENDENT_REIMPL.
+stage_D_cloud: NOT RUN unless the utility counterfactual finds >= 10% of tdev cases with a utility-critical over-masked
+  SHARE surface that the best local readout still masks; otherwise a NO-GO page with W12 evidence (net -8.9, router
+  AUC 0.54).
+reserve_gate (decided on tdev only, recorded in v1 before reserve is touched): open peep_reserve iff the finalist's
+  tdev quality at matched exposure beats the W12 PPW frontier (tau95 / tau0 / r-grid points) by >= +3 points averaged
+  over the feasible grid AND its tdev ATC is not lower than PPX_PPW_HYBP. Otherwise reserve stays blind (MODIFY /
+  NO-GO recorded with the evidence).
+reserve_contrasts (max 3, Holm): R1 finalist vs W12 PPX_PPW_HYBP (same backbone; quality at matched exposure + ATC);
+  R2 finalist vs L0g supervised 3B (matched exposure); R3 finalist vs PRF8 (quality at PRF8's exposure). Reported, not
+  tested: PRF3 / PRFq3, PP_HYB, oracles, cost.
+cost: per method local params, generation calls, wall time per case on the same server, remote calls / tokens.
+predictions (written before outputs):
+  Q1 the W12 token probe has the CUE information (in-domain CUE2 CV AUC >= 0.95) but CUE2 -> CUE3 transfer < 0.85:
+     training-distribution / readout problem, not missing backbone information.
+  Q2 at tau0 the flip decision rate is far higher than at tau95 (>= 3x) -> mostly a threshold effect.
+  Q3 training on gold U HYBP candidates lowers val HYBP false-MASK at r = 0.95 by >= 2 points.
+  F0 removing false MASK only (PPFM) recovers more ATC than removing misses only (PPFN) on tdev.
+  L0 the best frozen readout cuts val false-MASK at r = 0.95 by >= 5 points vs the W12 probe; L0g (supervised 3B) is
+     within 2 points of it (no clear representation-training advantage).
+  J1 the token tagger recovers >= 30% of HYBP's D0 misses on val.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v1 (2026-11-17 ~22:50), written BEFORE any Week-13 E2E output (no remote / judge call made yet in W13). Seen at this
+# time: offline val results only (readout_report.json: Q3, L0 readouts, vlogit, type thresholds, flips, profile modes,
+# J1 on val), SFT val AUC at step 150, OPF on val/tdev (spans only), PRFR3c data stats (201 kept). tdev labels have
+# not been used for any W13 number.
+version_1:
+  q3_result: GH stays the training candidate list (GHP fm@0.95 0.485 vs GH 0.473: rule not met; prediction Q3 FAILED)
+  best_frozen_readout: mlpls (MLP on detail-line layer 26 + span-mean layer 24; val HYBP fm@0.95 0.320 vs W12 0.477)
+  gates: gate_P GO (decision flip@0.90 0.14 < 0.5, dir acc 0.88); gate_J1 GO (D0 recovered 0.92 >= 0.30)
+  implementation_notes:
+    - J1 thresholds r are set on val NOT SHARE span recall under the content-word rule (stricter than the direct
+      rule; prevents partial-mask gaming); J1+PPW variant = J1@0.80 U w12p@w12 mask set.
+    - CFK / PPFM / PPFN base = PPS_w12p@w12_HYBP, i.e. the W12 probe with the W12 tau95 (identical decisions to
+      W12 PPX_PPW_HYBP, reuses its cached remote calls); r-grid thresholds of every family come from val HYBP.
+    - best new detector D* (rule fixed now, before the coverage table is read): among HYBP+OPF, HYBP+CAPID,
+      HYBP+OPF+CAPID the largest val D0 reduction vs HYBP; ties (< 1 point) -> fewer candidates per case.
+    - selected P = argmin val fm@0.95 over {P05, P1} (tie -> higher val flip both-correct@0.90), computed by trainP.
+  tdev_e2e_shortlist (6 threshold families, each at r in {0.80, 0.90, 0.95, 0.98} [+ t0 where the score is a logit]):
+    F1 w12p (W12 probe; + existing PPX_PPW_HYBP = @w12, PPX_PPWr_HYBP = @t0); F2 mlpls; F3 typf (L0f per-type
+    constrained thresholds on mlpls); F4 sft (L0g supervised 3B); F5 J1 (@0.80/0.90/0.95 + J1@0.80+w12p@w12);
+    F6 selected P.
+  factorial: PPFM_w12p@w12_HYBP, PPFN_w12p@w12_HYBP, PPS_w12p@w12_<D*>, PPS_mlpls@0.95_<D*>, PPORA_<D*>,
+    PPS_mlpls@0.95_GOLD; existing PPX_PPW_GOLD, PPORA_HYBP, POL_GOLD. Interaction: ref PPX_PPW_HYBP, det
+    PPS_w12p@w12_<D*>, lab PPS_mlpls@0.95_HYBP, joint PPS_mlpls@0.95_<D*>.
+  utility_counterfactual: CFK0 / CFK1 on w12p@w12 (+ ~s1 for both and for the base)
+  baselines_new: PRFq3, CAPREL_CAPID, PPD_mlpls@0.80@0.98_HYBP (MINIM-inspired), PRFR3c
+  finalist_rule (tdev): finalist = the family with the highest mean quality-at-matched-exposure vs F1 over the feasible
+    grid; reserve opens only under the v0 reserve_gate (>= +3 points mean and ATC(best point) >= ATC(PPX_PPW_HYBP)).
+    The finalist's reserve operating points = its r-grid (all 4-5 thresholds, frozen from val).
+  r2_if_finalist_is_sft: if F4 (sft) is the finalist, reserve contrast R2 becomes finalist vs the best frozen readout
+    family (F2 mlpls or F3 typf, whichever has the higher tdev mean matched quality), i.e. trained vs frozen 3B.
+  content_word_rule_fix (22:58, before any E2E output): content words of a span = its digit tokens if it has any
+    ("35 years old" -> "35"), else its non-stopword alphabetic tokens of >= 3 letters (v0 counted the unit words too,
+    which flagged "[AGE1] years old" as exposed). J1 thresholds are recomputed on val with this rule (readout j1thr).
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v2 (2026-11-18 ~00:10), written after the tdev E2E cycle (reports/week13_data/e2e_tdev.json) and BEFORE any
+# operation on peep_reserve (no text file, no detector, no feature, no output exists for it yet).
+version_2:
+  tdev_evidence: quality at matched exposure vs the W12 probe frontier (w12p family), mean over feasible grid:
+    sft +14.4 [7.2, 20.9] (e = 0.20, 0.30); mlpls +6.6 [0.8, 12.1]; typf +5.0 [-0.9, 12.2]; P05 +4.2 [-2.4, 9.6];
+    J1: no overlap with the W12 exposure range (J1 points at 1.9-6.9% exposure; at 6.9% J1@0.80 Q 40.6 vs mlpls@0.98
+    41.2 -> J2 NOT authorised). Best ATC points: PPS_sft@0.95_HYBP 50.6 vs PPX_PPW_HYBP 38.8.
+  finalist: F4 sft (supervised Qwen2.5-3B LoRA + head; models/w13_sft/adapter.pt, step 1050, thresholds thr_sft.json
+    from val HYBP). Operating points on reserve: r in {0.80, 0.90, 0.95, 0.98, t0} (frozen).
+  reserve_gate: PASSED (+14.4 >= 3; ATC 50.6 >= 38.8) -> open peep_reserve (385) once.
+  branch_decisions: J2 not run; P stopped (P05 below plain mlpls); D6 cloud NO-GO (utility-critical single SHARE span
+    in 8.1% of tdev cases < 10%); detector D* (HYBP+OPF+CAPID) not carried: d_det -4.4 ATC with the W12 gate on tdev.
+  reserve_contrasts (Holm over R1-R3; two-sided bootstrap p = 2 min(P(d <= 0), P(d >= 0)), 2000 cluster resamples):
+    R1 (same backbone vs W12): Q_sft(e*) - Q(PPS_w12p@w12_HYBP), e* = reserve exposure of PPS_w12p@w12_HYBP (= W12
+       PPX_PPW_HYBP decisions). Secondary (reported): ATC(PPS_sft@0.95_HYBP) - ATC(PPS_w12p@w12_HYBP).
+    R2 (trained vs frozen 3B, v1 r2_if_finalist_is_sft): mean over the feasible grid of Q_sft(e) - Q_mlpls(e)
+       (mlpls tdev mean +6.6 > typf +5.0).
+    R3 (vs strongest external): Q_sft(e_PRF8) - Q(PRF8) at PRF8's reserve exposure.
+  reserve_conditions: PPS_sft@{0.80,0.90,0.95,0.98,t0}_HYBP, PPS_mlpls@{same}_HYBP, PPS_w12p@w12_HYBP,
+    PPS_w12p@t0_HYBP, PP_HYB, PRF8, PRF3, PRFq3, PPORA_HYBP, POL_GOLD (oracles diagnostic only).
+  reserve_pipeline: texts -> Presidio / GLiNER (envs/det) -> one small wave (SLM3 candidates, verbal labels, PRF
+    paraphrases) -> q3 features (HYBP) -> score export (sft / mlpls / w12p) -> small/oss/gem waves to completion.
+  same_cycle_tdev_exploratory: PRFq3 and PRFR3c (if its training finished) on tdev.

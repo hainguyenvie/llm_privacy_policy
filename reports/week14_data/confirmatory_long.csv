@@ -1,0 +1,5 @@
+contrast,primary,dQ,lo,hi,p,holm_p
+L1 sft - A-RWR (quality at A-RWR exposure; negative = rewriter better),NOT ESTIMABLE,,,,,1.0
+L2 sft - PRF8 (quality at PRF8 exposure),at_B_exposure,8.2,0.5,15.6,0.04,0.08
+L3 sft - RWT@c10 (quality at RWT@c10 exposure; negative = RWT better),at_B_exposure,-17.7,-23.4,-10.4,0.0,0.0
+L4 RWT@c10 - A-RWR (paired ATC),atc,14.1,8.4,19.7,0.0,0.0

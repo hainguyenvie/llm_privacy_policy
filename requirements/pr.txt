@@ -1,0 +1,21 @@
+# Week 7: PrivacyRestore (ZeroNLP/PrivacyRestore @099ee08) environment.
+# The repo ships no requirements file. Versions chosen to match its code (Dec 2023 era transformers API:
+# modeling_attn_mask_utils._prepare_4d_causal_attention_mask, utils.import_utils.is_torch_fx_available, AdamW in transformers).
+# flash_attn is imported only if is_flash_attn_2_available(), so it is not installed (eager attention, as the code defaults).
+torch==2.1.2
+transformers==4.36.2
+accelerate==0.25.0
+peft==0.7.1
+sentencepiece==0.1.99
+protobuf==4.25.3
+einops==0.7.0
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.3.2
+pandas==2.1.4
+rouge_score==0.1.2
+nltk==3.8.1
+datasets==2.16.1
+openai==1.6.1
+tqdm==4.66.1
+baukit @ git+https://github.com/davidbau/baukit@9d51abd51ebf29769aecc38c4cbef459b731a36e

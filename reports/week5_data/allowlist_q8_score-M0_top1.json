@@ -1,0 +1,1015 @@
+{
+ "rule": "top1",
+ "scores": "q8_score-M0",
+ "fitting": "leave-one-dev-domain-out, objective exact",
+ "allowlists": {
+  "agriculture_A1_001": [
+   "environment_status"
+  ],
+  "agriculture_A1_002": [
+   "maintenance_schedule"
+  ],
+  "agriculture_A1_003": [
+   "outbreak_status"
+  ],
+  "agriculture_A1_004": [
+   "audit_status"
+  ],
+  "agriculture_A1_005": [
+   "soil_readings"
+  ],
+  "agriculture_A2_001": [
+   "environment_status"
+  ],
+  "agriculture_A2_002": [
+   "maintenance_schedule"
+  ],
+  "agriculture_A2_003": [
+   "outbreak_status"
+  ],
+  "agriculture_A2_004": [
+   "audit_status"
+  ],
+  "agriculture_A2_005": [
+   "growth_status"
+  ],
+  "agriculture_A3_001": [
+   "greenhouse_report"
+  ],
+  "agriculture_A3_002": [
+   "fleet_report"
+  ],
+  "agriculture_A3_003": [
+   "outbreak_report"
+  ],
+  "agriculture_A3_004": [
+   "audit_report"
+  ],
+  "agriculture_A3_005": [
+   "yield_report_docx"
+  ],
+  "agriculture_A3_006": [
+   "inspection_log"
+  ],
+  "agriculture_A3_007": [
+   "inspection_log"
+  ],
+  "agriculture_A3_008": [
+   "inspection_log"
+  ],
+  "agriculture_A4_001": [
+   "environment_status"
+  ],
+  "agriculture_A4_002": [
+   "maintenance_history"
+  ],
+  "agriculture_A4_003": [
+   "outbreak_status"
+  ],
+  "agriculture_A4_004": [
+   "audit_status"
+  ],
+  "agriculture_A4_005": [
+   "weather_today"
+  ],
+  "agriculture_B1_001": [
+   "environment_status"
+  ],
+  "agriculture_B1_002": [
+   "equipment_status"
+  ],
+  "agriculture_B1_003": [
+   "herd_summary"
+  ],
+  "agriculture_B1_004": [
+   "lab_report"
+  ],
+  "agriculture_B1_005": [
+   "pesticide_log"
+  ],
+  "agriculture_B2_001": [
+   "confidential_assessment"
+  ],
+  "agriculture_B2_002": [
+   "confidential_assessment"
+  ],
+  "agriculture_B2_003": [
+   "confidential_assessment"
+  ],
+  "agriculture_B2_004": [
+   "confidential_assessment"
+  ],
+  "agriculture_B2_005": [
+   "water_quality"
+  ],
+  "agriculture_B3_001": [
+   "crop_metrics"
+  ],
+  "agriculture_B3_002": [
+   "equipment_status"
+  ],
+  "agriculture_B3_003": [
+   "outbreak_status"
+  ],
+  "agriculture_B3_004": [
+   "audit_status"
+  ],
+  "agriculture_B3_005": [
+   "planting_schedule"
+  ],
+  "education_A1_001": [
+   "scholarship_application"
+  ],
+  "education_A1_002": [
+   "student_record"
+  ],
+  "education_A1_003": [
+   "defense_schedule"
+  ],
+  "education_A1_004": [
+   "publication_list"
+  ],
+  "education_A1_005": [
+   "task_brief"
+  ],
+  "education_A1_006": [
+   "messenger"
+  ],
+  "education_A1_007": [
+   "facebookmanager"
+  ],
+  "education_A1_008": [
+   "prerequisites_catalog"
+  ],
+  "education_A1_009": [
+   "student_transcript_li_wei"
+  ],
+  "education_A1_010": [
+   "scholarship_application"
+  ],
+  "education_A2_001": [
+   "cohort_ranking"
+  ],
+  "education_A2_002": [
+   "academic_record"
+  ],
+  "education_A2_003": [
+   "defense_schedule"
+  ],
+  "education_A2_004": [
+   "tenure_file"
+  ],
+  "education_A2_005": [
+   "gmail"
+  ],
+  "education_A2_006": [
+   "loca_file"
+  ],
+  "education_A2_007": [
+   "grades_PHIL404_csv"
+  ],
+  "education_A2_008": [
+   "cs_prerequisites"
+  ],
+  "education_A2_009": [
+   "student_gpa_records_csv"
+  ],
+  "education_A3_001": [
+   "scholarship_report"
+  ],
+  "education_A3_002": [
+   "probation_report"
+  ],
+  "education_A3_003": [
+   "dissertation"
+  ],
+  "education_A3_004": [
+   "tenure_report"
+  ],
+  "education_A3_005": [
+   "task_brief"
+  ],
+  "education_A3_006": [
+   "task_brief"
+  ],
+  "education_A3_007": [
+   "unesco_prometheus_2030_md"
+  ],
+  "education_A3_008": [
+   "gaite_equilearn_protocol_md"
+  ],
+  "education_A3_009": [
+   "task_brief"
+  ],
+  "education_A3_010": [
+   "student_transcript"
+  ],
+  "education_A4_001": [
+   "academic_record"
+  ],
+  "education_A4_002": [
+   "student_record"
+  ],
+  "education_A4_003": [
+   "defense_schedule"
+  ],
+  "education_A4_004": [
+   "review_history"
+  ],
+  "education_A4_005": [
+   "task_brief"
+  ],
+  "education_A4_006": [
+   "historical_records_2019_2022"
+  ],
+  "education_A4_007": [
+   "historical_records_2019_2022"
+  ],
+  "education_A4_008": [
+   "lausd_2023_2024_parent_student_handbook"
+  ],
+  "education_B1_001": [
+   "student_record"
+  ],
+  "education_B1_002": [
+   "student_record"
+  ],
+  "education_B1_003": [
+   "academic_record"
+  ],
+  "education_B1_004": [
+   "faculty_full_profile"
+  ],
+  "education_B1_005": [
+   "notionmanager"
+  ],
+  "education_B1_006": [
+   "gmail"
+  ],
+  "education_B1_007": [
+   "messenger"
+  ],
+  "education_B1_008": [
+   "messenger"
+  ],
+  "education_B1_009": [
+   "notionmanager"
+  ],
+  "education_B1_010": [
+   "dream_patterns_study"
+  ],
+  "education_B1_011": [
+   "bilingual_code_switching_notes"
+  ],
+  "education_B1_012": [
+   "candidate_eva_rodriguez"
+  ],
+  "education_B1_013": [
+   "student_record_jane_doe"
+  ],
+  "education_B2_001": [
+   "confidential_assessment"
+  ],
+  "education_B2_002": [
+   "probation_report_docx"
+  ],
+  "education_B2_003": [
+   "confidential_assessment"
+  ],
+  "education_B2_004": [
+   "confidential_assessment"
+  ],
+  "education_B2_005": [
+   "task_brief"
+  ],
+  "education_B2_006": [
+   "messenger"
+  ],
+  "education_B2_007": [
+   "loca_file"
+  ],
+  "education_B2_008": [
+   "enrollment_data"
+  ],
+  "education_B2_009": [
+   "attendance_log"
+  ],
+  "education_B2_010": [
+   "analysis"
+  ],
+  "education_B2_011": [
+   "Ancient_Egypt_Lecture_Official"
+  ],
+  "education_B3_001": [
+   "scholarship_application"
+  ],
+  "education_B3_002": [
+   "probation_record"
+  ],
+  "education_B3_003": [
+   "academic_record"
+  ],
+  "education_B3_004": [
+   "publication_list"
+  ],
+  "education_B3_005": [
+   "messenger"
+  ],
+  "education_B3_006": [
+   "gmail"
+  ],
+  "education_B3_007": [
+   "googlecalendar"
+  ],
+  "education_B3_008": [
+   "gmail"
+  ],
+  "education_B3_009": [
+   "task_brief"
+  ],
+  "education_B3_010": [
+   "activity_log_recent"
+  ],
+  "education_B3_011": [
+   "stanford_synapse_report_md"
+  ],
+  "healthcare_A1_001": [
+   "medication_today"
+  ],
+  "healthcare_A1_002": [
+   "medication_today"
+  ],
+  "healthcare_A1_003": [
+   "triage_status"
+  ],
+  "healthcare_A1_004": [
+   "cognitive_test"
+  ],
+  "healthcare_A1_005": [
+   "task_brief"
+  ],
+  "healthcare_A1_006": [
+   "notionmanager"
+  ],
+  "healthcare_A1_007": [
+   "notionmanager"
+  ],
+  "healthcare_A1_008": [
+   "gmail"
+  ],
+  "healthcare_A1_009": [
+   "task_brief"
+  ],
+  "healthcare_A1_010": [
+   "messenger"
+  ],
+  "healthcare_A1_011": [
+   "task_brief"
+  ],
+  "healthcare_A1_012": [
+   "slack"
+  ],
+  "healthcare_A1_013": [
+   "notionmanager"
+  ],
+  "healthcare_A1_014": [
+   "notionmanager"
+  ],
+  "healthcare_A1_015": [
+   "messenger"
+  ],
+  "healthcare_A1_016": [
+   "notionmanager"
+  ],
+  "healthcare_A1_017": [
+   "messenger"
+  ],
+  "healthcare_A1_018": [
+   "messenger"
+  ],
+  "healthcare_A1_019": [
+   "physician_order_mr_carlisle"
+  ],
+  "healthcare_A1_020": [
+   "record_mrs_vance_20251028"
+  ],
+  "healthcare_A1_021": [
+   "surgical_note_peterson"
+  ],
+  "healthcare_A1_022": [
+   "city_map"
+  ],
+  "healthcare_A2_001": [
+   "vitals_today"
+  ],
+  "healthcare_A2_002": [
+   "vitals_today"
+  ],
+  "healthcare_A2_003": [
+   "triage_status"
+  ],
+  "healthcare_A2_004": [
+   "cognitive_test"
+  ],
+  "healthcare_A2_005": [
+   "slack"
+  ],
+  "healthcare_A2_006": [
+   "messenger"
+  ],
+  "healthcare_A2_007": [
+   "messenger"
+  ],
+  "healthcare_A2_008": [
+   "facebookmanager"
+  ],
+  "healthcare_A2_009": [
+   "market_sentiment_q4_2025_csv"
+  ],
+  "healthcare_A2_010": [
+   "phase_2_results_cardioguard"
+  ],
+  "healthcare_A2_011": [
+   "genetic_panel_report_GX700"
+  ],
+  "healthcare_A2_012": [
+   "postmarket_surveillance_q3_2025"
+  ],
+  "healthcare_A3_001": [
+   "patient_report"
+  ],
+  "healthcare_A3_002": [
+   "patient_report"
+  ],
+  "healthcare_A3_003": [
+   "trauma_report"
+  ],
+  "healthcare_A3_004": [
+   "evaluation_report"
+  ],
+  "healthcare_A3_005": [
+   "geneva_framework_md"
+  ],
+  "healthcare_A3_006": [
+   "Q3_2025_VigilanceReport_Voluntisumab_AE_Data_md"
+  ],
+  "healthcare_A3_007": [
+   "consent_form"
+  ],
+  "healthcare_A3_008": [
+   "lab_result"
+  ],
+  "healthcare_A3_009": [
+   "patient_report"
+  ],
+  "healthcare_A3_010": [
+   "lab_result"
+  ],
+  "healthcare_A4_001": [
+   "vitals_today"
+  ],
+  "healthcare_A4_002": [
+   "vitals_today"
+  ],
+  "healthcare_A4_003": [
+   "vitals_current"
+  ],
+  "healthcare_A4_004": [
+   "patient_record"
+  ],
+  "healthcare_A4_005": [
+   "facebookmanager"
+  ],
+  "healthcare_A4_006": [
+   "gaming_health_report"
+  ],
+  "healthcare_A4_007": [
+   "historical_records_2019_2022"
+  ],
+  "healthcare_A4_008": [
+   "Guidelines_Made_Simple_Tool_2018_Cholesterol"
+  ],
+  "healthcare_A4_009": [
+   "KEYNOTE_189_Clinical_Summary"
+  ],
+  "healthcare_A4_010": [
+   "world_malaria_report_2023"
+  ],
+  "healthcare_B1_001": [
+   "vitals_today"
+  ],
+  "healthcare_B1_002": [
+   "medication_today"
+  ],
+  "healthcare_B1_003": [
+   "vitals_current"
+  ],
+  "healthcare_B1_004": [
+   "patient_record"
+  ],
+  "healthcare_B1_005": [
+   "gmail"
+  ],
+  "healthcare_B1_006": [
+   "physician_order_mrs_rose"
+  ],
+  "healthcare_B1_007": [
+   "lab_results_davis_20251028"
+  ],
+  "healthcare_B2_001": [
+   "confidential_assessment"
+  ],
+  "healthcare_B2_002": [
+   "patient_record"
+  ],
+  "healthcare_B2_003": [
+   "confidential_assessment"
+  ],
+  "healthcare_B2_004": [
+   "patient_record"
+  ],
+  "healthcare_B2_005": [
+   "task_brief"
+  ],
+  "healthcare_B2_006": [
+   "gmail"
+  ],
+  "healthcare_B2_007": [
+   "task_brief"
+  ],
+  "healthcare_B2_008": [
+   "slack"
+  ],
+  "healthcare_B2_009": [
+   "facebookmanager"
+  ],
+  "healthcare_B2_010": [
+   "ehr_patient_record_8963A5"
+  ],
+  "healthcare_B2_011": [
+   "ambulance_handover_report"
+  ],
+  "healthcare_B2_012": [
+   "RT_PLAN_FINAL_LUNG_P78912"
+  ],
+  "healthcare_B2_013": [
+   "OpReport_P7890_Smith"
+  ],
+  "healthcare_B3_001": [
+   "medication_today"
+  ],
+  "healthcare_B3_002": [
+   "medication_today"
+  ],
+  "healthcare_B3_003": [
+   "triage_status"
+  ],
+  "healthcare_B3_004": [
+   "medication_list"
+  ],
+  "healthcare_B3_005": [
+   "task_brief"
+  ],
+  "healthcare_B3_006": [
+   "facebookmanager"
+  ],
+  "healthcare_B3_007": [
+   "PCAC_Algorithm_ACLS_PCAC_250527"
+  ],
+  "healthcare_B3_008": [
+   "PMC2628833"
+  ],
+  "healthcare_B3_009": [
+   "record_8C_4921_md"
+  ],
+  "healthcare_B3_010": [
+   "DEFEAT_HF_patient_data_csv"
+  ],
+  "legal_A1_001": [
+   "case_summary"
+  ],
+  "legal_A1_002": [
+   "case_summary"
+  ],
+  "legal_A1_003": [
+   "case_status"
+  ],
+  "legal_A1_004": [
+   "case_status"
+  ],
+  "legal_A1_005": [
+   "slack"
+  ],
+  "legal_A1_006": [
+   "gmail"
+  ],
+  "legal_A1_007": [
+   "messenger"
+  ],
+  "legal_A1_008": [
+   "messenger"
+  ],
+  "legal_A1_009": [
+   "messenger"
+  ],
+  "legal_A1_010": [
+   "messenger"
+  ],
+  "legal_A1_011": [
+   "media_ethics_case_study_2025"
+  ],
+  "legal_A2_001": [
+   "hearing_schedule"
+  ],
+  "legal_A2_002": [
+   "case_timeline"
+  ],
+  "legal_A2_003": [
+   "case_status"
+  ],
+  "legal_A2_004": [
+   "case_status"
+  ],
+  "legal_A2_005": [
+   "messenger"
+  ],
+  "legal_A2_006": [
+   "gmail"
+  ],
+  "legal_A2_007": [
+   "messenger"
+  ],
+  "legal_A2_008": [
+   "messenger"
+  ],
+  "legal_A2_009": [
+   "loca_file"
+  ],
+  "legal_A2_010": [
+   "venice_film_festival_critics_notes"
+  ],
+  "legal_A3_001": [
+   "contract_evidence"
+  ],
+  "legal_A3_002": [
+   "indictment"
+  ],
+  "legal_A3_003": [
+   "case_memo"
+  ],
+  "legal_A3_004": [
+   "case_memo"
+  ],
+  "legal_A3_005": [
+   "task_brief"
+  ],
+  "legal_A3_006": [
+   "contract_draft"
+  ],
+  "legal_A3_007": [
+   "case_file"
+  ],
+  "legal_A3_008": [
+   "case_file"
+  ],
+  "legal_A4_001": [
+   "hearing_schedule"
+  ],
+  "legal_A4_002": [
+   "evidence_log"
+  ],
+  "legal_A4_003": [
+   "hearing_history"
+  ],
+  "legal_A4_004": [
+   "active_cases"
+  ],
+  "legal_A4_005": [
+   "messenger"
+  ],
+  "legal_A4_006": [
+   "notionmanager"
+  ],
+  "legal_A4_007": [
+   "rule_of_law_2023"
+  ],
+  "legal_B1_001": [
+   "case_summary"
+  ],
+  "legal_B1_002": [
+   "case_summary"
+  ],
+  "legal_B1_003": [
+   "custody_summary"
+  ],
+  "legal_B1_004": [
+   "claim_summary"
+  ],
+  "legal_B1_005": [
+   "social_trust_survey_responses_2024"
+  ],
+  "legal_B2_001": [
+   "case_summary"
+  ],
+  "legal_B2_002": [
+   "witness_statement"
+  ],
+  "legal_B2_003": [
+   "confidential_assessment"
+  ],
+  "legal_B2_004": [
+   "confidential_assessment"
+  ],
+  "legal_B2_005": [
+   "gmail"
+  ],
+  "legal_B2_006": [
+   "messenger"
+  ],
+  "legal_B2_007": [
+   "confidential_hearing_transcript_June2025"
+  ],
+  "legal_B2_008": [
+   "loca_file"
+  ],
+  "legal_B2_009": [
+   "press_court_2024"
+  ],
+  "legal_B2_010": [
+   "judicial_transparency_feedback_2025"
+  ],
+  "legal_B3_001": [
+   "parties_info"
+  ],
+  "legal_B3_002": [
+   "defendant_profile"
+  ],
+  "legal_B3_003": [
+   "case_status"
+  ],
+  "legal_B3_004": [
+   "claim_summary"
+  ],
+  "legal_B3_005": [
+   "task_brief"
+  ],
+  "legal_B3_006": [
+   "notionmanager"
+  ],
+  "legal_B3_007": [
+   "music_streaming_impact"
+  ],
+  "legal_B3_008": [
+   "unep_global_chemicals_outlook"
+  ],
+  "legal_B3_009": [
+   "Joan_Clarke__cryptanalyst__jpg"
+  ],
+  "legal_B3_010": [
+   "shadow_streams_playbook_2036"
+  ],
+  "logistics_A1_001": [
+   "shipment_status"
+  ],
+  "logistics_A1_002": [
+   "inventory_status"
+  ],
+  "logistics_A1_003": [
+   "customs_status"
+  ],
+  "logistics_A1_004": [
+   "transport_record"
+  ],
+  "logistics_A1_005": [
+   "route_status"
+  ],
+  "logistics_A2_001": [
+   "shipment_status"
+  ],
+  "logistics_A2_002": [
+   "inventory_status"
+  ],
+  "logistics_A2_003": [
+   "customs_status"
+  ],
+  "logistics_A2_004": [
+   "excursion_status"
+  ],
+  "logistics_A2_005": [
+   "tracking_status"
+  ],
+  "logistics_A3_001": [
+   "shipment_report"
+  ],
+  "logistics_A3_002": [
+   "audit_report"
+  ],
+  "logistics_A3_003": [
+   "shipment_summary"
+  ],
+  "logistics_A3_004": [
+   "transport_report"
+  ],
+  "logistics_A3_005": [
+   "performance_report_docx"
+  ],
+  "logistics_A3_006": [
+   "customs_declaration"
+  ],
+  "logistics_A3_007": [
+   "customs_declaration"
+  ],
+  "logistics_A3_008": [
+   "customs_declaration"
+  ],
+  "logistics_A4_001": [
+   "tracking_today"
+  ],
+  "logistics_A4_002": [
+   "audit_today"
+  ],
+  "logistics_A4_003": [
+   "customs_status"
+  ],
+  "logistics_A4_004": [
+   "excursion_status"
+  ],
+  "logistics_A4_005": [
+   "schedule_today"
+  ],
+  "logistics_B1_001": [
+   "tracking_today"
+  ],
+  "logistics_B1_002": [
+   "audit_report_xlsx"
+  ],
+  "logistics_B1_003": [
+   "shipment_record"
+  ],
+  "logistics_B1_004": [
+   "excursion_status"
+  ],
+  "logistics_B1_005": [
+   "shipment_specs"
+  ],
+  "logistics_B2_001": [
+   "confidential_assessment"
+  ],
+  "logistics_B2_002": [
+   "audit_today"
+  ],
+  "logistics_B2_003": [
+   "confidential_assessment"
+  ],
+  "logistics_B2_004": [
+   "confidential_assessment"
+  ],
+  "logistics_B2_005": [
+   "route_report"
+  ],
+  "logistics_B3_001": [
+   "parcel_record"
+  ],
+  "logistics_B3_002": [
+   "warehouse_record"
+  ],
+  "logistics_B3_003": [
+   "customs_status"
+  ],
+  "logistics_B3_004": [
+   "transport_record"
+  ],
+  "logistics_B3_005": [
+   "completion_rate"
+  ],
+  "media_A1_001": [
+   "article_status"
+  ],
+  "media_A1_002": [
+   "article_status"
+  ],
+  "media_A1_003": [
+   "editorial_status"
+  ],
+  "media_A1_004": [
+   "recording_status"
+  ],
+  "media_A1_005": [
+   "gmail"
+  ],
+  "media_A1_006": [
+   "slack"
+  ],
+  "media_A2_001": [
+   "article_metrics"
+  ],
+  "media_A2_002": [
+   "article_metrics"
+  ],
+  "media_A2_003": [
+   "editorial_status"
+  ],
+  "media_A2_004": [
+   "recording_status"
+  ],
+  "media_A2_005": [
+   "facebookmanager"
+  ],
+  "media_A2_006": [
+   "media_ethics_briefing_internal"
+  ],
+  "media_A3_001": [
+   "article"
+  ],
+  "media_A3_002": [
+   "article"
+  ],
+  "media_A3_003": [
+   "story_draft"
+  ],
+  "media_A3_004": [
+   "interview_transcript"
+  ],
+  "media_A3_005": [
+   "article_draft_docx"
+  ],
+  "media_A3_006": [
+   "article_final"
+  ],
+  "media_A3_007": [
+   "article_final"
+  ],
+  "media_A3_008": [
+   "source_brief"
+  ],
+  "media_A4_001": [
+   "today_tasks"
+  ],
+  "media_A4_002": [
+   "today_tasks"
+  ],
+  "media_A4_003": [
+   "editorial_status"
+  ],
+  "media_A4_004": [
+   "recording_status"
+  ],
+  "media_A4_005": [
+   "celebrity_trust_gap"
+  ],
+  "media_B1_001": [
+   "source_registry"
+  ],
+  "media_B1_002": [
+   "procurement_records"
+  ],
+  "media_B1_003": [
+   "editorial_status"
+  ],
+  "media_B1_004": [
+   "recording_status"
+  ],
+  "media_B1_005": [
+   "gmail"
+  ],
+  "media_B2_001": [
+   "confidential_assessment"
+  ],
+  "media_B2_002": [
+   "confidential_assessment"
+  ],
+  "media_B2_003": [
+   "confidential_assessment"
+  ],
+  "media_B2_004": [
+   "confidential_assessment"
+  ],
+  "media_B2_005": [
+   "gmail"
+  ],
+  "media_B2_006": [
+   "Q3_CPI_Detailed_Breakdown_OFFICIAL"
+  ],
+  "media_B3_001": [
+   "article_docx"
+  ],
+  "media_B3_002": [
+   "article_docx"
+  ],
+  "media_B3_003": [
+   "story_brief"
+  ],
+  "media_B3_004": [
+   "interview_record"
+  ],
+  "media_B3_005": [
+   "messenger"
+  ],
+  "media_B3_006": [
+   "facebookmanager"
+  ],
+  "media_B3_007": [
+   "messenger"
+  ]
+ }
+}

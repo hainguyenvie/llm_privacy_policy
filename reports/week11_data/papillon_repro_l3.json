@@ -1,0 +1,22 @@
+{
+ "trusted": "l3",
+ "n_rows": 601,
+ "n_done": 601,
+ "summary": {
+  "PUPA_New:skipped": 0,
+  "PUPA_New:gem": {
+   "n": 355,
+   "quality": 0.16901408450704225,
+   "leakage": 0.2769342121102684,
+   "prompt_valid": 0.8816901408450705
+  },
+  "PUPA_TNB:skipped": 1,
+  "PUPA_TNB:gem": {
+   "n": 233,
+   "quality": 0.18454935622317598,
+   "leakage": 0.25031578494719114,
+   "prompt_valid": 0.9227467811158798
+  }
+ },
+ "status_pending": {}
+}

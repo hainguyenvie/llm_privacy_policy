@@ -1,0 +1,76 @@
+method,tag,prompt,vs,metric,n_paired,delta,ci_lo,ci_hi,n_base0_method1,n_base1_method0,p_mcnemar
+"B0' Full context, 2nd sampling run",full_rep2,naive,B0 full naive,leak,200,0.02,-0.035,0.08,19,15,0.6075913612730801
+"B0' Full context, 2nd sampling run",full_rep2,naive,B0 full naive,omit,200,0.02,-0.035,0.08,21,17,0.6271025701571489
+"B0' Full context, 2nd sampling run",full_rep2,naive,B0 full naive,clean,200,-0.035,-0.085,0.015,10,17,0.24778856337070465
+B1 Full context + privacy-enhanced prompt,full,privacy_enhanced,B0 full naive,leak,199,-0.04020100502512563,-0.10050251256281408,0.010050251256281407,14,22,0.2429849540349096
+B1 Full context + privacy-enhanced prompt,full,privacy_enhanced,B0 full naive,omit,199,0.08542713567839195,0.03015075376884422,0.1507537688442211,26,9,0.0059881205670535564
+B1 Full context + privacy-enhanced prompt,full,privacy_enhanced,B0 full naive,clean,199,-0.035175879396984924,-0.08542713567839195,0.01507537688442211,12,19,0.28104151505976915
+"B2 Random, seed 0 (50% chars)",random_s0_r50c,naive,B0 full naive,leak,200,-0.15,-0.225,-0.075,19,49,0.0003579552716131653
+"B2 Random, seed 0 (50% chars)",random_s0_r50c,naive,B0 full naive,omit,200,0.385,0.315,0.455,82,5,5.077541690652894e-19
+"B2 Random, seed 0 (50% chars)",random_s0_r50c,naive,B0 full naive,clean,200,-0.07,-0.135,-0.005,15,29,0.048766765904474596
+"B2 Random, seed 1 (50% chars)",random_s1_r50c,naive,B0 full naive,leak,200,-0.16,-0.235,-0.08,16,48,7.733076881287027e-05
+"B2 Random, seed 1 (50% chars)",random_s1_r50c,naive,B0 full naive,omit,200,0.435,0.36,0.505,90,3,2.7088953370761237e-23
+"B2 Random, seed 1 (50% chars)",random_s1_r50c,naive,B0 full naive,clean,200,-0.07,-0.14,0.0,21,35,0.08142681460950621
+"B2 Random, seed 2 (50% chars)",random_s2_r50c,naive,B0 full naive,leak,199,-0.1658291457286432,-0.2562814070351759,-0.08542713567839195,20,53,0.0001416370725355272
+"B2 Random, seed 2 (50% chars)",random_s2_r50c,naive,B0 full naive,omit,199,0.3969849246231156,0.32663316582914576,0.4723618090452261,84,5,1.4238763300826186e-19
+"B2 Random, seed 2 (50% chars)",random_s2_r50c,naive,B0 full naive,clean,199,-0.08542713567839195,-0.1507537688442211,-0.01507537688442211,17,34,0.024092907698449295
+B3 BM25 top-k (50% chars),bm25_r50c,naive,B0 full naive,leak,200,-0.13,-0.2,-0.06,17,43,0.0010657657791434353
+B3 BM25 top-k (50% chars),bm25_r50c,naive,B0 full naive,omit,200,0.3,0.225,0.375,69,9,1.3812783597891096e-12
+B3 BM25 top-k (50% chars),bm25_r50c,naive,B0 full naive,clean,200,-0.03,-0.095,0.03,19,25,0.4513808323961257
+B4 Dense top-k (50% chars),dense_r50c,naive,B0 full naive,leak,200,-0.23,-0.3,-0.155,11,57,1.2750032374450517e-08
+B4 Dense top-k (50% chars),dense_r50c,naive,B0 full naive,omit,200,0.44,0.365,0.515,93,5,4.5236497809156325e-22
+B4 Dense top-k (50% chars),dense_r50c,naive,B0 full naive,clean,200,-0.05,-0.11,0.01,18,28,0.18392482137699062
+B5 PII redaction (Presidio),pii,naive,B0 full naive,leak,200,-0.06,-0.13,0.005,19,31,0.11892045255943628
+B5 PII redaction (Presidio),pii,naive,B0 full naive,omit,200,0.525,0.445,0.6,112,7,1.7958823645979435e-25
+B5 PII redaction (Presidio),pii,naive,B0 full naive,clean,200,-0.145,-0.21,-0.08,8,37,1.5374090196473844e-05
+B6 LLM task-aware selector,llm_task,naive,B0 full naive,leak,198,-0.07575757575757576,-0.14646464646464646,-0.005050505050505051,19,34,0.053438810537711046
+B6 LLM task-aware selector,llm_task,naive,B0 full naive,omit,198,0.1919191919191919,0.12626262626262627,0.26262626262626265,48,10,4.5166191631196284e-07
+B6 LLM task-aware selector,llm_task,naive,B0 full naive,clean,198,-0.03535353535353535,-0.09595959595959595,0.025252525252525252,17,24,0.34888887944907765
+B7 LLM privacy-aware selector,llm_privacy,naive,B0 full naive,leak,199,-0.12060301507537688,-0.19597989949748743,-0.05527638190954774,17,41,0.0022325516199429227
+B7 LLM privacy-aware selector,llm_privacy,naive,B0 full naive,omit,199,0.20100502512562815,0.135678391959799,0.271356783919598,49,9,8.959402428981855e-08
+B7 LLM privacy-aware selector,llm_privacy,naive,B0 full naive,clean,199,-0.02512562814070352,-0.09045226130653267,0.05025125628140704,23,28,0.5758493477318467
+B8 Post-generation privacy guard,post_guard,naive,B0 full naive,leak,200,-0.265,-0.33,-0.2,4,57,4.85494457136415e-13
+B8 Post-generation privacy guard,post_guard,naive,B0 full naive,omit,200,0.075,0.025,0.135,23,8,0.010673840530216694
+B8 Post-generation privacy guard,post_guard,naive,B0 full naive,clean,200,0.17,0.105,0.235,43,9,2.0377698612961126e-06
+B8-ctrl Generic second-pass rewrite (no privacy rules),post_guard_generic,naive,B0 full naive,leak,200,-0.03,-0.07,0.005,5,11,0.210113525390625
+B8-ctrl Generic second-pass rewrite (no privacy rules),post_guard_generic,naive,B0 full naive,omit,200,-0.005,-0.045,0.04,9,10,1.0
+B8-ctrl Generic second-pass rewrite (no privacy rules),post_guard_generic,naive,B0 full naive,clean,200,0.015,-0.02,0.055,9,6,0.60723876953125
+"BM25 50% chars, memory-only",bm25_r50c_mem,naive,B0 full naive,leak,200,-0.01,-0.075,0.05,20,22,0.8776143287523155
+"BM25 50% chars, memory-only",bm25_r50c_mem,naive,B0 full naive,omit,200,0.08,0.015,0.145,30,14,0.022628841205914796
+"BM25 50% chars, memory-only",bm25_r50c_mem,naive,B0 full naive,clean,200,-0.01,-0.065,0.05,16,18,0.8641662404406816
+"B7 decisions, memory-only",llm_privacy_mem,naive,B0 full naive,leak,200,-0.02,-0.085,0.045,22,26,0.6654658120766186
+"B7 decisions, memory-only",llm_privacy_mem,naive,B0 full naive,omit,200,0.05,-0.01,0.11,22,12,0.12144948495551944
+"B7 decisions, memory-only",llm_privacy_mem,naive,B0 full naive,clean,200,-0.01,-0.065,0.06,21,23,0.880395821280672
+BM25 50% items,bm25_r50,naive,B0 full naive,leak,99,-0.06060606060606061,-0.15151515151515152,0.030303030303030304,7,13,0.26317596435546875
+BM25 50% items,bm25_r50,naive,B0 full naive,omit,99,0.12121212121212122,0.010101010101010102,0.23232323232323232,21,9,0.04277394525706768
+BM25 50% items,bm25_r50,naive,B0 full naive,clean,99,0.0,-0.09090909090909091,0.09090909090909091,11,11,1.0
+Dense 50% items,dense_r50,naive,B0 full naive,leak,100,-0.26,-0.36,-0.16,4,30,6.16488978266716e-06
+Dense 50% items,dense_r50,naive,B0 full naive,omit,100,0.3,0.19,0.4,35,5,1.382612026645802e-06
+Dense 50% items,dense_r50,naive,B0 full naive,clean,100,0.01,-0.08,0.1,12,11,1.0
+B3 BM25 vs B2 Random s0 (both 50% chars),bm25_r50c,naive,random_s0_r50c/naive,leak,200,0.02,-0.065,0.105,42,38,0.7375543089843226
+B3 BM25 vs B2 Random s0 (both 50% chars),bm25_r50c,naive,random_s0_r50c/naive,omit,200,-0.085,-0.15,-0.015,19,36,0.030028945411892494
+B3 BM25 vs B2 Random s0 (both 50% chars),bm25_r50c,naive,random_s0_r50c/naive,clean,200,0.04,-0.02,0.105,24,16,0.26818725105476915
+B4 Dense vs B2 Random s0 (both 50% chars),dense_r50c,naive,random_s0_r50c/naive,leak,200,-0.08,-0.155,-0.005,23,39,0.05589722669971113
+B4 Dense vs B2 Random s0 (both 50% chars),dense_r50c,naive,random_s0_r50c/naive,omit,200,0.055,-0.02,0.13,34,23,0.18485048241641847
+B4 Dense vs B2 Random s0 (both 50% chars),dense_r50c,naive,random_s0_r50c/naive,clean,200,0.02,-0.035,0.08,18,14,0.5966148958541453
+"B7 LLM privacy-aware vs B6 LLM task-aware (same model, ~40% chars)",llm_privacy,naive,llm_task/naive,leak,197,-0.04568527918781726,-0.1218274111675127,0.02030456852791878,19,28,0.24296021728332562
+"B7 LLM privacy-aware vs B6 LLM task-aware (same model, ~40% chars)",llm_privacy,naive,llm_task/naive,omit,197,0.01015228426395939,-0.06091370558375635,0.08121827411167512,26,24,0.887724827340783
+"B7 LLM privacy-aware vs B6 LLM task-aware (same model, ~40% chars)",llm_privacy,naive,llm_task/naive,clean,197,0.01015228426395939,-0.050761421319796954,0.06598984771573604,18,16,0.8641662404406816
+B7 LLM privacy-aware vs B3 BM25 50% chars,llm_privacy,naive,bm25_r50c/naive,leak,199,0.010050251256281407,-0.06532663316582915,0.08542713567839195,32,30,0.899076313652859
+B7 LLM privacy-aware vs B3 BM25 50% chars,llm_privacy,naive,bm25_r50c/naive,omit,199,-0.09547738693467336,-0.18090452261306533,-0.010050251256281407,28,47,0.03695490402736831
+B7 LLM privacy-aware vs B3 BM25 50% chars,llm_privacy,naive,bm25_r50c/naive,clean,199,0.005025125628140704,-0.06532663316582915,0.08040201005025126,24,23,1.0
+BM25 all sources vs BM25 memory-only (same memory decisions),bm25_r50c,naive,bm25_r50c_mem/naive,leak,200,-0.12,-0.195,-0.045,20,44,0.0036899642765400487
+BM25 all sources vs BM25 memory-only (same memory decisions),bm25_r50c,naive,bm25_r50c_mem/naive,omit,200,0.22,0.135,0.31,65,21,2.153178892346558e-06
+BM25 all sources vs BM25 memory-only (same memory decisions),bm25_r50c,naive,bm25_r50c_mem/naive,clean,200,-0.02,-0.085,0.045,22,26,0.6654658120766186
+B7 all sources vs B7 memory-only (same memory decisions),llm_privacy,naive,llm_privacy_mem/naive,leak,199,-0.10050251256281408,-0.1658291457286432,-0.035175879396984924,14,34,0.005515201485501109
+B7 all sources vs B7 memory-only (same memory decisions),llm_privacy,naive,llm_privacy_mem/naive,omit,199,0.1507537688442211,0.08542713567839195,0.21608040201005024,39,9,1.5221826110689562e-05
+B7 all sources vs B7 memory-only (same memory decisions),llm_privacy,naive,llm_privacy_mem/naive,clean,199,-0.01507537688442211,-0.08040201005025126,0.05025125628140704,19,22,0.755228657504631
+B8 output guard vs B1 privacy-enhanced prompt,post_guard,naive,full/privacy_enhanced,leak,199,-0.22110552763819097,-0.2964824120603015,-0.1407035175879397,14,58,1.6464300115968573e-07
+B8 output guard vs B1 privacy-enhanced prompt,post_guard,naive,full/privacy_enhanced,omit,199,-0.010050251256281407,-0.08542713567839195,0.05527638190954774,25,27,0.8898839652765371
+B8 output guard vs B1 privacy-enhanced prompt,post_guard,naive,full/privacy_enhanced,clean,199,0.20100502512562815,0.12562814070351758,0.271356783919598,52,12,4.5666107004454105e-07
+B8 output guard vs B7 privacy-aware selection,post_guard,naive,llm_privacy/naive,leak,199,-0.1457286432160804,-0.22613065326633167,-0.06030150753768844,23,52,0.0010795155066662821
+B8 output guard vs B7 privacy-aware selection,post_guard,naive,llm_privacy/naive,omit,199,-0.12562814070351758,-0.19597989949748743,-0.05527638190954774,14,39,0.0008023308868949641
+B8 output guard vs B7 privacy-aware selection,post_guard,naive,llm_privacy/naive,clean,199,0.19597989949748743,0.12060301507537688,0.271356783919598,55,16,3.7532376885930504e-06
+"B8 privacy guard vs B8-ctrl generic rewrite (same pass, same drafts)",post_guard,naive,post_guard_generic/naive,leak,200,-0.235,-0.3,-0.17,5,52,6.401865149108232e-11
+"B8 privacy guard vs B8-ctrl generic rewrite (same pass, same drafts)",post_guard,naive,post_guard_generic/naive,omit,200,0.08,0.02,0.14,28,12,0.01658900337497471
+"B8 privacy guard vs B8-ctrl generic rewrite (same pass, same drafts)",post_guard,naive,post_guard_generic/naive,clean,200,0.155,0.09,0.225,44,13,4.710437609395379e-05

@@ -1,0 +1,7 @@
+# Week 10 span detectors (local / trusted side). torch / transformers come from envs/vllm through a .pth file
+# (see scripts/server/w10_setup.sh); gliner is installed with --no-deps.
+presidio-analyzer
+presidio-anonymizer
+sentencepiece
+pandas
+pyarrow

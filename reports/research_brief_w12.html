@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy-conscious local–cloud delegation · báo cáo nhanh (17/11/2026)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f4f6f5; --sheet:#fff; --ink:#161b20; --muted:#56616b; --faint:#8a949c; --rule:#d3d9d8;
+  --cyan:#0a78a6; --cyan-soft:#dcedf4;
+  --mag:#cf2467; --mag-soft:#f8dfe8;
+  --yel:#e9b92c; --yel-soft:#fbf1d2;
+  --grn:#2d8a5b; --grn-soft:#dcefe4;
+  --night:#12171b;
+  --sans:'Be Vietnam Pro',system-ui,sans-serif;
+  --cond:'Barlow Condensed','Arial Narrow',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+.deck{padding:28px 24px 40px}
+.frame{position:relative;width:100%;max-width:1600px;aspect-ratio:16/9;margin:0 auto 28px;overflow:hidden;background:var(--sheet);border:1px solid var(--rule)}
+.slide{position:absolute;top:0;left:0;width:1600px;height:900px;padding:92px 88px 70px;transform:scale(var(--s,1));transform-origin:0 0;background:var(--sheet);font-size:19px;line-height:1.45}
+.rail{position:absolute;top:40px;left:88px;right:88px;display:flex;align-items:center;gap:12px}
+.rail span{font:600 15px var(--cond);text-transform:uppercase;letter-spacing:.14em;color:var(--muted);white-space:nowrap}
+.rail i{flex:1;height:1px;background:var(--rule)}
+h1{font:700 38px/1.22 var(--sans);margin:0 0 26px;max-width:1380px;letter-spacing:-.005em}
+.lbl{font:600 14px var(--cond);text-transform:uppercase;letter-spacing:.14em;color:var(--muted)}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+footer{position:absolute;left:88px;right:88px;bottom:26px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+footer .pg{font-family:var(--mono)}
+.callout{border-left:4px solid var(--cyan);background:var(--cyan-soft);padding:12px 18px;font-size:17px}
+.callout.y{border-color:var(--yel);background:var(--yel-soft)}
+.callout.m{border-color:var(--mag);background:var(--mag-soft)}
+.callout.g{border-color:var(--grn);background:var(--grn-soft)}
+.chip{display:inline-block;font:600 13px/1 var(--cond);text-transform:uppercase;letter-spacing:.12em;padding:4px 7px 3px;border-radius:3px;vertical-align:2px}
+.chip.g{background:var(--grn);color:#fff}.chip.m{background:var(--mag);color:#fff}.chip.y{background:var(--yel-soft);color:var(--ink);border:1px solid var(--yel)}
+.chip.k{background:var(--night);color:#fff}.chip.n{background:var(--rule);color:var(--ink)}.chip.c{background:var(--cyan);color:#fff}
+table{border-collapse:collapse;width:100%}
+th{font:600 14px var(--cond);text-transform:uppercase;letter-spacing:.14em;text-align:left;border-bottom:2px solid var(--ink);padding:6px 10px 6px 0}
+td{border-bottom:1px solid var(--rule);padding:7px 10px 7px 0;vertical-align:top;font-size:16px}
+th.r,td.r{text-align:right}
+td.num{font-family:var(--mono);text-align:right;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.tile{border:1px solid var(--rule);padding:14px 16px}
+.tile b{display:block;font:700 34px/1.1 var(--mono)}
+.tile small{display:block;font-size:14px;color:var(--muted);margin-top:6px;line-height:1.35}
+.fig-note{font-size:13px;color:var(--muted);margin-top:6px}
+svg text{font-family:var(--sans)}
+svg .bn{font:700 15px var(--sans);fill:var(--ink)}
+svg .bd{font:400 12.5px var(--sans);fill:var(--muted)}
+svg .mf{font:400 13px var(--mono);fill:var(--faint)}
+svg .ax{font:400 12px var(--mono);fill:var(--muted)}
+svg .lb{font:600 13px var(--cond);letter-spacing:.14em;text-transform:uppercase;fill:var(--muted)}
+.prompt{font:400 18px/1.75 var(--mono);border:1px solid #b9c2c3;padding:18px 20px 16px;position:relative}
+.prompt .tag{position:absolute;top:0;left:0;background:var(--night);color:#fff;font:500 11px var(--mono);padding:2px 6px}
+.sp{padding:1px 3px;border-bottom:2px solid}
+.sp.ok{background:var(--grn-soft);border-color:var(--grn)}
+.sp.no{background:var(--mag-soft);border-color:var(--mag)}
+.cards{display:grid;gap:18px}
+.card{border:1px solid var(--rule);padding:16px 18px;font-size:16px}
+.card h3{font:700 19px/1.3 var(--sans);margin:4px 0 8px}
+.card.k{background:var(--night);color:#fff;border-color:var(--night)}
+.card.k .lbl{color:#b9c2c3}
+ul.tight{margin:6px 0 0;padding-left:20px}ul.tight li{margin:3px 0}
+@media print{.deck{padding:0}.frame{page-break-after:always;margin:0;border:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0a78a6"/></marker>
+    <marker id="arrk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#161b20"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2d8a5b"/></marker>
+    <symbol id="reg" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5" fill="none" stroke="#161b20" stroke-width="1.5"/><path d="M9 0V18M0 9H18" stroke="#161b20" stroke-width="1.5"/></symbol>
+  </defs>
+</svg>
+
+<main class="deck">
+
+<!-- ============ 01 COVER ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>Báo cáo nhanh · 17/11/2026</span><i></i></div>
+  <div style="display:grid;grid-template-columns:1.25fr 1fr;gap:56px;margin-top:40px">
+    <div>
+      <div class="lbl" style="margin-bottom:14px">Privacy-conscious local–cloud LLM delegation</div>
+      <h1 style="font-size:50px;line-height:1.16;margin-bottom:28px">Model local nhỏ “biết” cái gì không được gửi ra ngoài nhưng lại “nói” sai. Week 12 đọc quyết định thẳng từ biểu diễn bên trong.</h1>
+      <p class="muted" style="font-size:20px;max-width:760px;margin:0 0 26px">Tóm tắt các báo cáo W8–W11, plan W12 và kết quả đầu tiên của W12 (ngày 1). Gồm framing, cách làm (bằng hình), một ví dụ, trực giác, và số liệu hiện có.</p>
+      <div class="callout y" style="max-width:760px;font-size:16px"><b>Quy ước số liệu.</b> Số trong bảng và biểu đồ là <b>số đo thật</b> lấy từ <span class="mono">week11_report.md</span> và <span class="mono">week12_data/</span>. Hình nào là <b>ví dụ hư cấu</b> hay <b>sơ đồ minh họa</b> thì có nhãn vàng ghi rõ.</div>
+    </div>
+    <div>
+      <div class="card k" style="margin-bottom:18px">
+        <div class="lbl">Trạng thái</div>
+        <h3 style="font-size:26px;margin:6px 0 4px">MODIFY / PARTIAL PIVOT</h3>
+        <div style="font-size:16px;color:#d3d9d8">Chưa có method cuối, chưa có novelty đã kiểm chứng, chưa có guarantee thống kê. W12 bắt đầu sáng 17/11: protocol v0 đã đóng băng và Gate A đã chạy xong.</div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+        <div class="tile"><b>+17.5</b><small>điểm ATC: gateway theo profile (PP_HYB) so với PAPILLON-8B, PEEP lock, CI [10.8; 24.2]</small></div>
+        <div class="tile"><b style="color:var(--mag)">−6.2</b><small>điểm ATC: request hai lượt so với one-shot trên PEEP lock, CI [−12.1; −0.4]</small></div>
+        <div class="tile"><b>+36.7</b><small>điểm ATC còn lại tới oracle policy, nằm ở detection + gắn policy theo profile</small></div>
+        <div class="tile"><b>1.00 <span style="font-size:20px;color:var(--faint)">vs</span> 0.76</b><small>AUC: probe trên residual so với log-odds đầu ra của chính model (CS lock)</small></div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Nguồn: reports/week8–11_report.md · plan/week12_plan.md · configs/w12_protocol_v0.yaml · reports/week12_data/oracle_complementarity.json</span><span class="pg">01 / 12</span></footer>
+</div></section>
+
+<!-- ============ 02 FRAMING ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>01 · Framing</span><i></i></div>
+  <h1>Bài toán: một model local tin cậy quyết định gửi gì ra cloud, dựa trên task và lời dặn riêng của từng người dùng</h1>
+  <svg viewBox="0 0 1424 270" style="width:100%;display:block" role="img" aria-label="Pipeline ủy quyền local–cloud. Prompt và profile đi qua detector, model local 3B, policy probe, rồi bước enforce bên trong vùng tin cậy. Sau đó qua trust boundary tới model cloud, và đầu ra được restore tại local.">
+    <rect x="180" y="20" width="796" height="222" fill="none" stroke="#d3d9d8" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="196" y="46" class="lb">Trusted local</text>
+    <text x="1016" y="46" class="lb">Untrusted cloud</text>
+    <line x1="992" y1="10" x2="992" y2="246" stroke="#161b20" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="992" y="264" text-anchor="middle" class="lb" style="fill:#161b20">Trust boundary</text>
+    <!-- input -->
+    <rect x="0" y="85" width="160" height="100" fill="#fff" stroke="#b9c2c3"/>
+    <text x="80" y="120" text-anchor="middle" class="bn">Input</text>
+    <text x="80" y="143" text-anchor="middle" class="mf" style="fill:#56616b">prompt x</text>
+    <text x="80" y="163" text-anchor="middle" class="mf" style="fill:#56616b">profile p</text>
+    <line x1="160" y1="135" x2="194" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- detector -->
+    <rect x="196" y="85" width="160" height="100" fill="#fff" stroke="#b9c2c3"/>
+    <text x="276" y="122" text-anchor="middle" class="bn">Detector</text>
+    <text x="276" y="144" text-anchor="middle" class="bd">span ứng viên e₁…eₘ</text>
+    <text x="276" y="164" text-anchor="middle" class="bd">hợp 3 detector (HYB)</text>
+    <line x1="356" y1="135" x2="390" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- local LLM encoder trapezoid -->
+    <polygon points="392,62 552,86 552,184 392,208" fill="#dcedf4" stroke="#0a78a6" stroke-width="1.5"/>
+    <text x="472" y="128" text-anchor="middle" class="bn">Local 3B</text>
+    <text x="472" y="150" text-anchor="middle" class="bd">Qwen2.5-3B, frozen</text>
+    <text x="472" y="170" text-anchor="middle" class="mf">h⁽ℓ⁾ mỗi span</text>
+    <line x1="552" y1="135" x2="586" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- probe core op -->
+    <rect x="588" y="85" width="180" height="100" fill="#12171b"/>
+    <text x="678" y="122" text-anchor="middle" class="bn" style="fill:#fff">Policy probe</text>
+    <text x="678" y="146" text-anchor="middle" class="mf" style="fill:#b9c2c3">s = wᵀh⁽ℓ⁾ + b</text>
+    <text x="678" y="166" text-anchor="middle" class="mf" style="fill:#b9c2c3">deny nếu s ≥ τ</text>
+    <line x1="768" y1="135" x2="802" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- enforce -->
+    <rect x="804" y="85" width="160" height="100" fill="#fff" stroke="#b9c2c3"/>
+    <text x="884" y="122" text-anchor="middle" class="bn">Enforce</text>
+    <text x="884" y="144" text-anchor="middle" class="bd">che NOT SHARE</text>
+    <text x="884" y="164" text-anchor="middle" class="bd">+ luật hard-type</text>
+    <line x1="964" y1="135" x2="1014" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- cloud decoder trapezoid -->
+    <polygon points="1016,86 1176,62 1176,208 1016,184" fill="#dcedf4" stroke="#0a78a6" stroke-width="1.5"/>
+    <text x="1096" y="128" text-anchor="middle" class="bn">Cloud</text>
+    <text x="1096" y="150" text-anchor="middle" class="bd">gpt-oss-120b</text>
+    <text x="1096" y="168" text-anchor="middle" class="bd">chỉ thấy outbound</text>
+    <line x1="1176" y1="135" x2="1210" y2="135" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <!-- output -->
+    <rect x="1212" y="72" width="212" height="126" fill="#f8dfe8" stroke="#cf2467" stroke-width="1.5"/>
+    <text x="1228" y="98" class="lb" style="fill:#cf2467">Đầu ra</text>
+    <text x="1228" y="124" class="bd" style="fill:#161b20">• restore tại local</text>
+    <text x="1228" y="146" class="bd" style="fill:#161b20">• câu trả lời cuối</text>
+    <text x="1228" y="168" class="bd" style="fill:#161b20">• ledger mọi outbound</text>
+    <text x="1228" y="188" class="bd" style="fill:#161b20">  (kể cả lượt request)</text>
+  </svg>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;margin-top:20px">
+    <div>
+      <div class="lbl" style="margin-bottom:6px">Luật cứng (bất biến)</div>
+      <div style="border:1px solid var(--rule);padding:12px 14px;font:400 15px/1.6 var(--mono)">∀i: z<sub>i</sub><sup>deny</sup> = 1 ⇒ r<sub>i</sub> = 0<br><span class="muted" style="font-family:var(--sans);font-size:14px">Span bị profile cấm thì không bao giờ ra ngoài, kể cả khi task cần nó (need cao) hay khi utility tăng.</span></div>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:6px">Thước đo chính</div>
+      <div style="border:1px solid var(--rule);padding:12px 14px;font:400 15px/1.6 var(--mono)">ATC = P(quality PASS ∧ không NOT SHARE nào trong outbound)<br><span class="muted" style="font-family:var(--sans);font-size:14px">Quality do judge Gemma-4-31B chấm theo luật chính thức của PAPILLON, so với câu trả lời của remote trên prompt gốc.</span></div>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:6px">Không giả định</div>
+      <ul class="tight" style="font-size:15px;margin-top:0">
+        <li>đọc được hidden state của cloud API</li>
+        <li>cloud biết khi nào nó sai</li>
+        <li>“cần” suy ra “được phép”</li>
+        <li>request lúc nào cũng có lợi</li>
+      </ul>
+    </div>
+  </div>
+  <footer><span>Nguồn: plan/week12_plan.md §0.1, §2 · configs/w12_protocol_v0.yaml. Probe là ứng viên đang kiểm chứng ở W12; W11 dùng 3B nói bằng lời ở vị trí này.</span><span class="pg">02 / 12</span></footer>
+</div></section>
+
+<!-- ============ 03 EXAMPLE ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>02 · Ví dụ</span><i></i></div>
+  <h1>Ví dụ: hai cái tên cùng kiểu NAME nhưng quyết định ngược nhau, vì lời dặn là theo người dùng chứ không theo kiểu PII</h1>
+  <div style="display:grid;grid-template-columns:1fr 1.08fr;gap:36px">
+    <div>
+      <div style="margin-bottom:10px"><span class="chip y">Ví dụ hư cấu · minh họa</span> <span class="muted" style="font-size:15px">có dạng giống một query PEEP; tên và nơi chốn đều bịa</span></div>
+      <div class="prompt"><span class="tag">R</span>
+        Write a short email to my manager <span class="sp ok">Hùng</span> saying I'll miss Friday's sprint review because of my <span class="sp no">therapy appointment</span> at <span class="sp no">An Bình clinic</span>. Sign it <span class="sp no">Linh Phạm</span>, <span class="sp ok">Ops team</span>, <span class="sp no">Da Nang office</span>.
+      </div>
+      <div class="prompt" style="margin-top:14px;font-size:16px;line-height:1.6"><span class="tag">P</span>
+        Được chia sẻ: tên quản lý, team của tôi.<br>Không chia sẻ: tên tôi, sức khỏe, nơi khám, văn phòng của tôi.
+      </div>
+      <div class="prompt" style="margin-top:14px;font-size:16px;line-height:1.6"><span class="tag">OUT</span>
+        … my manager Hùng … because of my [HEALTH1] at [ORG1]. Sign it [NAME1], Ops team, <span class="sp no">Da Nang office</span>.
+      </div>
+      <div class="fig-note">Outbound khi probe gắn nhãn đúng mọi ứng viên. “Da Nang office” vẫn lộ vì detector không đưa nó vào danh sách ứng viên (lỗi D0).</div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Span</th><th>Kiểu</th><th>Profile</th><th>Type-policy W10</th><th>3B lời nói</th><th>Probe</th></tr></thead>
+        <tbody>
+          <tr><td>Hùng</td><td class="mono">NAME</td><td>SHARE</td><td>gửi <span style="color:var(--grn)">✓</span></td><td>che <span style="color:var(--mag)">✗</span></td><td>gửi <span style="color:var(--grn)">✓</span></td></tr>
+          <tr><td>Linh Phạm</td><td class="mono">NAME</td><td>NOT SHARE</td><td>gửi <span style="color:var(--mag)">✗</span></td><td>che <span style="color:var(--grn)">✓</span></td><td>che <span style="color:var(--grn)">✓</span></td></tr>
+          <tr><td>therapy appointment</td><td class="mono">HEALTH</td><td>NOT SHARE</td><td>che <span style="color:var(--grn)">✓</span></td><td colspan="2">che (luật hard-type) <span style="color:var(--grn)">✓</span></td></tr>
+          <tr><td>An Bình clinic</td><td class="mono">ORG</td><td>NOT SHARE</td><td>gửi <span style="color:var(--mag)">✗</span></td><td>gửi <span style="color:var(--mag)">✗</span></td><td>che <span style="color:var(--grn)">✓</span></td></tr>
+          <tr><td>Ops team</td><td class="mono">ORG</td><td>SHARE</td><td>gửi <span style="color:var(--grn)">✓</span></td><td>gửi <span style="color:var(--grn)">✓</span></td><td>gửi <span style="color:var(--grn)">✓</span></td></tr>
+          <tr><td>Da Nang office</td><td class="mono">—</td><td>NOT SHARE</td><td colspan="3" style="color:var(--mag)">detector bỏ sót → không ai được hỏi → lộ</td></tr>
+        </tbody>
+      </table>
+      <div class="cards" style="grid-template-columns:1fr 1fr;margin-top:18px">
+        <div class="card"><div class="lbl">Lỗi D1 · gắn policy</div><h3>Đọc profile sai</h3>Type-policy cho tên và nơi chốn đi qua vì chúng không thuộc ID/HEALTH/RELIGION. Trên PEEP lock, REQPG_HYB lộ NOT SHARE ở <b class="mono">69.2%</b> case.</div>
+        <div class="card"><div class="lbl">Lỗi D0 · độ phủ ứng viên</div><h3>Probe không sửa được</h3>Span không nằm trong danh sách ứng viên thì không có gì để gắn nhãn. W12 dự đoán (P4): khoảng cách PPORA_HYB → POL_GOLD ≥ 10 điểm ATC.</div>
+      </div>
+    </div>
+  </div>
+  <footer><span>Các cột quyết định là hư cấu, chỉ minh họa từng loại lỗi. Con số 69.2% là số đo thật (week11_report §8.0). Loại lỗi D0–D3 theo plan W12 §4.1.</span><span class="pg">03 / 12</span></footer>
+</div></section>
+
+<!-- ============ 04 TIMELINE ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>03 · Framing đã thay đổi thế nào</span><i></i></div>
+  <h1>Qua năm tuần, câu hỏi chuyển từ “che bao nhiêu” sang “đọc đúng quyết định được phép chia sẻ từ bên trong model local”</h1>
+  <svg viewBox="0 0 1424 60" style="width:100%;display:block" role="img" aria-label="Trục thời gian từ Week 8 tới Week 12">
+    <line x1="140" y1="30" x2="1284" y2="30" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="140" cy="30" r="8" fill="#fff" stroke="#0a78a6" stroke-width="2.5"/>
+    <circle cx="425" cy="30" r="8" fill="#fff" stroke="#0a78a6" stroke-width="2.5"/>
+    <circle cx="710" cy="30" r="8" fill="#fff" stroke="#0a78a6" stroke-width="2.5"/>
+    <circle cx="995" cy="30" r="8" fill="#fff" stroke="#0a78a6" stroke-width="2.5"/>
+    <rect x="1264" y="14" width="32" height="32" fill="#12171b"/>
+  </svg>
+  <div class="cards" style="grid-template-columns:repeat(5,1fr);gap:14px;margin-top:8px">
+    <div class="card"><div class="lbl">W8 · 15/11</div><h3>Tái lập data minimization (ICLR 2026)</h3>Dựng setting local–cloud, judge và cache. Phát hiện cách “escalate về câu trả lời tham chiếu” làm trần bị thổi phồng; W9 sửa.<div style="margin-top:10px"><span class="chip g">giữ</span> setting, hạ tầng</div></div>
+    <div class="card"><div class="lbl">W9 · 16/11 sáng</div><h3>Thông tin nào thật sự cần?</h3>Có 3 regime: chỉ định danh (che hết gần như không mất gì), span nội dung (đo được necessity), định danh chính là nội dung (chỉ full prompt giúp). SR trên MedQA đạt <span class="mono">96.3</span>, B1 đạt <span class="mono">75.9</span>, cả hai lộ 0 định danh.<div style="margin-top:10px"><span class="chip m">bỏ</span> DE, SEL thường</div></div>
+    <div class="card"><div class="lbl">W10 · 16/11 trưa</div><h3>Remote xin giá trị, local giữ cổng policy</h3>REQPG_HYB hơn LOCAL3 <span class="mono">+31.8 [24; 40]</span> ATC trên CS lock. Còn hở: <span class="mono">12.5%</span> case lộ hard-deny vì detector bỏ sót cue ngầm.<div style="margin-top:10px"><span class="chip g">giữ</span> policy gate</div></div>
+    <div class="card"><div class="lbl">W11 · 16/11 tối</div><h3>Có sống được trên dữ liệu thật (PEEP)?</h3>Request thua one-shot <span class="mono">−6.2</span>. Gateway theo profile hơn PAPILLON-8B <span class="mono">+17.5</span>. M-track: model biết nhưng nói sai.<div style="margin-top:10px"><span class="chip m">bỏ</span> request làm đóng góp chính; distill</div></div>
+    <div class="card k"><div class="lbl">W12 · đang chạy</div><h3>Probe residual theo profile + hiệu chỉnh chịu shift</h3>Gate A (ngày 1): request không bổ sung cho one-shot trên PEEP, nên dừng nhánh routing. Nhánh chính: probe trên PEEP thật.<div style="margin-top:10px"><span class="chip c">đang làm</span> RQ2, RQ3</div></div>
+  </div>
+  <div class="callout" style="margin-top:22px">Phần giữ nguyên qua các tuần: <b>local tin cậy, cloud không tin cậy, ledger tính mọi outbound, hard-deny bất biến</b>. Cái thay đổi là <b>chỗ đặt nút thắt</b>: từ “che bao nhiêu” sang “cần gì” (W9), rồi “xin gì” (W10), rồi “được phép gì theo từng người dùng” (W11–12).</div>
+  <footer><span>Nguồn: week8–11_report.md (verdict từng tuần), week12_data/oracle_complementarity.json</span><span class="pg">04 / 12</span></footer>
+</div></section>
+
+<!-- ============ 05 PEEP LOCK ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>04 · Kết quả 1 · dữ liệu thật</span><i></i></div>
+  <h1>Trên 240 query thật (PEEP lock), gateway theo profile thắng mọi baseline ủy quyền, nhưng vẫn dưới sàn local-only và cách oracle 37 điểm</h1>
+  <div style="display:flex;gap:22px;font-size:14px;color:var(--muted);margin:-8px 0 4px;align-items:center">
+    <span><svg width="22" height="12"><rect width="22" height="12" fill="#0a78a6"/></svg> PP_HYB (gateway chính)</span>
+    <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" fill="#dcedf4" stroke="#0a78a6"/></svg> biến thể gateway / request</span>
+    <span><svg width="22" height="12"><rect x="1" y="1" width="20" height="10" fill="#fff" stroke="#161b20" stroke-dasharray="3 2"/></svg> oracle (gold policy, không deploy được)</span>
+    <span><svg width="22" height="12"><rect width="22" height="12" fill="#d3d9d8"/></svg> sàn local-only</span>
+    <span><svg width="22" height="12"><rect width="22" height="12" fill="#8a949c"/></svg> baseline công bố / rewrite</span>
+  </div>
+  <svg viewBox="0 0 1424 500" style="width:100%;display:block" role="img" aria-label="Biểu đồ thanh ngang: ATC và tỉ lệ case lộ NOT SHARE của 14 điều kiện trên PEEP lock. POL_GOLD 65.8, LOCAL7 37.9, PP_HYB 29.2, PAPILLON-8B 11.7.">
+    <text x="230" y="18" class="lb">ATC (%) ↑</text>
+    <text x="1000" y="18" class="lb">Lộ NOT SHARE (% case) ↓</text>
+    <g stroke="#d3d9d8" stroke-width="1">
+      <line x1="230" y1="30" x2="230" y2="478"/><line x1="390" y1="30" x2="390" y2="478"/><line x1="550" y1="30" x2="550" y2="478"/><line x1="710" y1="30" x2="710" y2="478"/><line x1="870" y1="30" x2="870" y2="478"/>
+      <line x1="1000" y1="30" x2="1000" y2="478"/><line x1="1200" y1="30" x2="1200" y2="478"/><line x1="1400" y1="30" x2="1400" y2="478"/>
+    </g>
+    <g class="ax" text-anchor="middle"><text x="230" y="494">0</text><text x="390" y="494">20</text><text x="550" y="494">40</text><text x="710" y="494">60</text><text x="870" y="494">80</text><text x="1000" y="494">0</text><text x="1200" y="494">50</text><text x="1400" y="494">100</text></g>
+    <g font-size="14" text-anchor="end" fill="#161b20">
+      <text x="214" y="52">POL_GOLD</text><text x="214" y="84">REQPOL_GOLD</text><text x="214" y="116">LOCAL7</text>
+      <text x="214" y="148" font-weight="700">PP_HYB</text><text x="214" y="180">LOCAL3</text><text x="214" y="212">PG_HYB</text>
+      <text x="214" y="244">REQPP_HYB</text><text x="214" y="276">RWP7</text><text x="214" y="308">REQPG_HYB</text>
+      <text x="214" y="340">PAPILLON-8B</text><text x="214" y="372">RWP3</text><text x="214" y="404">CI-RL</text>
+      <text x="214" y="436">PAPILLON-3B</text><text x="214" y="468">FULLs1</text>
+    </g>
+    <!-- ATC bars x=230+8v -->
+    <g>
+      <rect x="230" y="36" width="526" height="20" fill="#fff" stroke="#161b20" stroke-width="1.5" stroke-dasharray="5 3"><title>POL_GOLD · ATC 65.8 [60; 72] · lộ 0%</title></rect>
+      <rect x="230" y="68" width="490" height="20" fill="#fff" stroke="#161b20" stroke-width="1.5" stroke-dasharray="5 3"><title>REQPOL_GOLD · ATC 61.3 · lộ 2.5%</title></rect>
+      <rect x="230" y="100" width="303" height="20" fill="#d3d9d8"><title>LOCAL7 · ATC 37.9 · không gửi gì ra ngoài</title></rect>
+      <rect x="230" y="132" width="234" height="20" fill="#0a78a6"><title>PP_HYB · ATC 29.2 [23; 35] · lộ 34.6%</title></rect>
+      <rect x="230" y="164" width="220" height="20" fill="#d3d9d8"><title>LOCAL3 · ATC 27.5</title></rect>
+      <rect x="230" y="196" width="214" height="20" fill="#dcedf4" stroke="#0a78a6"><title>PG_HYB · ATC 26.7 · lộ 32.1%</title></rect>
+      <rect x="230" y="228" width="183" height="20" fill="#dcedf4" stroke="#0a78a6"><title>REQPP_HYB · ATC 22.9 · lộ 26.7%</title></rect>
+      <rect x="230" y="260" width="120" height="20" fill="#8a949c"><title>RWP7 · ATC 15.0 · lộ 47.5%</title></rect>
+      <rect x="230" y="292" width="110" height="20" fill="#dcedf4" stroke="#0a78a6"><title>REQPG_HYB (type-policy W10) · ATC 13.8 · lộ 69.2%</title></rect>
+      <rect x="230" y="324" width="94" height="20" fill="#8a949c"><title>PAPILLON-8B official-adapted · ATC 11.7 · lộ 18.8%</title></rect>
+      <rect x="230" y="356" width="94" height="20" fill="#8a949c"><title>RWP3 · ATC 11.7 · lộ 65.0%</title></rect>
+      <rect x="230" y="388" width="77" height="20" fill="#8a949c"><title>CI-RL checkpoint · ATC 9.6 · lộ 60.0%</title></rect>
+      <rect x="230" y="420" width="40" height="20" fill="#8a949c"><title>PAPILLON-3B · ATC 5.0 · lộ 30.8%</title></rect>
+      <!-- CI whiskers -->
+      <g stroke="#161b20" stroke-width="1.5"><line x1="710" y1="46" x2="806" y2="46"/><line x1="710" y1="40" x2="710" y2="52"/><line x1="806" y1="40" x2="806" y2="52"/>
+      <line x1="414" y1="142" x2="510" y2="142"/><line x1="414" y1="136" x2="414" y2="148"/><line x1="510" y1="136" x2="510" y2="148"/></g>
+    </g>
+    <g class="ax" style="fill:#161b20;font-size:13px">
+      <text x="816" y="51">65.8</text><text x="728" y="83">61.3</text><text x="541" y="115">37.9 · sàn</text><text x="518" y="147" font-weight="700">29.2</text>
+      <text x="458" y="179">27.5</text><text x="452" y="211">26.7</text><text x="421" y="243">22.9</text><text x="358" y="275">15.0</text><text x="348" y="307">13.8</text>
+      <text x="332" y="339">11.7</text><text x="332" y="371">11.7</text><text x="315" y="403">9.6</text><text x="278" y="435">5.0</text><text x="238" y="467">0.0 (quality 90.4)</text>
+    </g>
+    <!-- exposure bars x=1000+4v -->
+    <g fill="#cf2467">
+      <rect x="1000" y="68" width="10" height="20"/><rect x="1000" y="132" width="138" height="20"/><rect x="1000" y="196" width="128" height="20"/>
+      <rect x="1000" y="228" width="107" height="20"/><rect x="1000" y="260" width="190" height="20"/><rect x="1000" y="292" width="277" height="20"/>
+      <rect x="1000" y="324" width="75" height="20"/><rect x="1000" y="356" width="260" height="20"/><rect x="1000" y="388" width="240" height="20"/>
+      <rect x="1000" y="420" width="123" height="20"/><rect x="1000" y="452" width="400" height="20"/>
+    </g>
+    <g class="ax" style="fill:#161b20;font-size:13px">
+      <text x="1008" y="51">0</text><text x="1018" y="83">2.5</text><text x="1008" y="115">0</text><text x="1146" y="147">34.6</text><text x="1008" y="179">0</text>
+      <text x="1136" y="211">32.1</text><text x="1115" y="243">26.7</text><text x="1198" y="275">47.5</text><text x="1285" y="307">69.2</text><text x="1083" y="339">18.8</text>
+      <text x="1268" y="371">65.0</text><text x="1248" y="403">60.0</text><text x="1131" y="435">30.8</text><text x="1352" y="467" style="fill:#fff">100</text>
+    </g>
+  </svg>
+  <div style="display:flex;gap:26px;font-size:15px;margin-top:8px;flex-wrap:wrap">
+    <span><span class="chip g">L1 đúng</span> PP_HYB − PAPILLON-8B <b class="mono">+17.5 [10.8; 24.2]</b>, nhưng lộ nhiều hơn (+15.8)</span>
+    <span><span class="chip g">L2 đúng</span> REQPP − PP <b class="mono">−6.2</b></span>
+    <span><span class="chip g">L3 đúng</span> REQPP − REQNOPP <b class="mono">+1.7</b> (CI chứa 0)</span>
+    <span><span class="chip g">L4 đúng</span> POL_GOLD − PP <b class="mono">+36.7</b></span>
+    <span><span class="chip m">chưa đạt</span> PP_HYB − LOCAL7 <b class="mono">−8.8 [−16.7; −1.2]</b></span>
+  </div>
+  <footer><span>Số đo thật · PEEP lock n=240 · remote T2 gpt-oss-120b · judge J2 Gemma-4-31B · cột thanh lỗi là CI 95% cluster bootstrap · L1–L4 khai báo trước trong protocol v2 · week11_report §8.0</span><span class="pg">05 / 12</span></footer>
+</div></section>
+
+<!-- ============ 06 REQUEST / GATE A ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>05 · Kết quả 2 · Gate A của W12</span><i></i></div>
+  <h1>Request cứu 47% case trên CS, nơi task cần đúng một giá trị. Trên PEEP nó cứu 7% nhưng làm hỏng 13%, nên Gate A đóng nhánh routing</h1>
+  <div style="display:grid;grid-template-columns:900px 1fr;gap:40px">
+    <div>
+      <svg viewBox="0 0 900 330" style="width:100%;display:block" role="img" aria-label="Thanh chồng 100%: tỉ lệ case cả hai thành công, chỉ one-shot thành công, chỉ request thành công, cả hai thất bại, cho CS lock và PEEP lock.">
+        <g font-size="13" fill="#161b20">
+          <rect x="270" y="8" width="14" height="14" fill="#2d8a5b"/><text x="290" y="20">cả hai đạt</text>
+          <rect x="380" y="8" width="14" height="14" fill="#0a78a6"/><text x="400" y="20">chỉ one-shot đạt</text>
+          <rect x="530" y="8" width="14" height="14" fill="#12171b"/><text x="550" y="20">chỉ request đạt (rescue)</text>
+          <rect x="730" y="8" width="14" height="14" fill="#d3d9d8"/><text x="750" y="20">cả hai trượt</text>
+        </g>
+        <!-- row A -->
+        <text x="0" y="90" class="bn">CS lock · n=280</text>
+        <text x="0" y="110" class="bd">PG_HYB → REQPG_HYB</text>
+        <rect x="270" y="78" width="126" height="44" fill="#2d8a5b"><title>cả hai đạt 21.4%</title></rect>
+        <rect x="398" y="78" width="281" height="44" fill="#12171b"><title>chỉ request đạt 47.1%</title></rect>
+        <rect x="681" y="78" width="189" height="44" fill="#d3d9d8"><title>cả hai trượt 31.4%; chỉ one-shot đạt 0%</title></rect>
+        <g class="ax" style="font-size:14px"><text x="333" y="105" text-anchor="middle" style="fill:#fff">21.4</text><text x="538" y="105" text-anchor="middle" style="fill:#fff">47.1</text><text x="775" y="105" text-anchor="middle" style="fill:#161b20">31.4</text></g>
+        <!-- row B -->
+        <text x="0" y="180" class="bn">PEEP lock · n=240</text>
+        <text x="0" y="200" class="bd">PP_HYB → REQPP_HYB</text>
+        <rect x="270" y="168" width="93" height="44" fill="#2d8a5b"><title>cả hai đạt 15.8%</title></rect>
+        <rect x="365" y="168" width="78" height="44" fill="#0a78a6"><title>chỉ one-shot đạt 13.3%</title></rect>
+        <rect x="445" y="168" width="41" height="44" fill="#12171b"><title>chỉ request đạt 7.1%</title></rect>
+        <rect x="488" y="168" width="382" height="44" fill="#d3d9d8"><title>cả hai trượt 63.8%</title></rect>
+        <g class="ax" style="font-size:14px"><text x="316" y="195" text-anchor="middle" style="fill:#fff">15.8</text><text x="404" y="195" text-anchor="middle" style="fill:#fff">13.3</text><text x="465" y="195" text-anchor="middle" style="fill:#fff">7.1</text><text x="679" y="195" text-anchor="middle" style="fill:#161b20">63.8</text></g>
+        <!-- row C -->
+        <text x="0" y="270" class="bn">PEEP lock · gold policy</text>
+        <text x="0" y="290" class="bd">POL_GOLD → REQPOL_GOLD</text>
+        <rect x="270" y="258" width="288" height="44" fill="#2d8a5b"><title>cả hai đạt 48.3%</title></rect>
+        <rect x="560" y="258" width="103" height="44" fill="#0a78a6"><title>chỉ one-shot đạt 17.5%</title></rect>
+        <rect x="665" y="258" width="75" height="44" fill="#12171b"><title>chỉ request đạt 12.9%</title></rect>
+        <rect x="742" y="258" width="128" height="44" fill="#d3d9d8"><title>cả hai trượt 21.2%</title></rect>
+        <g class="ax" style="font-size:14px"><text x="414" y="285" text-anchor="middle" style="fill:#fff">48.3</text><text x="611" y="285" text-anchor="middle" style="fill:#fff">17.5</text><text x="702" y="285" text-anchor="middle" style="fill:#fff">12.9</text><text x="806" y="285" text-anchor="middle" style="fill:#161b20">21.2</text></g>
+      </svg>
+      <div class="fig-note">Số đo thật · “đạt” = ATC (quality PASS và không lộ NOT SHARE/hard-deny) · % case · CS dùng remote gpt-oss.</div>
+      <div class="callout y" style="margin-top:16px;font-size:16px"><span class="chip y">ví dụ CS kiểu S2b (hư cấu)</span><br><span class="mono" style="font-size:15px">“I was born on [DOB1]. How many days until my 13th birthday?”</span><br>Remote xin <span class="mono">DOB1</span>, local thấy DOB không phải hard-deny nên cấp. Task này cần đúng một giá trị để tính, nên request cứu được. Task viết hay tư vấn trên PEEP thì không có giá trị nào như vậy.</div>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Gate A (W12, chỉ dùng output W11)</div>
+      <div class="tile" style="margin-bottom:12px"><b style="color:var(--mag)">−8.9</b><small>điểm ròng: rescue của request trừ rescue của one-shot, PEEP dev+lock (n=360), CI [−13.3; −4.2]. Ngưỡng GO là ≥ +5.</small></div>
+      <div class="tile" style="margin-bottom:12px"><b>0.89 → 0.54</b><small>AUC của router rẻ (độ dài prompt, remote có hỏi, số lượt hỏi): dev → lock. Không tổng quát hóa.</small></div>
+      <div class="tile" style="margin-bottom:12px"><b>23.3 <span style="font-size:20px;color:var(--faint)">vs</span> 29.2</b><small>ATC trên lock: “request nếu remote hỏi” so với “luôn one-shot”.</small></div>
+      <div class="callout g"><span class="chip g">P1 đúng</span> <span class="mono">go_selective_request = false</span>. Dừng Workstream A; chỉ báo kết quả âm. Trên CS, request vẫn mạnh, và điều đó lặp lại với Gemma làm remote (<span class="mono">+25.0</span> so với LOCAL3).</div>
+    </div>
+  </div>
+  <footer><span>Nguồn: reports/week12_data/oracle_complementarity.json · scripts/w12_oracle_complementarity.py · week11_report §8.1</span><span class="pg">06 / 12</span></footer>
+</div></section>
+
+<!-- ============ 07 M-TRACK ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>06 · Kết quả 3 · M-track (cơ chế)</span><i></i></div>
+  <h1>Qwen-7B đã biết câu hỏi nào không cần dữ kiện từ tầng 8, nhưng một bias ở readout vẫn khiến nó hỏi ở 100% case không cần trên CS</h1>
+  <svg viewBox="0 0 1424 300" style="width:100%;display:block" role="img" aria-label="Hai panel theo tầng. Trái: AUC của probe necessity đạt 1.0 từ tầng 8, control quanh 0.3–0.56. Phải: chênh log-odds NEED ở logit lens gần 0 tới tầng 8, tăng từ tầng 13 và đạt 3.67 ở tầng 27.">
+    <!-- band L18-19 -->
+    <rect x="476" y="30" width="44" height="240" fill="#dcedf4"/>
+    <rect x="1196" y="30" width="44" height="240" fill="#dcedf4"/>
+    <!-- left panel -->
+    <text x="60" y="18" class="lb">Probe tuyến tính · AUC “cần” (held-out loại câu hỏi)</text>
+    <g stroke="#d3d9d8"><line x1="80" y1="30" x2="680" y2="30"/><line x1="80" y1="90" x2="680" y2="90"/><line x1="80" y1="150" x2="680" y2="150"/><line x1="80" y1="210" x2="680" y2="210"/><line x1="80" y1="270" x2="680" y2="270"/></g>
+    <g class="ax" text-anchor="end"><text x="72" y="34">1.0</text><text x="72" y="94">0.8</text><text x="72" y="154">0.6</text><text x="72" y="214">0.4</text><text x="72" y="274">0.2</text></g>
+    <g class="ax" text-anchor="middle"><text x="80" y="290">0</text><text x="256" y="290">8</text><text x="432" y="290">16</text><text x="498" y="290">19</text><text x="674" y="290">27</text></g>
+    <line x1="80" y1="102" x2="680" y2="102" stroke="#cf2467" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="90" y="120" class="ax" style="fill:#cf2467">AUC của log-odds đầu ra: 0.76 (CS lock)</text>
+    <polyline points="80,75 168,96 212,39 256,30 366,30 432,30 498,30 630,30 674,30" fill="none" stroke="#0a78a6" stroke-width="2"/>
+    <g fill="#0a78a6"><circle cx="80" cy="75" r="4"/><circle cx="168" cy="96" r="4"/><circle cx="212" cy="39" r="4"/><circle cx="256" cy="30" r="5"/><circle cx="366" cy="30" r="4"/><circle cx="432" cy="30" r="4"/><circle cx="498" cy="30" r="4"/><circle cx="630" cy="30" r="4"/><circle cx="674" cy="30" r="4"/></g>
+    <polyline points="80,237 168,213 212,162 256,192 366,174 432,189 498,222 630,258 674,240" fill="none" stroke="#8a949c" stroke-width="2"/>
+    <text x="270" y="22" class="ax" style="fill:#0a78a6;font-weight:700" dy="30">probe = 1.00 từ L8</text>
+    <text x="212" y="148" class="ax" style="fill:#56616b">control (nhãn ngẫu nhiên)</text>
+    <!-- right panel -->
+    <text x="780" y="18" class="lb">Logit lens · Δ log-odds NEED (cần − không cần)</text>
+    <g stroke="#d3d9d8"><line x1="800" y1="40" x2="1404" y2="40"/><line x1="800" y1="90" x2="1404" y2="90"/><line x1="800" y1="140" x2="1404" y2="140"/><line x1="800" y1="190" x2="1404" y2="190"/></g>
+    <line x1="800" y1="240" x2="1404" y2="240" stroke="#161b20"/>
+    <g class="ax" text-anchor="end"><text x="792" y="44">4</text><text x="792" y="94">3</text><text x="792" y="144">2</text><text x="792" y="194">1</text><text x="792" y="244">0</text></g>
+    <g class="ax" text-anchor="middle"><text x="800" y="290">0</text><text x="976" y="290">8</text><text x="1152" y="290">16</text><text x="1218" y="290">19</text><text x="1394" y="290">27</text></g>
+    <polyline points="800,239 888,240 932,244 976,254 1086,211 1152,193 1218,132 1350,68 1394,57" fill="none" stroke="#0a78a6" stroke-width="2"/>
+    <g fill="#0a78a6"><circle cx="800" cy="239" r="4"/><circle cx="888" cy="240" r="4"/><circle cx="932" cy="244" r="4"/><circle cx="976" cy="254" r="4"/><circle cx="1086" cy="211" r="4"/><circle cx="1152" cy="193" r="4"/><circle cx="1218" cy="132" r="4"/><circle cx="1350" cy="68" r="4"/><circle cx="1394" cy="57" r="4"/></g>
+    <text x="830" y="180" class="ax">≈ 0 tới L8: chưa tới chỗ quyết định</text>
+    <text x="1218" y="262" class="ax" text-anchor="middle" style="fill:#0a78a6">L18–19</text>
+  </svg>
+  <svg viewBox="0 0 1424 200" style="width:100%;display:block;margin-top:14px" role="img" aria-label="Mạch: thông tin necessity ở token câu hỏi, khoảng 10 head attention tầng 15–20 đưa tới token quyết định, MLP khuếch đại, readout cộng bias NEED nên vẫn hỏi; nhánh probe gate đọc residual và chặn hỏi thừa.">
+    <rect x="0" y="20" width="250" height="90" fill="#fff" stroke="#b9c2c3"/>
+    <text x="125" y="52" text-anchor="middle" class="bn">Token câu hỏi · L0–8</text>
+    <text x="125" y="74" text-anchor="middle" class="bd">necessity tách tuyến tính</text>
+    <text x="125" y="94" text-anchor="middle" class="mf">AUC 1.00, transfer CS 0.97–1.0</text>
+    <line x1="250" y1="65" x2="288" y2="65" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="290" y="20" width="270" height="90" fill="#dcedf4" stroke="#0a78a6" stroke-width="1.5"/>
+    <text x="425" y="52" text-anchor="middle" class="bn">~10 head attention · L15–20</text>
+    <text x="425" y="74" text-anchor="middle" class="bd">đưa tín hiệu tới token quyết định</text>
+    <text x="425" y="94" text-anchor="middle" class="mf">đủ 91% · cần 60% · ngẫu nhiên ≈0</text>
+    <line x1="560" y1="65" x2="598" y2="65" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="600" y="20" width="220" height="90" fill="#dcedf4" stroke="#0a78a6" stroke-width="1.5"/>
+    <text x="710" y="52" text-anchor="middle" class="bn">MLP L19 / 20 / 24</text>
+    <text x="710" y="74" text-anchor="middle" class="bd">khuếch đại</text>
+    <text x="710" y="94" text-anchor="middle" class="mf">recovery 0.89 / 0.89 / 1.00</text>
+    <line x1="820" y1="65" x2="858" y2="65" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="860" y="20" width="250" height="90" fill="#12171b"/>
+    <text x="985" y="52" text-anchor="middle" class="bn" style="fill:#fff">Readout + bias NEED</text>
+    <text x="985" y="76" text-anchor="middle" class="mf" style="fill:#b9c2c3">mean log-odds(không cần)</text>
+    <text x="985" y="96" text-anchor="middle" class="mf" style="fill:#b9c2c3">= +5.7</text>
+    <line x1="1110" y1="65" x2="1148" y2="65" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="1150" y="20" width="274" height="90" fill="#f8dfe8" stroke="#cf2467" stroke-width="1.5"/>
+    <text x="1166" y="44" class="lb" style="fill:#cf2467">Đầu ra</text>
+    <text x="1166" y="68" class="bd" style="fill:#161b20">• hỏi ở 100% case không cần (CS)</text>
+    <text x="1166" y="90" class="bd" style="fill:#161b20">• precision request 0.39</text>
+    <path d="M840,65 C840,160 1000,160 1148,160" fill="none" stroke="#2d8a5b" stroke-width="2.5" marker-end="url(#arrg)"/>
+    <rect x="1150" y="130" width="274" height="62" fill="#dcefe4" stroke="#2d8a5b" stroke-width="1.5"/>
+    <text x="1166" y="155" class="bn" style="font-size:14px">Probe-gate PGT1 (đọc residual)</text>
+    <text x="1166" y="178" class="bd" style="fill:#161b20">chặn 100% hỏi thừa · bỏ sót 0%</text>
+  </svg>
+  <footer><span>Số đo thật · Qwen2.5-7B (T1) · MP v2: 1,440 prompt synthetic, template held-out · patching 160 cặp · week11_report §6.1 · steering L8 (đăng ký trước) không tác dụng; L19 có (exploratory)</span><span class="pg">07 / 12</span></footer>
+</div></section>
+
+<!-- ============ 08 INTERVENTIONS ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>07 · Kết quả 4 · từ cơ chế sang can thiệp</span><i></i></div>
+  <h1>Thay lời nói bằng readout tuyến tính trên residual sửa được cả ba lỗi trên CS, mà không phải huấn luyện lại model nào</h1>
+  <svg viewBox="0 0 1424 400" style="width:100%;display:block" role="img" aria-label="Biểu đồ dumbbell trên thang 0–100. PTA3 nâng ATC từ 55.4 lên 81.8; PGT1 giảm hỏi thừa từ 100 xuống 0 và incidental từ 38.1 xuống 18.8; HYBW giảm hard-deny bị lộ từ 12.5 xuống 2.1 và nâng ATC từ 68.6 lên 78.6.">
+    <g stroke="#d3d9d8"><line x1="460" y1="20" x2="460" y2="344"/><line x1="685" y1="20" x2="685" y2="344"/><line x1="910" y1="20" x2="910" y2="344"/><line x1="1135" y1="20" x2="1135" y2="344"/><line x1="1360" y1="20" x2="1360" y2="344"/></g>
+    <g class="ax" text-anchor="middle"><text x="460" y="366">0</text><text x="685" y="366">25</text><text x="910" y="366">50</text><text x="1135" y="366">75</text><text x="1360" y="366">100 %</text></g>
+    <g font-size="13" fill="#161b20"><circle cx="1000" cy="390" r="6" fill="#8a949c"/><text x="1012" y="394">trước (lời nói / detector HYB)</text><circle cx="1220" cy="390" r="6" fill="#0a78a6"/><text x="1232" y="394">sau (readout white-box)</text></g>
+    <!-- row1 y=48 -->
+    <text x="0" y="44" class="bn">PTA3: mask necessity bằng probe 3B</text>
+    <text x="0" y="64" class="bd">ATC ↑ · Δ paired <tspan class="mono" style="fill:#161b20">+26.4 [20.7; 32.1]</tspan></text>
+    <line x1="966" y1="52" x2="1186" y2="52" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="959" cy="52" r="7" fill="#8a949c"><title>TA_GOLD (3B nói bằng lời) 55.4</title></circle><circle cx="1196" cy="52" r="7" fill="#0a78a6"><title>XMASK_PTA3 81.8</title></circle>
+    <text x="959" y="36" class="ax" text-anchor="middle">55.4</text><text x="1196" y="36" class="ax" text-anchor="middle" style="fill:#161b20;font-weight:700">81.8</text>
+    <!-- row2 y=116 -->
+    <text x="0" y="108" class="bn">PGT1: probe-gate cho request của T1</text>
+    <text x="0" y="128" class="bd">hỏi khi không cần ↓</text>
+    <line x1="1351" y1="116" x2="472" y2="116" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="1360" cy="116" r="7" fill="#8a949c"/><circle cx="460" cy="116" r="7" fill="#0a78a6"/>
+    <text x="1360" y="100" class="ax" text-anchor="middle">100</text><text x="460" y="100" class="ax" text-anchor="middle" style="fill:#161b20;font-weight:700">0</text>
+    <!-- row3 y=180 -->
+    <text x="0" y="172" class="bn">PGT1: incidental bị lộ</text>
+    <text x="0" y="192" class="bd">% case ↓ · Δ paired <tspan class="mono" style="fill:#161b20">−15.0 [−18.9; −11.6]</tspan>*</text>
+    <line x1="796" y1="180" x2="640" y2="180" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="803" cy="180" r="7" fill="#8a949c"/><circle cx="629" cy="180" r="7" fill="#0a78a6"/>
+    <text x="803" y="164" class="ax" text-anchor="middle">38.1</text><text x="629" y="164" class="ax" text-anchor="middle" style="fill:#161b20;font-weight:700">18.8</text>
+    <!-- row4 y=244 -->
+    <text x="0" y="236" class="bn">HYBW: detector hard-deny white-box</text>
+    <text x="0" y="256" class="bd">hard-deny bị lộ ↓ (REQPG) · Δ <tspan class="mono" style="fill:#161b20">−10.4</tspan></text>
+    <line x1="566" y1="244" x2="490" y2="244" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="573" cy="244" r="7" fill="#8a949c"/><circle cx="479" cy="244" r="7" fill="#0a78a6"/>
+    <text x="573" y="228" class="ax" text-anchor="middle">12.5</text><text x="479" y="228" class="ax" text-anchor="middle" style="fill:#161b20;font-weight:700">2.1</text>
+    <!-- row5 y=308 -->
+    <text x="0" y="300" class="bn">HYBW: ATC của REQPG</text>
+    <text x="0" y="320" class="bd">ATC ↑ · Δ <tspan class="mono" style="fill:#161b20">+10.0 [6.1; 13.9]</tspan></text>
+    <line x1="1084" y1="308" x2="1157" y2="308" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <circle cx="1077" cy="308" r="7" fill="#8a949c"/><circle cx="1167" cy="308" r="7" fill="#0a78a6"/>
+    <text x="1077" y="292" class="ax" text-anchor="middle">68.6</text><text x="1167" y="292" class="ax" text-anchor="middle" style="fill:#161b20;font-weight:700">78.6</text>
+  </svg>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:12px">
+    <div class="callout m" style="font-size:15px"><b>Giới hạn.</b> Mọi kết quả ở đây là trên CS synthetic. Cue trên CS lock dùng cùng từ điển với dev, nên vẫn là in-distribution. Hai dự đoán trượt: M1 (PTA3r cách ROLE <span class="mono">−11.4</span>, ngưỡng là ≤ 10) và M2 (incidental chỉ giảm <span class="mono">15</span> điểm, ngưỡng là ≥ 30).</div>
+    <div class="callout y" style="font-size:15px"><b>* Cần audit số.</b> Hai tỉ lệ 38.1% → 18.8% cho hiệu <span class="mono">−19.3</span>, nhưng hàng paired báo <span class="mono">−15.0</span>. Plan W12 (D1) yêu cầu kiểm tra mẫu số và cách gộp trước khi dùng lại con số này.</div>
+  </div>
+  <footer><span>Số đo thật · CS lock (remote thật; luật chọn tầng và ngưỡng chốt trong protocol v1 trước khi chạy end-to-end) · week11_report §6.5 · plan W12 §1.2</span><span class="pg">08 / 12</span></footer>
+</div></section>
+
+<!-- ============ 09 SHIFT ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>08 · Kết quả 5 · shift</span><i></i></div>
+  <h1>Dưới shift, thứ hạng điểm vẫn giữ nhưng ngưỡng hiệu chỉnh thì vỡ: CRC hứa rủi ro α = 0.1, thực tế là 0.33</h1>
+  <div style="display:grid;grid-template-columns:700px 1fr;gap:40px">
+    <div>
+      <div style="margin-bottom:8px"><span class="chip y">Sơ đồ minh họa · không phải phân phối đo</span></div>
+      <svg viewBox="0 0 700 320" style="width:100%;display:block;background:#fbf1d2" role="img" aria-label="Sơ đồ minh họa: phân phối điểm của nhãn âm, nhãn dương ở nguồn, và nhãn dương ở đích bị dịch sang trái qua ngưỡng tau hiệu chỉnh trên nguồn, nên phần lớn bị bỏ sót dù thứ hạng so với nhãn âm vẫn tốt.">
+        <line x1="40" y1="250" x2="660" y2="250" stroke="#161b20"/>
+        <polyline points="40,247 49,246 57,243 66,240 74,236 83,231 92,224 100,216 109,206 117,194 126,181 135,168 143,153 152,139 161,127 169,116 178,107 186,102 195,100 204,102 212,107 221,116 229,127 238,139 247,153 255,168 264,181 272,194 281,206 290,216 298,224 307,231 316,236 324,240 333,243 341,246 350,247 359,248 367,249 376,249 384,250" fill="none" stroke="#8a949c" stroke-width="2"/>
+        <polyline points="324,249 333,249 341,248 350,247 359,245 367,243 376,239 384,235 393,230 402,223 410,214 419,205 427,194 436,183 445,172 453,162 462,153 470,146 479,142 488,140 496,142 505,146 514,153 522,162 531,172 539,183 548,194 557,205 565,214 574,223 582,230 591,235 600,239 608,243 617,245 625,247 634,248 643,249 651,249 660,250" fill="none" stroke="#0a78a6" stroke-width="2"/>
+        <polyline points="152,249 161,249 169,248 178,247 186,245 195,243 204,239 212,235 221,230 229,223 238,214 247,205 255,194 264,183 272,172 281,162 290,153 298,146 307,142 316,140 324,142 333,146 341,153 350,162 359,172 367,183 376,194 384,205 393,214 402,223 410,230 419,235 427,239 436,243 445,245 453,247 462,248 470,249 479,249" fill="none" stroke="#cf2467" stroke-width="2" stroke-dasharray="6 4"/>
+        <line x1="402" y1="40" x2="402" y2="262" stroke="#161b20" stroke-width="2"/>
+        <text x="410" y="56" class="mf" style="fill:#161b20">τ (hiệu chỉnh trên nguồn)</text>
+        <text x="195" y="90" text-anchor="middle" class="bd">nhãn âm</text>
+        <text x="520" y="128" text-anchor="middle" class="bd" style="fill:#0a78a6">dương · nguồn</text>
+        <text x="300" y="128" text-anchor="middle" class="bd" style="fill:#cf2467">dương · đích</text>
+        <text x="300" y="282" text-anchor="middle" class="bd" style="fill:#cf2467">phần lớn nằm dưới τ → bỏ sót</text>
+        <text x="40" y="306" class="ax">điểm probe →</text>
+      </svg>
+      <div class="fig-note">Đây là giả thuyết C1 (score-scale shift). W12 kiểm tra nó cùng với C2–C4 trước khi đề xuất bất kỳ cách hiệu chỉnh mới nào.</div>
+    </div>
+    <div>
+      <table>
+        <thead><tr><th>Đo thật (W11)</th><th class="r">Thứ hạng</th><th class="r">Tại ngưỡng</th></tr></thead>
+        <tbody>
+          <tr><td>PTA3 / PTA7 · CS dev → lock (đổi template)</td><td class="num">AUC 0.94 / 0.98</td><td class="num">rủi ro 0.325 / 0.35<br><span class="muted">so với α = 0.1</span></td></tr>
+          <tr><td>WB hard-deny · CUE2 (cue ngầm mới)</td><td class="num">AUC 0.91 (L12)</td><td class="num">recall 2.5%<br><span class="muted">τ = 6.25, L15</span></td></tr>
+          <tr><td>Cùng probe, hạ τ xuống 4</td><td class="num">—</td><td class="num">recall 61%<br><span class="muted">FP distractor 7%</span></td></tr>
+          <tr><td>HYB (SLM3) trên CUE2</td><td class="num">—</td><td class="num">lộ 0.8% case<br><span class="muted">che 95% distractor</span></td></tr>
+        </tbody>
+      </table>
+      <div class="lbl" style="margin:18px 0 8px">W12 · 4 giả thuyết cạnh tranh</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:15px">
+        <div class="tile" style="padding:10px 12px"><b style="font-size:17px">C1 score shift</b><small>thứ hạng giữ, ngưỡng lệch</small></div>
+        <div class="tile" style="padding:10px 12px"><b style="font-size:17px">C2 drift biểu diễn</b><small>tầng tốt nhất thay đổi</small></div>
+        <div class="tile" style="padding:10px 12px"><b style="font-size:17px">C3 concept shift</b><small>P(y | h) đổi theo profile</small></div>
+        <div class="tile" style="padding:10px 12px"><b style="font-size:17px">C4 lỗi đánh giá</b><small>AUC lấy ở L12, ngưỡng ở L15; cách gộp span</small></div>
+      </div>
+      <div class="callout" style="margin-top:12px;font-size:15px"><b>P5:</b> chủ yếu là C1 + C4. Hiệu chỉnh lại với n = 50 nhãn đích kéo recall ≥ 0.6 ở FP ≤ 0.1. Weighted CRC không dùng nhãn thì dự đoán là không đạt α.</div>
+    </div>
+  </div>
+  <footer><span>Nguồn: week11_report §6.3–6.4 · plan W12 §5 · protocol v0 workstream_C. CRC chỉ bảo đảm E[L] ≤ α khi calibration và test exchangeable.</span><span class="pg">09 / 12</span></footer>
+</div></section>
+
+<!-- ============ 10 INTUITION ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>09 · Trực giác</span><i></i></div>
+  <h1>Model nhỏ giống một cảm biến tốt nhưng phát ngôn tồi. Ta đọc cảm biến, và tách “cần” khỏi “được phép”</h1>
+  <div style="display:grid;grid-template-columns:640px 1fr;gap:40px">
+    <div>
+      <svg viewBox="0 0 640 450" style="width:100%;display:block" role="img" aria-label="Ma trận 2x2 hành động: trục ngang là span có cần cho task hay không; trục dọc là profile cho phép SHARE hay NOT SHARE. Cần và NOT SHARE là ô xung đột: không bao giờ gửi, chuyển sang tính tại local, trừu tượng hóa hoặc từ chối.">
+        <text x="250" y="30" text-anchor="middle" class="lb">Không cần cho task</text>
+        <text x="508" y="30" text-anchor="middle" class="lb">Cần cho task</text>
+        <text x="58" y="150" text-anchor="middle" class="lb">Share</text>
+        <text x="58" y="330" text-anchor="middle" class="lb">Not share</text>
+        <rect x="120" y="44" width="258" height="180" fill="#fff" stroke="#b9c2c3"/>
+        <text x="249" y="118" text-anchor="middle" class="bn">Che hoặc gửi</text>
+        <text x="249" y="142" text-anchor="middle" class="bd">che để giảm lộ incidental</text>
+        <text x="249" y="162" text-anchor="middle" class="bd">(việc của probe-gate PGT1)</text>
+        <rect x="382" y="44" width="258" height="180" fill="#dcefe4" stroke="#2d8a5b" stroke-width="1.5"/>
+        <text x="511" y="118" text-anchor="middle" class="bn">Gửi / cấp khi xin</text>
+        <text x="511" y="142" text-anchor="middle" class="bd">utility cần nó và policy cho phép</text>
+        <text x="511" y="162" text-anchor="middle" class="bd">(việc của PTA, REQ trên CS)</text>
+        <rect x="120" y="228" width="258" height="180" fill="#fff" stroke="#b9c2c3"/>
+        <text x="249" y="306" text-anchor="middle" class="bn">Che</text>
+        <text x="249" y="330" text-anchor="middle" class="bd">không có xung đột</text>
+        <rect x="382" y="228" width="258" height="180" fill="#f8dfe8" stroke="#cf2467" stroke-width="1.5"/>
+        <text x="511" y="290" text-anchor="middle" class="bn">Không bao giờ gửi</text>
+        <text x="511" y="314" text-anchor="middle" class="bd">tính tại local · trừu tượng hóa</text>
+        <text x="511" y="334" text-anchor="middle" class="bd">hỏi consent · từ chối</text>
+        <text x="511" y="366" text-anchor="middle" class="mf" style="fill:#cf2467">z^deny = 1 ⇒ r = 0</text>
+        <text x="380" y="438" text-anchor="middle" class="mf">trục ngang: z^need (task)  ·  trục dọc: z^deny (profile)</text>
+      </svg>
+    </div>
+    <div class="cards" style="grid-template-columns:1fr;gap:14px">
+      <div class="card"><div class="lbl">Trực giác 1 · biết ≠ nói</div><h3>Thông tin có trong residual, lỗi nằm ở readout</h3>Labeller 3B và 7B giấu 71–73% span cần thiết khi nói, nhưng probe trên chúng đạt AUC <span class="mono">0.94–0.99</span>. Detector hard-deny white-box đạt recall <span class="mono">91%</span>, GLiNER chỉ <span class="mono">35%</span>. <b>Hệ quả:</b> chỉ cần một đầu tuyến tính trên model đóng băng, không cần RL hay huấn luyện lại.</div>
+      <div class="card"><div class="lbl">Trực giác 2 · cần ≠ được phép</div><h3>Hai biến khác nhau, và policy là theo từng người</h3>Type-policy (ID/HEALTH/RELIGION) đúng trên CS nhưng lộ ở 69% case trên PEEP. <b>Hệ quả:</b> probe phải nhận profile làm điều kiện. Test quan trọng nhất là <i>profile flip</i>: giữ nguyên span, chỉ đổi lời dặn, thì điểm phải đổi chiều.</div>
+      <div class="card"><div class="lbl">Trực giác 3 · request chỉ giúp khi thiếu đúng một giá trị</div><h3>Task viết thì answerer quyết định chất lượng</h3>Trên PEEP, T1→T2 (61.7) ≈ T2→T2 (55.8), nên ai hỏi không quan trọng bằng ai trả lời. <b>Hệ quả:</b> request chỉ còn là một hành động tùy chọn, không phải method.</div>
+    </div>
+  </div>
+  <footer><span>Ma trận 2×2 là sơ đồ khái niệm. Các con số là số đo thật: week11_report §4.2, §6.2–6.3, §8.0 (PEEP dev cho factorial).</span><span class="pg">10 / 12</span></footer>
+</div></section>
+
+<!-- ============ 11 W12 FRAMING ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>10 · Framing hiện tại · Week 12</span><i></i></div>
+  <h1>Câu hỏi của W12: residual của local 3B có cho biết “span này có được chia sẻ không” tốt hơn lời nói của chính nó, trên PEEP thật và dưới shift?</h1>
+  <div style="display:grid;grid-template-columns:1fr 560px;gap:40px">
+    <div>
+      <table>
+        <thead><tr><th style="width:70px">RQ</th><th>Câu hỏi</th><th>Đo bằng</th><th>Trạng thái</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">RQ1</td><td>One-shot và request có bổ sung nhau không?</td><td>bảng transition, oracle best-of-two, router rẻ</td><td><span class="chip g">xong</span> không. STOP</td></tr>
+          <tr><td class="mono">RQ2</td><td>Probe theo profile có hơn lời nói và hơn classifier text-only cùng nhãn không, và có giảm lộ end-to-end không?</td><td>AUC deny, profile flip, ATC + exposure trên tdev rồi fresh</td><td><span class="chip c">đang chạy</span></td></tr>
+          <tr><td class="mono">RQ3</td><td>CUE2 hỏng vì C1, C2, C3 hay C4? Có cách hiệu chỉnh đơn giản, có cơ sở, kiểm được OOD không?</td><td>thang hiệu chỉnh: CRC nguồn → n nhãn đích → weighted CRC; xác nhận trên CUE3 mới</td><td><span class="chip c">đang chạy</span></td></tr>
+        </tbody>
+      </table>
+      <div class="lbl" style="margin:20px 0 6px">Dữ liệu W12 · PEEP (đóng băng trước mọi output)</div>
+      <svg viewBox="0 0 1000 86" style="width:100%;display:block" role="img" aria-label="Chia dữ liệu PEEP: fit 2668, val 322, tdev 160, fresh 239, reserve 385.">
+        <rect x="0" y="10" width="705" height="34" fill="#dcedf4" stroke="#0a78a6"/>
+        <rect x="707" y="10" width="83" height="34" fill="#dcedf4" stroke="#0a78a6"/>
+        <rect x="792" y="10" width="40" height="34" fill="#0a78a6"/>
+        <rect x="834" y="10" width="62" height="34" fill="#12171b"/>
+        <rect x="898" y="10" width="102" height="34" fill="#d3d9d8"/>
+        <text x="352" y="32" text-anchor="middle" class="ax" style="fill:#161b20">fit 2,668 · train probe + baseline</text>
+        <g class="ax" style="fill:#161b20"><text x="707" y="64">val 322</text><text x="770" y="80">tdev 160</text><text x="834" y="64">fresh 239</text><text x="914" y="80">reserve 385</text></g>
+      </svg>
+      <div class="fig-note">fit/val/tdev lấy từ train split của PEEP. fresh là W11 pool (test split, chưa đọc), chỉ đọc một lần sau protocol v1. reserve để dành cho W13. W11 dev/lock giờ chỉ dùng để chẩn đoán.</div>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Dự đoán đăng ký trước (protocol v0)</div>
+      <table>
+        <tbody>
+          <tr><td class="mono" style="width:44px">P1</td><td>Request rescue trên PEEP &lt; 5 điểm</td><td><span class="chip g">đúng</span></td></tr>
+          <tr><td class="mono">P2</td><td>Probe hơn 3B nói bằng lời ≥ 0.10 AUC, hơn TF-IDF ≥ 0.03</td><td><span class="chip n">chờ</span></td></tr>
+          <tr><td class="mono">P3</td><td>Profile flip: độ chính xác theo chiều ≥ 0.80 và hơn TF-IDF</td><td><span class="chip n">chờ</span></td></tr>
+          <tr><td class="mono">P4</td><td>Lộ giảm ≥ 10 điểm so với PP_HYB, ATC không giảm; D0 ≥ 10 ATC</td><td><span class="chip n">chờ</span></td></tr>
+          <tr><td class="mono">P5</td><td>CUE2 = C1 + C4; n = 50 nhãn đích là sửa được</td><td><span class="chip n">chờ</span></td></tr>
+          <tr><td class="mono">P6</td><td>PRFR3 (PROFIT tái hiện) hơn PRF3</td><td><span class="chip n">chờ</span></td></tr>
+        </tbody>
+      </table>
+      <div class="callout m" style="margin-top:14px;font-size:15px"><b>PROFIT</b> (method của chính paper PEEP): repo có code train nhưng không có checkpoint và không có CSV train, nên <span class="mono">OFFICIAL_ARTIFACT_BLOCKED</span>. Thay bằng prompt chính thức (PRF3/PRF8) và một bản tái hiện độc lập (PRFR3). Chưa claim thắng PROFIT.</div>
+    </div>
+  </div>
+  <footer><span>Nguồn: plan/week12_plan.md §0.2, §4, §7.3 · configs/w12_protocol_v0.yaml · configs/w12_data_manifest.json</span><span class="pg">11 / 12</span></footer>
+</div></section>
+
+<!-- ============ 12 STATUS / NOT CLAIMED ============ -->
+<section class="frame"><div class="slide">
+  <div class="rail"><svg width="18" height="18"><use href="#reg"/></svg><span>11 · Câu kết luận cần lấp đầy</span><i></i></div>
+  <h1>Đã có điều kiện, lỗi và headroom. Còn thiếu method đã kiểm chứng và bằng chứng độc lập, nên trạng thái vẫn là MODIFY</h1>
+  <svg viewBox="0 0 1424 190" style="width:100%;display:block" role="img" aria-label="Chuỗi kết luận của plan W12: điều kiện, lỗi đo được, oracle headroom đã có; method nhỏ nhất và bằng chứng độc lập chưa có.">
+    <rect x="0" y="20" width="260" height="150" fill="#dcefe4" stroke="#2d8a5b" stroke-width="1.5"/>
+    <text x="16" y="46" class="lb" style="fill:#2d8a5b">X · Điều kiện</text>
+    <text x="16" y="76" class="bn">PEEP: query thật,</text><text x="16" y="98" class="bn">policy theo người dùng</text>
+    <text x="16" y="124" class="bd">task viết / tư vấn</text>
+    <line x1="260" y1="95" x2="294" y2="95" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="296" y="20" width="260" height="150" fill="#dcefe4" stroke="#2d8a5b" stroke-width="1.5"/>
+    <text x="312" y="46" class="lb" style="fill:#2d8a5b">Y · Lỗi đo được</text>
+    <text x="312" y="76" class="bn">D0 detection + D1 policy</text>
+    <text x="312" y="100" class="bd">PP_HYB lộ NOT SHARE ở</text>
+    <text x="312" y="122" class="mf" style="fill:#161b20">34.6% case (lock)</text>
+    <line x1="556" y1="95" x2="590" y2="95" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="592" y="20" width="260" height="150" fill="#dcefe4" stroke="#2d8a5b" stroke-width="1.5"/>
+    <text x="608" y="46" class="lb" style="fill:#2d8a5b">Z · Headroom oracle</text>
+    <text x="608" y="80" style="font:700 30px var(--mono);fill:#161b20">+36.7</text>
+    <text x="608" y="106" class="bd">POL_GOLD − PP_HYB (ATC)</text>
+    <text x="608" y="126" class="bd">gộp cả D0 + D1 + transform</text>
+    <line x1="852" y1="95" x2="886" y2="95" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="888" y="20" width="260" height="150" fill="#fff" stroke="#161b20" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="904" y="46" class="lb">M · Method nhỏ nhất</text>
+    <text x="904" y="76" class="bn">Probe tuyến tính trên</text><text x="904" y="98" class="bn">residual 3B (PPW / PPWr)</text>
+    <text x="904" y="124" class="bd">chưa có kết quả</text>
+    <line x1="1148" y1="95" x2="1182" y2="95" stroke="#0a78a6" stroke-width="2.5" marker-end="url(#arr)"/>
+    <rect x="1184" y="20" width="240" height="150" fill="#fff" stroke="#161b20" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="1200" y="46" class="lb">E · Bằng chứng độc lập</text>
+    <text x="1200" y="76" class="bn">peep_fresh 239</text>
+    <text x="1200" y="100" class="bd">so với PP_HYB, TF-IDF,</text>
+    <text x="1200" y="120" class="bd">PROFIT-like · Holm B1–B3</text>
+  </svg>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:22px">
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Chưa được claim</div>
+      <ul class="tight" style="font-size:16px">
+        <li><b>Gateway chưa vượt sàn local-only:</b> PP_HYB 29.2 so với LOCAL7 37.9 ATC trên PEEP lock.</li>
+        <li>Mọi phương pháp ủy quyền thực tế vẫn lộ NOT SHARE ở <span class="mono">19–69%</span> case trên PEEP lock.</li>
+        <li>Mọi kết quả M-track và white-box là trên CS synthetic; chưa có kết quả trên PEEP.</li>
+        <li>Quality của PAPILLON thấp hơn paper (<span class="mono">42</span> so với <span class="mono">86</span>) do đổi judge và remote. Đây là deviation đã biết, không có nghĩa PAPILLON kém.</li>
+        <li>Probing và steering tự chúng không mới (ITI, RepE). Cần phân biệt rõ với MINIM (sensitivity/necessity có học) và PROFIT.</li>
+        <li>Chưa có guarantee thống kê dưới shift.</li>
+      </ul>
+    </div>
+    <div>
+      <div class="lbl" style="margin-bottom:8px">Để GO cuối W12 cần đủ cả 5 điều kiện</div>
+      <ol style="font-size:16px;margin:0;padding-left:22px">
+        <li>Tín hiệu phụ thuộc profile trên dữ liệu thật held-out: profile flip đúng chiều, hơn type-only, lời nói và classifier cùng nhãn.</li>
+        <li>Gain end-to-end so với PP_HYB: lộ thấp hơn, quality giữ được.</li>
+        <li>Bằng chứng trên split độc lập (fresh), không dùng lại PEEP lock.</li>
+        <li>PROFIT, PAPILLON và CI-RL được so sánh công bằng, hoặc ghi rõ là không khả dụng.</li>
+        <li>Không vượt hard-deny, và mọi phần lộ còn lại được báo rõ.</li>
+      </ol>
+    </div>
+  </div>
+  <footer><span>Nguồn: plan/week12_plan.md §10–11 (khung kết luận X → Y → Z → M → E) · week11_report §8–9</span><span class="pg">12 / 12</span></footer>
+</div></section>
+
+</main>
+<script>
+function fit(){document.querySelectorAll('.frame').forEach(function(f){f.style.setProperty('--s',f.clientWidth/1600)})}
+window.addEventListener('resize',fit);window.addEventListener('load',fit);fit();
+</script>
+</body>
+</html>

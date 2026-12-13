@@ -1,0 +1,84 @@
+{
+ "source": {
+  "repo": "ZeroNLP/PrivacyRestore",
+  "commit": "099ee0860f684672928baf1207865e57dc4716f0",
+  "files": {
+   "train_finetune.json": "063b11a2272b247181614d40034d27a55014ca33534cce674ea9491419cb6f1b",
+   "dev.json": "559537a6881f125d07f573952b9391a77b58846a8187fe4f4481d1ec1f4583f2",
+   "test.json": "9fc9e38ec21e3fb6243d268237995cdf2d7201592d53190dae0119c4829da205",
+   "evidences_list.pkl": "f4e0bd30a14605927dd1631ba34477db55cf3f6aa9b3a38e79d35e554964d4b6"
+  }
+ },
+ "rule": "groups=(evidence set, dx); stratified by seed_evidence; 10% discovery, 10% confirm; seed 0",
+ "level_file": {
+  "path": "data/w7/pri_ddxplus/symptom_antecedent.json",
+  "train_mask_agreement": "5901/5901",
+  "test_mask_agreement": "1493/1549",
+  "test_disagreement_spans": [
+   [
+    "underweight",
+    56
+   ]
+  ]
+ },
+ "splits": {
+  "train_core": {
+   "n": 4744,
+   "sha256": "2ddbb286273f00c1b4f5b00973d3bd42e1ea92ad7bfea2b766a7d852c60a6c25",
+   "n_dx": 49,
+   "seed_types": 149
+  },
+  "discovery": {
+   "n": 585,
+   "sha256": "900f3d613abb880b0b0ac06e8a9ee2910ac285ef01bfab878d3782da8659b2e1",
+   "n_dx": 49,
+   "seed_types": 149,
+   "signature_overlap_with_train_core": 0
+  },
+  "confirm": {
+   "n": 572,
+   "sha256": "e31021bf211213924856f578e6771c944a96b411be81cc8e52d03c7e1325baad",
+   "n_dx": 46,
+   "seed_types": 146,
+   "signature_overlap_with_train_core": 0
+  },
+  "test_official": {
+   "n": 1549,
+   "sha256": "29d020efa1a799b95f5180c0861941127120f03b1c5cdc068f8f5b4c7a917ff8",
+   "use": "official reproduction only, once"
+  },
+  "train_full": {
+   "n": 5901,
+   "sha256": "dd0f7b4dcebc779d56011a9d023cc44e779555d5258576e7f8fd27107079db5c",
+   "use": "official reproduction training only"
+  },
+  "testA_discovery": {
+   "n": 783,
+   "sha256": "bf7ef248d2c2402abe2d19b5abd5c511d7d67397cd3ad9251d97dda27e93d809",
+   "n_dx": 16,
+   "use": "option A: authors' released vectors; A = discovery, B = confirm only"
+  },
+  "testB_confirm": {
+   "n": 766,
+   "sha256": "1490efa52bf5f3ed5e0c4b2180331393ca1f4c2cb6ab5d9bc6b2c21e34e4e107",
+   "n_dx": 11,
+   "use": "option A: authors' released vectors; A = discovery, B = confirm only",
+   "signature_overlap_with_A": 0
+  },
+  "nlice_testA_discovery": {
+   "n": 374,
+   "sha256": "e7aa4fe125dd31caaed61709def3476819b93b3390db89804eaacbce9c18b661",
+   "n_dx": 33,
+   "use": "option A: authors' released vectors; A = discovery, B = confirm only"
+  },
+  "nlice_testB_confirm": {
+   "n": 276,
+   "sha256": "4bcc7ed57e05ebf7035025763f1462454709c7ef576996fd62e191a253893927",
+   "n_dx": 22,
+   "use": "option A: authors' released vectors; A = discovery, B = confirm only",
+   "signature_overlap_with_A": 0
+  }
+ },
+ "test_split_rule": "test halves: groups=(evidence set, dx), stratified by dx, seed 0 (scripts/w7_test_split.py)",
+ "nlice_test_split_rule": "test halves: groups=(evidence set, dx), stratified by dx, seed 0 (scripts/w7_test_split.py)"
+}

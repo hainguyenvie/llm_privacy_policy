@@ -1,0 +1,4 @@
+rule,family,n,exact,all_required,recall,any_extra,n_extra,p_sens,p_neut,thresholds,ratio
+top1,template,200,40.0,40.0,52.0,36.0,0.36,4.016913319238901,4.383788254755997,"[""agriculture:(0, 0)"", ""education:(0, 0)"", ""healthcare:(0, 0)"", ""legal:(0, 0)"", ""logistics:(0, 0)"", ""media:(0, 0)""]",0.9163109816905342
+single,template,200,25.5,66.5,69.75,73.0,1.11,6.13107822410148,15.96360628618693,"[""agriculture:(0.95, 0.95)"", ""education:(0.95, 0.95)"", ""healthcare:(0.95, 0.95)"", ""legal:(0.95, 0.95)"", ""logistics:(0.95, 0.95)"", ""media:(0.95, 0.95)""]",0.38406598823516525
+dual,template,200,25.5,66.5,69.75,73.0,1.11,6.13107822410148,15.96360628618693,"[""agriculture:(0.95, 0.95)"", ""education:(0.95, 0.95)"", ""healthcare:(0.95, 0.95)"", ""legal:(0.95, 0.95)"", ""logistics:(0.95, 0.95)"", ""media:(0.95, 0.95)""]",0.38406598823516525

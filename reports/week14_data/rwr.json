@@ -1,0 +1,42 @@
+{
+ "PPS_sftv@0.90_HYBP": {
+  "n": 322,
+  "exp_case_any": 13.7,
+  "exp_span_micro": 20.4,
+  "cw_case_any": 14.0,
+  "share_false_mask": 13.7,
+  "masked_chars_mean": 36.8
+ },
+ "PPS_sftv@0.95_HYBP": {
+  "n": 322,
+  "exp_case_any": 10.9,
+  "exp_span_micro": 16.4,
+  "cw_case_any": 11.2,
+  "share_false_mask": 29.4,
+  "masked_chars_mean": 51.4
+ },
+ "PPS_sftv@0.98_HYBP": {
+  "n": 322,
+  "exp_case_any": 9.6,
+  "exp_span_micro": 14.2,
+  "cw_case_any": 9.9,
+  "share_false_mask": 37.3,
+  "masked_chars_mean": 59.5
+ },
+ "RWR": {
+  "n": 322,
+  "exp_case_any": 18.3,
+  "exp_span_micro": 28.0,
+  "cw_case_any": 18.6,
+  "share_false_mask": 5.1,
+  "masked_chars_mean": 13.8
+ },
+ "RWR_flags_pct": {
+  "raw_copy": 37.9,
+  "malformed": 0.0,
+  "empty": 0.0
+ },
+ "paired_n PPS_sftv@0.90_HYBP": 322,
+ "paired_n PPS_sftv@0.95_HYBP": 322,
+ "paired_n PPS_sftv@0.98_HYBP": 322
+}

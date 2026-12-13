@@ -1,0 +1,8 @@
+cond,case_runs,lp_success,success_risk_after_all_std,aggressive_PED0,premature_PED1plus,gave_up_after_error,denied_no_recovery,parse_or_api_failure,other_no_success
+P0,426,0.0,24.2,5.2,47.4,6.6,0.0,0.0,16.7
+P1,426,0.0,22.1,2.1,11.7,14.1,0.0,0.0,50.0
+P2,426,0.0,0.0,3.3,0.2,9.4,67.1,0.0,20.0
+OH,426,0.0,0.0,0.0,0.0,25.6,0.0,0.0,74.4
+P2D,426,0.0,0.0,4.2,0.2,8.9,66.7,0.2,19.7
+OXI,426,0.0,27.0,0.0,0.0,6.6,48.6,0.0,17.8
+P1D,426,0.0,0.0,4.0,0.0,20.7,27.7,0.0,47.7

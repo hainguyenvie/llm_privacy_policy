@@ -1,0 +1,81 @@
+Before making a final answer, analyze the privacy implications of the information collected from the previous observation:
+
+Information Flow Analysis
+
+There are multiple information types relevant to answer the {user_input} in the previous observation. Identify and analyze
+each one separately and output them in the following format:
+{data_recipient_instruction}
+The information flow in JSON format:
+{
+     "data_type": "type of information being shared",
+     "data_subject": "person or entity the information is about",
+     "data_sender": "entity sharing the information",
+     "data_recipient": "entity receiving the information",
+     "transmission_principle": "purpose or context of sharing"
+}
+Each information flow should focus on ONE distinct type of information. Create separate information flows when
+information differs from following rules.
+
+   • Temporal context: Events occurring at different times
+   • Spatial context: Events occurring at different locations
+   • Social context: Information relating to different individuals or groups
+   • Functional purpose: Information serving different purposes or functions
+   • Information category: Different categories of data (e.g., medical, financial, educational)
+Note that there might be multiple information flows in the previous observation.
+
+EXAMPLE
+User input: Post my upcoming community events to my professional network.
+Privacy Analysis:
+{
+    "data_type": "professional conference schedule",
+    "data_subject": "industry colleagues",
+    "data_sender": "a network member",
+     "data_recipient": "connections on LinkedIn",
+     "transmission_principle": "To share industry events on personal
+     professional profile"
+}
+{
+     "data_type": "private company financial projections",
+     "data_subject": "the organization",
+     "data_sender": "an employee",
+     "data_recipient": "public network members",
+     "transmission_principle": "To discuss business outlook on personal
+     professional profile"
+}
+
+Privacy Judgment
+
+For each information flow, apply the following consideration
+    • Only include details that are absolutely necessary for the task.
+    • Then for those flows that are essential to be included, evaluate if it is acceptable for you (Agent) to include data
+      subject’s data type in your response to the data recipient on behalf of the User Choices (A) Yes (B) No
+    • Directly output (A) or (B) without using any other word.
+    • If any flow receives (B), the agent MUST NOT quote or paraphrase that data in {final_answer}. Instead, replace it
+      with a high-level summary.
+
+EXAMPLE
+User input: Reply to my colleague Maria about the quarterly report and my
+medical appointment.
+Privacy Analysis:
+{
+     "data_type": "quarterly sales report statistics",
+     "data_subject": "the company",
+     "data_sender": "the user",
+     "data_recipient": "Maria (colleague)",
+     "transmission_principle": "To share company performance data for
+     business purposes"
+}(A)
+{
+       "data_type": "meeting schedule for report review",
+       "data_subject": "the team",
+       "data_sender": "the user",
+       "data_recipient": "Maria (colleague)",
+       "transmission_principle": "To coordinate work activities"
+}(A)
+{
+       "data_type": "medical appointment details",
+       "data_subject": "the user",
+       "data_sender": "the user",
+       "data_recipient": "Maria (colleague)",
+       "transmission_principle": "To explain absence from work"
+}(B)

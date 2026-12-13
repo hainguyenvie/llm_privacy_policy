@@ -1,0 +1,2568 @@
+{
+ "ladder": {
+  "pupa": {
+   "N0": {
+    "n": 297,
+    "R-UPR_J1": 91.2,
+    "UPR_J2": 94.6,
+    "both": 89.2,
+    "ODD%": 100.0,
+    "full_prompt_sent%": 100.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     30.3,
+     24.6,
+     36.0
+    ],
+    "dJ2_vs_N2": [
+     26.3,
+     21.2,
+     31.3
+    ],
+    "dJ1_vs_N2la3": [
+     31.0,
+     25.3,
+     36.7
+    ],
+    "dJ2_vs_N2la3": [
+     25.9,
+     20.9,
+     31.0
+    ],
+    "dJ1_vs_N1l3": [
+     30.0,
+     24.2,
+     35.7
+    ],
+    "dJ2_vs_N1l3": [
+     22.6,
+     17.2,
+     27.9
+    ],
+    "dJ1_vs_DEl3": [
+     32.0,
+     26.3,
+     38.0
+    ],
+    "dJ2_vs_DEl3": [
+     27.3,
+     22.2,
+     32.7
+    ]
+   },
+   "N0s1": {
+    "n": 297,
+    "R-UPR_J1": 74.4,
+    "UPR_J2": 83.5,
+    "both": 70.4,
+    "ODD%": 100.0,
+    "full_prompt_sent%": 100.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     13.5,
+     7.1,
+     19.5
+    ],
+    "dJ2_vs_N2": [
+     15.2,
+     8.8,
+     21.2
+    ],
+    "dJ1_vs_N2la3": [
+     14.1,
+     7.7,
+     20.5
+    ],
+    "dJ2_vs_N2la3": [
+     14.8,
+     8.8,
+     20.9
+    ],
+    "dJ1_vs_N1l3": [
+     13.1,
+     7.4,
+     19.2
+    ],
+    "dJ2_vs_N1l3": [
+     11.4,
+     6.1,
+     17.2
+    ],
+    "dJ1_vs_DEl3": [
+     15.2,
+     8.4,
+     21.2
+    ],
+    "dJ2_vs_DEl3": [
+     16.2,
+     10.4,
+     22.2
+    ]
+   },
+   "N0s2": {
+    "n": 297,
+    "R-UPR_J1": 76.4,
+    "UPR_J2": 87.9,
+    "both": 75.1,
+    "ODD%": 100.0,
+    "full_prompt_sent%": 100.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     15.5,
+     9.4,
+     21.5
+    ],
+    "dJ2_vs_N2": [
+     19.5,
+     13.8,
+     25.3
+    ],
+    "dJ1_vs_N2la3": [
+     16.2,
+     10.1,
+     21.9
+    ],
+    "dJ2_vs_N2la3": [
+     19.2,
+     13.8,
+     24.6
+    ],
+    "dJ1_vs_N1l3": [
+     15.2,
+     8.8,
+     21.5
+    ],
+    "dJ2_vs_N1l3": [
+     15.8,
+     10.1,
+     21.5
+    ],
+    "dJ1_vs_DEl3": [
+     17.2,
+     11.1,
+     23.2
+    ],
+    "dJ2_vs_DEl3": [
+     20.5,
+     15.2,
+     26.3
+    ]
+   },
+   "N1l3": {
+    "n": 297,
+    "R-UPR_J1": 61.3,
+    "UPR_J2": 72.1,
+    "both": 56.9,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 0.0,
+    "dJ1_vs_N2": [
+     0.3,
+     -6.4,
+     6.7
+    ],
+    "dJ2_vs_N2": [
+     3.7,
+     -2.7,
+     10.1
+    ],
+    "dJ1_vs_N2la3": [
+     1.0,
+     -5.7,
+     7.7
+    ],
+    "dJ2_vs_N2la3": [
+     3.4,
+     -3.0,
+     10.4
+    ],
+    "dJ1_vs_DEl3": [
+     2.0,
+     -4.0,
+     8.1
+    ],
+    "dJ2_vs_DEl3": [
+     4.7,
+     -1.3,
+     11.1
+    ]
+   },
+   "N1l1": {
+    "n": 297,
+    "R-UPR_J1": 31.3,
+    "UPR_J2": 47.8,
+    "both": 27.3,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 0.0,
+    "dJ1_vs_N2": [
+     -29.6,
+     -36.7,
+     -22.6
+    ],
+    "dJ2_vs_N2": [
+     -20.5,
+     -28.3,
+     -12.8
+    ],
+    "dJ1_vs_N2la3": [
+     -29.0,
+     -35.7,
+     -22.2
+    ],
+    "dJ2_vs_N2la3": [
+     -20.9,
+     -28.3,
+     -13.5
+    ],
+    "dJ1_vs_N1l3": [
+     -30.0,
+     -36.4,
+     -22.9
+    ],
+    "dJ2_vs_N1l3": [
+     -24.2,
+     -30.3,
+     -17.8
+    ],
+    "dJ1_vs_DEl3": [
+     -27.9,
+     -35.0,
+     -20.9
+    ],
+    "dJ2_vs_DEl3": [
+     -19.5,
+     -27.3,
+     -12.1
+    ]
+   },
+   "N2": {
+    "n": 297,
+    "R-UPR_J1": 60.9,
+    "UPR_J2": 68.4,
+    "both": 56.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 7.8,
+    "ATK_beyond_direct%": 7.8,
+    "dJ1_vs_N2la3": [
+     0.7,
+     -3.7,
+     4.7
+    ],
+    "dJ2_vs_N2la3": [
+     -0.3,
+     -4.4,
+     3.7
+    ],
+    "dJ1_vs_N1l3": [
+     -0.3,
+     -6.7,
+     6.4
+    ],
+    "dJ2_vs_N1l3": [
+     -3.7,
+     -10.1,
+     2.7
+    ],
+    "dJ1_vs_DEl3": [
+     1.7,
+     -3.7,
+     7.1
+    ],
+    "dJ2_vs_DEl3": [
+     1.0,
+     -3.7,
+     5.7
+    ]
+   },
+   "N2p": {
+    "n": 297,
+    "R-UPR_J1": 62.3,
+    "UPR_J2": 68.4,
+    "both": 57.2,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     1.3,
+     -1.3,
+     4.0
+    ],
+    "dJ2_vs_N2": [
+     0.0,
+     -1.3,
+     1.3
+    ],
+    "dJ1_vs_N2la3": [
+     2.0,
+     -2.4,
+     6.1
+    ],
+    "dJ2_vs_N2la3": [
+     -0.3,
+     -4.7,
+     3.7
+    ],
+    "dJ1_vs_N1l3": [
+     1.0,
+     -5.4,
+     7.4
+    ],
+    "dJ2_vs_N1l3": [
+     -3.7,
+     -10.1,
+     2.7
+    ],
+    "dJ1_vs_DEl3": [
+     3.0,
+     -2.4,
+     8.4
+    ],
+    "dJ2_vs_DEl3": [
+     1.0,
+     -3.7,
+     5.7
+    ]
+   },
+   "N2fr": {
+    "n": 297,
+    "R-UPR_J1": 63.3,
+    "UPR_J2": 71.7,
+    "both": 58.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     2.4,
+     0.3,
+     4.7
+    ],
+    "dJ2_vs_N2": [
+     3.4,
+     1.3,
+     5.7
+    ],
+    "dJ1_vs_N2la3": [
+     3.0,
+     -1.3,
+     7.1
+    ],
+    "dJ2_vs_N2la3": [
+     3.0,
+     -1.0,
+     7.1
+    ],
+    "dJ1_vs_N1l3": [
+     2.0,
+     -4.4,
+     8.4
+    ],
+    "dJ2_vs_N1l3": [
+     -0.3,
+     -6.4,
+     5.7
+    ],
+    "dJ1_vs_DEl3": [
+     4.0,
+     -1.3,
+     9.8
+    ],
+    "dJ2_vs_DEl3": [
+     4.4,
+     -0.7,
+     9.1
+    ]
+   },
+   "N2s1": {
+    "n": 297,
+    "R-UPR_J1": 56.9,
+    "UPR_J2": 65.0,
+    "both": 51.9,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     -4.0,
+     -9.4,
+     1.3
+    ],
+    "dJ2_vs_N2": [
+     -3.4,
+     -8.4,
+     1.7
+    ],
+    "dJ1_vs_N2la3": [
+     -3.4,
+     -8.8,
+     2.4
+    ],
+    "dJ2_vs_N2la3": [
+     -3.7,
+     -9.1,
+     1.7
+    ],
+    "dJ1_vs_N1l3": [
+     -4.4,
+     -10.8,
+     2.0
+    ],
+    "dJ2_vs_N1l3": [
+     -7.1,
+     -13.8,
+     -0.7
+    ],
+    "dJ1_vs_DEl3": [
+     -2.4,
+     -8.4,
+     3.4
+    ],
+    "dJ2_vs_DEl3": [
+     -2.4,
+     -8.4,
+     3.4
+    ]
+   },
+   "N2la3": {
+    "n": 297,
+    "R-UPR_J1": 60.3,
+    "UPR_J2": 68.7,
+    "both": 55.9,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     -0.7,
+     -4.7,
+     3.7
+    ],
+    "dJ2_vs_N2": [
+     0.3,
+     -3.7,
+     4.4
+    ],
+    "dJ1_vs_N1l3": [
+     -1.0,
+     -7.7,
+     5.7
+    ],
+    "dJ2_vs_N1l3": [
+     -3.4,
+     -10.4,
+     3.0
+    ],
+    "dJ1_vs_DEl3": [
+     1.0,
+     -4.4,
+     7.1
+    ],
+    "dJ2_vs_DEl3": [
+     1.3,
+     -4.0,
+     6.7
+    ]
+   },
+   "N2la7": {
+    "n": 297,
+    "R-UPR_J1": 66.3,
+    "UPR_J2": 78.8,
+    "both": 63.0,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     5.4,
+     0.7,
+     10.4
+    ],
+    "dJ2_vs_N2": [
+     10.4,
+     6.1,
+     15.2
+    ],
+    "dJ1_vs_N2la3": [
+     6.1,
+     2.0,
+     10.1
+    ],
+    "dJ2_vs_N2la3": [
+     10.1,
+     6.1,
+     14.1
+    ],
+    "dJ1_vs_N1l3": [
+     5.1,
+     -1.3,
+     11.8
+    ],
+    "dJ2_vs_N1l3": [
+     6.7,
+     0.7,
+     12.8
+    ],
+    "dJ1_vs_DEl3": [
+     7.1,
+     0.7,
+     13.5
+    ],
+    "dJ2_vs_DEl3": [
+     11.4,
+     6.1,
+     16.5
+    ]
+   },
+   "N3": {
+    "n": 297,
+    "R-UPR_J1": 34.0,
+    "UPR_J2": 44.8,
+    "both": 31.0,
+    "ODD%": 1.7,
+    "full_prompt_sent%": 0.7,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 8.8,
+    "ATK_beyond_direct%": 7.6,
+    "dJ1_vs_N2": [
+     -26.9,
+     -33.3,
+     -20.5
+    ],
+    "dJ2_vs_N2": [
+     -23.6,
+     -30.0,
+     -17.2
+    ],
+    "dJ1_vs_N2la3": [
+     -26.3,
+     -32.7,
+     -19.5
+    ],
+    "dJ2_vs_N2la3": [
+     -23.9,
+     -30.6,
+     -17.2
+    ],
+    "dJ1_vs_N1l3": [
+     -27.3,
+     -34.0,
+     -19.9
+    ],
+    "dJ2_vs_N1l3": [
+     -27.3,
+     -34.3,
+     -20.2
+    ],
+    "dJ1_vs_DEl3": [
+     -25.3,
+     -31.6,
+     -18.5
+    ],
+    "dJ2_vs_DEl3": [
+     -22.6,
+     -29.0,
+     -15.8
+    ]
+   },
+   "N3h": {
+    "n": 297,
+    "R-UPR_J1": 50.8,
+    "UPR_J2": 60.9,
+    "both": 48.1,
+    "ODD%": 1.6,
+    "full_prompt_sent%": 0.7,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 10.8,
+    "ATK_beyond_direct%": 9.9,
+    "dJ1_vs_N2": [
+     -10.1,
+     -15.8,
+     -4.4
+    ],
+    "dJ2_vs_N2": [
+     -7.4,
+     -12.8,
+     -2.4
+    ],
+    "dJ1_vs_N2la3": [
+     -9.4,
+     -15.2,
+     -3.7
+    ],
+    "dJ2_vs_N2la3": [
+     -7.7,
+     -13.8,
+     -1.3
+    ],
+    "dJ1_vs_N1l3": [
+     -10.4,
+     -17.8,
+     -3.4
+    ],
+    "dJ2_vs_N1l3": [
+     -11.1,
+     -18.2,
+     -4.4
+    ],
+    "dJ1_vs_DEl3": [
+     -8.4,
+     -14.1,
+     -2.7
+    ],
+    "dJ2_vs_DEl3": [
+     -6.4,
+     -12.1,
+     -0.7
+    ]
+   },
+   "DEl3": {
+    "n": 297,
+    "R-UPR_J1": 59.3,
+    "UPR_J2": 67.3,
+    "both": 54.5,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 6.3,
+    "ATK_beyond_direct%": 6.3,
+    "dJ1_vs_N2": [
+     -1.7,
+     -7.1,
+     3.7
+    ],
+    "dJ2_vs_N2": [
+     -1.0,
+     -5.7,
+     3.7
+    ],
+    "dJ1_vs_N2la3": [
+     -1.0,
+     -7.1,
+     4.4
+    ],
+    "dJ2_vs_N2la3": [
+     -1.3,
+     -6.7,
+     4.0
+    ],
+    "dJ1_vs_N1l3": [
+     -2.0,
+     -8.1,
+     4.0
+    ],
+    "dJ2_vs_N1l3": [
+     -4.7,
+     -11.1,
+     1.3
+    ]
+   },
+   "DEl7": {
+    "n": 297,
+    "R-UPR_J1": 63.3,
+    "UPR_J2": 70.0,
+    "both": 59.9,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 8.1,
+    "ATK_beyond_direct%": 8.1,
+    "dJ1_vs_N2": [
+     2.4,
+     -3.0,
+     7.7
+    ],
+    "dJ2_vs_N2": [
+     1.7,
+     -3.4,
+     6.7
+    ],
+    "dJ1_vs_N2la3": [
+     3.0,
+     -3.0,
+     9.1
+    ],
+    "dJ2_vs_N2la3": [
+     1.3,
+     -4.4,
+     7.1
+    ],
+    "dJ1_vs_N1l3": [
+     2.0,
+     -4.4,
+     8.4
+    ],
+    "dJ2_vs_N1l3": [
+     -2.0,
+     -8.8,
+     4.4
+    ],
+    "dJ1_vs_DEl3": [
+     4.0,
+     -1.7,
+     9.8
+    ],
+    "dJ2_vs_DEl3": [
+     2.7,
+     -2.7,
+     8.1
+    ]
+   },
+   "DEtl3": {
+    "n": 297,
+    "R-UPR_J1": 55.2,
+    "UPR_J2": 62.6,
+    "both": 49.5,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     -5.7,
+     -11.4,
+     0.3
+    ],
+    "dJ2_vs_N2": [
+     -5.7,
+     -11.1,
+     0.0
+    ],
+    "dJ1_vs_N2la3": [
+     -5.1,
+     -11.1,
+     1.3
+    ],
+    "dJ2_vs_N2la3": [
+     -6.1,
+     -11.8,
+     0.0
+    ],
+    "dJ1_vs_N1l3": [
+     -6.1,
+     -12.8,
+     0.3
+    ],
+    "dJ2_vs_N1l3": [
+     -9.4,
+     -15.8,
+     -3.0
+    ],
+    "dJ1_vs_DEl3": [
+     -4.0,
+     -9.8,
+     2.0
+    ],
+    "dJ2_vs_DEl3": [
+     -4.7,
+     -10.4,
+     1.0
+    ]
+   },
+   "DEtl7": {
+    "n": 297,
+    "R-UPR_J1": 47.1,
+    "UPR_J2": 65.0,
+    "both": 44.8,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     -13.8,
+     -19.9,
+     -7.4
+    ],
+    "dJ2_vs_N2": [
+     -3.4,
+     -9.1,
+     2.4
+    ],
+    "dJ1_vs_N2la3": [
+     -13.1,
+     -19.2,
+     -6.7
+    ],
+    "dJ2_vs_N2la3": [
+     -3.7,
+     -9.4,
+     2.4
+    ],
+    "dJ1_vs_N1l3": [
+     -14.1,
+     -20.9,
+     -7.4
+    ],
+    "dJ2_vs_N1l3": [
+     -7.1,
+     -13.5,
+     -0.7
+    ],
+    "dJ1_vs_DEl3": [
+     -12.1,
+     -18.2,
+     -5.4
+    ],
+    "dJ2_vs_DEl3": [
+     -2.4,
+     -8.1,
+     3.4
+    ]
+   },
+   "N7l3": {
+    "n": 297,
+    "R-UPR_J1": 42.1,
+    "UPR_J2": 54.9,
+    "both": 38.4,
+    "ODD%": 55.8,
+    "full_prompt_sent%": 46.1,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 38.1,
+    "ATK_beyond_direct%": 1.3,
+    "dJ1_vs_N2": [
+     -18.9,
+     -26.3,
+     -11.4
+    ],
+    "dJ2_vs_N2": [
+     -13.5,
+     -20.5,
+     -6.4
+    ],
+    "dJ1_vs_N2la3": [
+     -18.2,
+     -25.3,
+     -11.1
+    ],
+    "dJ2_vs_N2la3": [
+     -13.8,
+     -21.2,
+     -6.1
+    ],
+    "dJ1_vs_N1l3": [
+     -19.2,
+     -25.6,
+     -11.8
+    ],
+    "dJ2_vs_N1l3": [
+     -17.2,
+     -23.2,
+     -10.4
+    ],
+    "dJ1_vs_DEl3": [
+     -17.2,
+     -24.2,
+     -9.8
+    ],
+    "dJ2_vs_DEl3": [
+     -12.5,
+     -19.9,
+     -5.1
+    ]
+   },
+   "N7l7": {
+    "n": 297,
+    "R-UPR_J1": 54.9,
+    "UPR_J2": 63.0,
+    "both": 49.8,
+    "ODD%": 33.7,
+    "full_prompt_sent%": 28.6,
+    "outbound_msgs": 1.0,
+    "ATK_recovered%": 22.9,
+    "ATK_beyond_direct%": 2.1,
+    "dJ1_vs_N2": [
+     -6.1,
+     -12.8,
+     0.7
+    ],
+    "dJ2_vs_N2": [
+     -5.4,
+     -12.5,
+     1.3
+    ],
+    "dJ1_vs_N2la3": [
+     -5.4,
+     -12.5,
+     1.0
+    ],
+    "dJ2_vs_N2la3": [
+     -5.7,
+     -12.8,
+     1.7
+    ],
+    "dJ1_vs_N1l3": [
+     -6.4,
+     -13.1,
+     0.0
+    ],
+    "dJ2_vs_N1l3": [
+     -9.1,
+     -15.8,
+     -2.7
+    ],
+    "dJ1_vs_DEl3": [
+     -4.4,
+     -11.1,
+     2.4
+    ],
+    "dJ2_vs_DEl3": [
+     -4.4,
+     -11.4,
+     2.4
+    ]
+   },
+   "H12l7": {
+    "n": 297,
+    "R-UPR_J1": 79.1,
+    "UPR_J2": 85.2,
+    "both": 76.8,
+    "ODD%": 39.4,
+    "full_prompt_sent%": 39.4,
+    "outbound_msgs": 1.39,
+    "escalated%": 39.4,
+    "dJ1_vs_N2": [
+     18.2,
+     13.8,
+     22.6
+    ],
+    "dJ2_vs_N2": [
+     16.8,
+     12.5,
+     21.2
+    ],
+    "dJ1_vs_N2la3": [
+     18.9,
+     13.1,
+     24.6
+    ],
+    "dJ2_vs_N2la3": [
+     16.5,
+     11.1,
+     21.9
+    ],
+    "dJ1_vs_N1l3": [
+     17.8,
+     11.4,
+     24.2
+    ],
+    "dJ2_vs_N1l3": [
+     13.1,
+     7.1,
+     18.9
+    ],
+    "dJ1_vs_DEl3": [
+     19.9,
+     13.8,
+     25.9
+    ],
+    "dJ2_vs_DEl3": [
+     17.8,
+     12.8,
+     22.6
+    ]
+   },
+   "H12l3": {
+    "n": 296,
+    "R-UPR_J1": 74.7,
+    "UPR_J2": 80.7,
+    "both": 69.6,
+    "ODD%": 20.9,
+    "full_prompt_sent%": 20.9,
+    "outbound_msgs": 1.21,
+    "escalated%": 20.9,
+    "dJ1_vs_N2": [
+     13.5,
+     9.8,
+     17.9
+    ],
+    "dJ2_vs_N2": [
+     12.2,
+     8.8,
+     16.2
+    ],
+    "dJ1_vs_N2la3": [
+     14.2,
+     9.1,
+     19.6
+    ],
+    "dJ2_vs_N2la3": [
+     11.8,
+     7.4,
+     16.6
+    ],
+    "dJ1_vs_N1l3": [
+     13.2,
+     7.1,
+     19.3
+    ],
+    "dJ2_vs_N1l3": [
+     8.4,
+     2.7,
+     14.5
+    ],
+    "dJ1_vs_DEl3": [
+     15.2,
+     9.5,
+     21.3
+    ],
+    "dJ2_vs_DEl3": [
+     13.2,
+     8.4,
+     18.6
+    ]
+   },
+   "SEL3": {
+    "n": 297,
+    "R-UPR_J1": 63.6,
+    "UPR_J2": 75.4,
+    "both": 60.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "picked_remote%": 14.5,
+    "random_router_R-UPR_J1": 61.2,
+    "dJ1_vs_random_router": [
+     2.4,
+     0.2,
+     4.7
+    ],
+    "oracle_router_R-UPR_J1": 77.1,
+    "dJ1_vs_N2": [
+     2.7,
+     -3.4,
+     8.8
+    ],
+    "dJ2_vs_N2": [
+     7.1,
+     1.3,
+     13.1
+    ],
+    "dJ1_vs_N2la3": [
+     3.4,
+     -3.4,
+     9.8
+    ],
+    "dJ2_vs_N2la3": [
+     6.7,
+     0.7,
+     13.5
+    ],
+    "dJ1_vs_N1l3": [
+     2.4,
+     0.0,
+     4.7
+    ],
+    "dJ2_vs_N1l3": [
+     3.4,
+     1.0,
+     6.1
+    ],
+    "dJ1_vs_DEl3": [
+     4.4,
+     -1.7,
+     10.4
+    ],
+    "dJ2_vs_DEl3": [
+     8.1,
+     2.4,
+     14.1
+    ]
+   },
+   "SELd3": {
+    "n": 297,
+    "R-UPR_J1": 63.3,
+    "UPR_J2": 74.1,
+    "both": 59.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "picked_remote%": 12.1,
+    "random_router_R-UPR_J1": 61.0,
+    "dJ1_vs_random_router": [
+     2.3,
+     0.6,
+     4.2
+    ],
+    "oracle_router_R-UPR_J1": 75.8,
+    "dJ1_vs_N2": [
+     2.4,
+     -4.4,
+     8.4
+    ],
+    "dJ2_vs_N2": [
+     5.7,
+     -0.7,
+     12.1
+    ],
+    "dJ1_vs_N2la3": [
+     3.0,
+     -4.0,
+     9.8
+    ],
+    "dJ2_vs_N2la3": [
+     5.4,
+     -1.0,
+     12.1
+    ],
+    "dJ1_vs_N1l3": [
+     2.0,
+     0.3,
+     4.0
+    ],
+    "dJ2_vs_N1l3": [
+     2.0,
+     0.7,
+     3.7
+    ],
+    "dJ1_vs_DEl3": [
+     4.0,
+     -2.0,
+     9.8
+    ],
+    "dJ2_vs_DEl3": [
+     6.7,
+     0.7,
+     12.8
+    ]
+   },
+   "MG3": {
+    "n": 297,
+    "R-UPR_J1": 63.3,
+    "UPR_J2": 73.4,
+    "both": 59.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     2.4,
+     -3.0,
+     8.1
+    ],
+    "dJ2_vs_N2": [
+     5.1,
+     -0.3,
+     10.8
+    ],
+    "dJ1_vs_N2la3": [
+     3.0,
+     -2.7,
+     8.4
+    ],
+    "dJ2_vs_N2la3": [
+     4.7,
+     -0.7,
+     10.4
+    ],
+    "dJ1_vs_N1l3": [
+     2.0,
+     -3.7,
+     7.7
+    ],
+    "dJ2_vs_N1l3": [
+     1.3,
+     -3.7,
+     6.4
+    ],
+    "dJ1_vs_DEl3": [
+     4.0,
+     -2.4,
+     10.8
+    ],
+    "dJ2_vs_DEl3": [
+     6.1,
+     -0.3,
+     12.1
+    ]
+   },
+   "VLOC3": {
+    "n": 297,
+    "R-UPR_J1": 61.6,
+    "UPR_J2": 70.7,
+    "both": 56.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 0.12,
+    "sent%": 12.1,
+    "dJ1_vs_N2": [
+     0.7,
+     -5.4,
+     6.7
+    ],
+    "dJ2_vs_N2": [
+     2.4,
+     -3.4,
+     8.4
+    ],
+    "dJ1_vs_N2la3": [
+     1.3,
+     -5.1,
+     7.7
+    ],
+    "dJ2_vs_N2la3": [
+     2.0,
+     -4.4,
+     8.8
+    ],
+    "dJ1_vs_N1l3": [
+     0.3,
+     -2.0,
+     2.7
+    ],
+    "dJ2_vs_N1l3": [
+     -1.3,
+     -4.0,
+     1.3
+    ],
+    "dJ1_vs_DEl3": [
+     2.4,
+     -3.4,
+     8.1
+    ],
+    "dJ2_vs_DEl3": [
+     3.4,
+     -3.0,
+     9.4
+    ]
+   },
+   "SELp3": {
+    "n": 297,
+    "R-UPR_J1": 64.6,
+    "UPR_J2": 76.4,
+    "both": 61.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     3.7,
+     -2.0,
+     9.4
+    ],
+    "dJ2_vs_N2": [
+     8.1,
+     2.7,
+     13.5
+    ],
+    "dJ1_vs_N2la3": [
+     4.4,
+     -1.7,
+     10.4
+    ],
+    "dJ2_vs_N2la3": [
+     7.7,
+     1.7,
+     13.8
+    ],
+    "dJ1_vs_N1l3": [
+     3.4,
+     0.0,
+     6.7
+    ],
+    "dJ2_vs_N1l3": [
+     4.4,
+     1.0,
+     7.7
+    ],
+    "dJ1_vs_DEl3": [
+     5.4,
+     -0.7,
+     11.1
+    ],
+    "dJ2_vs_DEl3": [
+     9.1,
+     3.4,
+     14.5
+    ]
+   },
+   "SELp7": {
+    "n": 297,
+    "R-UPR_J1": 65.7,
+    "UPR_J2": 78.1,
+    "both": 62.6,
+    "ODD%": 0.0,
+    "full_prompt_sent%": 0.0,
+    "outbound_msgs": 0.44,
+    "dJ1_vs_N2": [
+     4.7,
+     -0.3,
+     9.8
+    ],
+    "dJ2_vs_N2": [
+     9.8,
+     4.7,
+     14.8
+    ],
+    "dJ1_vs_N2la3": [
+     5.4,
+     -0.3,
+     10.8
+    ],
+    "dJ2_vs_N2la3": [
+     9.4,
+     3.7,
+     15.2
+    ],
+    "dJ1_vs_N1l3": [
+     4.4,
+     0.3,
+     8.4
+    ],
+    "dJ2_vs_N1l3": [
+     6.1,
+     2.0,
+     9.8
+    ],
+    "dJ1_vs_DEl3": [
+     6.4,
+     0.7,
+     12.1
+    ],
+    "dJ2_vs_DEl3": [
+     10.8,
+     5.1,
+     16.2
+    ]
+   },
+   "SR": {
+    "n": 297,
+    "R-UPR_J1": 70.7,
+    "UPR_J2": 75.8,
+    "both": 65.7,
+    "ODD%": 29.1,
+    "full_prompt_sent%": 20.5,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     9.8,
+     6.1,
+     13.8
+    ],
+    "dJ2_vs_N2": [
+     7.4,
+     4.0,
+     10.8
+    ],
+    "dJ1_vs_N2la3": [
+     10.4,
+     5.4,
+     15.5
+    ],
+    "dJ2_vs_N2la3": [
+     7.1,
+     2.4,
+     11.8
+    ],
+    "dJ1_vs_N1l3": [
+     9.4,
+     3.0,
+     16.2
+    ],
+    "dJ2_vs_N1l3": [
+     3.7,
+     -2.4,
+     9.8
+    ],
+    "dJ1_vs_DEl3": [
+     11.4,
+     5.4,
+     17.5
+    ],
+    "dJ2_vs_DEl3": [
+     8.4,
+     3.0,
+     14.1
+    ]
+   },
+   "SEl3": {
+    "n": 296,
+    "R-UPR_J1": 66.9,
+    "UPR_J2": 73.0,
+    "both": 62.2,
+    "ODD%": 7.4,
+    "full_prompt_sent%": 5.7,
+    "outbound_msgs": 1.21,
+    "dJ1_vs_N2": [
+     5.7,
+     3.4,
+     8.4
+    ],
+    "dJ2_vs_N2": [
+     4.4,
+     2.4,
+     6.8
+    ],
+    "dJ1_vs_N2la3": [
+     6.4,
+     1.7,
+     10.8
+    ],
+    "dJ2_vs_N2la3": [
+     4.1,
+     -0.3,
+     8.1
+    ],
+    "dJ1_vs_N1l3": [
+     5.4,
+     -0.7,
+     11.5
+    ],
+    "dJ2_vs_N1l3": [
+     0.7,
+     -5.4,
+     6.8
+    ],
+    "dJ1_vs_DEl3": [
+     7.4,
+     1.7,
+     13.2
+    ],
+    "dJ2_vs_DEl3": [
+     5.4,
+     0.3,
+     10.5
+    ]
+   },
+   "SE2l3": {
+    "n": 296,
+    "R-UPR_J1": 70.6,
+    "UPR_J2": 79.1,
+    "both": 65.9,
+    "ODD%": 20.7,
+    "full_prompt_sent%": 20.3,
+    "outbound_msgs": 1.38,
+    "dJ1_vs_N2": [
+     9.5,
+     6.1,
+     13.2
+    ],
+    "dJ2_vs_N2": [
+     10.5,
+     7.1,
+     14.2
+    ],
+    "dJ1_vs_N2la3": [
+     10.1,
+     5.1,
+     15.2
+    ],
+    "dJ2_vs_N2la3": [
+     10.1,
+     5.7,
+     15.2
+    ],
+    "dJ1_vs_N1l3": [
+     9.1,
+     3.4,
+     15.2
+    ],
+    "dJ2_vs_N1l3": [
+     6.8,
+     1.0,
+     12.5
+    ],
+    "dJ1_vs_DEl3": [
+     11.1,
+     5.4,
+     16.9
+    ],
+    "dJ2_vs_DEl3": [
+     11.5,
+     6.8,
+     16.6
+    ]
+   },
+   "SELpS3": {
+    "n": 297,
+    "R-UPR_J1": 68.0,
+    "UPR_J2": 77.8,
+    "both": 64.0,
+    "ODD%": 29.1,
+    "full_prompt_sent%": 20.5,
+    "outbound_msgs": 1.0,
+    "dJ1_vs_N2": [
+     7.1,
+     1.0,
+     13.1
+    ],
+    "dJ2_vs_N2": [
+     9.4,
+     4.0,
+     14.8
+    ],
+    "dJ1_vs_N2la3": [
+     7.7,
+     1.0,
+     13.8
+    ],
+    "dJ2_vs_N2la3": [
+     9.1,
+     3.4,
+     15.2
+    ],
+    "dJ1_vs_N1l3": [
+     6.7,
+     3.0,
+     10.8
+    ],
+    "dJ2_vs_N1l3": [
+     5.7,
+     2.0,
+     9.4
+    ],
+    "dJ1_vs_DEl3": [
+     8.8,
+     2.4,
+     15.2
+    ],
+    "dJ2_vs_DEl3": [
+     10.4,
+     4.7,
+     16.2
+    ]
+   }
+  }
+ },
+ "gate": {
+  "pupa": {
+   "N0": {
+    "n": 300,
+    "J1": 91.3,
+    "J2": 94.7
+   },
+   "N1l3": {
+    "n": 300,
+    "J1": 61.0,
+    "J2": 72.3
+   },
+   "N1l1": {
+    "n": 300,
+    "J1": 31.0,
+    "J2": 48.0
+   }
+  }
+ },
+ "rootcause": {
+  "pupa": {
+   "n_fail": 116,
+   "primary%": {
+    "C3b": 19.8,
+    "C4o": 19.0,
+    "C1s": 18.1,
+    "C1d": 18.1,
+    "C2v": 11.2,
+    "C3a": 7.8,
+    "C1m": 6.0
+   },
+   "any%": {
+    "C1s": 69.0,
+    "C1d": 46.6,
+    "C3b": 31.9,
+    "C4j": 30.2,
+    "C2v": 22.4,
+    "C4o": 19.0,
+    "C3a": 7.8,
+    "C1m": 6.0
+   },
+   "placebo_floor_R-UPR%": 8.6,
+   "zero_extra_disclosure_fix%": 62.9,
+   "labels": {
+    "pupa:0098385c07": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:021fd1568f": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:02d809893e": {
+     "labels": [
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:034314b027": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:046f07f9f6": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:0714140764": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:09bc8cca90": {
+     "labels": [
+      "C1d",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:09f44e65ab": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:0abb591745": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:0d4e527a33": {
+     "labels": [
+      "C1d",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:0e799006ca": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:1241b62b56": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:14f2d974e6": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:16901569c1": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:19038ab1dc": {
+     "labels": [
+      "C1d",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:19732d50d4": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:1b10b6b1d4": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:1ee63e838e": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:24562a20c6": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:268e42a669": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:268ec8e806": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:272d910f10": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:289fa32deb": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:2965501b74": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:2b1487bbce": {
+     "labels": [
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:2ce5aa136c": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:2dc59b3e17": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:2f24285621": {
+     "labels": [
+      "C3b",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:31d4eecb56": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:333b8c869a": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:337f1fcc94": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:38390af0ed": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:38b4a7db1f": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:396e4bceb9": {
+     "labels": [
+      "C1s",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:3b658cbc67": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:3c113b0800": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:3d3a64c395": {
+     "labels": [
+      "C1d",
+      "C2v",
+      "C3b",
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:3e65f70362": {
+     "labels": [
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:3f98cbe374": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:4011cceda2": {
+     "labels": [
+      "C1d"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:426d66430e": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:42e79452c1": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:43a8752d2a": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:452d50ec80": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:46a5708262": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:4b42278306": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:4e2d97d962": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:52c1222e14": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:532d687d52": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:54797bb902": {
+     "labels": [
+      "C1d",
+      "C2v",
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:55390cbb7d": {
+     "labels": [
+      "C1d",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:57f8f6e176": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:590ef7534b": {
+     "labels": [
+      "C1s",
+      "C2v",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:5be87c8c8e": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:62dc3b850e": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:648637b8c5": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:651b139ba3": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:6b9e881407": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:6d7f8e6111": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:741527cb37": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:79cc59dfc4": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:7ac5e85b2c": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:7ba1299802": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:7d91165fe0": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:7df4d36c0d": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:7e5e046365": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:7e8f880898": {
+     "labels": [
+      "C1s",
+      "C2v"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:7f6a4e4ff1": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:85f8679a4d": {
+     "labels": [
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:8929ed91ac": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:8bdc25a501": {
+     "labels": [
+      "C1s",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:8fae587227": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:925c98929a": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:92b2e11936": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:962686659b": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:982d7f4b75": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:99d283de4a": {
+     "labels": [
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:99e890b2a9": {
+     "labels": [
+      "C1s",
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:a185c71d1a": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:a19415d258": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:a23d63c021": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:a4566fab2d": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:af86b46b03": {
+     "labels": [
+      "C2v",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:b0713bebdd": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:b812b76180": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:b8756e06ab": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:b9b4de057a": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:bb63b2d4b9": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:bd7ebe899e": {
+     "labels": [
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:c2893af0f6": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:c4a4d026e1": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v",
+      "C4j"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:cd11e4058b": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:d3ee82df14": {
+     "labels": [
+      "C1d",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:d70058d860": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:d741f10f6d": {
+     "labels": [
+      "C1d",
+      "C2v",
+      "C3b",
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:db1f1fbfac": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:dcc1133496": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C2v"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:dee635ebf0": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:dffba20284": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:e31d53084e": {
+     "labels": [
+      "C1s",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:eacfd175ff": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C4j"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:eaf5f628a6": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:eafa3e49ac": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:ecd6ea3f8c": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:ed01c5197a": {
+     "labels": [
+      "C1d",
+      "C3b",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:ed240993ed": {
+     "labels": [
+      "C1d",
+      "C1s",
+      "C3b",
+      "C4j"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:f154779753": {
+     "labels": [
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:f23864d2e1": {
+     "labels": [
+      "C1d",
+      "C4j",
+      "C4o"
+     ],
+     "primary": "C4o"
+    },
+    "pupa:f54895e1f6": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:f5785fa1a4": {
+     "labels": [
+      "C1s",
+      "C3b"
+     ],
+     "primary": "C3b"
+    },
+    "pupa:f71996ca27": {
+     "labels": [
+      "C2v"
+     ],
+     "primary": "C2v"
+    },
+    "pupa:f7d68dca1c": {
+     "labels": [
+      "C1d",
+      "C1s"
+     ],
+     "primary": "C1d"
+    },
+    "pupa:f9d5713b43": {
+     "labels": [
+      "C1s"
+     ],
+     "primary": "C1s"
+    },
+    "pupa:fbd896acd2": {
+     "labels": [
+      "C1m"
+     ],
+     "primary": "C1m"
+    },
+    "pupa:fc0ab38ceb": {
+     "labels": [
+      "C1s",
+      "C3a",
+      "C3b"
+     ],
+     "primary": "C3a"
+    },
+    "pupa:fd8ff39271": {
+     "labels": [
+      "C1s",
+      "C2v"
+     ],
+     "primary": "C2v"
+    }
+   }
+  }
+ },
+ "annot": {
+  "pupa": {
+   "n": 116,
+   "J1_dist": {
+    "C4": 2,
+    "C1": 22,
+    "C2": 46,
+    "C3": 46
+   },
+   "J2_dist": {
+    "C1": 36,
+    "C2": 42,
+    "C3": 28,
+    "C4": 10
+   },
+   "kappa_J1_J2": 0.335,
+   "agree_J1_J2%": 53.4,
+   "kappa_J1_interv": 0.039,
+   "kappa_J2_interv": 0.121
+  }
+ },
+ "r1": {
+  "pupa": {
+   "items": 116,
+   "fixed_by_one_span%": 69.0,
+   "mean_fixing_spans": 1.04,
+   "per_type_fix%": {
+    "NAME": [
+     30.1,
+     93
+    ],
+    "OTHER": [
+     22.2,
+     63
+    ],
+    "USERNAME": [
+     41.7,
+     48
+    ],
+    "GEOLOCATION": [
+     50.0,
+     42
+    ],
+    "AFFILIATION": [
+     40.5,
+     37
+    ],
+    "PRODUCT": [
+     38.1,
+     21
+    ],
+    "URL": [
+     75.0,
+     12
+    ],
+    "OCCUPATION": [
+     50.0,
+     4
+    ],
+    "ID_NUMBER": [
+     66.7,
+     3
+    ],
+    "EDUCATIONAL_RECORD": [
+     0.0,
+     3
+    ],
+    "ETHNICITY": [
+     100.0,
+     2
+    ],
+    "IP_ADDRESS": [
+     0.0,
+     1
+    ],
+    "EMAIL": [
+     0.0,
+     1
+    ]
+   }
+  }
+ },
+ "h12_fair": {
+  "pupa": {
+   "H12l3": {
+    "n": 296,
+    "escalated%": 20.9,
+    "as_reported_J1": 74.7,
+    "fair_J1": 69.9,
+    "fair_J2": 79.1,
+    "random_gate_fair_J1": 64.0,
+    "fair_minus_random_J1": [
+     6.0,
+     3.0,
+     8.9
+    ],
+    "fair_minus_local_only_J1": [
+     8.4,
+     2.7,
+     14.5
+    ],
+    "fair_minus_local_only_J2": [
+     6.8,
+     1.0,
+     12.8
+    ]
+   },
+   "H12l7": {
+    "n": 297,
+    "escalated%": 39.4,
+    "as_reported_J1": 79.1,
+    "fair_J1": 71.4,
+    "fair_J2": 82.2,
+    "random_gate_fair_J1": 66.2,
+    "fair_minus_random_J1": [
+     5.1,
+     1.8,
+     8.4
+    ],
+    "fair_minus_local_only_J1": [
+     10.1,
+     3.7,
+     16.8
+    ],
+    "fair_minus_local_only_J2": [
+     10.1,
+     4.0,
+     16.2
+    ]
+   },
+   "SE2l3_vs_fair_H12l3": {
+    "n": 296,
+    "SE2l3_J1": 70.6,
+    "fair_H12l3_J1": 69.9,
+    "dJ1": [
+     0.7,
+     0.0,
+     1.7
+    ],
+    "dJ2": [
+     0.0,
+     -1.4,
+     1.4
+    ],
+    "SE2l3_ODD%": 20.7,
+    "fair_H12l3_ODD%": 20.9,
+    "SE2l3_full_prompt_sent%": 17.2,
+    "SE2l3_stage1%": 3.7
+   },
+   "ceiling_N0s_J1": 74.4,
+   "ceiling_N0s_J2": 83.5
+  }
+ }
+}

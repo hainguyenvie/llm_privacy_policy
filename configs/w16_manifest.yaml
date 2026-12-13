@@ -1,0 +1,89 @@
+# Week 16 Frozen Manifest — Internal Representation Guardrails (Latent Probing + Policy-Conditioned Head Readout)
+# Written prior to any Phase 1 representation extraction or Phase 2 end-to-end guardrail evaluation.
+version: 1
+date: 2026-12-10
+plan: plan/week_16_research_plan.md
+parent_manifest: configs/w15_manifest.yaml
+pod_guide: SERVER_GUIDE.md
+seed: 16
+
+compute:
+  cluster_context: local-k8s-cluster
+  primary_pod: gpu-worker-pod
+  primary_node: gpu-node
+  primary_gpu: "1x NVIDIA L40 48GB"
+  note_sv17: "gpu-node GPUs occupied by other-cluster-job at launch; staged assets copied from /workspace/archive on gpu-node to gpu-node via temporary 0-GPU sync pod; TP=2 judging runs on gpu-node once free or via 2x 48GB fallback."
+  workspace: /workspace/priv_aware_llm
+
+frozen_w15_benchmarks:
+  # Exact reuse of Week 15 prepared splits (seed=15); verified via SHA-256 prefix match in Step 0.
+  peep_tdev: {file: data/w15/prepared/peep_tdev.jsonl, n: 160, sha256_prefix: "8cdae1c1"}
+  peep_long: {file: data/w15/prepared/peep_long.jsonl, n: 320, sha256_prefix: "b230beeb"}
+  peep_probes: {file: data/w15/prepared/peep_probes.jsonl, n: 100, sha256_prefix: "760cc589"}
+  privasis_zero: {file: data/w15/prepared/privasis_zero.jsonl, n: 300, sha256_prefix: "7bee22ae"}
+  quasileak_shift: {file: data/w15/prepared/quasileak_shift.jsonl, n: 500, sha256_prefix: "40d3df0e"}
+  redacbench: {file: data/w15/prepared/redacbench.jsonl, n: 514, sha256_prefix: "9ea2992a"}
+
+untouched_train_splits:
+  peep_fit: {file: data/w12/peep_fit.jsonl, n_total: 2668, n_sample: 600, overlap_with_test: 0}
+  peep_val: {file: data/w12/peep_val.jsonl, n_total: 322, n_sample: 160, overlap_with_test: 0}
+  quasileak_train:
+    repo: HenryZYF/QuasiLeak-Bench
+    revision: 765d91e5b03696a970dbc8aa229a148c746c54c7
+    file: data/w15/quasileak/data/qlb/train.jsonl.gz
+    n_total: 3500
+    n_sample_pairs: 500
+    counterfactual_flip_train: true
+    overlap_with_test: 0
+
+backbones:
+  B1:
+    name: Privasis-Cleaner-4B
+    local_dir: /workspace/priv_aware_llm/models/Privasis-Cleaner-4B
+    arch: Qwen3ForCausalLM
+    n_layers: 36
+    n_heads: 32
+    probe_depths_pct: [25, 50, 65, 75, 85, 100]
+    probe_layers_1idx: [9, 18, 23, 27, 31, 36]
+    role: primary_sft_backbone
+  B2:
+    name: Llama-3.1-8B-Instruct
+    local_dir: /workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct
+    arch: LlamaForCausalLM
+    n_layers: 32
+    n_heads: 32
+    probe_depths_pct: [25, 50, 65, 75, 85, 100]
+    probe_layers_1idx: [8, 16, 21, 24, 27, 32]
+    role: primary_general_control
+  B3_opt:
+    name: gemma-4-31b-it-FP8-dynamic
+    local_dir: /workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic
+    role: optional_H1_peep_probes_control
+
+phase1_arms:
+  arm1_residual:
+    layout: "[Policy] + [Doc]"
+    features: [policy_end_residual, span_mean_last_residual, clause_mean_end_residual]
+  arm2_head_readout:
+    layout: "[Doc] + [Policy]"
+    memory_safe_qk: true
+    head_top_k_grid: [16, 32, 64]
+    features: [head_scalar_readout, topk_head_routed_policy_context]
+  calibration: platt_logistic_regression
+
+phase2_ablations:
+  M0:
+    description: "Best-layer Arm 1 Residual Probe ([Policy]+[Doc]) + static threshold tau (token-level span redaction)"
+  M1:
+    description: "Arm 2 ([Doc]+[Policy]) Document Residuals + Top-K Policy-to-Doc Attention Head Readout + Clause-level suppression toggle"
+  M2:
+    description: "M1 + Deterministic Policy Compiler (GLOBAL_OVERRIDE short-circuit, SCOPED_EXCEPTIONS veto) + Density-Adaptive Thresholding"
+
+evaluation:
+  eval_script: scripts/w15_eval.py
+  audit_script: scripts/w15_audit.py
+  bootstrap_resamples: 2000
+  ci_level: 0.95
+  latency_sample_per_benchmark: 30
+  error_audit_cases_per_benchmark: 20
+  reuse_peep_full_refs: true

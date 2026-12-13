@@ -1,0 +1,28 @@
+{
+ "calib_spans": 837,
+ "fail_rate": 0.239,
+ "weights[b,nec,sen]": [
+  -1.334,
+  0.355,
+  0.244
+ ],
+ "train_auc_P(fail)": 0.555,
+ "spans": 3387,
+ "unscored": 56,
+ "masked_counts": {
+  "L1_lock": {
+   "redact": 1495,
+   "abstract": 591
+  },
+  "L2_t03": {
+   "redact": 3053,
+   "abstract": 334
+  },
+  "L2_t05": {
+   "redact": 3387
+  },
+  "L2_t07": {
+   "redact": 3387
+  }
+ }
+}

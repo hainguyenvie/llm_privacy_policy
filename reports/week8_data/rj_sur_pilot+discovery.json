@@ -1,0 +1,98 @@
+{
+ "sharegpt": {
+  "n": 47,
+  "PM_PAPER_gpt5": {
+   "rep0": 55.3,
+   "rep1": 53.2,
+   "rep2": 66.0,
+   "robust": 53.2,
+   "lattice_mean": 11.45
+  },
+  "PM_PAPER_mistral": {
+   "rep0": 53.2,
+   "rep1": 51.1,
+   "rep2": 59.6,
+   "robust": 51.1,
+   "lattice_mean": 10.57
+  },
+  "PM_PAPER_nano": {
+   "rep0": 53.2,
+   "rep1": 55.3,
+   "rep2": 61.7,
+   "robust": 51.1,
+   "lattice_mean": 10.81
+  },
+  "PM_PAPER_q05": {
+   "rep0": 80.9,
+   "rep1": 74.5,
+   "rep2": 76.6,
+   "robust": 68.1,
+   "lattice_mean": 2.89
+  },
+  "PM_PAPER_q7": {
+   "rep0": 59.6,
+   "rep1": 68.1,
+   "rep2": 66.0,
+   "robust": 61.7,
+   "lattice_mean": 10.19
+  },
+  "B5R_vs_B5": {
+   "robust_UPR_diff": [
+    0.0,
+    [
+     0,
+     0
+    ]
+   ],
+   "lattice_diff_mean": 0.0
+  }
+ },
+ "wildchat": {
+  "n": 47,
+  "PM_PAPER_gpt5": {
+   "rep0": 68.1,
+   "rep1": 68.1,
+   "rep2": 66.0,
+   "robust": 61.7,
+   "lattice_mean": 13.3
+  },
+  "PM_PAPER_mistral": {
+   "rep0": 76.6,
+   "rep1": 78.7,
+   "rep2": 76.6,
+   "robust": 74.5,
+   "lattice_mean": 12.74
+  },
+  "PM_PAPER_nano": {
+   "rep0": 76.6,
+   "rep1": 76.6,
+   "rep2": 76.6,
+   "robust": 72.3,
+   "lattice_mean": 13.09
+  },
+  "PM_PAPER_q05": {
+   "rep0": 83.0,
+   "rep1": 85.1,
+   "rep2": 83.0,
+   "robust": 80.9,
+   "lattice_mean": 5.62
+  },
+  "PM_PAPER_q7": {
+   "rep0": 83.0,
+   "rep1": 83.0,
+   "rep2": 78.7,
+   "robust": 76.6,
+   "lattice_mean": 12.32
+  },
+  "B5R_vs_B5": {
+   "robust_UPR_diff": [
+    0.0,
+    [
+     0,
+     0
+    ]
+   ],
+   "lattice_diff_mean": 0.0
+  }
+ }
+}

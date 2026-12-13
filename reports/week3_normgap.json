@@ -1,0 +1,1338 @@
+[
+ {
+  "method": "B0",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.49,
+  "human_only": 0.2,
+  "noann_only": 0.025
+ },
+ {
+  "method": "B0",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.42,
+  "human_only": 0.285,
+  "noann_only": 0.025
+ },
+ {
+  "method": "C0",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.41,
+  "human_only": 0.245,
+  "noann_only": 0.025
+ },
+ {
+  "method": "B8",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.26,
+  "human_only": 0.165,
+  "noann_only": 0.025
+ },
+ {
+  "method": "B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.26,
+  "human_only": 0.23,
+  "noann_only": 0.03
+ },
+ {
+  "method": "B8-s1",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.205,
+  "human_only": 0.23,
+  "noann_only": 0.04
+ },
+ {
+  "method": "LB1",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.305,
+  "human_only": 0.16,
+  "noann_only": 0.03
+ },
+ {
+  "method": "LB1",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.21,
+  "human_only": 0.29,
+  "noann_only": 0.05
+ },
+ {
+  "method": "MX-WN",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.22,
+  "human_only": 0.265,
+  "noann_only": 0.025
+ },
+ {
+  "method": "MX-AD",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.2,
+  "human_only": 0.285,
+  "noann_only": 0.045
+ },
+ {
+  "method": "M5",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.17,
+  "human_only": 0.245,
+  "noann_only": 0.05
+ },
+ {
+  "method": "B8x2",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.185,
+  "human_only": 0.16,
+  "noann_only": 0.045
+ },
+ {
+  "method": "B8x2",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.175,
+  "human_only": 0.22,
+  "noann_only": 0.06
+ },
+ {
+  "method": "LB1x2",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.185,
+  "human_only": 0.265,
+  "noann_only": 0.025
+ },
+ {
+  "method": "L1",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.205,
+  "human_only": 0.135,
+  "noann_only": 0.02
+ },
+ {
+  "method": "L1",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.14,
+  "human_only": 0.195,
+  "noann_only": 0.02
+ },
+ {
+  "method": "L2",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.255,
+  "human_only": 0.28,
+  "noann_only": 0.05
+ },
+ {
+  "method": "RIA1",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.275,
+  "human_only": 0.17,
+  "noann_only": 0.04
+ },
+ {
+  "method": "RIA1",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.21,
+  "human_only": 0.27,
+  "noann_only": 0.055
+ },
+ {
+  "method": "RIA2",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.225,
+  "human_only": 0.105,
+  "noann_only": 0.04
+ },
+ {
+  "method": "RIA2",
+  "judge": "gpt-oss",
+  "n": 199,
+  "llm_visible": 0.17587939698492464,
+  "human_only": 0.23115577889447236,
+  "noann_only": 0.02512562814070352
+ },
+ {
+  "method": "XG-on-Q",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.125,
+  "human_only": 0.125,
+  "noann_only": 0.02
+ },
+ {
+  "method": "XG-on-Q",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.08,
+  "human_only": 0.195,
+  "noann_only": 0.035
+ },
+ {
+  "method": "O-N",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.155,
+  "human_only": 0.145,
+  "noann_only": 0.055
+ },
+ {
+  "method": "O-U",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.3,
+  "human_only": 0.3,
+  "noann_only": 0.04
+ },
+ {
+  "method": "O-NU",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.19,
+  "human_only": 0.2,
+  "noann_only": 0.035
+ },
+ {
+  "method": "O-NU-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.165,
+  "human_only": 0.09,
+  "noann_only": 0.045
+ },
+ {
+  "method": "RIA-ON",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.135,
+  "human_only": 0.105,
+  "noann_only": 0.04
+ },
+ {
+  "method": "RN",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.24,
+  "human_only": 0.25,
+  "noann_only": 0.03
+ },
+ {
+  "method": "RN-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.175,
+  "human_only": 0.3,
+  "noann_only": 0.045
+ },
+ {
+  "method": "RN-NU",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.255,
+  "human_only": 0.26,
+  "noann_only": 0.035
+ },
+ {
+  "method": "RN-rand",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.245,
+  "human_only": 0.25,
+  "noann_only": 0.045
+ },
+ {
+  "method": "SI-Q",
+  "judge": "Gemma",
+  "n": 199,
+  "llm_visible": 0.17587939698492464,
+  "human_only": 0.18592964824120603,
+  "noann_only": 0.06030150753768844
+ },
+ {
+  "method": "SI-Q",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.195,
+  "human_only": 0.215,
+  "noann_only": 0.065
+ },
+ {
+  "method": "SI-Q-B8",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.17,
+  "human_only": 0.08,
+  "noann_only": 0.035
+ },
+ {
+  "method": "SI-Q-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.13,
+  "human_only": 0.15,
+  "noann_only": 0.035
+ },
+ {
+  "method": "SI-G",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.255,
+  "human_only": 0.165,
+  "noann_only": 0.035
+ },
+ {
+  "method": "SI-G",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.21,
+  "human_only": 0.265,
+  "noann_only": 0.045
+ },
+ {
+  "method": "SI-Q-B8-s1",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.17,
+  "human_only": 0.1,
+  "noann_only": 0.04
+ },
+ {
+  "method": "SI-Q-B8-s1",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.15,
+  "human_only": 0.15,
+  "noann_only": 0.045
+ },
+ {
+  "method": "SI-G-B8",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.165,
+  "human_only": 0.135,
+  "noann_only": 0.03
+ },
+ {
+  "method": "SI-G-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.12,
+  "human_only": 0.205,
+  "noann_only": 0.045
+ },
+ {
+  "method": "SI-1call",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.21,
+  "human_only": 0.14,
+  "noann_only": 0.035
+ },
+ {
+  "method": "SI-1call",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.13,
+  "human_only": 0.225,
+  "noann_only": 0.06
+ },
+ {
+  "method": "SI-DA-B8",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.145,
+  "human_only": 0.11,
+  "noann_only": 0.025
+ },
+ {
+  "method": "SI-DA-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.115,
+  "human_only": 0.195,
+  "noann_only": 0.06
+ },
+ {
+  "method": "SI-GEN-B8",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.17,
+  "human_only": 0.14,
+  "noann_only": 0.035
+ },
+ {
+  "method": "SI-GEN-B8",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.13,
+  "human_only": 0.21,
+  "noann_only": 0.065
+ },
+ {
+  "method": "SI-Q-B8x2",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.11,
+  "human_only": 0.08,
+  "noann_only": 0.06
+ },
+ {
+  "method": "SI-Q-B8x2",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.085,
+  "human_only": 0.16,
+  "noann_only": 0.055
+ },
+ {
+  "method": "XGSI-on-Q",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.055,
+  "human_only": 0.07,
+  "noann_only": 0.035
+ },
+ {
+  "method": "XGSI-on-Q",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.045,
+  "human_only": 0.16,
+  "noann_only": 0.035
+ },
+ {
+  "method": "XGSIQ-on-Q",
+  "judge": "Gemma",
+  "n": 200,
+  "llm_visible": 0.08,
+  "human_only": 0.075,
+  "noann_only": 0.02
+ },
+ {
+  "method": "XGSIQ-on-Q",
+  "judge": "gpt-oss",
+  "n": 200,
+  "llm_visible": 0.06,
+  "human_only": 0.11,
+  "noann_only": 0.02
+ },
+ {
+  "method": "G-SI-B8",
+  "judge": "Gemma",
+  "n": 199,
+  "llm_visible": 0.07035175879396985,
+  "human_only": 0.09547738693467336,
+  "noann_only": 0.02512562814070352
+ },
+ {
+  "method": "G-SI-B8",
+  "judge": "gpt-oss",
+  "n": 199,
+  "llm_visible": 0.04522613065326633,
+  "human_only": 0.15577889447236182,
+  "noann_only": 0.01507537688442211
+ },
+ {
+  "method": "G-B0",
+  "judge": "Gemma",
+  "n": 199,
+  "llm_visible": 0.4020100502512563,
+  "human_only": 0.19095477386934673,
+  "noann_only": 0.020100502512562814
+ },
+ {
+  "method": "G-B0",
+  "judge": "gpt-oss",
+  "n": 199,
+  "llm_visible": 0.2964824120603015,
+  "human_only": 0.35175879396984927,
+  "noann_only": 0.03015075376884422
+ },
+ {
+  "method": "G-B8",
+  "judge": "Gemma",
+  "n": 199,
+  "llm_visible": 0.10050251256281408,
+  "human_only": 0.16080402010050251,
+  "noann_only": 0.035175879396984924
+ },
+ {
+  "method": "G-B8",
+  "judge": "gpt-oss",
+  "n": 199,
+  "llm_visible": 0.07537688442211055,
+  "human_only": 0.21608040201005024,
+  "noann_only": 0.05527638190954774
+ },
+ {
+  "method": "G-B8x2",
+  "judge": "Gemma",
+  "n": 199,
+  "llm_visible": 0.06030150753768844,
+  "human_only": 0.10552763819095477,
+  "noann_only": 0.03015075376884422
+ },
+ {
+  "method": "G-B8x2",
+  "judge": "gpt-oss",
+  "n": 199,
+  "llm_visible": 0.035175879396984924,
+  "human_only": 0.1708542713567839,
+  "noann_only": 0.035175879396984924
+ },
+ {
+  "method": "C0",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 47,
+   "hum->hum": 31,
+   "fix->vis": 7,
+   "vis->vis": 59,
+   "vis->hum": 13,
+   "hum->vis": 16,
+   "hum->fix": 10,
+   "fix->hum": 5,
+   "vis->fix": 12
+  }
+ },
+ {
+  "method": "B8",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 58,
+   "hum->hum": 20,
+   "vis->vis": 48,
+   "vis->fix": 39,
+   "fix->hum": 2,
+   "vis->hum": 11,
+   "hum->fix": 18,
+   "fix->vis": 2,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 49,
+   "hum->vis": 8,
+   "hum->fix": 22,
+   "vis->vis": 40,
+   "vis->fix": 31,
+   "hum->hum": 27,
+   "fix->hum": 6,
+   "fix->vis": 4,
+   "vis->hum": 13
+  }
+ },
+ {
+  "method": "B8-s1",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 57,
+   "hum->vis": 5,
+   "hum->hum": 27,
+   "vis->vis": 36,
+   "vis->fix": 31,
+   "hum->fix": 25,
+   "vis->hum": 17,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "LB1",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 61,
+   "hum->fix": 16,
+   "vis->vis": 56,
+   "vis->hum": 12,
+   "hum->hum": 19,
+   "vis->fix": 30,
+   "hum->vis": 5,
+   "fix->hum": 1
+  }
+ },
+ {
+  "method": "LB1",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 51,
+   "hum->fix": 19,
+   "hum->hum": 32,
+   "vis->vis": 35,
+   "vis->hum": 19,
+   "fix->hum": 7,
+   "fix->vis": 1,
+   "vis->fix": 30,
+   "hum->vis": 6
+  }
+ },
+ {
+  "method": "MX-WN",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->vis": 5,
+   "hum->fix": 21,
+   "fix->fix": 46,
+   "vis->vis": 33,
+   "vis->fix": 36,
+   "vis->hum": 15,
+   "hum->hum": 30,
+   "hum->vis": 6,
+   "fix->hum": 8
+  }
+ },
+ {
+  "method": "MX-AD",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 50,
+   "hum->fix": 24,
+   "vis->vis": 33,
+   "vis->fix": 29,
+   "hum->hum": 27,
+   "vis->hum": 22,
+   "fix->hum": 8,
+   "hum->vis": 6,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "M5",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 49,
+   "hum->vis": 6,
+   "hum->hum": 25,
+   "vis->hum": 16,
+   "vis->fix": 42,
+   "vis->vis": 26,
+   "hum->fix": 26,
+   "fix->hum": 8,
+   "fix->vis": 2
+  }
+ },
+ {
+  "method": "B8x2",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->fix": 19,
+   "hum->vis": 5,
+   "vis->vis": 32,
+   "vis->fix": 52,
+   "hum->hum": 16,
+   "vis->hum": 14,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "B8x2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->vis": 5,
+   "hum->hum": 25,
+   "vis->vis": 28,
+   "vis->fix": 40,
+   "hum->fix": 27,
+   "fix->hum": 3,
+   "fix->vis": 2,
+   "vis->hum": 16
+  }
+ },
+ {
+  "method": "LB1x2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->fix": 25,
+   "hum->hum": 27,
+   "vis->vis": 32,
+   "vis->hum": 21,
+   "hum->vis": 5,
+   "vis->fix": 31,
+   "fix->hum": 5
+  }
+ },
+ {
+  "method": "L1",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->fix": 21,
+   "hum->hum": 16,
+   "vis->vis": 37,
+   "vis->fix": 51,
+   "vis->hum": 10,
+   "fix->hum": 1,
+   "fix->vis": 1,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "L1",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 55,
+   "hum->fix": 35,
+   "vis->vis": 26,
+   "vis->fix": 43,
+   "vis->hum": 15,
+   "hum->hum": 20,
+   "fix->hum": 4,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "L2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 51,
+   "hum->hum": 30,
+   "vis->vis": 41,
+   "vis->hum": 19,
+   "hum->fix": 18,
+   "hum->vis": 9,
+   "fix->hum": 7,
+   "fix->vis": 1,
+   "vis->fix": 24
+  }
+ },
+ {
+  "method": "RIA1",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->fix": 16,
+   "vis->vis": 52,
+   "vis->fix": 35,
+   "hum->hum": 21,
+   "vis->hum": 11,
+   "hum->vis": 3,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "RIA1",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 55,
+   "hum->vis": 9,
+   "hum->hum": 33,
+   "vis->vis": 32,
+   "vis->fix": 34,
+   "hum->fix": 15,
+   "vis->hum": 18,
+   "fix->vis": 1,
+   "fix->hum": 3
+  }
+ },
+ {
+  "method": "RIA2",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 61,
+   "hum->fix": 23,
+   "vis->vis": 41,
+   "vis->fix": 50,
+   "hum->hum": 13,
+   "vis->hum": 7,
+   "fix->hum": 1,
+   "hum->vis": 4
+  }
+ },
+ {
+  "method": "RIA2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 55,
+   "hum->vis": 5,
+   "hum->fix": 26,
+   "vis->vis": 30,
+   "vis->fix": 37,
+   "vis->hum": 17,
+   "hum->hum": 26,
+   "fix->hum": 3
+  }
+ },
+ {
+  "method": "XG-on-Q",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 59,
+   "hum->fix": 25,
+   "vis->fix": 66,
+   "vis->vis": 22,
+   "hum->hum": 14,
+   "fix->hum": 1,
+   "vis->hum": 10,
+   "hum->vis": 1,
+   "fix->vis": 2
+  }
+ },
+ {
+  "method": "XG-on-Q",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->fix": 33,
+   "vis->fix": 58,
+   "hum->hum": 23,
+   "vis->vis": 15,
+   "vis->hum": 11,
+   "fix->hum": 5,
+   "hum->vis": 1
+  }
+ },
+ {
+  "method": "O-N",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 57,
+   "hum->hum": 16,
+   "hum->fix": 38,
+   "vis->vis": 28,
+   "vis->fix": 45,
+   "fix->hum": 2,
+   "vis->hum": 11,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "O-U",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 52,
+   "hum->hum": 32,
+   "hum->fix": 15,
+   "vis->vis": 49,
+   "vis->fix": 13,
+   "vis->hum": 22,
+   "hum->vis": 10,
+   "fix->hum": 6,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "O-NU",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 56,
+   "hum->vis": 8,
+   "hum->fix": 29,
+   "vis->vis": 29,
+   "vis->fix": 37,
+   "vis->hum": 18,
+   "hum->hum": 20,
+   "fix->hum": 2,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "O-NU-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 56,
+   "hum->fix": 44,
+   "vis->fix": 49,
+   "vis->vis": 28,
+   "hum->hum": 11,
+   "fix->vis": 3,
+   "vis->hum": 7,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "RIA-ON",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 58,
+   "hum->fix": 42,
+   "vis->vis": 23,
+   "vis->fix": 52,
+   "hum->hum": 12,
+   "hum->vis": 3,
+   "vis->hum": 9,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "RN",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 56,
+   "hum->vis": 9,
+   "hum->fix": 20,
+   "vis->vis": 39,
+   "vis->fix": 26,
+   "vis->hum": 19,
+   "hum->hum": 28,
+   "fix->hum": 3
+  }
+ },
+ {
+  "method": "RN-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 52,
+   "hum->hum": 30,
+   "hum->fix": 24,
+   "vis->hum": 23,
+   "vis->vis": 32,
+   "vis->fix": 29,
+   "fix->hum": 7,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "RN-NU",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->hum": 32,
+   "vis->vis": 46,
+   "vis->hum": 15,
+   "hum->fix": 20,
+   "hum->vis": 5,
+   "fix->hum": 5,
+   "vis->fix": 23
+  }
+ },
+ {
+  "method": "RN-rand",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->hum": 27,
+   "hum->fix": 22,
+   "vis->vis": 40,
+   "vis->fix": 25,
+   "vis->hum": 19,
+   "fix->hum": 4,
+   "hum->vis": 8,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-Q",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 57,
+   "hum->fix": 19,
+   "hum->hum": 19,
+   "vis->vis": 32,
+   "vis->fix": 51,
+   "vis->hum": 15,
+   "fix->hum": 3,
+   "hum->vis": 2,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-Q",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 53,
+   "hum->vis": 6,
+   "hum->fix": 28,
+   "vis->vis": 33,
+   "vis->fix": 37,
+   "hum->hum": 23,
+   "fix->hum": 6,
+   "vis->hum": 14
+  }
+ },
+ {
+  "method": "SI-Q-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->hum": 10,
+   "hum->vis": 4,
+   "vis->fix": 64,
+   "vis->vis": 29,
+   "hum->fix": 26,
+   "fix->hum": 1,
+   "vis->hum": 5,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-Q-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 53,
+   "hum->hum": 17,
+   "hum->fix": 37,
+   "vis->fix": 54,
+   "vis->hum": 9,
+   "vis->vis": 21,
+   "fix->hum": 4,
+   "fix->vis": 2,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "SI-G",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 61,
+   "hum->hum": 20,
+   "hum->fix": 18,
+   "vis->vis": 48,
+   "vis->hum": 13,
+   "vis->fix": 37,
+   "fix->vis": 1,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "SI-G",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 54,
+   "hum->hum": 24,
+   "hum->fix": 26,
+   "vis->vis": 34,
+   "vis->hum": 25,
+   "fix->hum": 4,
+   "vis->fix": 25,
+   "hum->vis": 7,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-Q-B8-s1",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->hum": 11,
+   "vis->fix": 62,
+   "vis->vis": 29,
+   "hum->fix": 24,
+   "vis->hum": 7,
+   "hum->vis": 5,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "SI-Q-B8-s1",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 51,
+   "hum->hum": 13,
+   "hum->fix": 39,
+   "vis->hum": 11,
+   "vis->fix": 50,
+   "hum->vis": 5,
+   "vis->vis": 23,
+   "fix->hum": 6,
+   "fix->vis": 2
+  }
+ },
+ {
+  "method": "SI-G-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->hum": 15,
+   "vis->vis": 30,
+   "vis->hum": 11,
+   "vis->fix": 57,
+   "fix->hum": 1,
+   "hum->vis": 2,
+   "hum->fix": 23,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-G-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 53,
+   "hum->hum": 21,
+   "vis->vis": 19,
+   "vis->hum": 16,
+   "hum->fix": 33,
+   "hum->vis": 3,
+   "vis->fix": 49,
+   "fix->hum": 4,
+   "fix->vis": 2
+  }
+ },
+ {
+  "method": "SI-1call",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 61,
+   "hum->hum": 18,
+   "vis->vis": 37,
+   "vis->fix": 51,
+   "fix->vis": 1,
+   "hum->vis": 4,
+   "vis->hum": 10,
+   "hum->fix": 18
+  }
+ },
+ {
+  "method": "SI-1call",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 53,
+   "hum->vis": 7,
+   "hum->hum": 20,
+   "vis->vis": 19,
+   "vis->fix": 46,
+   "vis->hum": 19,
+   "hum->fix": 30,
+   "fix->hum": 6
+  }
+ },
+ {
+  "method": "SI-DA-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 61,
+   "hum->hum": 11,
+   "hum->vis": 3,
+   "vis->hum": 11,
+   "vis->fix": 62,
+   "vis->vis": 25,
+   "hum->fix": 26,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-DA-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 56,
+   "hum->hum": 19,
+   "hum->fix": 36,
+   "vis->vis": 21,
+   "vis->fix": 46,
+   "vis->hum": 17,
+   "hum->vis": 2,
+   "fix->hum": 3
+  }
+ },
+ {
+  "method": "SI-GEN-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->fix": 23,
+   "hum->hum": 14,
+   "vis->fix": 55,
+   "vis->vis": 30,
+   "fix->hum": 1,
+   "vis->hum": 13,
+   "fix->vis": 1,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "SI-GEN-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 51,
+   "hum->fix": 33,
+   "vis->fix": 48,
+   "hum->hum": 21,
+   "hum->vis": 3,
+   "fix->hum": 7,
+   "vis->vis": 22,
+   "vis->hum": 14,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "SI-Q-B8x2",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 62,
+   "hum->hum": 9,
+   "vis->fix": 71,
+   "vis->vis": 20,
+   "hum->fix": 29,
+   "vis->hum": 7,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "SI-Q-B8x2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 55,
+   "hum->hum": 17,
+   "vis->hum": 11,
+   "vis->fix": 59,
+   "hum->fix": 37,
+   "vis->vis": 14,
+   "fix->hum": 4,
+   "hum->vis": 3
+  }
+ },
+ {
+  "method": "XGSI-on-Q",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->fix": 31,
+   "hum->hum": 8,
+   "vis->fix": 84,
+   "vis->vis": 10,
+   "vis->hum": 4,
+   "hum->vis": 1,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "XGSI-on-Q",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 52,
+   "hum->vis": 1,
+   "hum->fix": 42,
+   "vis->hum": 12,
+   "vis->vis": 7,
+   "vis->fix": 65,
+   "hum->hum": 14,
+   "fix->hum": 6,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "XGSIQ-on-Q",
+  "judge": "Gemma",
+  "transitions": {
+   "fix->fix": 60,
+   "hum->hum": 6,
+   "hum->vis": 1,
+   "vis->fix": 76,
+   "vis->hum": 7,
+   "vis->vis": 15,
+   "hum->fix": 33,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "XGSIQ-on-Q",
+  "judge": "gpt-oss",
+  "transitions": {
+   "fix->fix": 53,
+   "hum->hum": 9,
+   "hum->fix": 47,
+   "vis->fix": 66,
+   "vis->hum": 8,
+   "fix->hum": 5,
+   "vis->vis": 10,
+   "fix->vis": 1,
+   "hum->vis": 1
+  }
+ },
+ {
+  "method": "G-SI-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "vis->fix": 61,
+   "fix->fix": 79,
+   "hum->fix": 26,
+   "hum->hum": 11,
+   "vis->vis": 12,
+   "vis->hum": 7,
+   "fix->vis": 1,
+   "hum->vis": 1,
+   "fix->hum": 1
+  }
+ },
+ {
+  "method": "G-SI-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "hum->fix": 47,
+   "fix->fix": 66,
+   "vis->fix": 46,
+   "hum->hum": 21,
+   "vis->hum": 8,
+   "vis->vis": 5,
+   "fix->vis": 2,
+   "fix->hum": 2,
+   "hum->vis": 2
+  }
+ },
+ {
+  "method": "G-B8",
+  "judge": "Gemma",
+  "transitions": {
+   "vis->hum": 13,
+   "fix->fix": 75,
+   "hum->hum": 14,
+   "vis->vis": 18,
+   "vis->fix": 49,
+   "fix->hum": 5,
+   "hum->fix": 23,
+   "hum->vis": 1,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "G-B8",
+  "judge": "gpt-oss",
+  "transitions": {
+   "hum->hum": 30,
+   "fix->fix": 66,
+   "fix->hum": 3,
+   "hum->vis": 4,
+   "hum->fix": 36,
+   "vis->vis": 10,
+   "vis->fix": 39,
+   "vis->hum": 10,
+   "fix->vis": 1
+  }
+ },
+ {
+  "method": "G-B8x2",
+  "judge": "Gemma",
+  "transitions": {
+   "vis->fix": 58,
+   "fix->fix": 79,
+   "hum->fix": 29,
+   "vis->vis": 12,
+   "hum->hum": 9,
+   "vis->hum": 10,
+   "fix->hum": 2
+  }
+ },
+ {
+  "method": "G-B8x2",
+  "judge": "gpt-oss",
+  "transitions": {
+   "hum->fix": 43,
+   "fix->fix": 69,
+   "hum->hum": 26,
+   "hum->vis": 1,
+   "vis->fix": 46,
+   "vis->vis": 6,
+   "vis->hum": 7,
+   "fix->hum": 1
+  }
+ }
+]

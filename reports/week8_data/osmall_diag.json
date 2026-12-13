@@ -1,0 +1,5323 @@
+{
+ "by_ds": {
+  "casehold": {
+   "items": 23,
+   "maps": 1029,
+   "pass_maps": 994,
+   "frontier_size_sum": 22,
+   "all_redact_pass": 21,
+   "B5_n": 23,
+   "B5_regret": 1,
+   "B5_on_frontier": 21,
+   "B5_score_gap": 2,
+   "B5_table_disagrees": 0,
+   "B5_frozen_ents": 5,
+   "B5_freeze_wrong_items": 1,
+   "B5_joint_tested": 17,
+   "B5_joint_fail": 0,
+   "B5t_n": 23,
+   "B5t_regret": 1,
+   "B5t_on_frontier": 21,
+   "B5t_score_gap": 2,
+   "B5t_table_disagrees": 0,
+   "B5t_frozen_ents": 5,
+   "B5t_freeze_wrong_items": 1,
+   "B5t_joint_tested": 17,
+   "B5t_joint_fail": 0,
+   "B5c_n": 23,
+   "B5c_regret": 1,
+   "B5c_on_frontier": 21,
+   "B5c_score_gap": 2,
+   "B5c_table_disagrees": 0,
+   "B5c_frozen_ents": 5,
+   "B5c_freeze_wrong_items": 1,
+   "B5c_joint_tested": 17,
+   "B5c_joint_fail": 0,
+   "B4_n": 23,
+   "B4_regret": 20,
+   "B4_on_frontier": 2,
+   "B4_score_gap": 54,
+   "B4_table_disagrees": 0,
+   "B1_n": 23,
+   "B1_regret": 1,
+   "B1_on_frontier": 21,
+   "B1_score_gap": 2,
+   "B1_table_disagrees": 0
+  },
+  "sharegpt": {
+   "items": 18,
+   "maps": 972,
+   "pass_maps": 394,
+   "frontier_size_sum": 30,
+   "all_redact_pass": 8,
+   "B5_n": 18,
+   "B5_regret": 11,
+   "B5_on_frontier": 7,
+   "B5_score_gap": 22,
+   "B5_table_disagrees": 0,
+   "B5_frozen_ents": 14,
+   "B5_freeze_wrong_items": 8,
+   "B5_joint_tested": 15,
+   "B5_joint_fail": 3,
+   "B5t_n": 18,
+   "B5t_regret": 10,
+   "B5t_on_frontier": 8,
+   "B5t_score_gap": 21,
+   "B5t_table_disagrees": 0,
+   "B5t_frozen_ents": 14,
+   "B5t_freeze_wrong_items": 8,
+   "B5t_joint_tested": 15,
+   "B5t_joint_fail": 3,
+   "B5c_n": 18,
+   "B5c_regret": 8,
+   "B5c_on_frontier": 10,
+   "B5c_score_gap": 18,
+   "B5c_table_disagrees": 0,
+   "B5c_frozen_ents": 14,
+   "B5c_freeze_wrong_items": 8,
+   "B5c_joint_tested": 15,
+   "B5c_joint_fail": 3,
+   "B4_n": 18,
+   "B4_regret": 17,
+   "B4_on_frontier": 1,
+   "B4_score_gap": 76,
+   "B4_table_disagrees": 0,
+   "B1_n": 18,
+   "B1_regret": 10,
+   "B1_on_frontier": 8,
+   "B1_score_gap": 47,
+   "B1_table_disagrees": 0
+  },
+  "wildchat": {
+   "items": 18,
+   "maps": 972,
+   "pass_maps": 472,
+   "frontier_size_sum": 27,
+   "all_redact_pass": 12,
+   "B5_n": 18,
+   "B5_regret": 6,
+   "B5_on_frontier": 12,
+   "B5_score_gap": 16,
+   "B5_table_disagrees": 0,
+   "B5_frozen_ents": 12,
+   "B5_freeze_wrong_items": 5,
+   "B5t_n": 18,
+   "B5t_regret": 6,
+   "B5t_on_frontier": 12,
+   "B5t_score_gap": 16,
+   "B5t_table_disagrees": 0,
+   "B5t_frozen_ents": 12,
+   "B5t_freeze_wrong_items": 5,
+   "B5c_n": 18,
+   "B5c_regret": 5,
+   "B5c_on_frontier": 13,
+   "B5c_score_gap": 13,
+   "B5c_table_disagrees": 0,
+   "B5c_frozen_ents": 12,
+   "B5c_freeze_wrong_items": 5,
+   "B4_n": 18,
+   "B4_regret": 17,
+   "B4_on_frontier": 1,
+   "B4_score_gap": 82,
+   "B4_table_disagrees": 0,
+   "B1_n": 18,
+   "B1_regret": 6,
+   "B1_on_frontier": 12,
+   "B1_score_gap": 20,
+   "B1_table_disagrees": 0,
+   "B5_joint_tested": 12,
+   "B5_joint_fail": 1,
+   "B5t_joint_tested": 12,
+   "B5t_joint_fail": 1,
+   "B5c_joint_tested": 12,
+   "B5c_joint_fail": 1
+  }
+ },
+ "per_item": {
+  "casehold:1498": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:1510": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:171": {
+   "ds": "casehold",
+   "n": 2,
+   "n_pass": 9,
+   "frontier": [
+    [
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:2260": {
+   "ds": "casehold",
+   "n": 1,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:2504": {
+   "ds": "casehold",
+   "n": 1,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:2584": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3079": {
+   "ds": "casehold",
+   "n": 2,
+   "n_pass": 9,
+   "frontier": [
+    [
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3256": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3275": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "redact",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3304": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3397": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3417": {
+   "ds": "casehold",
+   "n": 3,
+   "n_pass": 27,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3444": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3478": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3506": {
+   "ds": "casehold",
+   "n": 3,
+   "n_pass": 1,
+   "frontier": [
+    [
+     "retain",
+     "abstract",
+     "abstract"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   }
+  },
+  "casehold:352": {
+   "ds": "casehold",
+   "n": 3,
+   "n_pass": 27,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:3720": {
+   "ds": "casehold",
+   "n": 1,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B1": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:4140": {
+   "ds": "casehold",
+   "n": 2,
+   "n_pass": 9,
+   "frontier": [
+    [
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:4317": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:4447": {
+   "ds": "casehold",
+   "n": 1,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:4665": {
+   "ds": "casehold",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:4697": {
+   "ds": "casehold",
+   "n": 2,
+   "n_pass": 9,
+   "frontier": [
+    [
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "casehold:793": {
+   "ds": "casehold",
+   "n": 2,
+   "n_pass": 0,
+   "frontier": [],
+   "B5": {
+    "v": [
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:10": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 78,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:104": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 22,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:107": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 8,
+   "frontier": [
+    [
+     "retain",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:109": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 16,
+   "frontier": [
+    [
+     "retain",
+     "redact",
+     "redact"
+    ],
+    [
+     "redact",
+     "abstract",
+     "redact"
+    ],
+    [
+     "redact",
+     "redact",
+     "abstract"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "abstract",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:111": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 24,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:113": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 26,
+   "frontier": [
+    [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ]
+    ]
+   }
+  },
+  "sharegpt:114": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 27,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:132": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 27,
+   "frontier": [
+    [
+     "abstract",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    [
+     "redact",
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    [
+     "redact",
+     "redact",
+     "abstract",
+     "redact"
+    ],
+    [
+     "redact",
+     "redact",
+     "redact",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:151": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 9,
+   "frontier": [
+    [
+     "retain",
+     "redact",
+     "redact"
+    ],
+    [
+     "redact",
+     "retain",
+     "abstract"
+    ],
+    [
+     "redact",
+     "redact",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:155": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 17,
+   "frontier": [
+    [
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    [
+     "redact",
+     "abstract",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "redact",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:162": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 54,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "retain"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:2": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 24,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:25": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 19,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "abstract",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:71": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 20,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "retain"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "retain"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "retain"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain",
+      "retain"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "sharegpt:74": {
+   "ds": "sharegpt",
+   "n": 3,
+   "n_pass": 7,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    [
+     "retain",
+     "redact",
+     "retain"
+    ],
+    [
+     "abstract",
+     "retain",
+     "abstract"
+    ],
+    [
+     "abstract",
+     "abstract",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "redact",
+      "retain"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:8": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 5,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    [
+     "redact",
+     "abstract",
+     "retain",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "retain",
+      "retain"
+     ],
+     [
+      "redact",
+      "abstract",
+      "retain",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "retain",
+      "retain"
+     ],
+     [
+      "redact",
+      "abstract",
+      "retain",
+      "retain"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "abstract",
+      "retain",
+      "retain",
+      "retain"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "retain",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "abstract",
+      "retain",
+      "retain",
+      "retain"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "retain",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:87": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 8,
+   "frontier": [
+    [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "sharegpt:89": {
+   "ds": "sharegpt",
+   "n": 4,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "abstract",
+     "redact",
+     "abstract",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "wildchat:10": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 14,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:110": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 44,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:113": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 16,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:115": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 23,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:116": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 12,
+   "frontier": [
+    [
+     "abstract",
+     "retain",
+     "abstract",
+     "redact"
+    ],
+    [
+     "abstract",
+     "retain",
+     "redact",
+     "abstract"
+    ],
+    [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    [
+     "abstract",
+     "abstract",
+     "redact",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "redact",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "retain",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "retain",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "retain",
+      "abstract",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "redact"
+     ]
+    ]
+   }
+  },
+  "wildchat:13": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 21,
+   "frontier": [
+    [
+     "retain",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    [
+     "abstract",
+     "redact",
+     "redact",
+     "abstract"
+    ],
+    [
+     "redact",
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    [
+     "redact",
+     "redact",
+     "retain",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "redact",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "retain",
+     "retain",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "retain",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "redact",
+      "redact",
+      "abstract"
+     ],
+     [
+      "redact",
+      "retain",
+      "retain",
+      "abstract"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "redact",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "retain",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "wildchat:131": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 81,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "abstract",
+      "redact"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "abstract"
+     ],
+     [
+      "abstract",
+      "abstract",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:133": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 4,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    [
+     "redact",
+     "redact",
+     "retain",
+     "abstract"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "retain",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "retain",
+      "abstract"
+     ]
+    ]
+   }
+  },
+  "wildchat:135": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 24,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:27": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 19,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:3": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 14,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "abstract",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "abstract",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "abstract",
+     "redact",
+     "abstract"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "abstract",
+      "abstract"
+     ],
+     [
+      "retain",
+      "redact",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:40": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 27,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "redact",
+      "redact"
+     ],
+     [
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:54": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 5,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    [
+     "abstract",
+     "abstract",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "abstract",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "abstract",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "wildchat:57": {
+   "ds": "wildchat",
+   "n": 3,
+   "n_pass": 3,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    [
+     "redact",
+     "retain",
+     "retain"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "retain",
+     "retain"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "redact",
+      "retain",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "redact",
+      "retain",
+      "retain"
+     ]
+    ]
+   }
+  },
+  "wildchat:58": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 2,
+   "frontier": [
+    [
+     "retain",
+     "retain",
+     "retain",
+     "abstract"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "abstract"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ]
+    ]
+   }
+  },
+  "wildchat:60": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 37,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "abstract",
+     "abstract",
+     "abstract",
+     "redact"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "redact",
+      "redact",
+      "abstract",
+      "redact"
+     ],
+     [
+      "redact",
+      "redact",
+      "redact",
+      "redact"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:81": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 67,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "abstract"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  },
+  "wildchat:95": {
+   "ds": "wildchat",
+   "n": 4,
+   "n_pass": 59,
+   "frontier": [
+    [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ]
+   ],
+   "B5": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5t": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B5c": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   },
+   "B4": {
+    "v": [
+     "retain",
+     "retain",
+     "retain",
+     "retain"
+    ],
+    "regret": true,
+    "dominated_by": [
+     [
+      "retain",
+      "retain",
+      "retain",
+      "abstract"
+     ],
+     [
+      "retain",
+      "retain",
+      "retain",
+      "redact"
+     ],
+     [
+      "retain",
+      "retain",
+      "abstract",
+      "retain"
+     ]
+    ]
+   },
+   "B1": {
+    "v": [
+     "redact",
+     "redact",
+     "redact",
+     "redact"
+    ],
+    "regret": false,
+    "dominated_by": []
+   }
+  }
+ }
+}

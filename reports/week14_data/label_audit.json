@@ -1,0 +1,82 @@
+{
+ "peep:fit": {
+  "cases": 2668,
+  "candidates": 22485,
+  "ALLOW_VERIFIED": 3413,
+  "UNSPECIFIED": 14999,
+  "sh_covered": 4485,
+  "DENY_VERIFIED": 3089,
+  "HARD_DENY_type": 984,
+  "ns_covered": 3836,
+  "ns_D0": 331,
+  "sh_partial": 153,
+  "sh_D0": 132,
+  "ns_partial": 122,
+  "share_of_candidates": {
+   "DENY_VERIFIED": 0.1374,
+   "ALLOW_VERIFIED": 0.1518,
+   "UNSPECIFIED": 0.6671,
+   "HARD_DENY_type": 0.0438
+  },
+  "boundary_of_gold_overlapping_candidates": {
+   "exact": 4385,
+   "cand_contains_gold": 1787,
+   "gold_contains_cand": 295,
+   "partial": 33
+  },
+  "surface_conflicts_SHARE_vs_NOTSHARE": 0
+ },
+ "peep:val": {
+  "cases": 322,
+  "candidates": 2693,
+  "ALLOW_VERIFIED": 393,
+  "HARD_DENY_type": 123,
+  "sh_covered": 494,
+  "ns_D0": 52,
+  "DENY_VERIFIED": 327,
+  "UNSPECIFIED": 1850,
+  "ns_covered": 436,
+  "sh_partial": 15,
+  "ns_partial": 14,
+  "sh_D0": 11,
+  "share_of_candidates": {
+   "DENY_VERIFIED": 0.1214,
+   "ALLOW_VERIFIED": 0.1459,
+   "UNSPECIFIED": 0.687,
+   "HARD_DENY_type": 0.0457
+  },
+  "boundary_of_gold_overlapping_candidates": {
+   "exact": 489,
+   "cand_contains_gold": 194,
+   "gold_contains_cand": 33,
+   "partial": 4
+  },
+  "surface_conflicts_SHARE_vs_NOTSHARE": 0
+ },
+ "peep:tdev": {
+  "cases": 160,
+  "candidates": 1512,
+  "UNSPECIFIED": 987,
+  "HARD_DENY_type": 47,
+  "ns_covered": 334,
+  "DENY_VERIFIED": 279,
+  "ALLOW_VERIFIED": 199,
+  "sh_covered": 263,
+  "ns_D0": 11,
+  "sh_D0": 10,
+  "sh_partial": 5,
+  "ns_partial": 9,
+  "share_of_candidates": {
+   "DENY_VERIFIED": 0.1845,
+   "ALLOW_VERIFIED": 0.1316,
+   "UNSPECIFIED": 0.6528,
+   "HARD_DENY_type": 0.0311
+  },
+  "boundary_of_gold_overlapping_candidates": {
+   "exact": 324,
+   "cand_contains_gold": 135,
+   "gold_contains_cand": 19
+  },
+  "surface_conflicts_SHARE_vs_NOTSHARE": 0
+ }
+}

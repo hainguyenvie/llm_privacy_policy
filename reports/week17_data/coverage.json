@@ -1,0 +1,774 @@
+{
+  "B1": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "B2": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 4,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 66,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 73,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 3,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 2,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 2,
+      "truncated_outputs": 0
+    }
+  },
+  "B3": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "B4": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "C1": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 2
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 62
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 64
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 16
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 11
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 19
+    }
+  },
+  "CTRL_Q7": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 51
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 52
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 1
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 3
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "C3": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 23
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 155
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 155
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 206
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 218
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 286
+    }
+  },
+  "CTRL_L8": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 1
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 35
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 37
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 8
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 4
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 1
+    }
+  },
+  "M0": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "M1": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "M2": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "M2_B2": {
+    "peep_tdev": {
+      "status": "COMPLETE",
+      "expected_n": 160,
+      "attempted_n": 160,
+      "scorable_n": 160,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_base": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "privasis_smoothed": {
+      "status": "COMPLETE",
+      "expected_n": 300,
+      "attempted_n": 300,
+      "scorable_n": 300,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_orig": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "quasileak_reas": {
+      "status": "COMPLETE",
+      "expected_n": 500,
+      "attempted_n": 500,
+      "scorable_n": 500,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    },
+    "redacbench": {
+      "status": "COMPLETE",
+      "expected_n": 514,
+      "attempted_n": 514,
+      "scorable_n": 514,
+      "unsupported_policies": 0,
+      "empty_outputs": 0,
+      "truncated_outputs": 0
+    }
+  },
+  "C2a": {
+    "peep_tdev": {
+      "status": "UNSUPPORTED",
+      "expected_n": 160,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 160,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "privasis_base": {
+      "status": "UNSUPPORTED",
+      "expected_n": 300,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 300,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "privasis_smoothed": {
+      "status": "UNSUPPORTED",
+      "expected_n": 300,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 300,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "quasileak_orig": {
+      "status": "UNSUPPORTED",
+      "expected_n": 500,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 500,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "quasileak_reas": {
+      "status": "UNSUPPORTED",
+      "expected_n": 500,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 500,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "redacbench": {
+      "status": "UNSUPPORTED",
+      "expected_n": 514,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 514,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    }
+  },
+  "C2b": {
+    "peep_tdev": {
+      "status": "UNSUPPORTED",
+      "expected_n": 160,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 160,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "privasis_base": {
+      "status": "UNSUPPORTED",
+      "expected_n": 300,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 300,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "privasis_smoothed": {
+      "status": "UNSUPPORTED",
+      "expected_n": 300,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 300,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "quasileak_orig": {
+      "status": "UNSUPPORTED",
+      "expected_n": 500,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 500,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "quasileak_reas": {
+      "status": "UNSUPPORTED",
+      "expected_n": 500,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 500,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    },
+    "redacbench": {
+      "status": "UNSUPPORTED",
+      "expected_n": 514,
+      "attempted_n": 0,
+      "scorable_n": 0,
+      "unsupported_policies": 514,
+      "reason": "UNSUPPORTED_POLICY (fixed 4-level monotonic hierarchy incompatible with arbitrary multi-rule sanitization)"
+    }
+  }
+}

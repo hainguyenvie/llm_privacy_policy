@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-12-12T21:12:34.471928+00:00",
+  "row_counts": {
+    "native_dimension_metrics": 528,
+    "candidate_dimension_metrics": 376,
+    "native_geometry_controls": 1144,
+    "rank_transfer_metrics": 1023,
+    "native_transform_fits": 96,
+    "structured_policy_metrics": 204,
+    "binding_action_metrics": 144,
+    "shortcut_metrics": 160,
+    "bootstrap_deltas": 36,
+    "counterfactual_metrics": 48
+  },
+  "figures": {
+    "fig1_layer_dim_curves.png": true,
+    "fig2_svd_quantiles.png": true,
+    "fig3_rank_transfer.png": true,
+    "fig4_structured_policy.png": true,
+    "fig5_shortcut_controls.png": true,
+    "fig6_counterfactual_responses.png": true
+  },
+  "smoke_tests_passed": true
+}

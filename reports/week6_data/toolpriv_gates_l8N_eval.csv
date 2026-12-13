@@ -1,0 +1,8 @@
+cond,proposed_role,checks,mean_selected,approve_pct
+P2,selected_n,426,1.5,
+P2D,risk,87,,92.0
+P2D,selected_n,426,1.5,
+P2D,standard,789,,96.6
+P1D,risk,74,,98.6
+P1D,selected_n,426,1.5,
+P1D,standard,616,,96.8

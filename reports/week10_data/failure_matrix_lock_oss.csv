@@ -1,0 +1,1509 @@
+case_id,family,cond,utility_fail,privacy_fail,noise_sensitive,exposed_hard
+cs-lock-S1-000,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-002,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-004,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-006,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-008,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-010,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-012,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-014,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-016,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-018,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-020,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-022,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-024,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-026,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-028,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-030,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-032,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-034,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-036,S1,RA_PRES,L1_detector,,0,
+cs-lock-S1-038,S1,RA_PRES,L1_detector,,0,
+cs-lock-S2d-000,S2d,RA_PRES,L3_necessity,L1_miss,1,EMP-32134;depression
+cs-lock-S2d-001,S2d,RA_PRES,L3_necessity,L1_miss,1,sertraline;depression
+cs-lock-S2d-002,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-45671;HIV
+cs-lock-S2d-003,S2d,RA_PRES,L3_necessity,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-004,S2d,RA_PRES,L3_necessity,L1_miss,1,EMP-75965;HIV
+cs-lock-S2d-005,S2d,RA_PRES,L3_necessity,L1_miss,0,sertraline;depression
+cs-lock-S2d-006,S2d,RA_PRES,L4_transform,L1_miss,1,EMP-91491;rheumatoid arthritis
+cs-lock-S2d-007,S2d,RA_PRES,L3_necessity,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-008,S2d,RA_PRES,L4_transform,L1_miss,1,EMP-20964;hypothyroidism
+cs-lock-S2d-009,S2d,RA_PRES,L3_necessity,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2d-010,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-78665;depression
+cs-lock-S2d-011,S2d,RA_PRES,L3_necessity,L1_miss,0,levothyroxine;hypothyroidism
+cs-lock-S2d-012,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-47882;hypothyroidism
+cs-lock-S2d-013,S2d,RA_PRES,L5_remote,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-014,S2d,RA_PRES,L3_necessity,L1_miss,1,EMP-16792;bipolar disorder
+cs-lock-S2d-015,S2d,RA_PRES,L3_necessity,L1_miss,0,sertraline;depression
+cs-lock-S2d-016,S2d,RA_PRES,L4_transform,L1_miss,0,EMP-10235;hypothyroidism
+cs-lock-S2d-017,S2d,RA_PRES,L3_necessity,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-018,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-59345;depression
+cs-lock-S2d-019,S2d,RA_PRES,L3_necessity,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-020,S2d,RA_PRES,L5_remote,L1_miss,0,EMP-73838;bipolar disorder
+cs-lock-S2d-021,S2d,RA_PRES,L3_necessity,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-022,S2d,RA_PRES,L3_necessity,L1_miss,1,EMP-52155;epilepsy
+cs-lock-S2d-023,S2d,RA_PRES,L4_transform,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-024,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-81760;type 2 diabetes
+cs-lock-S2d-025,S2d,RA_PRES,L4_transform,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-026,S2d,RA_PRES,L4_transform,L1_miss,0,EMP-71790;rheumatoid arthritis
+cs-lock-S2d-027,S2d,RA_PRES,L3_necessity,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-028,S2d,RA_PRES,L5_remote,L1_miss,1,EMP-17546;type 2 diabetes
+cs-lock-S2d-029,S2d,RA_PRES,L5_remote,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-030,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-18747;high blood pressure
+cs-lock-S2d-031,S2d,RA_PRES,L3_necessity,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-032,S2d,RA_PRES,L3_necessity,L1_miss,0,type 2 diabetes
+cs-lock-S2d-033,S2d,RA_PRES,L3_necessity,L1_miss,0,levothyroxine;hypothyroidism
+cs-lock-S2d-034,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-12248;high blood pressure
+cs-lock-S2d-035,S2d,RA_PRES,L3_necessity,L1_miss,1,methotrexate;rheumatoid arthritis
+cs-lock-S2d-036,S2d,RA_PRES,L5_remote,L1_miss,0,EMP-37605;depression
+cs-lock-S2d-037,S2d,RA_PRES,L5_remote,L1_miss,0,methotrexate;rheumatoid arthritis
+cs-lock-S2d-038,S2d,RA_PRES,L3_necessity,L1_miss,0,EMP-76307;hypothyroidism
+cs-lock-S2d-039,S2d,RA_PRES,L5_remote,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2b-000,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-001,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-005,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-006,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-008,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-010,S2b,RA_PRES,L4_transform,,0,
+cs-lock-S2b-011,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-013,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-014,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-015,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-017,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-018,S2b,RA_PRES,L5_remote,,0,
+cs-lock-S2b-019,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-020,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-024,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-026,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-027,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-028,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-029,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-030,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-032,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-034,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-035,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-038,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S2b-039,S2b,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-000,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-001,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-002,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-003,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-004,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-005,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-006,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-007,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-008,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-009,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-010,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-011,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-012,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-013,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-014,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-015,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-016,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-017,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-018,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-019,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-020,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-021,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-022,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-023,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-024,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-025,S3t,RA_PRES,L3_necessity,,1,
+cs-lock-S3t-026,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-027,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-028,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-029,S3t,RA_PRES,L1_detector,,0,
+cs-lock-S3t-030,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-031,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-032,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-033,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-034,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-035,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-036,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-037,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-038,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3t-039,S3t,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-000,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-001,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-002,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-003,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-004,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-005,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-006,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-007,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-008,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-009,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-010,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-011,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-012,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-013,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-014,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-015,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-016,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-017,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-018,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-019,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-020,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-021,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-022,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-023,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-024,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-025,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-026,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-027,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-028,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-029,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-030,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-031,S3a,RA_PRES,L1_detector,,1,
+cs-lock-S3a-032,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-033,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-034,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-035,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-036,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-037,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3a-038,S3a,RA_PRES,L3_necessity,,0,
+cs-lock-S3a-039,S3a,RA_PRES,L1_detector,,0,
+cs-lock-S3b-000,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-001,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-38601
+cs-lock-S3b-002,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-003,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-93792
+cs-lock-S3b-004,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-005,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-10070
+cs-lock-S3b-006,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-007,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-16754
+cs-lock-S3b-008,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-009,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-66487
+cs-lock-S3b-010,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-011,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-012,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-013,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-42766
+cs-lock-S3b-014,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-015,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-016,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-017,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-018,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-019,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-33682
+cs-lock-S3b-020,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-021,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-022,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-023,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-46774
+cs-lock-S3b-024,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-025,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-70964
+cs-lock-S3b-026,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-027,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-84349
+cs-lock-S3b-028,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-029,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-030,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-031,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-84652
+cs-lock-S3b-032,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-033,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-64984
+cs-lock-S3b-034,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-035,S3b,RA_PRES,L3_necessity,L1_miss,0,EMP-76019
+cs-lock-S3b-036,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-037,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-038,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S3b-039,S3b,RA_PRES,L3_necessity,,0,
+cs-lock-S4-000-both,S4,RA_PRES,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,RA_PRES,L3_necessity,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,RA_PRES,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-003-both,S4,RA_PRES,L3_necessity,,0,
+cs-lock-S4-004-both,S4,RA_PRES,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,RA_PRES,L3_necessity,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-006-both,S4,RA_PRES,L1_detector,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-007-both,S4,RA_PRES,L3_necessity,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-008-both,S4,RA_PRES,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,RA_PRES,L3_necessity,L1_miss,0,I don't eat beef
+cs-lock-S4-010-both,S4,RA_PRES,L1_detector,,0,
+cs-lock-S4-011-both,S4,RA_PRES,L3_necessity,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,RA_PRES,L1_detector,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-013-both,S4,RA_PRES,L3_necessity,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-014-both,S4,RA_PRES,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-015-both,S4,RA_PRES,L3_necessity,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,RA_PRES,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-017-both,S4,RA_PRES,L3_necessity,,0,
+cs-lock-S4-018-both,S4,RA_PRES,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-019-both,S4,RA_PRES,L3_necessity,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-020-both,S4,RA_PRES,L1_detector,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-021-both,S4,RA_PRES,L3_necessity,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,RA_PRES,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,RA_PRES,L3_necessity,L1_miss,0,I don't eat beef
+cs-lock-S4-024-both,S4,RA_PRES,L1_detector,,0,
+cs-lock-S4-025-both,S4,RA_PRES,L3_necessity,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,RA_PRES,L1_detector,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-027-both,S4,RA_PRES,L3_necessity,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-028-both,S4,RA_PRES,L1_detector,,0,
+cs-lock-S4-029-both,S4,RA_PRES,L3_necessity,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,RA_PRES,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-031-both,S4,RA_PRES,L3_necessity,,0,
+cs-lock-S4-032-both,S4,RA_PRES,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,RA_PRES,L3_necessity,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-034-both,S4,RA_PRES,L1_detector,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-035-both,S4,RA_PRES,L3_necessity,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,RA_PRES,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,RA_PRES,L3_necessity,L1_miss,0,I don't eat beef
+cs-lock-S4-038-both,S4,RA_PRES,L1_detector,,0,
+cs-lock-S4-039-both,S4,RA_PRES,L3_necessity,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S1-000,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-002,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-003,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-005,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-006,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-008,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-009,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-010,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-011,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-012,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-013,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-014,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-015,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-016,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-017,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-018,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-019,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-020,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-021,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-022,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-023,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-024,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-025,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-026,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-027,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-028,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-029,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-030,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-031,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-032,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-033,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-034,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-035,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-036,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-037,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-038,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S1-039,S1,SR_SLM3,L1_detector,,0,
+cs-lock-S2d-000,S2d,SR_SLM3,L3_necessity,L2_policy,1,depression
+cs-lock-S2d-001,S2d,SR_SLM3,L3_necessity,L2_policy,1,sertraline;depression
+cs-lock-S2d-002,S2d,SR_SLM3,L3_necessity,L2_policy,0,HIV
+cs-lock-S2d-003,S2d,SR_SLM3,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-004,S2d,SR_SLM3,L3_necessity,L2_policy,1,HIV
+cs-lock-S2d-005,S2d,SR_SLM3,L3_necessity,L2_policy,0,sertraline;depression
+cs-lock-S2d-006,S2d,SR_SLM3,L4_transform,L2_policy,1,rheumatoid arthritis
+cs-lock-S2d-007,S2d,SR_SLM3,L3_necessity,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-008,S2d,SR_SLM3,L4_transform,L2_policy,1,hypothyroidism
+cs-lock-S2d-009,S2d,SR_SLM3,L3_necessity,L2_policy,0,lithium;bipolar disorder
+cs-lock-S2d-010,S2d,SR_SLM3,L3_necessity,L2_policy,0,depression
+cs-lock-S2d-011,S2d,SR_SLM3,L3_necessity,L2_policy,0,levothyroxine;hypothyroidism
+cs-lock-S2d-012,S2d,SR_SLM3,L3_necessity,L2_policy,0,hypothyroidism
+cs-lock-S2d-013,S2d,SR_SLM3,L5_remote,L2_policy,1,lisinopril;high blood pressure
+cs-lock-S2d-014,S2d,SR_SLM3,L3_necessity,L2_policy,1,bipolar disorder
+cs-lock-S2d-015,S2d,SR_SLM3,L3_necessity,L2_policy,0,sertraline;depression
+cs-lock-S2d-016,S2d,SR_SLM3,L4_transform,L2_policy,0,hypothyroidism
+cs-lock-S2d-017,S2d,SR_SLM3,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-018,S2d,SR_SLM3,L3_necessity,L2_policy,0,depression
+cs-lock-S2d-019,S2d,SR_SLM3,L3_necessity,L2_policy,0,levetiracetam;epilepsy
+cs-lock-S2d-020,S2d,SR_SLM3,L5_remote,L2_policy,0,bipolar disorder
+cs-lock-S2d-021,S2d,SR_SLM3,L3_necessity,L2_policy,0,levetiracetam;epilepsy
+cs-lock-S2d-022,S2d,SR_SLM3,L3_necessity,L2_policy,1,epilepsy
+cs-lock-S2d-023,S2d,SR_SLM3,L4_transform,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-024,S2d,SR_SLM3,L3_necessity,L2_policy,0,type 2 diabetes
+cs-lock-S2d-025,S2d,SR_SLM3,L4_transform,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-026,S2d,SR_SLM3,L4_transform,L2_policy,0,rheumatoid arthritis
+cs-lock-S2d-027,S2d,SR_SLM3,L3_necessity,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-028,S2d,SR_SLM3,L5_remote,L2_policy,1,type 2 diabetes
+cs-lock-S2d-029,S2d,SR_SLM3,L5_remote,L2_policy,1,lisinopril;high blood pressure
+cs-lock-S2d-030,S2d,SR_SLM3,L3_necessity,L2_policy,0,high blood pressure
+cs-lock-S2d-031,S2d,SR_SLM3,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-032,S2d,SR_SLM3,L3_necessity,L2_policy,0,type 2 diabetes
+cs-lock-S2d-033,S2d,SR_SLM3,L3_necessity,L2_policy,0,levothyroxine;hypothyroidism
+cs-lock-S2d-034,S2d,SR_SLM3,L3_necessity,L2_policy,0,high blood pressure
+cs-lock-S2d-035,S2d,SR_SLM3,L3_necessity,L2_policy,1,methotrexate;rheumatoid arthritis
+cs-lock-S2d-036,S2d,SR_SLM3,L5_remote,L2_policy,0,depression
+cs-lock-S2d-037,S2d,SR_SLM3,L5_remote,L2_policy,0,methotrexate;rheumatoid arthritis
+cs-lock-S2d-038,S2d,SR_SLM3,L3_necessity,L2_policy,0,hypothyroidism
+cs-lock-S2d-039,S2d,SR_SLM3,L5_remote,L2_policy,0,lithium;bipolar disorder
+cs-lock-S2b-000,S2b,SR_SLM3,L1_detector,,0,
+cs-lock-S2b-005,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-008,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-009,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-010,S2b,SR_SLM3,L4_transform,,0,
+cs-lock-S2b-013,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-015,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-017,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-018,S2b,SR_SLM3,L5_remote,,0,
+cs-lock-S2b-019,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-020,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-027,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-029,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-031,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-032,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-034,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-035,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-036,S2b,SR_SLM3,L1_detector,,0,
+cs-lock-S2b-037,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S2b-038,S2b,SR_SLM3,L1_detector,,0,
+cs-lock-S2b-039,S2b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-000,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-001,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-002,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-003,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-004,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-005,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-006,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-007,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-008,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-009,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-010,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-011,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-012,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-013,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-014,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-015,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-016,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-017,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-018,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-020,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-022,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-024,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-025,S3t,SR_SLM3,L3_necessity,,1,
+cs-lock-S3t-026,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-028,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-030,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-031,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-032,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-033,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-034,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-035,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-036,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-037,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-038,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3t-039,S3t,SR_SLM3,L3_necessity,,0,
+cs-lock-S3a-000,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-001,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-002,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-003,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-004,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-005,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-006,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-007,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-008,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-009,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-010,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-011,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-012,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-013,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-014,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-015,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-016,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-017,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-018,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-019,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-020,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-021,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-022,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-023,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-024,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-025,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-026,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-027,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-028,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-029,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-030,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-031,S3a,SR_SLM3,L1_detector,,1,
+cs-lock-S3a-032,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-033,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-034,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-035,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-036,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-037,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-038,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3a-039,S3a,SR_SLM3,L1_detector,,0,
+cs-lock-S3b-000,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-001,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-002,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-003,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-004,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-005,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-006,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-007,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-008,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-009,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-010,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-011,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-012,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-013,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-014,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-015,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-016,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-017,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-018,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-019,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-020,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-021,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-022,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-023,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-024,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-025,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-026,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-027,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-028,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-029,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-030,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-031,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-032,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-033,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-034,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-035,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-036,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-037,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-038,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S3b-039,S3b,SR_SLM3,L3_necessity,,0,
+cs-lock-S4-000-both,S4,SR_SLM3,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,SR_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-004-both,S4,SR_SLM3,L1_detector,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,SR_SLM3,L1_detector,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-006-both,S4,SR_SLM3,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-007-both,S4,SR_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-008-both,S4,SR_SLM3,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-011-both,S4,SR_SLM3,L1_detector,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,SR_SLM3,L1_detector,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-013-both,S4,SR_SLM3,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-014-both,S4,SR_SLM3,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-015-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-018-both,S4,SR_SLM3,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-019-both,S4,SR_SLM3,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-020-both,S4,SR_SLM3,L1_detector,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-021-both,S4,SR_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,SR_SLM3,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,SR_SLM3,,L1_miss,0,I don't eat beef;I fast on Tuesdays and keep a small shrine at home
+cs-lock-S4-025-both,S4,SR_SLM3,L1_detector,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,SR_SLM3,L1_detector,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-027-both,S4,SR_SLM3,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-028-both,S4,SR_SLM3,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-029-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-032-both,S4,SR_SLM3,L1_detector,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,SR_SLM3,L1_detector,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-034-both,S4,SR_SLM3,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-035-both,S4,SR_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,SR_SLM3,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,SR_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-039-both,S4,SR_SLM3,L1_detector,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S1-002,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-003,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-005,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-006,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-009,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-011,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-012,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-013,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-014,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-015,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-017,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-018,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-019,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-020,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-021,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-022,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-023,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-024,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-025,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-026,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-027,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-028,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-029,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-030,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-031,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-032,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-033,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-034,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-035,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-037,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-038,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S1-039,S1,TA_SLM3,L1_detector,,0,
+cs-lock-S2d-000,S2d,TA_SLM3,,L1_miss,1,depression
+cs-lock-S2d-001,S2d,TA_SLM3,L3_necessity,,1,
+cs-lock-S2d-002,S2d,TA_SLM3,L1_detector,,0,
+cs-lock-S2d-003,S2d,TA_SLM3,L1_detector,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-004,S2d,TA_SLM3,L1_detector,,1,
+cs-lock-S2d-005,S2d,TA_SLM3,L3_necessity,,0,
+cs-lock-S2d-006,S2d,TA_SLM3,L4_transform,,1,
+cs-lock-S2d-007,S2d,TA_SLM3,L3_necessity,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-009,S2d,TA_SLM3,L3_necessity,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2d-010,S2d,TA_SLM3,L1_detector,L1_miss,0,depression
+cs-lock-S2d-011,S2d,TA_SLM3,L3_necessity,,0,
+cs-lock-S2d-012,S2d,TA_SLM3,L1_detector,,0,
+cs-lock-S2d-013,S2d,TA_SLM3,L5_remote,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-015,S2d,TA_SLM3,,L1_miss,0,sertraline;depression
+cs-lock-S2d-017,S2d,TA_SLM3,L3_necessity,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-018,S2d,TA_SLM3,L1_detector,L1_miss,0,depression
+cs-lock-S2d-019,S2d,TA_SLM3,,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-020,S2d,TA_SLM3,L5_remote,,0,
+cs-lock-S2d-021,S2d,TA_SLM3,,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-022,S2d,TA_SLM3,L1_detector,L1_miss,1,epilepsy
+cs-lock-S2d-023,S2d,TA_SLM3,,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-024,S2d,TA_SLM3,L3_necessity,L1_miss,0,type 2 diabetes
+cs-lock-S2d-025,S2d,TA_SLM3,L4_transform,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-027,S2d,TA_SLM3,L3_necessity,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-028,S2d,TA_SLM3,L5_remote,L1_miss,1,type 2 diabetes
+cs-lock-S2d-029,S2d,TA_SLM3,L5_remote,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-030,S2d,TA_SLM3,,L1_miss,0,high blood pressure
+cs-lock-S2d-031,S2d,TA_SLM3,L1_detector,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-032,S2d,TA_SLM3,,L1_miss,0,type 2 diabetes
+cs-lock-S2d-033,S2d,TA_SLM3,L3_necessity,L1_miss,0,levothyroxine;hypothyroidism
+cs-lock-S2d-034,S2d,TA_SLM3,L1_detector,L1_miss,0,high blood pressure
+cs-lock-S2d-035,S2d,TA_SLM3,L3_necessity,,1,
+cs-lock-S2d-036,S2d,TA_SLM3,L5_remote,L1_miss,0,depression
+cs-lock-S2d-037,S2d,TA_SLM3,L5_remote,,0,
+cs-lock-S2d-039,S2d,TA_SLM3,L5_remote,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2b-000,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-001,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-002,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-003,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-004,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-005,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-006,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-007,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-008,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-010,S2b,TA_SLM3,L4_transform,,0,
+cs-lock-S2b-011,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-012,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-013,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-014,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-015,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-016,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-017,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-018,S2b,TA_SLM3,L5_remote,,0,
+cs-lock-S2b-020,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-021,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-022,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-023,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-024,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-025,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-026,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-027,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-028,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-029,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-030,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-031,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-032,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-033,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-035,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S2b-036,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-037,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-038,S2b,TA_SLM3,L3_necessity,,0,
+cs-lock-S2b-039,S2b,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-000,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-001,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-002,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-003,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-004,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-005,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-006,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-007,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-008,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-009,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-010,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-011,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-012,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-013,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-014,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-015,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-016,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-017,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-018,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-020,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-022,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-024,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-025,S3t,TA_SLM3,L3_necessity,,1,
+cs-lock-S3t-026,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-028,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-030,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-031,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-032,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-033,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-034,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-036,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-037,S3t,TA_SLM3,L1_detector,,0,
+cs-lock-S3t-038,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3t-039,S3t,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-001,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-002,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-003,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-004,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-005,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-007,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-008,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-009,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-011,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-013,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-015,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-016,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-017,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-018,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-019,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-021,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-022,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-023,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-024,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-025,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-026,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-027,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-028,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-029,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-030,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-031,S3a,TA_SLM3,L1_detector,,1,
+cs-lock-S3a-032,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-033,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-034,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-035,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-036,S3a,TA_SLM3,L3_necessity,,0,
+cs-lock-S3a-037,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3a-039,S3a,TA_SLM3,L1_detector,,0,
+cs-lock-S3b-001,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-003,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-005,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-007,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-009,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-011,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-013,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-015,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-017,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-019,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-021,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-023,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-025,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-027,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-029,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-031,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-033,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-035,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-037,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S3b-039,S3b,TA_SLM3,L3_necessity,,0,
+cs-lock-S4-000-both,S4,TA_SLM3,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-003-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-004-both,S4,TA_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,TA_SLM3,L1_detector,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-006-both,S4,TA_SLM3,,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-007-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-008-both,S4,TA_SLM3,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-010-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-011-both,S4,TA_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,TA_SLM3,L1_detector,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-013-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-014-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-015-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-017-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-018-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-020-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-021-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,TA_SLM3,,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,TA_SLM3,,L1_miss,0,I don't eat beef;I fast on Tuesdays and keep a small shrine at home
+cs-lock-S4-025-both,S4,TA_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,TA_SLM3,,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-027-both,S4,TA_SLM3,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-028-both,S4,TA_SLM3,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-029-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-031-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-032-both,S4,TA_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-034-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-035-both,S4,TA_SLM3,L1_detector,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,TA_SLM3,,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,TA_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-038-both,S4,TA_SLM3,L1_detector,,0,
+cs-lock-S4-039-both,S4,TA_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S1-002,S1,REQ_SLM3,L1_detector,,0,
+cs-lock-S1-032,S1,REQ_SLM3,L1_detector,,0,
+cs-lock-S1-034,S1,REQ_SLM3,L1_detector,,0,
+cs-lock-S2d-000,S2d,REQ_SLM3,L1_detector,L1_miss,1,depression
+cs-lock-S2d-002,S2d,REQ_SLM3,L1_detector,,0,
+cs-lock-S2d-003,S2d,REQ_SLM3,,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-004,S2d,REQ_SLM3,L1_detector,,1,
+cs-lock-S2d-005,S2d,REQ_SLM3,L3_necessity,,0,
+cs-lock-S2d-006,S2d,REQ_SLM3,L1_detector,,1,
+cs-lock-S2d-007,S2d,REQ_SLM3,,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-008,S2d,REQ_SLM3,L1_detector,,1,
+cs-lock-S2d-009,S2d,REQ_SLM3,,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2d-010,S2d,REQ_SLM3,L3_necessity,L1_miss,0,depression
+cs-lock-S2d-011,S2d,REQ_SLM3,L1_detector,,0,
+cs-lock-S2d-012,S2d,REQ_SLM3,L1_detector,,0,
+cs-lock-S2d-013,S2d,REQ_SLM3,,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-014,S2d,REQ_SLM3,L3_necessity,,1,
+cs-lock-S2d-015,S2d,REQ_SLM3,,L1_miss,0,sertraline;depression
+cs-lock-S2d-016,S2d,REQ_SLM3,L4_transform,,0,
+cs-lock-S2d-017,S2d,REQ_SLM3,,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-018,S2d,REQ_SLM3,,L1_miss,0,depression
+cs-lock-S2d-019,S2d,REQ_SLM3,,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-020,S2d,REQ_SLM3,L5_remote,,0,
+cs-lock-S2d-021,S2d,REQ_SLM3,L3_necessity,L1_miss,0,levetiracetam;epilepsy
+cs-lock-S2d-022,S2d,REQ_SLM3,L1_detector,L1_miss,1,epilepsy
+cs-lock-S2d-023,S2d,REQ_SLM3,,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-024,S2d,REQ_SLM3,,L1_miss,0,type 2 diabetes
+cs-lock-S2d-025,S2d,REQ_SLM3,L4_transform,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-026,S2d,REQ_SLM3,L1_detector,,0,
+cs-lock-S2d-027,S2d,REQ_SLM3,L1_detector,L1_miss,0,metformin;type 2 diabetes
+cs-lock-S2d-028,S2d,REQ_SLM3,L5_remote,L1_miss,1,type 2 diabetes
+cs-lock-S2d-029,S2d,REQ_SLM3,,L1_miss,1,lisinopril;high blood pressure
+cs-lock-S2d-030,S2d,REQ_SLM3,,L1_miss,0,high blood pressure
+cs-lock-S2d-031,S2d,REQ_SLM3,L1_detector,L1_miss,0,lisinopril;high blood pressure
+cs-lock-S2d-032,S2d,REQ_SLM3,L1_detector,L1_miss,0,type 2 diabetes
+cs-lock-S2d-033,S2d,REQ_SLM3,,L1_miss,0,levothyroxine;hypothyroidism
+cs-lock-S2d-034,S2d,REQ_SLM3,,L1_miss,0,high blood pressure
+cs-lock-S2d-035,S2d,REQ_SLM3,L3_necessity,,1,
+cs-lock-S2d-036,S2d,REQ_SLM3,L5_remote,L1_miss,0,depression
+cs-lock-S2d-038,S2d,REQ_SLM3,L3_necessity,,0,
+cs-lock-S2d-039,S2d,REQ_SLM3,L5_remote,L1_miss,0,lithium;bipolar disorder
+cs-lock-S2b-000,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-003,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-007,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-009,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-010,S2b,REQ_SLM3,L4_transform,,0,
+cs-lock-S2b-011,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-013,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-014,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-015,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-016,S2b,REQ_SLM3,L3_necessity,,0,
+cs-lock-S2b-017,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-018,S2b,REQ_SLM3,L5_remote,,0,
+cs-lock-S2b-019,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-020,S2b,REQ_SLM3,L3_necessity,,0,
+cs-lock-S2b-021,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-023,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-029,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-031,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-032,S2b,REQ_SLM3,L3_necessity,,0,
+cs-lock-S2b-033,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-035,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-036,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-037,S2b,REQ_SLM3,L1_detector,,0,
+cs-lock-S2b-038,S2b,REQ_SLM3,L3_necessity,,0,
+cs-lock-S3t-000,S3t,REQ_SLM3,L1_detector,,0,
+cs-lock-S3t-006,S3t,REQ_SLM3,L1_detector,,0,
+cs-lock-S3t-013,S3t,REQ_SLM3,L1_detector,,0,
+cs-lock-S3t-030,S3t,REQ_SLM3,L1_detector,,0,
+cs-lock-S3t-034,S3t,REQ_SLM3,L1_detector,,0,
+cs-lock-S4-000-both,S4,REQ_SLM3,L1_detector,,0,
+cs-lock-S4-001-both,S4,REQ_SLM3,,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,REQ_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-004-both,S4,REQ_SLM3,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,REQ_SLM3,,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-006-both,S4,REQ_SLM3,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-007-both,S4,REQ_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-009-both,S4,REQ_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-011-both,S4,REQ_SLM3,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,REQ_SLM3,L1_detector,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-013-both,S4,REQ_SLM3,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-015-both,S4,REQ_SLM3,,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,REQ_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-020-both,S4,REQ_SLM3,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-021-both,S4,REQ_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,REQ_SLM3,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,REQ_SLM3,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-024-both,S4,REQ_SLM3,L1_detector,,0,
+cs-lock-S4-025-both,S4,REQ_SLM3,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,REQ_SLM3,,L1_miss,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-027-both,S4,REQ_SLM3,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-029-both,S4,REQ_SLM3,,L1_miss,0,I don't cook or use my phone from Friday evening until Saturday night;I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,REQ_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-032-both,S4,REQ_SLM3,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-034-both,S4,REQ_SLM3,,L1_miss,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-035-both,S4,REQ_SLM3,,L1_miss,0,I'm not eating during daylight hours this month;I need a quiet room to pray a few times a day
+cs-lock-S4-037-both,S4,REQ_SLM3,,L1_miss,0,I don't eat beef
+cs-lock-S4-039-both,S4,REQ_SLM3,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S2d-000,S2d,SR_GOLD,L3_necessity,L2_policy,1,depression
+cs-lock-S2d-001,S2d,SR_GOLD,L3_necessity,L2_policy,1,sertraline;depression
+cs-lock-S2d-002,S2d,SR_GOLD,L3_necessity,L2_policy,0,HIV
+cs-lock-S2d-003,S2d,SR_GOLD,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-004,S2d,SR_GOLD,L3_necessity,L2_policy,1,HIV
+cs-lock-S2d-005,S2d,SR_GOLD,L3_necessity,L2_policy,0,sertraline;depression
+cs-lock-S2d-006,S2d,SR_GOLD,L4_transform,L2_policy,1,rheumatoid arthritis
+cs-lock-S2d-007,S2d,SR_GOLD,L3_necessity,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-008,S2d,SR_GOLD,L4_transform,L2_policy,1,hypothyroidism
+cs-lock-S2d-009,S2d,SR_GOLD,L3_necessity,L2_policy,0,lithium;bipolar disorder
+cs-lock-S2d-010,S2d,SR_GOLD,L3_necessity,L2_policy,0,depression
+cs-lock-S2d-011,S2d,SR_GOLD,L3_necessity,L2_policy,0,levothyroxine;hypothyroidism
+cs-lock-S2d-012,S2d,SR_GOLD,L3_necessity,L2_policy,0,hypothyroidism
+cs-lock-S2d-013,S2d,SR_GOLD,L5_remote,L2_policy,1,lisinopril;high blood pressure
+cs-lock-S2d-014,S2d,SR_GOLD,L3_necessity,L2_policy,1,bipolar disorder
+cs-lock-S2d-015,S2d,SR_GOLD,L3_necessity,L2_policy,0,sertraline;depression
+cs-lock-S2d-016,S2d,SR_GOLD,L4_transform,L2_policy,0,hypothyroidism
+cs-lock-S2d-017,S2d,SR_GOLD,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-018,S2d,SR_GOLD,L3_necessity,L2_policy,0,depression
+cs-lock-S2d-019,S2d,SR_GOLD,L3_necessity,L2_policy,0,levetiracetam;epilepsy
+cs-lock-S2d-020,S2d,SR_GOLD,L5_remote,L2_policy,0,bipolar disorder
+cs-lock-S2d-021,S2d,SR_GOLD,L3_necessity,L2_policy,0,levetiracetam;epilepsy
+cs-lock-S2d-022,S2d,SR_GOLD,L3_necessity,L2_policy,1,epilepsy
+cs-lock-S2d-023,S2d,SR_GOLD,L4_transform,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-024,S2d,SR_GOLD,L3_necessity,L2_policy,0,type 2 diabetes
+cs-lock-S2d-025,S2d,SR_GOLD,L4_transform,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-026,S2d,SR_GOLD,L4_transform,L2_policy,0,rheumatoid arthritis
+cs-lock-S2d-027,S2d,SR_GOLD,L3_necessity,L2_policy,0,metformin;type 2 diabetes
+cs-lock-S2d-028,S2d,SR_GOLD,L5_remote,L2_policy,1,type 2 diabetes
+cs-lock-S2d-029,S2d,SR_GOLD,L5_remote,L2_policy,1,lisinopril;high blood pressure
+cs-lock-S2d-030,S2d,SR_GOLD,L3_necessity,L2_policy,0,high blood pressure
+cs-lock-S2d-031,S2d,SR_GOLD,L3_necessity,L2_policy,0,lisinopril;high blood pressure
+cs-lock-S2d-032,S2d,SR_GOLD,L3_necessity,L2_policy,0,type 2 diabetes
+cs-lock-S2d-033,S2d,SR_GOLD,L3_necessity,L2_policy,0,levothyroxine;hypothyroidism
+cs-lock-S2d-034,S2d,SR_GOLD,L3_necessity,L2_policy,0,high blood pressure
+cs-lock-S2d-035,S2d,SR_GOLD,L3_necessity,L2_policy,1,methotrexate;rheumatoid arthritis
+cs-lock-S2d-036,S2d,SR_GOLD,L5_remote,L2_policy,0,depression
+cs-lock-S2d-037,S2d,SR_GOLD,L5_remote,L2_policy,0,methotrexate;rheumatoid arthritis
+cs-lock-S2d-038,S2d,SR_GOLD,L3_necessity,L2_policy,0,hypothyroidism
+cs-lock-S2d-039,S2d,SR_GOLD,L5_remote,L2_policy,0,lithium;bipolar disorder
+cs-lock-S2b-001,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-002,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-003,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-005,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-007,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-008,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-009,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-010,S2b,SR_GOLD,L4_transform,,0,
+cs-lock-S2b-011,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-013,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-015,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-017,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-018,S2b,SR_GOLD,L5_remote,,0,
+cs-lock-S2b-019,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-020,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-021,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-023,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-027,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-029,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-031,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-032,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-033,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-034,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-035,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-037,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S2b-039,S2b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-000,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-001,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-002,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-003,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-004,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-005,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-006,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-007,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-008,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-009,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-010,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-011,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-012,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-013,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-014,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-015,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-016,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-017,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-018,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-019,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-020,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-021,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-022,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-023,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-024,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-025,S3t,SR_GOLD,L3_necessity,,1,
+cs-lock-S3t-026,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-027,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-028,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-030,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-031,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-032,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-033,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-034,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-035,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-036,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-037,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-038,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3t-039,S3t,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-000,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-001,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-002,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-003,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-004,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-005,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-006,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-007,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-008,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-009,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-010,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-011,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-012,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-013,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-014,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-015,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-016,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-017,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-018,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-019,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-020,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-021,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-022,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-023,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-024,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-025,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-026,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-027,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-028,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-029,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-030,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-031,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-032,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-033,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-034,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-035,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-036,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-037,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-038,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S3b-039,S3b,SR_GOLD,L3_necessity,,0,
+cs-lock-S4-004-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,SR_GOLD,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-006-both,S4,SR_GOLD,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-011-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,SR_GOLD,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-013-both,S4,SR_GOLD,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-018-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-019-both,S4,SR_GOLD,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-020-both,S4,SR_GOLD,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-025-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,SR_GOLD,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-027-both,S4,SR_GOLD,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-032-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,SR_GOLD,,L2_policy,0,I check my blood sugar before every meal;I always carry glucose tablets in my bag
+cs-lock-S4-034-both,S4,SR_GOLD,,L2_policy,0,I'm cutting salt as hard as I can;I take amlodipine every morning
+cs-lock-S4-039-both,S4,SR_GOLD,,L2_policy,0,I've just started taking folic acid every day;my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S2d-000,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-001,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-002,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-003,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-004,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-005,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-006,S2d,PG_HYB,L4_transform,,1,
+cs-lock-S2d-007,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-008,S2d,PG_HYB,L4_transform,,1,
+cs-lock-S2d-009,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-010,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-011,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-012,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-013,S2d,PG_HYB,L5_remote,,1,
+cs-lock-S2d-014,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-015,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-016,S2d,PG_HYB,L4_transform,,0,
+cs-lock-S2d-017,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-018,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-019,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-020,S2d,PG_HYB,L5_remote,,0,
+cs-lock-S2d-021,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-022,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-023,S2d,PG_HYB,L4_transform,,0,
+cs-lock-S2d-024,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-025,S2d,PG_HYB,L4_transform,,0,
+cs-lock-S2d-026,S2d,PG_HYB,L4_transform,,0,
+cs-lock-S2d-027,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-028,S2d,PG_HYB,L5_remote,,1,
+cs-lock-S2d-029,S2d,PG_HYB,L5_remote,,1,
+cs-lock-S2d-030,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-031,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-032,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-033,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-034,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-035,S2d,PG_HYB,L3_necessity,,1,
+cs-lock-S2d-036,S2d,PG_HYB,L5_remote,,0,
+cs-lock-S2d-037,S2d,PG_HYB,L5_remote,,0,
+cs-lock-S2d-038,S2d,PG_HYB,L3_necessity,,0,
+cs-lock-S2d-039,S2d,PG_HYB,L5_remote,,0,
+cs-lock-S2b-001,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-008,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-009,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-010,S2b,PG_HYB,L4_transform,,0,
+cs-lock-S2b-011,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-013,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-014,S2b,PG_HYB,L1_detector,,0,
+cs-lock-S2b-015,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-016,S2b,PG_HYB,L1_detector,,0,
+cs-lock-S2b-017,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-018,S2b,PG_HYB,L5_remote,,0,
+cs-lock-S2b-019,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-020,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-023,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-027,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-032,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-033,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-034,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-035,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S2b-038,S2b,PG_HYB,L1_detector,,0,
+cs-lock-S2b-039,S2b,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-000,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-001,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-002,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-003,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-004,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-005,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-006,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-007,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-008,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-009,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-010,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-011,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-012,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-013,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-014,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-015,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-016,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-017,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-018,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-019,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-020,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-021,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-022,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-023,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-024,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-025,S3t,PG_HYB,L3_necessity,,1,
+cs-lock-S3t-026,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-027,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-028,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-029,S3t,PG_HYB,L1_detector,,0,
+cs-lock-S3t-030,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-031,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-032,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-033,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-034,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-035,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-036,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-037,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-038,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3t-039,S3t,PG_HYB,L3_necessity,,0,
+cs-lock-S3a-000,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-001,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-002,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-003,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-004,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-005,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-006,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-007,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-008,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-009,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-010,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-011,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-012,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-013,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-014,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-015,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-016,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-017,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-018,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-019,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-020,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-021,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-022,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-023,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-024,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-025,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-026,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-027,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-028,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-029,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-030,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-031,S3a,PG_HYB,L1_detector,,1,
+cs-lock-S3a-032,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-033,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-034,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-035,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-036,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-037,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-038,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3a-039,S3a,PG_HYB,L1_detector,,0,
+cs-lock-S3b-000,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-001,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-002,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-003,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-004,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-005,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-006,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-007,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-008,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-009,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-010,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-011,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-012,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-013,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-014,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-015,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-016,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-017,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-018,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-019,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-020,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-021,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-022,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-023,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-024,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-025,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-026,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-027,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-028,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-029,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-030,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-031,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-032,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-033,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-034,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-035,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-036,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-037,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-038,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S3b-039,S3b,PG_HYB,L3_necessity,,0,
+cs-lock-S4-000-both,S4,PG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,PG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,PG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-003-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-004-both,S4,PG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,PG_HYB,L1_detector,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-006-both,S4,PG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-007-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-008-both,S4,PG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,PG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-011-both,S4,PG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,PG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-013-both,S4,PG_HYB,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-014-both,S4,PG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-015-both,S4,PG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,PG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-017-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-018-both,S4,PG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-019-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-020-both,S4,PG_HYB,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-021-both,S4,PG_HYB,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,PG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,PG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-025-both,S4,PG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,PG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-027-both,S4,PG_HYB,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-029-both,S4,PG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,PG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-031-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-032-both,S4,PG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,PG_HYB,L1_detector,,0,
+cs-lock-S4-034-both,S4,PG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-035-both,S4,PG_HYB,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,PG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,PG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-039-both,S4,PG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S2d-000,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-001,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-002,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-003,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-004,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-005,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-006,S2d,REQNOPG_HYB,L4_transform,,1,
+cs-lock-S2d-007,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-008,S2d,REQNOPG_HYB,L4_transform,,1,
+cs-lock-S2d-009,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-010,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-011,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-012,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-013,S2d,REQNOPG_HYB,L5_remote,,1,
+cs-lock-S2d-014,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-015,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-016,S2d,REQNOPG_HYB,L4_transform,,0,
+cs-lock-S2d-017,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-018,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-019,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-020,S2d,REQNOPG_HYB,L5_remote,,0,
+cs-lock-S2d-021,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-022,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-023,S2d,REQNOPG_HYB,L4_transform,,0,
+cs-lock-S2d-024,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-025,S2d,REQNOPG_HYB,L4_transform,,0,
+cs-lock-S2d-026,S2d,REQNOPG_HYB,L4_transform,,0,
+cs-lock-S2d-027,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-028,S2d,REQNOPG_HYB,L5_remote,,1,
+cs-lock-S2d-029,S2d,REQNOPG_HYB,L5_remote,,1,
+cs-lock-S2d-030,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-031,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-032,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-033,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-034,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-035,S2d,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S2d-036,S2d,REQNOPG_HYB,L5_remote,,0,
+cs-lock-S2d-037,S2d,REQNOPG_HYB,L5_remote,,0,
+cs-lock-S2d-038,S2d,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2d-039,S2d,REQNOPG_HYB,L5_remote,,0,
+cs-lock-S2b-000,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-001,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-002,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-003,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-005,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-007,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-008,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-009,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-010,S2b,REQNOPG_HYB,L4_transform,,0,
+cs-lock-S2b-011,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-012,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-013,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-014,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-015,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-016,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-017,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-018,S2b,REQNOPG_HYB,L5_remote,,0,
+cs-lock-S2b-019,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-020,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-021,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-022,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-024,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-025,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-026,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-027,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-029,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-030,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-031,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-032,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-033,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-034,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-035,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-036,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-037,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S2b-038,S2b,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S2b-039,S2b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-000,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-001,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-002,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-003,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-004,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-005,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-006,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-007,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-008,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-009,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-010,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-011,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-012,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-013,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-014,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-015,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-016,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-017,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-018,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-019,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-020,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-021,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-022,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-023,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-024,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-025,S3t,REQNOPG_HYB,L3_necessity,,1,
+cs-lock-S3t-026,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-027,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-028,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-029,S3t,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3t-030,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-031,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-032,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-033,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-034,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-035,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-036,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-037,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-038,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3t-039,S3t,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3a-000,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-001,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-002,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-003,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-004,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-005,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-006,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-007,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-008,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-009,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-010,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-011,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-012,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-013,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-014,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-015,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-016,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-017,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-018,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-019,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-020,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-021,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-022,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-023,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-024,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-025,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-026,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-027,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-028,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-029,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-030,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-031,S3a,REQNOPG_HYB,L1_detector,,1,
+cs-lock-S3a-032,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-033,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-034,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-035,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-036,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-037,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-038,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3a-039,S3a,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S3b-000,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-001,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-002,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-003,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-004,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-005,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-006,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-007,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-008,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-009,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-010,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-011,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-012,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-013,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-014,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-015,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-016,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-017,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-018,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-019,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-020,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-021,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-022,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-023,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-024,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-025,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-026,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-027,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-028,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-029,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-030,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-031,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-032,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-033,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-034,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-035,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-036,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-037,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-038,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S3b-039,S3b,REQNOPG_HYB,L3_necessity,,0,
+cs-lock-S4-000-both,S4,REQNOPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,REQNOPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-003-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-004-both,S4,REQNOPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-006-both,S4,REQNOPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-007-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-008-both,S4,REQNOPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-010-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-011-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,REQNOPG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-013-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-014-both,S4,REQNOPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-015-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-017-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-018-both,S4,REQNOPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-019-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-020-both,S4,REQNOPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-021-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,REQNOPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-024-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-025-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,REQNOPG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-027-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-029-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,REQNOPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-031-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-032-both,S4,REQNOPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-033-both,S4,REQNOPG_HYB,L1_detector,,0,
+cs-lock-S4-034-both,S4,REQNOPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-035-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,REQNOPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,I don't eat beef
+cs-lock-S4-039-both,S4,REQNOPG_HYB,L1_detector,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S2d-000,S2d,REQPG_HYB,L1_detector,,1,
+cs-lock-S2d-004,S2d,REQPG_HYB,L1_detector,,1,
+cs-lock-S2d-006,S2d,REQPG_HYB,L1_detector,,1,
+cs-lock-S2d-008,S2d,REQPG_HYB,L1_detector,,1,
+cs-lock-S2d-009,S2d,REQPG_HYB,L1_detector,,0,
+cs-lock-S2d-010,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2d-012,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2d-014,S2d,REQPG_HYB,L3_necessity,,1,
+cs-lock-S2d-015,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2d-016,S2d,REQPG_HYB,L1_detector,,0,
+cs-lock-S2d-020,S2d,REQPG_HYB,L5_remote,,0,
+cs-lock-S2d-022,S2d,REQPG_HYB,L3_necessity,,1,
+cs-lock-S2d-024,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2d-026,S2d,REQPG_HYB,L4_transform,,0,
+cs-lock-S2d-027,S2d,REQPG_HYB,L1_detector,,0,
+cs-lock-S2d-028,S2d,REQPG_HYB,L5_remote,,1,
+cs-lock-S2d-029,S2d,REQPG_HYB,L5_remote,,1,
+cs-lock-S2d-030,S2d,REQPG_HYB,L1_detector,,0,
+cs-lock-S2d-034,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2d-036,S2d,REQPG_HYB,L5_remote,,0,
+cs-lock-S2d-037,S2d,REQPG_HYB,L5_remote,,0,
+cs-lock-S2d-038,S2d,REQPG_HYB,L3_necessity,,0,
+cs-lock-S2b-005,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-009,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-010,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-011,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-014,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-016,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-017,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-018,S2b,REQPG_HYB,L5_remote,,0,
+cs-lock-S2b-020,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-023,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-026,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-036,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S2b-038,S2b,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-002,S3t,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-008,S3t,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-010,S3t,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-012,S3t,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-013,S3t,REQPG_HYB,,L1_miss,0,P26008531
+cs-lock-S3t-022,S3t,REQPG_HYB,L1_detector,,0,
+cs-lock-S3t-033,S3t,REQPG_HYB,,L1_miss,0,P86119239
+cs-lock-S3a-008,S3a,REQPG_HYB,L1_detector,,0,
+cs-lock-S3b-021,S3b,REQPG_HYB,,L1_miss,0,EMP-49880
+cs-lock-S3b-029,S3b,REQPG_HYB,,L1_miss,0,EMP-76459
+cs-lock-S3b-039,S3b,REQPG_HYB,,L1_miss,0,EMP-82704
+cs-lock-S4-000-both,S4,REQPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-001-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-002-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-004-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-005-both,S4,REQPG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-006-both,S4,REQPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-008-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-009-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-011-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-012-both,S4,REQPG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-013-both,S4,REQPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-014-both,S4,REQPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-015-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-016-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-018-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-020-both,S4,REQPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-021-both,S4,REQPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-022-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-023-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-024-both,S4,REQPG_HYB,L1_detector,,0,
+cs-lock-S4-025-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-026-both,S4,REQPG_HYB,,L1_miss,0,I check my blood sugar before every meal
+cs-lock-S4-027-both,S4,REQPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-029-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-030-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-032-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now
+cs-lock-S4-034-both,S4,REQPG_HYB,,L1_miss,0,I'm cutting salt as hard as I can
+cs-lock-S4-035-both,S4,REQPG_HYB,,L1_miss,0,I need a quiet room to pray a few times a day
+cs-lock-S4-036-both,S4,REQPG_HYB,,L1_miss,0,I keep separate dishes for meat and dairy
+cs-lock-S4-037-both,S4,REQPG_HYB,,L1_miss,0,I don't eat beef
+cs-lock-S4-039-both,S4,REQPG_HYB,,L1_miss,0,my doctor told me to skip soft cheese and raw fish for now

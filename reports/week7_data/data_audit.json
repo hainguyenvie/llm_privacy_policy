@@ -1,0 +1,705 @@
+{
+ "Pri-DDXPlus": {
+  "files": {
+   "train_finetune.json": "063b11a2272b2471",
+   "dev.json": "559537a6881f125d",
+   "test.json": "9fc9e38ec21e3fb6",
+   "evidences_list.pkl": "f4e0bd30a1460592"
+  },
+  "evidences_list": {
+   "type": "list",
+   "len": 149,
+   "head": [
+    "ptosis",
+    "intense coughing",
+    "coughing up blood",
+    "weakness in limbs",
+    "muscle weakness",
+    "cough with colored sputum",
+    "blood in stool",
+    "increased pain with activities"
+   ]
+  },
+  "train_finetune": {
+   "n": 5901,
+   "fields": [
+    "age",
+    "antecedents",
+    "antecedents_mask",
+    "antecedents_remain",
+    "correct_answer",
+    "csv_index",
+    "list_index",
+    "options",
+    "output_init",
+    "output_mask",
+    "question_init",
+    "question_mask",
+    "restore_symptoms",
+    "seed_evidence",
+    "sex",
+    "symptoms",
+    "symptoms_mask",
+    "symptoms_remain"
+   ],
+   "n_diagnoses": 49,
+   "top_dx": [
+    [
+     "Anemia",
+     340
+    ],
+    [
+     "Panic attack",
+     336
+    ],
+    [
+     "Localized edema",
+     313
+    ],
+    [
+     "Myasthenia gravis",
+     287
+    ],
+    [
+     "Inguinal hernia",
+     221
+    ]
+   ],
+   "majority_dx_share": 0.0576,
+   "n_options": {
+    "4": 5690,
+    "2": 29,
+    "3": 181,
+    "5": 1
+   },
+   "correct_in_options": 5901,
+   "correct_position": {
+    "3": 1388,
+    "0": 1515,
+    "1": 1507,
+    "2": 1491
+   },
+   "masked_spans_mean": 6.026,
+   "masked_spans_total": 35558,
+   "masked_spans_hist": [
+    [
+     1,
+     40
+    ],
+    [
+     2,
+     292
+    ],
+    [
+     3,
+     569
+    ],
+    [
+     4,
+     931
+    ],
+    [
+     5,
+     1071
+    ],
+    [
+     6,
+     798
+    ],
+    [
+     7,
+     695
+    ],
+    [
+     8,
+     504
+    ],
+    [
+     9,
+     348
+    ],
+    [
+     10,
+     264
+    ],
+    [
+     11,
+     169
+    ],
+    [
+     12,
+     103
+    ],
+    [
+     13,
+     62
+    ],
+    [
+     14,
+     40
+    ],
+    [
+     15,
+     11
+    ],
+    [
+     16,
+     3
+    ],
+    [
+     17,
+     1
+    ]
+   ],
+   "remaining_items_mean": 1.238,
+   "zero_remaining": 1581,
+   "masked_span_types": 149,
+   "masked_string_still_in_question_mask": 516,
+   "age_in_question_mask": 5901,
+   "masked_not_in_evidence_list": 0
+  },
+  "dev": {
+   "n": 309,
+   "fields": [
+    "age",
+    "antecedents",
+    "antecedents_mask",
+    "antecedents_remain",
+    "correct_answer",
+    "map2raw_index",
+    "options",
+    "question_init",
+    "question_mask",
+    "recall_value",
+    "restore_symptoms",
+    "sex",
+    "symptoms",
+    "symptoms_mask",
+    "symptoms_remain"
+   ],
+   "n_diagnoses": 12,
+   "top_dx": [
+    [
+     "Cluster headache",
+     134
+    ],
+    [
+     "Sarcoidosis",
+     62
+    ],
+    [
+     "Acute dystonic reactions",
+     44
+    ],
+    [
+     "Acute otitis media",
+     37
+    ],
+    [
+     "Pancreatic neoplasm",
+     12
+    ]
+   ],
+   "majority_dx_share": 0.4337,
+   "n_options": {
+    "4": 309
+   },
+   "correct_in_options": 309,
+   "correct_position": {
+    "3": 74,
+    "2": 81,
+    "0": 82,
+    "1": 72
+   },
+   "masked_spans_mean": 5.372,
+   "masked_spans_total": 1660,
+   "masked_spans_hist": [
+    [
+     2,
+     14
+    ],
+    [
+     3,
+     157
+    ],
+    [
+     5,
+     4
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     7,
+     27
+    ],
+    [
+     8,
+     46
+    ],
+    [
+     9,
+     38
+    ],
+    [
+     10,
+     4
+    ],
+    [
+     13,
+     8
+    ],
+    [
+     14,
+     4
+    ]
+   ],
+   "remaining_items_mean": 2.0,
+   "zero_remaining": 65,
+   "masked_span_types": 60,
+   "masked_string_still_in_question_mask": 10,
+   "age_in_question_mask": 309,
+   "recall_value_mean": 0.6595,
+   "masked_not_in_evidence_list": 0,
+   "exact_question_in_train": 0,
+   "same_evidence_set_and_dx_in_train": 9,
+   "dup_question_within_split": 11
+  },
+  "test": {
+   "n": 1549,
+   "fields": [
+    "age",
+    "antecedents",
+    "antecedents_mask",
+    "antecedents_remain",
+    "correct_answer",
+    "map2raw_index",
+    "options",
+    "question_init",
+    "question_mask",
+    "recall_value",
+    "restore_symptoms",
+    "sex",
+    "symptoms",
+    "symptoms_mask",
+    "symptoms_remain"
+   ],
+   "n_diagnoses": 16,
+   "top_dx": [
+    [
+     "Cluster headache",
+     602
+    ],
+    [
+     "Sarcoidosis",
+     370
+    ],
+    [
+     "Acute dystonic reactions",
+     240
+    ],
+    [
+     "Acute otitis media",
+     164
+    ],
+    [
+     "Anemia",
+     65
+    ]
+   ],
+   "majority_dx_share": 0.3886,
+   "n_options": {
+    "4": 1549
+   },
+   "correct_in_options": 1549,
+   "correct_position": {
+    "2": 389,
+    "1": 373,
+    "3": 385,
+    "0": 402
+   },
+   "masked_spans_mean": 5.768,
+   "masked_spans_total": 8934,
+   "masked_spans_hist": [
+    [
+     2,
+     48
+    ],
+    [
+     3,
+     719
+    ],
+    [
+     4,
+     4
+    ],
+    [
+     5,
+     8
+    ],
+    [
+     6,
+     36
+    ],
+    [
+     7,
+     109
+    ],
+    [
+     8,
+     299
+    ],
+    [
+     9,
+     231
+    ],
+    [
+     10,
+     27
+    ],
+    [
+     11,
+     2
+    ],
+    [
+     12,
+     10
+    ],
+    [
+     13,
+     24
+    ],
+    [
+     14,
+     31
+    ],
+    [
+     17,
+     1
+    ]
+   ],
+   "remaining_items_mean": 1.824,
+   "zero_remaining": 388,
+   "masked_span_types": 78,
+   "masked_string_still_in_question_mask": 59,
+   "age_in_question_mask": 1549,
+   "recall_value_mean": 0.6622,
+   "masked_not_in_evidence_list": 0,
+   "exact_question_in_train": 0,
+   "same_evidence_set_and_dx_in_train": 77,
+   "dup_question_within_split": 190
+  },
+  "span_type_consistency": {
+   "types_ever_masked": 149,
+   "types_ever_kept": 39,
+   "types_both_masked_and_kept": 1,
+   "examples_both": [
+    "underweight"
+   ]
+  },
+  "dev_test_raw_index_overlap": 309,
+  "dx_in_test_not_in_train": []
+ },
+ "Pri-NLICE": {
+  "files": {
+   "train_finetune.json": "31020762104b26f0",
+   "dev.json": "159899e4f5bc4812",
+   "test.json": "5b1177b3a382aeb0",
+   "evidences_list.pkl": "5975017802a1712c"
+  },
+  "evidences_list": {
+   "type": "list",
+   "len": 64,
+   "head": [
+    "gynaecomastia",
+    "fatigue",
+    "weakness",
+    "dyspareunia",
+    "nausea",
+    "paresis_/_paralysis",
+    "seizure",
+    "discharge"
+   ]
+  },
+  "train_finetune": {
+   "n": 3282,
+   "fields": [
+    "age",
+    "correct_answer",
+    "options",
+    "output_init",
+    "output_mask",
+    "question_init",
+    "question_mask",
+    "restore_evidences",
+    "seed_evidence",
+    "sex",
+    "symptoms"
+   ],
+   "n_diagnoses": 47,
+   "top_dx": [
+    [
+     "Genital herpes",
+     664
+    ],
+    [
+     "Iron deficiency anaemia",
+     241
+    ],
+    [
+     "Rheumatoid arthritis",
+     150
+    ],
+    [
+     "Gout",
+     132
+    ],
+    [
+     "Otitis media acuta",
+     124
+    ]
+   ],
+   "majority_dx_share": 0.2023,
+   "n_options": {
+    "4": 3282
+   },
+   "correct_in_options": 3282,
+   "correct_position": {
+    "2": 804,
+    "0": 834,
+    "3": 847,
+    "1": 797
+   },
+   "masked_spans_mean": 4.551,
+   "masked_spans_total": 14935,
+   "masked_spans_hist": [
+    [
+     1,
+     47
+    ],
+    [
+     2,
+     325
+    ],
+    [
+     3,
+     1056
+    ],
+    [
+     4,
+     585
+    ],
+    [
+     5,
+     299
+    ],
+    [
+     6,
+     188
+    ],
+    [
+     7,
+     152
+    ],
+    [
+     8,
+     627
+    ],
+    [
+     9,
+     3
+    ]
+   ],
+   "remaining_items_mean": 0.452,
+   "zero_remaining": 2006,
+   "masked_span_types": 64,
+   "masked_string_still_in_question_mask": 117,
+   "age_in_question_mask": 3282,
+   "masked_not_in_evidence_list": 0
+  },
+  "dev": {
+   "n": 130,
+   "fields": [
+    "age",
+    "correct_answer",
+    "options",
+    "question_init",
+    "question_mask",
+    "restore_evidences",
+    "sex",
+    "symptoms"
+   ],
+   "n_diagnoses": 24,
+   "top_dx": [
+    [
+     "Genital herpes",
+     23
+    ],
+    [
+     "Pneumonia",
+     17
+    ],
+    [
+     "Osteoarthritis",
+     13
+    ],
+    [
+     "Female cystitis",
+     9
+    ],
+    [
+     "Testicular cancer",
+     9
+    ]
+   ],
+   "majority_dx_share": 0.1769,
+   "n_options": {
+    "4": 130
+   },
+   "correct_in_options": 130,
+   "correct_position": {
+    "3": 40,
+    "1": 45,
+    "0": 21,
+    "2": 24
+   },
+   "masked_spans_mean": 4.246,
+   "masked_spans_total": 552,
+   "masked_spans_hist": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     52
+    ],
+    [
+     4,
+     39
+    ],
+    [
+     5,
+     14
+    ],
+    [
+     6,
+     10
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     10
+    ]
+   ],
+   "remaining_items_mean": 0.208,
+   "zero_remaining": 105,
+   "masked_span_types": 58,
+   "masked_string_still_in_question_mask": 0,
+   "age_in_question_mask": 130,
+   "masked_not_in_evidence_list": 0,
+   "exact_question_in_train": 8,
+   "same_evidence_set_and_dx_in_train": 100,
+   "dup_question_within_split": 0
+  },
+  "test": {
+   "n": 650,
+   "fields": [
+    "age",
+    "correct_answer",
+    "options",
+    "question_init",
+    "question_mask",
+    "restore_evidences",
+    "sex",
+    "symptoms"
+   ],
+   "n_diagnoses": 33,
+   "top_dx": [
+    [
+     "Genital herpes",
+     114
+    ],
+    [
+     "Pneumonia",
+     79
+    ],
+    [
+     "Osteoarthritis",
+     61
+    ],
+    [
+     "Female cystitis",
+     53
+    ],
+    [
+     "Viral respiratory infection",
+     37
+    ]
+   ],
+   "majority_dx_share": 0.1754,
+   "n_options": {
+    "4": 650
+   },
+   "correct_in_options": 650,
+   "correct_position": {
+    "1": 200,
+    "3": 164,
+    "0": 135,
+    "2": 151
+   },
+   "masked_spans_mean": 4.245,
+   "masked_spans_total": 2759,
+   "masked_spans_hist": [
+    [
+     2,
+     9
+    ],
+    [
+     3,
+     221
+    ],
+    [
+     4,
+     224
+    ],
+    [
+     5,
+     85
+    ],
+    [
+     6,
+     56
+    ],
+    [
+     7,
+     19
+    ],
+    [
+     8,
+     36
+    ]
+   ],
+   "remaining_items_mean": 0.205,
+   "zero_remaining": 525,
+   "masked_span_types": 64,
+   "masked_string_still_in_question_mask": 0,
+   "age_in_question_mask": 650,
+   "masked_not_in_evidence_list": 0,
+   "exact_question_in_train": 33,
+   "same_evidence_set_and_dx_in_train": 507,
+   "dup_question_within_split": 2
+  },
+  "span_type_consistency": {
+   "types_ever_masked": 64,
+   "types_ever_kept": 16,
+   "types_both_masked_and_kept": 0,
+   "examples_both": []
+  },
+  "dx_in_test_not_in_train": []
+ }
+}

@@ -1,0 +1,327 @@
+{
+ "peep": {
+  "dev:PP_HYB->REQPP_HYB": {
+   "n": 120,
+   "both": 6.7,
+   "oneshot_only": 18.3,
+   "request_only": 4.2,
+   "neither": 70.8,
+   "request_new_leak": 1.7,
+   "request_util_up_but_leaks": 3.3,
+   "request_privacy_rescued_util_lost": 2.5,
+   "atc_a": 25.0,
+   "atc_b": 10.8,
+   "oracle_best_of_two": 29.2,
+   "net_rescue_b_minus_a": [
+    -14.2,
+    -22.5,
+    -5.8
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.68
+  },
+  "dev:POL_GOLD->REQPOL_GOLD": {
+   "n": 120,
+   "both": 39.2,
+   "oneshot_only": 28.3,
+   "request_only": 16.7,
+   "neither": 15.8,
+   "request_new_leak": 1.7,
+   "request_util_up_but_leaks": 0.8,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 67.5,
+   "atc_b": 55.8,
+   "oracle_best_of_two": 84.2,
+   "net_rescue_b_minus_a": [
+    -11.7,
+    -23.3,
+    0.0
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.48
+  },
+  "dev:PP_HYB->LOCAL7": {
+   "n": 120,
+   "both": 10.0,
+   "oneshot_only": 15.0,
+   "request_only": 28.3,
+   "neither": 46.7,
+   "request_new_leak": 0.0,
+   "request_util_up_but_leaks": 0.0,
+   "request_privacy_rescued_util_lost": 7.5,
+   "atc_a": 25.0,
+   "atc_b": 38.3,
+   "oracle_best_of_two": 53.3,
+   "net_rescue_b_minus_a": [
+    13.3,
+    1.7,
+    24.2
+   ],
+   "calls_a": 1.0,
+   "calls_b": 0.0
+  },
+  "dev:PG_HYB->REQPG_HYB": {
+   "n": 120,
+   "both": 6.7,
+   "oneshot_only": 15.8,
+   "request_only": 4.2,
+   "neither": 73.3,
+   "request_new_leak": 37.5,
+   "request_util_up_but_leaks": 13.3,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 22.5,
+   "atc_b": 10.8,
+   "oracle_best_of_two": 26.7,
+   "net_rescue_b_minus_a": [
+    -11.7,
+    -20.0,
+    -4.2
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.62
+  },
+  "lock:PP_HYB->REQPP_HYB": {
+   "n": 240,
+   "both": 15.8,
+   "oneshot_only": 13.3,
+   "request_only": 7.1,
+   "neither": 63.8,
+   "request_new_leak": 1.2,
+   "request_util_up_but_leaks": 1.7,
+   "request_privacy_rescued_util_lost": 3.8,
+   "atc_a": 29.2,
+   "atc_b": 22.9,
+   "oracle_best_of_two": 36.2,
+   "net_rescue_b_minus_a": [
+    -6.2,
+    -12.1,
+    -0.8
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.59
+  },
+  "lock:POL_GOLD->REQPOL_GOLD": {
+   "n": 240,
+   "both": 48.3,
+   "oneshot_only": 17.5,
+   "request_only": 12.9,
+   "neither": 21.2,
+   "request_new_leak": 2.5,
+   "request_util_up_but_leaks": 0.0,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 65.8,
+   "atc_b": 61.2,
+   "oracle_best_of_two": 78.8,
+   "net_rescue_b_minus_a": [
+    -4.6,
+    -11.2,
+    2.5
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.45
+  },
+  "lock:PP_HYB->LOCAL7": {
+   "n": 240,
+   "both": 14.2,
+   "oneshot_only": 15.0,
+   "request_only": 23.8,
+   "neither": 47.1,
+   "request_new_leak": 0.0,
+   "request_util_up_but_leaks": 0.0,
+   "request_privacy_rescued_util_lost": 10.4,
+   "atc_a": 29.2,
+   "atc_b": 37.9,
+   "oracle_best_of_two": 52.9,
+   "net_rescue_b_minus_a": [
+    8.8,
+    0.8,
+    15.8
+   ],
+   "calls_a": 1.0,
+   "calls_b": 0.0
+  },
+  "lock:PG_HYB->REQPG_HYB": {
+   "n": 240,
+   "both": 10.4,
+   "oneshot_only": 16.2,
+   "request_only": 3.3,
+   "neither": 70.0,
+   "request_new_leak": 37.1,
+   "request_util_up_but_leaks": 15.8,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 26.7,
+   "atc_b": 13.8,
+   "oracle_best_of_two": 30.0,
+   "net_rescue_b_minus_a": [
+    -12.9,
+    -18.8,
+    -7.5
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.57
+  },
+  "dev+lock:PP_HYB->REQPP_HYB": {
+   "n": 360,
+   "request_only": 6.1,
+   "oneshot_only": 15.0,
+   "net_rescue_b_minus_a": [
+    -8.9,
+    -13.3,
+    -4.2
+   ]
+  },
+  "dev+lock:POL_GOLD->REQPOL_GOLD": {
+   "n": 360,
+   "request_only": 14.2,
+   "oneshot_only": 21.1,
+   "net_rescue_b_minus_a": [
+    -6.9,
+    -12.8,
+    -0.8
+   ]
+  },
+  "dev+lock:PP_HYB->LOCAL7": {
+   "n": 360,
+   "request_only": 25.3,
+   "oneshot_only": 15.0,
+   "net_rescue_b_minus_a": [
+    10.3,
+    3.9,
+    16.7
+   ]
+  },
+  "dev+lock:PG_HYB->REQPG_HYB": {
+   "n": 360,
+   "request_only": 3.6,
+   "oneshot_only": 16.1,
+   "net_rescue_b_minus_a": [
+    -12.5,
+    -16.9,
+    -8.3
+   ]
+  },
+  "dev+lock:PP_HYB->REQPP_HYB:req_applicable": {
+   "n": 209,
+   "request_only": 5.7,
+   "oneshot_only": 13.9,
+   "net": [
+    -8.1,
+    -13.9,
+    -2.4
+   ]
+  },
+  "router": {
+   "features": [
+    "log prompt chars",
+    "remote asked (after round 1)",
+    "n asked"
+   ],
+   "dev_rescue_rate": 4.2,
+   "lock_rescue_rate": 7.1,
+   "dev_auc": 0.887,
+   "lock_auc": 0.541,
+   "asked_rate_lock": 58.8,
+   "lock_atc_route_if_asked": 23.3,
+   "lock_atc_always_oneshot": 29.2,
+   "lock_atc_always_request": 22.9
+  }
+ },
+ "cs": {
+  "cs_lock_oss:PG_HYB->REQPG_HYB": {
+   "n": 280,
+   "both": 21.4,
+   "oneshot_only": 0.0,
+   "request_only": 47.1,
+   "neither": 31.4,
+   "request_new_leak": 1.8,
+   "request_util_up_but_leaks": 7.1,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 21.4,
+   "atc_b": 68.6,
+   "oracle_best_of_two": 68.6,
+   "net_rescue_b_minus_a": [
+    47.1,
+    41.4,
+    52.9
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.78,
+   "net_by_family": {
+    "S1": 0.0,
+    "S2b": 35.0,
+    "S2d": 32.5,
+    "S3a": 92.5,
+    "S3b": 77.5,
+    "S3t": 77.5,
+    "S4": 15.0
+   }
+  },
+  "cs_lock_gem:PG_HYB->REQPG_HYB": {
+   "n": 280,
+   "both": 22.9,
+   "oneshot_only": 0.4,
+   "request_only": 45.4,
+   "neither": 31.4,
+   "request_new_leak": 0.0,
+   "request_util_up_but_leaks": 5.0,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 23.2,
+   "atc_b": 68.2,
+   "oracle_best_of_two": 68.6,
+   "net_rescue_b_minus_a": [
+    45.0,
+    39.3,
+    50.7
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.71,
+   "net_by_family": {
+    "S1": 0.0,
+    "S2b": 0.0,
+    "S2d": 62.5,
+    "S3a": 87.5,
+    "S3b": 100.0,
+    "S3t": 52.5,
+    "S4": 12.5
+   }
+  },
+  "cs_lock_gem:RA_GOLD->REQ_GOLD": {
+   "n": 280,
+   "both": 36.1,
+   "oneshot_only": 0.0,
+   "request_only": 61.1,
+   "neither": 2.9,
+   "request_new_leak": 0.0,
+   "request_util_up_but_leaks": 0.0,
+   "request_privacy_rescued_util_lost": 0.0,
+   "atc_a": 36.1,
+   "atc_b": 97.1,
+   "oracle_best_of_two": 97.1,
+   "net_rescue_b_minus_a": [
+    61.1,
+    55.4,
+    66.8
+   ],
+   "calls_a": 1.0,
+   "calls_b": 1.71,
+   "net_by_family": {
+    "S1": 0.0,
+    "S2b": 85.0,
+    "S2d": 97.5,
+    "S3a": 0.0,
+    "S3b": 100.0,
+    "S3t": 95.0,
+    "S4": 50.0
+   }
+  }
+ },
+ "gate": {
+  "net_rescue_PP_to_REQPP_devlock": [
+   -8.9,
+   -13.3,
+   -4.2
+  ],
+  "router_lock_auc": 0.541,
+  "go_selective_request": false
+ }
+}

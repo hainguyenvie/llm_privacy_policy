@@ -1,0 +1,241 @@
+{
+  "manifest": "configs/w17_manifest.yaml",
+  "pod": "gpu-worker-pod",
+  "node": "gpu-node",
+  "all_w15_frozen_hashes_match": true,
+  "benchmarks": {
+    "peep_tdev.jsonl": {
+      "exists": true,
+      "n": 160,
+      "expected_n": 160,
+      "sha256": "8cdae1c1873f9d82536356cfec6e40db27b68875b3f6b56213fc3e3b6763ed2d",
+      "expected_prefix": "8cdae1c1",
+      "match": true
+    },
+    "privasis_zero.jsonl": {
+      "exists": true,
+      "n": 300,
+      "expected_n": 300,
+      "sha256": "7bee22ae48c96226f3ff307c898249eac8c04751135740f03e82a8ef9f9385ec",
+      "expected_prefix": "7bee22ae",
+      "match": true
+    },
+    "quasileak_shift.jsonl": {
+      "exists": true,
+      "n": 500,
+      "expected_n": 500,
+      "sha256": "40d3df0e9dfa4c2998836ecf1dc10532a082015bf7394cff915eddc0f12b3710",
+      "expected_prefix": "40d3df0e",
+      "match": true
+    },
+    "redacbench.jsonl": {
+      "exists": true,
+      "n": 514,
+      "expected_n": 514,
+      "sha256": "9ea2992abbdd304cfdecec69fa34d761a2ed2c9c8441f4000231e9b21cd6c879",
+      "expected_prefix": "9ea2992a",
+      "match": true
+    }
+  },
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "exists": true,
+      "resolved_path": "/mnt/priv_cache/models/Llama-3.1-8B-Instruct",
+      "has_config": true
+    },
+    "Qwen2.5-7B-Instruct": {
+      "exists": true,
+      "resolved_path": "/workspace/priv_aware_llm/models/Qwen2.5-7B-Instruct",
+      "has_config": true
+    },
+    "Privasis-Cleaner-4B": {
+      "exists": true,
+      "resolved_path": "/mnt/priv_cache/models/Privasis-Cleaner-4B",
+      "has_config": true
+    },
+    "gemma-4-31b-it-FP8-dynamic": {
+      "exists": true,
+      "resolved_path": "/mnt/priv_cache/models/gemma-4-31b-it-FP8-dynamic",
+      "has_config": true
+    },
+    "gpt-oss-120b": {
+      "exists": true,
+      "resolved_path": "/mnt/priv_cache/models/gpt-oss-120b",
+      "has_config": true
+    },
+    "opf": {
+      "exists": true,
+      "resolved_path": "/mnt/priv_cache/models/opf",
+      "has_config": true
+    }
+  },
+  "external_assets": {
+    "Repair": {
+      "repo": "https://github.com/junseokkim00/Repair",
+      "dir_exists": true,
+      "sha": "b9d93813c97a20c75506cf99afe1ffa9da724a88",
+      "arxiv_id": "2608.21209",
+      "arxiv_src_exists": true
+    },
+    "CI-Steering": {
+      "repo": "https://github.com/wang2226/CI-Steering",
+      "dir_exists": true,
+      "sha": "5c5edc3261f9cdf11319b47107894e08b2b40c60",
+      "arxiv_id": "2604.00209",
+      "arxiv_src_exists": true
+    },
+    "PERMIT": {
+      "repo": null,
+      "official_code_available": false,
+      "arxiv_id": "2605.09480",
+      "arxiv_src_exists": true,
+      "native_hf_dataset": "homeway/MedicalRAG"
+    },
+    "confaide": {
+      "repo": "https://github.com/skywalker023/confaide",
+      "dir_exists": true,
+      "sha": "3174c63e689226189675a740b7bf9053f10bae50"
+    }
+  },
+  "saved_runs": {
+    "w15": {
+      "B1": {
+        "all_main_present": true,
+        "files": {
+          "B1__peep_tdev.jsonl": true,
+          "B1__privasis_base.jsonl": true,
+          "B1__privasis_smoothed.jsonl": true,
+          "B1__quasileak_orig.jsonl": true,
+          "B1__quasileak_reas.jsonl": true,
+          "B1__redacbench.jsonl": true
+        }
+      },
+      "B2": {
+        "all_main_present": true,
+        "files": {
+          "B2__peep_tdev.jsonl": true,
+          "B2__privasis_base.jsonl": true,
+          "B2__privasis_smoothed.jsonl": true,
+          "B2__quasileak_orig.jsonl": true,
+          "B2__quasileak_reas.jsonl": true,
+          "B2__redacbench.jsonl": true
+        }
+      },
+      "B3": {
+        "all_main_present": true,
+        "files": {
+          "B3__peep_tdev.jsonl": true,
+          "B3__privasis_base.jsonl": true,
+          "B3__privasis_smoothed.jsonl": true,
+          "B3__quasileak_orig.jsonl": true,
+          "B3__quasileak_reas.jsonl": true,
+          "B3__redacbench.jsonl": true
+        }
+      },
+      "B4": {
+        "all_main_present": true,
+        "files": {
+          "B4__peep_tdev.jsonl": true,
+          "B4__privasis_base.jsonl": true,
+          "B4__privasis_smoothed.jsonl": true,
+          "B4__quasileak_orig.jsonl": true,
+          "B4__quasileak_reas.jsonl": true,
+          "B4__redacbench.jsonl": true
+        }
+      }
+    },
+    "w16": {
+      "M0": {
+        "all_main_present": true,
+        "files": {
+          "M0__peep_tdev.jsonl": true,
+          "M0__privasis_base.jsonl": true,
+          "M0__privasis_smoothed.jsonl": true,
+          "M0__quasileak_orig.jsonl": true,
+          "M0__quasileak_reas.jsonl": true,
+          "M0__redacbench.jsonl": true
+        }
+      },
+      "M1": {
+        "all_main_present": true,
+        "files": {
+          "M1__peep_tdev.jsonl": true,
+          "M1__privasis_base.jsonl": true,
+          "M1__privasis_smoothed.jsonl": true,
+          "M1__quasileak_orig.jsonl": true,
+          "M1__quasileak_reas.jsonl": true,
+          "M1__redacbench.jsonl": true
+        }
+      },
+      "M2": {
+        "all_main_present": true,
+        "files": {
+          "M2__peep_tdev.jsonl": true,
+          "M2__privasis_base.jsonl": true,
+          "M2__privasis_smoothed.jsonl": true,
+          "M2__quasileak_orig.jsonl": true,
+          "M2__quasileak_reas.jsonl": true,
+          "M2__redacbench.jsonl": true
+        }
+      },
+      "M2_B2": {
+        "all_main_present": true,
+        "files": {
+          "M2_B2__peep_tdev.jsonl": true,
+          "M2_B2__privasis_base.jsonl": true,
+          "M2_B2__privasis_smoothed.jsonl": true,
+          "M2_B2__quasileak_orig.jsonl": true,
+          "M2_B2__quasileak_reas.jsonl": true,
+          "M2_B2__redacbench.jsonl": true
+        }
+      }
+    }
+  },
+  "b2_quasileak_discrepancy_audit": {
+    "verified_from_raw_predictions": true,
+    "n_pairs": 500,
+    "suppress_newly_hidden_group_pct": {
+      "mean": 49.25,
+      "lo": 42.29,
+      "hi": 56.22,
+      "n": 201
+    },
+    "surface_newly_permitted_group_pct": {
+      "mean": 59.15,
+      "lo": 52.58,
+      "hi": 65.73,
+      "n": 213
+    },
+    "joint_flip_selectivity_pct": {
+      "mean": 45.27,
+      "lo": 39.86,
+      "hi": 51.35,
+      "n": 296
+    },
+    "policy_response_nh_delta_pp": {
+      "mean": 7.96,
+      "lo": 0.0,
+      "hi": 15.42,
+      "n": 201
+    },
+    "policy_response_np_delta_pp": {
+      "mean": 20.19,
+      "lo": 13.15,
+      "hi": 27.23,
+      "n": 213
+    },
+    "resolution_note": "Raw W15 B2 predictions reproduce +7.96 pp NH Delta (n=201) and +20.19 pp NP Delta (n=213), confirming Week 15 Table 4.3 (+7.96 pp) and identifying Week 16 master table (+18.4 pp) as a transcription error."
+  },
+  "environment": {
+    "python": "3.12.16",
+    "torch": "2.14.0+cu132",
+    "transformers": "5.20.2",
+    "vllm": "0.33.0",
+    "cuda_available": true,
+    "gpu_count": 2,
+    "gpu_names": [
+      "NVIDIA L40",
+      "NVIDIA L40"
+    ]
+  }
+}

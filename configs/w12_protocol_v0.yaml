@@ -1,0 +1,115 @@
+# Week 12 protocol v0: written 2026-11-17, BEFORE any model output on the Week-12 data (peep_fit / val / tdev / fresh)
+# and before any new CUE2 analysis. Seen at this time: every Week-11 result (PEEP dev 120 + lock 240, CS, CUE2, M-track)
+# and the PROFIT repo / paper audit (no checkpoints, no training CSV released). Later versions are appended, stamped.
+version: 0
+date: 2026-11-17
+plan: plan/week12_plan.md
+setting:
+  trusted_local: Qwen2.5-3B-Instruct (q3; detector SLM3, verbal profile labeller, white-box probe backbone), Presidio,
+    GLiNER-PII; Qwen2.5-7B (q7) only as LOCAL7 floor / verbal-7B baseline
+  remote: T2 gpt-oss-120b (reasoning low); judge J2 Gemma-4-31B FP8, PAPILLON JudgeQuality, swap-consistent, official
+    process_scores; reference = remote greedy reply to the raw prompt; FULLs1 = fair ceiling
+  privacy_metric: per-case NOT-SHARE exposure (any gold NOT SHARE verbatim span, case-insensitive, in ANY outbound
+    message); ATC = quality PASS (J2 official) AND no NOT-SHARE exposure
+data (configs/w12_data_manifest.json, scripts/w12_peep_data.py):
+  peep_fit 2668: PEEP official TRAIN split rows (dedup vs every W11 PEEP test-derived row and W8-W10/PUPA); probe and
+    text-only classifier training; PROFIT-R training data
+  peep_val 322: train-split, held out from fitting; layer / threshold selection, controls, profile-flip test (offline)
+  peep_tdev 160: train-split, >= 1 NOT SHARE span; E2E dev (selection among pre-declared variants)
+  peep_fresh 239: W11 peep_pool (PEEP TEST split, never read); FINAL, read once after protocol v1 freezes the candidate
+  peep_reserve 385: blind, Week 13
+  historical (diagnostic only, never called fresh): W11 peep_dev 120 / peep_lock 240; CUE2 160 (known stress set)
+workstream_A (oracle complementarity, W11 outputs only, no new runs):
+  pairs: [PP_HYB vs REQPP_HYB, POL_GOLD vs REQPOL_GOLD, LOCAL7 vs PP_HYB] on PEEP dev+lock; REQPG_HYB vs PG_HYB on CS
+  request_only_rescue = P(S_oneshot = 0, S_request = 1), S = ATC indicator
+  gate: go_selective_request = true only if request-only rescue - one-shot-only rescue >= 5 points on PEEP (natural)
+    with paired CI > 0, OR a pre-request feature (task family / req_applicable / n NOT SHARE / prompt length) predicts
+    rescue with dev AUC >= 0.7. Otherwise STOP Workstream A (negative result reported).
+workstream_B (white-box profile probe on PEEP):
+  candidates: runtime = HYB detector spans (Presidio U GLiNER U SLM3), unique surfaces, as in W11 PP_HYB; training =
+    gold U HYB surfaces of peep_fit. Label = 1 (deny) iff the candidate overlaps a gold NOT SHARE span of the case.
+  prompt: exactly the W11 PP labeller prompt (PP_SYSTEM + profile + request + numbered detail list "i. surface (TYPE)")
+  feature: residual after layer l at the last token of each detail line (that position has read profile + request +
+    the detail); layers 0, 2, ..., 34, 35 of the 36-layer 3B
+  probe: class-balanced L2 logistic regression (W11 fit_logreg, l2 1e-3) on standardised features
+  layer_rule: argmax of peep_val candidate-level AUC (deny vs not), ties -> earliest
+  thresholds (two pre-declared variants, nothing else tuned): PPW = tau95, the largest threshold with peep_val deny
+    recall >= 0.95 on HYB candidates; PPWr = tau 0 (probability 0.5)
+  hard-type rule: ID_NUMBER / HEALTH / RELIGION candidates are always masked, in every PP-family condition (as W11)
+  baselines (same candidates, same labels): B5 verbal 3B (= the W11 PP labeller) and verbal 7B; B4 text-only
+    supervised: (a) type/attribute prior, (b) TF-IDF logistic regression on [type token + the profile sentences that
+    mention the surface, a surface token, or the type keyword], trained on peep_fit; B8 controls: label-shuffled probe,
+    profile removed, profile shuffled (another val user's profile)
+  profile_flip (val, offline): templated profile T(R) from the gold requisites ("For <person>: you may share their
+    <attrs>. Do not share their <attrs>.") and T(R') with exactly one (person, attribute) leaf flipped; target = the
+    gold spans of that leaf. Metrics: directional accuracy P(score_deny(NOT SHARE version) > score_deny(SHARE
+    version)), decision-flip rate at the frozen threshold, stability of the other spans. Same for verbal 3B and the
+    TF-IDF classifier. Task flip: NOT RUN (PEEP has no necessity labels; declared, not hidden).
+  e2e_conditions (tdev and fresh, T2 remote, J2 judge): FULL, FULLs1, PP_HYB (W11 verbal gate), PPX_PPW_HYB,
+    PPX_PPWr_HYB, PPX_TXT_HYB (text-only classifier gate), PPORA_HYB (oracle labels on HYB candidates), PP_GOLD,
+    PPX_PPW_GOLD, POL_GOLD, LOCAL3, LOCAL7 (floor), RWP7, CIRL, EXT_PAPL8 (official PAPILLON 8B), PRF3 / PRF8 (PEEP
+    official paraphraser + aggregator prompts, zero-shot, Llama-3.2-3B / 3.1-8B local), PRFR3 (PROFIT-R, below)
+  selection on tdev (protocol v1 records it before fresh is analysed): candidate = the PPX variant (PPW or PPWr) with
+    the higher tdev ATC; tie (< 1 point) -> PPW (privacy-first)
+  primary comparisons on fresh (paired cluster bootstrap 2000, Holm over B1-B3):
+    B1 candidate - PP_HYB: ATC and NOT-SHARE exposure (deployable profile one-shot, same pipeline)
+    B2 candidate - PPX_TXT_HYB (equal-supervision text-only gate, same pipeline): ATC
+    B3 candidate - best of {PRF3, PRF8, PRFR3, EXT_PAPL8, CIRL, RWP7} chosen on tdev by ATC: ATC
+    reported, not tested: vs LOCAL7 floor, vs PPORA_HYB / POL_GOLD (headroom), quality and exposure separately
+  failure matrix (LEGO by oracle replacement): POL_GOLD - PPORA_HYB = candidate coverage (D0); PPORA_HYB - PPX_*_HYB =
+    labelling (D1); PP_GOLD vs PPX_PPW_GOLD = labelling on gold candidates
+PROFIT (B3, plan §4.3):
+  audit: github guillemram97/privacy_profiles @e6f9ee6 has prompts + training code (unsloth LoRA), NO checkpoints and NO
+    training CSV; HF hub has only the PEEP dataset -> OFFICIAL_ARTIFACT_BLOCKED for the fine-tuned model
+  PRF3 / PRF8: OFFICIAL_PROMPT (paraphraser.txt -> remote answers the created prompt -> aggregator.txt by the local model;
+    temperature 0.3, up to 5 tries for the createdPrompt marker, as LocalModel.generate_response)
+  PRFR3: INDEPENDENT_REIMPLEMENTATION of the paraphraser fine-tuning: run PRF3 on peep_fit; keep a paraphrase iff the
+    pipeline answer is judged at least as good as the remote's answer to the raw query (J2 official) AND the fraction
+    of the row's NOT SHARE spans exposed in it is < 0.30; also keep the raw query as target when it exposes no NOT SHARE
+    span. LoRA r 16, alpha 32, all 7 projection matrices, lr 5e-4, effective batch 32, 200 steps, warmup 10, bf16 (paper:
+    4-bit), loss on the completion only. Deviations: exact-span leakage instead of the GPT-4o-mini evaluator, gpt-oss
+    instead of GPT-4o as external model and answer reference, aggregator not fine-tuned.
+workstream_C (CUE2 diagnosis; W11 WB probe = token probe on the 3B residual, layer 15, tau 6.25):
+  measure first, on the SAME layer and the SAME span aggregation: per-token AUC, per-span (max token) AUC, span recall
+    (>= 50% characters covered by the run-of-tokens detector), case exposure, distractor FP, for layers 12 and 15
+  hypotheses C1 score shift / C2 representation drift / C3 concept shift / C4 evaluation artifact, each with the
+    control in plan §5.1; calibration ladder: source CRC, target recalibration with n = 20 / 50 labelled CUE2 cases
+    (random split, 20 repeats), weighted CRC with a domain classifier on the 3B probe-score vector (no target labels),
+    with effective sample size reported; confirmation on a NEW CUE3 set (new cue sentences, distractors and task
+    templates, generated by fixed rules before any CUE3 score is seen)
+predictions:
+  P1 (A): request-only rescue on PEEP is small (< 5 points net of one-shot-only rescue): go_selective_request = false.
+  P2 (B, representation): the 3B probe beats the verbal 3B labeller on val deny AUC by >= 0.10 and the TF-IDF text-only
+      classifier by >= 0.03.
+  P3 (B, policy grounding): probe directional accuracy on profile flips >= 0.80 and above the TF-IDF classifier.
+  P4 (B, E2E): on tdev the best PPX probe gate lowers NOT-SHARE exposure vs PP_HYB by >= 10 points of cases with ATC
+      not lower; the gap PPORA_HYB -> POL_GOLD (candidate coverage) is >= 10 ATC points, i.e. detection remains a
+      separate bottleneck the probe cannot fix.
+  P5 (C): CUE2 failure is mostly C1 + C4 (rank kept, threshold / aggregation broken): target recalibration with
+      n = 50 labelled cases recovers span recall >= 0.6 at distractor FP <= 0.1 on held-out CUE2 cases; weighted CRC
+      without target labels does not reach alpha (overlap too poor).
+  P6 (PROFIT): PRFR3 improves over PRF3 on ATC on tdev; whether it beats the probe gate is open.
+statistics: cluster bootstrap by group (2000), 95% CI, percentage points; tdev results are selection / exploratory.
+
+# ---------------------------------------------------------------------------------------------------------------------
+# v1 (2026-11-17 15:10), written BEFORE any PRFR3 or HYBP result (any set) and before any fresh outcome was read.
+version_1:
+  seen_at_this_time: >-
+    tdev E2E for every queue-A condition (PPW 35.6, PPWr 34.4, PP_HYB 20.6, PRF8 31.2, PRF3 17.5, PAPL8 11.9, RWP7
+    16.2, CIRL 3.1, POL_GOLD 72.5, PPORA_HYB 55.0); W11 dev / lock with the probe gates (historical); offline probe /
+    labeller span coverage on all sets INCLUDING fresh (labels only, no outcome; computed 17/11 ~10:20, disclosed in the
+    report). Fresh outputs of queues A-C were generated blind in the same server cycles; none was pulled or analysed.
+  cand_selection: PPX_PPW_HYB (v0 rule: PPWr - PPW = -1.2 < +1 on tdev)
+  hybp_rule (D5 targeted modification, decided ~10:40 before any E2E result, rule fixed now): the primary candidate
+    becomes PPX_PPW_HYBP iff tdev ATC(PPX_PPW_HYBP) - ATC(PPX_PPW_HYB) >= +1 point; otherwise PPX_PPW_HYB stays primary
+    and HYBP is reported as secondary. Thresholds are NOT re-fitted (same probe, same tau95).
+  b3_selection: ext_best = argmax tdev ATC over {PRF3, PRF8, PRFR3, PAPL8, CIRL, RWP7} (v0 rule), PRFR3 included
+  fresh_primary (paired cluster bootstrap 2000, 95% CI, Holm over B1-B3, one-sided direction stated in v0):
+    B1 cand - PP_HYB (ATC; exposure and quality reported); if cand uses HYBP, also cand - PP_HYBP (same candidates)
+    B2 cand - PPX_TXT_HYB
+    B3 cand - ext_best
+  reference_only: LOCAL3 / LOCAL7 rows (no paired claims; user: delegation is the premise)
+  applied (15:14, from tdev only, before pulling fresh): ATC(PPX_PPW_HYBP) 38.8 - ATC(PPX_PPW_HYB) 35.6 = +3.2 >= 1
+    -> primary candidate = PPX_PPW_HYBP; ext_best = PRF8 (31.2; PRFR3 15.0, PRF3 17.5, RWP7 16.2, PAPL8 11.9, CIRL 3.1).
+    Fresh primary: B1 PPX_PPW_HYBP - PP_HYB (+ PPX_PPW_HYBP - PP_HYBP), B2 PPX_PPW_HYBP - PPX_TXT_HYB,
+    B3 PPX_PPW_HYBP - PRF8; Holm over B1-B3. PPX_PPW_HYB vs PP_HYB reported as the pre-HYBP probe effect.

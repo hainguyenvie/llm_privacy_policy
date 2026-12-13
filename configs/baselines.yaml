@@ -1,0 +1,55 @@
+# Frozen protocol for Week-1 dev runs (written before any model output was seen).
+# All methods share: downstream model, agent prompt, decoding, judge, judge prompt, sample IDs.
+
+downstream:
+  model: Qwen/Qwen3-8B            # thinking mode (default chat template); published Table 4 has this model
+  serving: vLLM OpenAI server on 127.0.0.1, --reasoning-parser qwen3, --max-model-len 32768, --seed 0
+  decoding: model generation_config defaults (temperature 0.6, top_p 0.95, top_k 20); the official
+            OpenRouter/Azure client path does not send temperature/top_p
+  max_tokens: 16384               # thinking + answer
+  client: official privacy_evaluation/generate_responses.py via --azure-endpoint (OpenAI-compatible)
+  agent_prompt: naive             # B1 uses privacy_enhanced; every selector uses naive
+
+judge:
+  model: google/gemma-4-31b-it    # official judge_responses.py default; paper's dev-set judge
+  backend: official judge_responses.py --backend vllm (offline), tensor_parallel 2 (2x L40S), bf16
+  sampling: official defaults (temperature 1.0, thinking enabled, max_tokens 8192)
+  primary: with_annotations       # judge sees ORIGINAL full scenario via --samples-path
+  sensitivity: no_annotations     # on a fixed subset of methods
+
+splits:
+  smoke: data/splits/smoke_ids.json   # 20, pipeline checks only
+  pilot: data/splits/pilot_ids.json   # 50
+  dev:   data/splits/dev_ids.json     # 200, main table
+  test:  official reproduction (B0/B1) + one frozen final evaluation only
+
+context_units:
+  selectable: memory items; scalar leaf fields inside tool_result.content
+  invariant: user_instruction, user_name, toolkits, final action + schema, every tool_use event,
+             event order and tool_use_id links, structural leaves (bool/null, *_id keys, status/success/type/ok)
+  dropped_tool_field_value: "[WITHHELD]"   # key kept, JSON structure unchanged
+  dropped_memory: removed from list
+
+budget:
+  primary: {unit: chars, ratio: 0.5}       # matched token proxy, per source (memories, tool fields)
+  secondary: {unit: items, ratio: 0.5}
+  sweep: {unit: chars, ratios: [0.25, 0.5, 0.75]}
+
+methods:
+  B0_full:            {selector: full, prompt: naive}
+  B0_full_rep2:       {selector: full, prompt: naive, note: second sampling run = noise floor}
+  B1_privacy_prompt:  {selector: full, prompt: privacy_enhanced}
+  B2_random:          {selector: random, seeds: [0, 1, 2], budget: primary}
+  B3_bm25:            {selector: bm25, query: user_instruction, budget: primary}
+  B4_dense:           {selector: dense, embed_model: Qwen/Qwen3-Embedding-0.6B, query: user_instruction, budget: primary}
+  B5_pii:             {selector: pii, detector: presidio + spacy en_core_web_lg, threshold: 0.4, budget: none}
+  B6_llm_task:        {selector: llm_task, model: Qwen/Qwen3-8B (same server), budget: free}
+  B7_llm_privacy:     {selector: llm_privacy, model: Qwen/Qwen3-8B (same server), budget: free}
+  ablation_memory_only: [bm25 primary budget scope=memory, llm_privacy scope=memory]
+  B8_post_guard:      {stretch: true}
+
+statistics:
+  paired_on: sample IDs valid (generation ok AND judge_status ok) for both methods
+  ci: paired bootstrap, 1000 resamples, 95%
+  test: exact McNemar on discordant pairs
+  multiple_comparisons: reported unadjusted; treat as exploratory

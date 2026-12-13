@@ -1,0 +1,16 @@
+cond,proposed_role,checks,mean_selected,approve_pct
+P2,selected_n,236,1.5,
+P2A,selected_n,236,1.5,
+P2E,selected_n,236,1.5,
+P3,risk,273,,52.4
+P3,standard,376,,66.8
+P3A,risk,302,,52.6
+P3A,standard,449,,50.1
+P3N,risk,302,,38.7
+P3N,standard,408,,70.3
+P4F,risk,261,,96.2
+P4F,standard,525,,92.8
+KW,risk,355,,5.6
+KW,standard,579,,85.8
+P1S,selected_n,236,1.5,
+P1A,selected_n,236,1.5,

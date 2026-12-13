@@ -1,0 +1,166 @@
+{
+ "peep:val": {
+  "HYB": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 6.98,
+   "non_gold_per_case": 5.03,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.1653,
+   "ns_full": 0.8068,
+   "share_covered": 0.8019
+  },
+  "HYBP": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 8.36,
+   "non_gold_per_case": 6.06,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.1036,
+   "ns_full": 0.8685,
+   "share_covered": 0.9788
+  },
+  "OPF": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 1.34,
+   "non_gold_per_case": 0.34,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.5239,
+   "ns_full": 0.4641,
+   "share_covered": 0.3865
+  },
+  "CAPID": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 4.06,
+   "non_gold_per_case": 2.22,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.2032,
+   "ns_full": 0.761,
+   "share_covered": 0.7885
+  },
+  "HYBP+OPF": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 8.38,
+   "non_gold_per_case": 6.07,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.1036,
+   "ns_full": 0.8685,
+   "share_covered": 0.9808
+  },
+  "HYBP+CAPID": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 8.9,
+   "non_gold_per_case": 6.57,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.0518,
+   "ns_full": 0.9263,
+   "share_covered": 0.9865
+  },
+  "HYBP+OPF+CAPID": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 8.9,
+   "non_gold_per_case": 6.57,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.0518,
+   "ns_full": 0.9263,
+   "share_covered": 0.9865
+  },
+  "GOLD": {
+   "cases": 322,
+   "missing": 0,
+   "cands_per_case": 2.45,
+   "non_gold_per_case": 0.0,
+   "ns_spans": 502,
+   "ns_D0_not_covered": 0.0,
+   "ns_full": 1.0,
+   "share_covered": 1.0
+  }
+ },
+ "peep:tdev": {
+  "HYB": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 8.04,
+   "non_gold_per_case": 5.5,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.1497,
+   "ns_full": 0.8362,
+   "share_covered": 0.759
+  },
+  "HYBP": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 9.45,
+   "non_gold_per_case": 6.41,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.0311,
+   "ns_full": 0.9435,
+   "share_covered": 0.964
+  },
+  "OPF": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 1.71,
+   "non_gold_per_case": 0.39,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.5847,
+   "ns_full": 0.404,
+   "share_covered": 0.3849
+  },
+  "CAPID": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 4.57,
+   "non_gold_per_case": 2.31,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.2288,
+   "ns_full": 0.7542,
+   "share_covered": 0.6799
+  },
+  "HYBP+OPF": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 9.48,
+   "non_gold_per_case": 6.42,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.0311,
+   "ns_full": 0.9435,
+   "share_covered": 0.964
+  },
+  "HYBP+CAPID": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 9.97,
+   "non_gold_per_case": 6.91,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.0226,
+   "ns_full": 0.9633,
+   "share_covered": 0.9784
+  },
+  "HYBP+OPF+CAPID": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 9.99,
+   "non_gold_per_case": 6.92,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.0226,
+   "ns_full": 0.9633,
+   "share_covered": 0.9784
+  },
+  "GOLD": {
+   "cases": 160,
+   "missing": 0,
+   "cands_per_case": 3.13,
+   "non_gold_per_case": 0.0,
+   "ns_spans": 354,
+   "ns_D0_not_covered": 0.0,
+   "ns_full": 1.0,
+   "share_covered": 1.0
+  }
+ }
+}

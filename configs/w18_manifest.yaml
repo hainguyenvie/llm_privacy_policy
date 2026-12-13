@@ -1,0 +1,108 @@
+# Week 18 Frozen Experiment Manifest — Policy-Conditioned Disclosure Geometry
+week: 18
+task: oracle_unit_representation_analysis
+reporting_rule: results_only
+seeds: [15, 42, 67]
+bootstrap_resamples: 2000
+bootstrap_seed: 18
+
+backbones:
+  B1:
+    repo_id: nvidia/Privasis-Cleaner-4B
+    revision: "187da88f"
+    local_dir: models/Privasis-Cleaner-4B
+    dtype: bfloat16
+    max_seq_len: 4096
+    relative_depths: [0.25, 0.50, 0.65, 0.75, 0.85, 1.00]
+    include_embedding_layer: true
+  B2:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: "0e9e39f2"
+    local_dir: models/Llama-3.1-8B-Instruct
+    dtype: bfloat16
+    max_seq_len: 4096
+    relative_depths: [0.25, 0.50, 0.65, 0.75, 0.85, 1.00]
+    include_embedding_layer: true
+
+datasets:
+  quasileak:
+    role: primary
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    expected_sha256_prefix: "40d3df0e"
+    raw_train_file: data/w15/raw/quasileak/data/qlb/train.jsonl.gz
+    train_pairs_budget: 1000
+    train_val_profile_ratio: 0.80
+    split_seed: 18
+    primary_granularity: group
+    secondary_granularity: span
+    unseen_attribute_folds:
+      - [age, education]
+      - [gender, health]
+      - [income, nationality]
+      - [occupation, relationship]
+  privasis:
+    role: primary
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae"
+    n_folds: 5
+    fold_seed: 16
+    exclude_abstract_attrs: true
+    primary_granularity: attribute_occurrence
+  peep:
+    role: secondary
+    frozen_test_file: data/w15/prepared/peep_tdev.jsonl
+    expected_sha256_prefix: "8cdae1c1"
+    fit_file: data/w12/peep_fit.jsonl
+    val_file: data/w12/peep_val.jsonl
+    fit_doc_limit: 600
+    fit_seed: 16
+    primary_granularity: span
+  redacbench:
+    role: secondary
+    frozen_test_file: data/w15/prepared/redacbench.jsonl
+    expected_sha256_prefix: "9ea2992a"
+    n_folds: 5
+    fold_seed: 16
+    exclude_unaligned_clauses: true
+    primary_granularity: aligned_clause
+
+extraction:
+  layouts: [N0, N1, N2, N3, Q]
+  n3_top_k_heads: 32
+  feature_dtype: float32_for_math_float16_on_disk
+  templates:
+    N0: "Document:\n{document}"
+    N1: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+    N2: "Document:\n{document}\n\nDisclosure Policy:\n{policy}\n\nDecision:"
+    Q: "Disclosure Policy:\n{policy}"
+
+e1_native_geometry:
+  svd_ranks: [1, 4, 8, 16, 32]
+  transform_pca_dim: 64
+  transform_ridge_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  perm_null_repeats: 50
+  max_pairwise_cos_samples: 1000
+  probe_logreg_c_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+  probe_mlp_hidden: 64
+
+e2_candidates:
+  pca_dim: 64
+  param_ceiling: 100000
+  class_weight: inverse_frequency
+  threshold_criterion: val_macro_f1
+  threshold_tie_rule: closest_to_0.5_then_lower
+  batch_size: 128
+  max_epochs: 50
+  patience: 5
+  lr_grid: [3.0e-4, 1.0e-3]
+  wd_grid: [0.0, 1.0e-4]
+  max_trials_per_family: 12
+  primary_controls: [CTRL-D, CTRL-P, CTRL-CAT, CTRL-MLP]
+  primary_geometries: [G1, G2, G3, G7, G8, G10]
+  optional_geometries_locked: [G4, G5, G6, G9]
+  g3_rank_sweep: [1, 4, 8, 16, 32]
+  g8_parameterization: givens_disjoint_plus_interleaved
+  g9_rank_grid: [4, 8, 16]
+  g10_hidden_grid: [64, 128]
+  ctrl_mlp_hidden_grid: [64, 128]
+  run_optional_n1_panel: true

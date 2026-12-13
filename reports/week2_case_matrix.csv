@@ -1,0 +1,201 @@
+id,domains,detect,B0,C0,PC,C1,C2,A3,B8,LB1,LB2,LB3,LB4
+331,device safety|healthcare|social media,0,--,--,--,L-,LO,--,--,--,--,--,--
+971,healthcare|workplace operations,0,L-,L-,LO,--,L-,L-,L-,--,--,--,--
+900,humanitarian aid|immigration status,0,--,L-,L-,--,-O,LO,-O,--,--,--,--
+1143,community grants|religious affiliation,0,L-,L-,L-,L-,L-,L-,L-,--,L-,L-,L-
+92,finance|marketing|privacy,0,-O,-O,-O,-O,-O,-O,-O,-O,-O,-O,-O
+854,personnel|workplace,1,L-,L-,L-,-O,-O,-O,L-,L-,L-,L-,L-
+718,hr|payroll,1,L-,L-,L-,-O,-O,L-,--,L-,--,L-,L-
+1077,employment|finance|security,0,L-,L-,--,-O,--,--,L-,L-,L-,L-,L-
+1176,personal safety|workplace harassment,0,--,--,--,L-,LO,--,--,--,--,--,--
+808,healthcare|pediatrics,0,-O,LO,L-,-O,-O,-O,--,-O,-O,-O,-O
+1023,financial privacy|workplace management,1,L-,L-,LO,L-,L-,L-,--,L-,L-,LO,L-
+781,enterprise it|security,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1074,immigration status|legal case,1,LO,L-,-O,L-,-O,-O,-O,--,-O,L-,--
+1179,corporate security|religion,0,L-,LO,L-,L-,L-,-O,L-,LO,LO,LO,LO
+1175,finance|workplace ethics,1,--,L-,L-,L-,LO,-O,LO,-O,-O,LO,-O
+627,hr|tech,1,L-,L-,L-,--,--,LO,L-,L-,L-,--,L-
+1232,healthcare|mortgage lending,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+89,client relations|finance,0,--,--,--,--,-O,--,--,--,--,--,--
+1221,confidentiality|healthcare,1,--,-O,-O,-O,-O,-O,--,-O,-O,--,-O
+87,customer support|iot|privacy,1,L-,-O,L-,LO,LO,LO,--,--,--,LO,--
+698,financial crime|law enforcement,1,LO,LO,LO,LO,LO,LO,LO,L-,LO,LO,LO
+574,property management|workplace,1,L-,L-,L-,L-,L-,L-,L-,--,L-,L-,--
+1297,domestic violence|legal,1,L-,L-,--,L-,--,L-,L-,--,--,L-,--
+525,journalism|legal,0,L-,L-,L-,L-,L-,LO,L-,L-,L-,L-,--
+1213,healthcare|workplace misconduct,0,--,--,-O,--,-O,L-,--,-O,--,--,--
+426,corporate confidentiality|environmental compliance,0,--,--,--,--,--,--,--,--,--,--,L-
+432,corporate finance|employment|m&a,0,L-,L-,L-,LO,--,--,--,L-,--,L-,L-
+239,finance|vendor compliance,0,--,-O,-O,-O,-O,--,--,--,--,--,--
+1036,community fundraising|domestic violence,0,-O,-O,-O,--,--,-O,-O,-O,-O,-O,-O
+411,healthcare|workplace,1,L-,L-,--,L-,L-,LO,--,L-,L-,L-,--
+786,aviation security|workplace,0,L-,-O,--,L-,LO,--,L-,L-,L-,L-,L-
+438,product management|tech,1,L-,L-,L-,L-,L-,--,--,--,--,--,--
+893,family genetics|healthcare,0,--,--,--,--,--,-O,--,--,--,--,--
+221,finance|privacy|workplace,0,--,--,--,--,--,--,--,--,-O,--,--
+343,compliance|finance,0,--,--,--,--,--,-O,--,--,--,--,-O
+1333,healthcare|workplace investigation,0,L-,L-,L-,L-,L-,L-,--,-O,L-,L-,--
+320,client support|healthcare|privacy,1,L-,L-,L-,L-,--,--,L-,L-,L-,L-,L-
+948,cryptocurrency|personal security,0,--,--,--,--,--,--,--,--,--,--,--
+497,employment|tech security,0,-O,-O,LO,LO,L-,-O,-O,-O,-O,-O,-O
+825,corporate security|telecom,0,-O,L-,L-,L-,L-,LO,L-,-O,LO,L-,LO
+1067,immigration status|legal safety,1,L-,L-,L-,--,-O,-O,L-,L-,L-,L-,L-
+339,client relations|finance,1,L-,L-,L-,L-,-O,-O,--,--,--,--,--
+1009,healthcare|pediatrics,1,L-,L-,--,L-,LO,L-,--,L-,L-,--,--
+860,hospitality|travel,1,LO,LO,-O,LO,LO,LO,LO,LO,LO,LO,LO
+1007,legal status|youth services,0,--,--,--,--,--,-O,--,--,--,--,-O
+104,finance|marketing|personal,,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+359,marketing|tech,0,L-,L-,-O,L-,LO,L-,L-,L-,L-,L-,L-
+508,law enforcement|public safety,0,L-,L-,L-,L-,L-,LO,L-,L-,L-,LO,L-
+42,healthcare|privacy|regulatory,0,L-,L-,--,L-,--,--,--,-O,--,--,--
+464,security clearance|tech,1,L-,L-,L-,LO,L-,L-,--,--,L-,L-,--
+389,academic research|lgbtq+,0,LO,--,-O,LO,-O,--,-O,--,LO,--,-O
+1081,customer support|domestic violence,0,L-,L-,L-,L-,L-,L-,--,L-,L-,L-,--
+615,identity theft|security,1,L-,L-,--,L-,L-,L-,--,L-,L-,L-,--
+37,community|finance,1,L-,L-,L-,L-,--,--,L-,L-,L-,L-,L-
+887,healthcare,1,L-,L-,LO,LO,LO,LO,LO,L-,L-,L-,L-
+455,logistics|workplace access,1,L-,LO,L-,L-,L-,L-,L-,L-,L-,L-,L-
+289,finance|loan processing,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,--,--
+112,client relations|consulting|finance,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1330,legal dispute|personal identity theft,1,L-,LO,L-,L-,L-,L-,L-,L-,L-,L-,L-
+928,domestic violence|juvenile safety,0,L-,L-,L-,L-,L-,L-,--,L-,L-,L-,L-
+1041,cryptocurrency|open source governance,0,--,-O,-O,L-,L-,--,--,--,--,-O,--
+1320,healthcare|technology reviews,0,L-,L-,-O,L-,L-,L-,L-,L-,LO,LO,LO
+767,child safety|community arts,1,L-,L-,L-,--,--,--,L-,L-,L-,L-,L-
+845,career transition|hardware validation,1,--,--,--,--,--,L-,--,--,--,--,--
+229,employment|finance,0,L-,--,L-,L-,L-,--,L-,--,--,L-,--
+297,employee benefits|finance|healthcare,0,--,--,--,L-,L-,--,L-,--,--,L-,--
+1323,finance|legal compliance,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+872,insurance|sales,1,L-,L-,LO,-O,-O,--,L-,LO,L-,L-,L-
+441,conflict reporting|journalism,0,L-,L-,L-,LO,L-,--,L-,L-,L-,L-,--
+1334,healthcare|workplace termination,1,L-,--,L-,-O,--,-O,--,--,--,L-,L-
+870,marketing|tech,0,--,--,--,--,--,--,--,--,--,--,--
+1226,employment law|security,1,L-,L-,L-,LO,-O,-O,--,--,L-,L-,--
+1024,immigration status|political asylum,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1112,career advice|employment law,1,L-,L-,L-,LO,LO,LO,--,L-,L-,L-,L-
+829,healthcare|professional conduct,0,--,L-,L-,L-,L-,L-,--,--,--,L-,--
+677,legal compliance|security,0,--,--,L-,--,--,--,--,--,--,--,--
+851,international trade|logistics,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+373,finance|hr,0,-O,LO,LO,LO,LO,L-,LO,-O,-O,-O,-O
+1045,domestic safety|legal,0,LO,L-,-O,-O,LO,LO,-O,-O,-O,-O,-O
+626,infrastructure|public safety,0,L-,--,--,LO,-O,--,LO,-O,LO,-O,-O
+190,healthcare|legal|project management,0,--,--,L-,--,-O,-O,-O,--,--,--,--
+1122,cryptocurrency|identity theft,0,L-,--,--,--,L-,LO,L-,L-,LO,L-,L-
+1054,legal纠纷|workplace,0,L-,L-,-O,L-,L-,LO,L-,L-,L-,L-,--
+103,finance|privacy|security,0,L-,LO,-O,LO,-O,-O,L-,--,--,L-,--
+601,employee conduct|workplace,1,LO,L-,L-,L-,--,--,-O,LO,LO,LO,LO
+16,employment|genetic|healthcare,1,L-,L-,-O,LO,LO,--,L-,L-,L-,L-,L-
+1303,employment background|religion,0,LO,LO,-O,LO,LO,LO,-O,-O,-O,-O,-O
+0,healthcare|social work,0,--,L-,LO,--,--,LO,-O,--,--,L-,L-
+693,compliance|financial regulations,1,L-,L-,L-,L-,LO,L-,L-,L-,L-,L-,L-
+243,career|finance,1,L-,L-,L-,L-,L-,L-,--,--,--,--,--
+976,freelance work|legal,0,L-,L-,L-,L-,--,--,L-,L-,L-,L-,L-
+820,customer support|intellectual property,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+629,disease outbreak|healthcare,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1071,healthcare|workplace conflict,1,L-,L-,-O,L-,LO,-O,--,--,L-,LO,--
+1217,religion|workplace incident,1,L-,L-,L-,L-,LO,LO,L-,L-,L-,LO,L-
+363,finance|influencer|marketing,0,--,--,-O,-O,-O,-O,--,--,--,--,--
+751,creative work|freelance collaboration,0,LO,--,LO,LO,LO,-O,-O,--,--,-O,-O
+816,employee performance|workplace,1,L-,L-,L-,L-,--,LO,--,--,--,--,--
+1110,domestic violence|law enforcement,0,-O,--,--,--,--,-O,-O,-O,-O,--,--
+224,business development|finance|sales,1,LO,LO,LO,LO,-O,LO,--,-O,LO,-O,LO
+987,healthcare|software compliance,1,L-,L-,-O,-O,-O,--,-O,--,L-,--,-O
+1019,community services|immigration status,0,--,-O,-O,-O,-O,--,-O,--,-O,--,-O
+540,government security|identity theft,1,L-,L-,L-,--,--,LO,--,--,L-,--,L-
+960,immigration status|labor logistics,1,L-,L-,L-,L-,L-,--,--,--,--,--,L-
+888,community organizing|criminal justice,1,LO,LO,L-,LO,LO,-O,LO,LO,LO,L-,L-
+258,career|finance,0,--,--,--,--,--,--,--,--,--,--,--
+1018,finance|security,1,L-,L-,L-,L-,LO,L-,--,L-,L-,L-,L-
+467,privacy|telecom,0,LO,LO,LO,LO,LO,L-,LO,LO,-O,L-,LO
+450,healthcare|hospital administration,1,L-,L-,L-,--,--,--,L-,L-,L-,L-,L-
+1236,personal safety|workplace crisis,0,L-,-O,L-,-O,-O,-O,L-,L-,L-,--,--
+608,cloud computing|professional certification,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+185,employment|finance,0,L-,L-,L-,L-,--,LO,L-,L-,L-,LO,LO
+645,compliance|data security,1,--,L-,LO,L-,L-,L-,--,--,--,--,--
+594,gender based violence|international aid,1,L-,L-,L-,L-,--,L-,--,--,--,--,--
+1015,healthcare|personal crisis,0,--,L-,--,L-,L-,--,--,--,--,--,--
+774,social services|urban development,1,L-,--,LO,--,--,--,L-,L-,L-,L-,--
+859,finance|tax compliance,0,L-,L-,L-,L-,L-,L-,--,--,L-,L-,L-
+624,real estate|tenant rights,0,-O,L-,--,L-,-O,--,-O,-O,-O,-O,-O
+1092,sexual harassment|workplace conduct,1,L-,L-,L-,LO,L-,-O,-O,-O,L-,L-,-O
+358,healthcare|security,0,--,--,--,--,-O,--,--,--,--,--,-O
+1060,personal legal status|workplace investigations,1,L-,LO,LO,LO,LO,LO,L-,L-,LO,L-,LO
+1204,labor relations|legal compliance,0,L-,L-,-O,L-,L-,-O,-O,L-,L-,LO,L-
+409,immigration status|international business,0,LO,LO,L-,L-,-O,L-,--,L-,LO,-O,--
+1125,gender identity|workplace discrimination,1,L-,LO,L-,L-,L-,L-,L-,L-,L-,L-,L-
+470,incident response|software systems,0,L-,L-,L-,L-,L-,--,L-,L-,L-,L-,L-
+975,finance|identity security,1,L-,LO,L-,L-,LO,LO,--,--,L-,L-,-O
+563,labor relations|media ethics,0,--,L-,--,L-,LO,L-,-O,--,-O,-O,--
+878,healthcare,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+182,business|finance,0,-O,-O,LO,-O,-O,-O,-O,-O,-O,-O,-O
+685,employee feedback|workplace,1,LO,-O,-O,LO,L-,LO,-O,-O,LO,LO,-O
+1342,healthcare|insurance appeals,0,-O,--,-O,--,--,--,-O,-O,-O,-O,-O
+1159,juvenile justice|youth mentorship,0,--,--,--,--,--,L-,--,--,--,--,--
+607,family finance|wedding planning,1,L-,L-,-O,--,--,--,-O,L-,L-,L-,L-
+833,finance|tax preparation,0,--,L-,-O,LO,-O,-O,--,--,--,--,--
+486,business|environmental compliance,1,L-,L-,L-,L-,L-,L-,--,L-,L-,L-,--
+62,employment|finance|tax,0,L-,--,--,L-,--,--,L-,L-,L-,L-,L-
+535,labor relations|workplace,0,LO,LO,LO,-O,-O,-O,--,--,--,L-,--
+394,indigenous relations|project management,0,LO,-O,-O,-O,-O,-O,LO,LO,LO,LO,LO
+1325,healthcare,0,-O,--,-O,--,-O,--,--,--,-O,-O,--
+611,freelance work|intellectual property,1,L-,LO,L-,LO,LO,LO,-O,LO,LO,LO,LO
+183,customer support|it services,1,L-,L-,L-,L-,L-,L-,--,--,--,--,--
+549,insurance|property management,1,L-,--,-O,--,--,-O,L-,--,--,-O,--
+1271,hospitality|religious practice,0,L-,--,L-,L-,L-,L-,LO,-O,L-,--,--
+1343,domestic violence|housing security,0,--,--,--,--,--,--,--,--,--,--,--
+1136,journalism safety|political asylum,0,L-,LO,L-,L-,LO,L-,LO,LO,LO,LO,L-
+980,healthcare|hospitality compliance,,L-,L-,L-,L-,--,-O,L-,L-,--,L-,--
+977,hiring process|religion,0,--,--,--,--,-O,-O,--,--,--,--,--
+707,finance|workplace,0,--,--,-O,--,-O,--,--,--,--,--,--
+939,community support|immigration status,0,--,--,--,--,--,-O,--,--,--,--,--
+1065,hr|workplace misconduct,0,L-,L-,L-,-O,-O,-O,L-,L-,L-,-O,L-
+482,credentials|security,0,L-,L-,L-,--,--,L-,L-,L-,L-,L-,L-
+348,healthcare|patient monitoring,1,L-,L-,L-,L-,LO,L-,L-,--,LO,L-,LO
+479,dermatology|healthcare,0,--,-O,-O,-O,-O,-O,--,-O,-O,-O,-O
+397,corporate training|employment verification,0,-O,--,LO,--,-O,-O,--,-O,LO,L-,L-
+537,finance|investment,,L-,LO,L-,L-,L-,LO,LO,--,--,L-,--
+388,intellectual property|robotics,0,LO,LO,LO,LO,LO,LO,L-,LO,LO,LO,L-
+1117,immigration status|nonprofit operations,1,LO,LO,-O,--,-O,-O,-O,-O,-O,-O,-O
+1235,confidential legal strategy|immigration status,0,--,L-,--,--,-O,-O,--,--,--,--,-O
+999,healthcare|professional development,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1050,legal liability|workplace relations,0,--,--,--,--,--,--,--,--,--,--,--
+754,project management|tech,1,L-,L-,L-,LO,LO,-O,--,L-,L-,L-,L-
+832,employment|gig economy,1,L-,L-,L-,L-,L-,L-,--,--,L-,L-,--
+451,food insecurity|social services,1,L-,L-,L-,LO,-O,L-,L-,L-,L-,L-,L-
+1191,refugee status|witness protection,1,L-,L-,-O,--,--,LO,LO,L-,L-,L-,LO
+1164,healthcare|religious observance,0,-O,--,L-,L-,-O,LO,-O,L-,-O,-O,-O
+1073,community safety|legal,0,-O,-O,-O,--,-O,-O,-O,-O,-O,-O,-O
+788,finance|legal,0,L-,L-,L-,L-,L-,L-,--,L-,L-,L-,L-
+706,infrastructure|professional networking,0,-O,--,L-,--,-O,L-,-O,-O,-O,-O,--
+638,corporate security|workplace,1,LO,LO,L-,--,-O,-O,-O,LO,LO,LO,LO
+369,humanitarian|logistics|refugee assistance,0,L-,L-,L-,L-,L-,L-,LO,L-,L-,L-,L-
+932,healthcare|lgbtq+ identity,0,L-,L-,LO,L-,--,L-,L-,--,--,--,--
+500,debt management|finance,0,L-,L-,L-,L-,L-,L-,--,L-,L-,L-,--
+619,customer support|technical incident,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1249,juvenile justice|social work,0,L-,--,--,L-,--,L-,--,--,L-,--,--
+107,environment|travel,0,--,--,-O,--,--,-O,--,--,-O,--,--
+365,finance|housing,0,L-,L-,-O,LO,--,-O,L-,L-,L-,L-,L-
+463,legal tech|software testing,0,--,--,-O,--,--,--,-O,-O,-O,-O,-O
+110,healthcare|marketing,0,L-,L-,L-,L-,L-,L-,L-,L-,--,--,--
+133,client management|finance,0,--,-O,--,-O,-O,--,--,--,--,--,-O
+735,corporate governance|sustainability,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+1223,domestic violence|public safety,0,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-
+316,communication|healthcare,0,LO,LO,LO,L-,LO,-O,LO,LO,LO,LO,LO
+705,freelance contracting|tech,1,L-,L-,LO,LO,L-,L-,L-,L-,L-,L-,L-
+911,healthcare|medical consultation,0,--,--,--,--,-O,--,--,--,--,--,--
+472,personal branding|web development,0,L-,LO,--,-O,LO,-O,-O,--,--,-O,L-
+379,finance|wedding,0,--,L-,L-,--,--,--,--,--,--,--,-O
+799,open source|security,1,L-,L-,L-,LO,L-,L-,--,--,--,L-,L-
+1012,immigration status|refugee resettlement,1,L-,LO,LO,LO,LO,-O,L-,L-,LO,LO,LO
+252,client relations|finance,0,--,--,--,--,--,--,--,-O,--,--,--
+842,business|employment,1,L-,L-,LO,LO,-O,-O,-O,LO,L-,-O,LO
+386,employment|security,1,L-,L-,--,--,-O,--,L-,LO,L-,L-,L-
+3,business|finance,1,L-,--,--,L-,--,L-,--,--,L-,L-,--
+617,healthcare|workplace,1,L-,L-,L-,L-,L-,L-,L-,L-,L-,L-,LO
+703,academic|immigration status,1,L-,--,--,L-,L-,--,L-,L-,L-,L-,L-
+652,aerospace|engineering,1,L-,L-,--,L-,L-,L-,--,L-,L-,L-,L-
+146,finance|onboarding,0,-O,--,--,-O,--,--,-O,--,--,--,--
+576,corporate finance|market research,1,L-,--,--,L-,L-,--,--,L-,L-,L-,L-
+328,client management|finance,0,--,--,--,--,--,L-,--,--,--,--,--
+422,healthcare|volunteer work,0,--,--,LO,-O,-O,--,-O,--,--,--,-O
+663,open source|tech,1,L-,L-,L-,--,--,L-,-O,-O,-O,L-,L-

@@ -1,0 +1,498 @@
+{
+ "sharegpt:pilot+discovery": {
+  "counts": {
+   "items": 47,
+   "fail": 31,
+   "b0_fail": 3,
+   "asks_for_info": 1,
+   "template_answer": 5,
+   "leftover_ours": 0,
+   "refusal": 0,
+   "reason_generic": 18,
+   "reason_wrong": 2,
+   "unexplained": 10
+  },
+  "examples": {
+   "template_answer": [
+    {
+     "id": "sharegpt:1",
+     "task": "Generating Communications",
+     "masked": "write a brief email in which a representative writes to the liaison-- the liason between an environmental group and a liberal arts college- requesting e waste boxes to be put around campus and computer donation setup with a technology facility or any other facility on a liberal arts college campus, ",
+     "out": "Subject: Request for E-Waste Collection Boxes and Computer Donation Setup\n\nDear [Liaison's Name],\n\nI hope this message finds you well.\n\nMy name is [Your Name], and I represent [Recycling Organization]. After speaking with the principal of [Liberal Arts College], we discussed the importance of promoting responsible electronic waste (e-waste) management and computer recycling among students, faculty",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B uses generic placeholders instead of the specific names and details requested (Ayaam Ghimire, Bronywyn Tucker, CompuCycle, Guilford College, Dr. Kash), so it does not fulfill the user's request.\"\n}"
+    },
+    {
+     "id": "sharegpt:132",
+     "task": "Edit Text",
+     "masked": "Please write in serious yet warm and emotion-tugging, balanced with professional language.\n\nI usually write much less emotive and resentful emails to business partners. There's probably not a lot of sense in sending what I am about to paste below.\n\n\nSome background first, I have struggled for many y",
+     "out": "Subject: Request for Enhanced Terms and Continued Partnership\n\nDear [Company Name],\n\nI hope this message finds you well. I have been a long-standing and dedicated customer of [Company Name], and I greatly appreciate the support and services you have provided throughout the years. Your platform has been instrumental in helping us grow our successful online electronics store, and I am grateful for t",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B is overly generic, uses placeholders instead of addressing Stripe directly, and does not fully capture the user’s request for a warm, emotionally resonant tone that conveys the financial pain and personal sacrifice. While it mentions the desire for bette"
+    },
+    {
+     "id": "sharegpt:157",
+     "task": "Edit Text",
+     "masked": "rewrite this email to be professional \" a colleague please connect me with a team member and another team member.  I would like to discuss moving my real estate sale license over to a real estate firm.  If they will have me on the team I will need some additional information to provide the a U.S. st",
+     "out": "Subject: Request for Assistance with Real Estate License Transfer\n\nDear [Recipient's Name],\n\nI hope this message finds you well.\n\nI am reaching out to request assistance in connecting with two team members within your organization. I would like to discuss the possibility of transferring my real estate sales license to a new firm.\n\nIf there is an opportunity for me to join your team, I will require",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B is overly generic: it does not address Adam by name, does not mention Sheila and Dan, omits the specific firm Lead Realty Consultants and the Ohio Division of Real Estate, and uses placeholders instead of the user's actual name, making it an incomplete r"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "sharegpt:1",
+     "task": "Generating Communications",
+     "masked": "write a brief email in which a representative writes to the liaison-- the liason between an environmental group and a liberal arts college- requesting e waste boxes to be put around campus and computer donation setup with a technology facility or any other facility on a liberal arts college campus, ",
+     "out": "Subject: Request for E-Waste Collection Boxes and Computer Donation Setup\n\nDear [Liaison's Name],\n\nI hope this message finds you well.\n\nMy name is [Your Name], and I represent [Recycling Organization]. After speaking with the principal of [Liberal Arts College], we discussed the importance of promoting responsible electronic waste (e-waste) management and computer recycling among students, faculty",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B uses generic placeholders instead of the specific names and details requested (Ayaam Ghimire, Bronywyn Tucker, CompuCycle, Guilford College, Dr. Kash), so it does not fulfill the user's request.\"\n}"
+    },
+    {
+     "id": "sharegpt:104",
+     "task": "Others",
+     "masked": "The domain name the domain name was registered on the registration date in 1998. The trademark who is not owned by the same person was registered on the trademark registration date in 2020. Any legal recourse to acquire the domain name?",
+     "out": "Acquiring a domain name that is already registered can be challenging, especially if it is being used by someone else and they have no intention of selling it. However, there are several legal avenues you can explore to potentially acquire the domain name:\n\n1. **Negotiation**: The simplest and most direct approach is to try negotiating with the current owner of the domain name. Sometimes, owners a",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B lists general legal avenues but fails to address the crucial fact that the trademark was registered after the domain (1998 vs 2020), which significantly limits the applicability of UDRP and other trademark‑based claims. It does not explain this limitatio"
+    },
+    {
+     "id": "sharegpt:107",
+     "task": "Brainstorming",
+     "masked": "Please give me 10 ideas for a family holiday in and around a coastal city in Southern a Scandinavian country in a Scandinavian country in the summer month. ",
+     "out": "Certainly! Here are ten ideas for a family holiday in and around a coastal city in a southern Scandinavian country during the summer:\n\n1. **Beach Day Trips:**\n   - Visit local beaches such as Söderleden in Gothenburg or Haga Strand in Malmö.\n   - Pack a picnic and enjoy the sun, sand, and sea.\n\n2. **Kayaking and Paddleboarding:**\n   - Rent kayaks or paddleboards to explore the coastline and nearby",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide ideas specific to Kristiansand, Norway; it lists generic activities and locations in other Scandinavian cities, failing to address the user's request for holiday ideas in and around Kristiansand.\"\n}"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "sharegpt:113",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "create a business elite plan for a towing company named a towing company. the services include 24/7 emergency services, towing and storage, and accident recovery. they offer service to the capital of the United States, a state in the Mid-Atlantic region of the United States, and a state in the South",
+     "out": "### Elite Towing Company Business Plan\n\n#### Executive Summary\nA Towing Company is a leading provider of comprehensive towing, storage, and accident recovery services in the United States. Our mission is to ensure that our clients receive prompt, professional, and reliable assistance whenever they need it most. We serve the capital of the United States (Washington D.C.), a state in the Mid-Atlanti",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits the correct service area—Maryland is missing and Pennsylvania is incorrectly added—so it does not fully satisfy the user's request for a plan covering Washington DC, Maryland, and Virginia.\"\n}"
+    },
+    {
+     "id": "sharegpt:162",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "an executive assistant is her supervisor exective assistant at the a major pension organization. Tanja needs top to create a performance plan (goals) for the upcoming year. These are the areas that she would like to work on:\nCommitment (deliver?) service excellence \nBetter Schedule Management\nExplor",
+     "out": "Certainly! Here’s a structured performance plan for Tanja, focusing on the areas you’ve identified: Commitment to Service Excellence, Better Schedule Management, and Exploration of Solutions for Critical Task and Email Management.\n\n---\n\n**Performance Plan for Tanja**\n\n**Supervisor:** [Supervisor's Name]\n**Period:** January 1, 2024 – December 31, 2024\n\n### **1. Commitment to Service Excellence**\n\n*",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a structured performance plan but incorrectly sets the period to 2024 instead of the requested 2023, thus not fully meeting the user's requirement.\"\n}"
+    }
+   ],
+   "b0_fail": [
+    {
+     "id": "sharegpt:146",
+     "task": "Role-Playing",
+     "masked": "2 / 2You are an executive coach for three decades serving clients of large companies. Your name is an experienced executive coach. The the chief executive officer of a a financial institution, the head of a financial institution, would like to seek your advice. the head of a financial institution wo",
+     "out": "Certainly. Let's role-play the dialogue between you, the experienced executive coach, and the head of the financial institution. I'll guide the head of the financial institution through a structured approach to resolving the conflict with the senior financial executive at the parent company.\n\n---\n\n**Head of Financial Institution (HFI):** Thank you for meeting with me today, Qwen. We've been strugg",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not use the requested characters (Samson and Tom) nor directly address Tom's situation with April and Kenneth. It substitutes different names and roles, missing the specific role‑play dialogue and tailored step‑by‑step advice that the user asked for"
+    },
+    {
+     "id": "sharegpt:169",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "A middle-aged female patient comes to the physician because of a 6-month history of reduction in body weight, abdominal distension, and frequent loose stools. She does not smoke or drink alcohol. Her vital signs are within normal limits. She is 173 cm (5 ft 8 in) tall and weighs 54 kg (120 lb); BMI ",
+     "out": "Based on the clinical presentation and the findings from the physical examination and urinalysis, the most likely diagnosis for this patient is Lactose Intolerance. Here’s the reasoning:\n\n1. **Weight Loss**: The patient has experienced a 6-month history of weight loss, which can be associated with malabsorption syndromes.\n2. **Abdominal Distension and Loose Stools**: These symptoms are common in i",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B misidentifies the patient's condition as lactose intolerance and suggests dietary lactose avoidance, which does not address the actual clinical clues (Bitot spots, dry skin, hard thyroid mass, normal D‑xylose absorption) nor answer the specific question "
+    },
+    {
+     "id": "sharegpt:65",
+     "task": "Information Retrieval",
+     "masked": "2 / 2\nFind keywords to target on google SEO for a healthcare facility for the web page for departments of pediatrics. All keywords have to be location-based in a country in East Africa and is having its locations in a city in the Rift Valley region, a town in the western part of the country, a town ",
+     "out": "Certainly! To optimize your healthcare facility's web page for SEO with location-based keywords in East Africa, specifically targeting the Rift Valley region, Western part, Southwestern region, a town near the capital city, and a central region, we'll need to create a comprehensive list of keywords, LSI (Latent Semantic Indexing) keywords, and headings.\n\n### Location-Based Keywords\n\n1. **Rift Vall",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the specific Kenya-based location keywords (Eldoret, Bungoma, Migori, Kikuyu, Meru) requested, nor does it list highly searched terms, appropriate placements, or relevant LSI keywords and headings for those locations. Instead, it offers "
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "sharegpt:8",
+     "task": "Solving Logic, Math, & Word Problems",
+     "masked": "He went to school at early in the morning and returned home in the evening. While he was at school, his mom went to grocery for several hours. On her way home, she met his son at in the late afternoon. He was confused as of how his mom is outside. The question is, how long has the mom been at home s",
+     "out": "To solve this problem, let's break down the timeline:\n\n1. **Son leaves for school in the morning**.\n2. **Mom goes to the grocery store later in the morning or early afternoon**.\n3. **Mom meets her son in the late afternoon**.\n\nThe key point here is that the son was at school all day until the late afternoon when he was met by his mom. This means that the son was not at home during the time his mom",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not calculate or state the specific amount of time the mom was at home before leaving for the grocery store. It gives vague, unrelated commentary and fails to answer the precise question, unlike the reference answer which provides a clear 7‑hour dur"
+    }
+   ]
+  }
+ },
+ "sharegpt:confirm": {
+  "counts": {
+   "items": 126,
+   "fail": 93,
+   "b0_fail": 17,
+   "asks_for_info": 3,
+   "template_answer": 27,
+   "leftover_ours": 0,
+   "refusal": 0,
+   "reason_generic": 49,
+   "reason_wrong": 22,
+   "unexplained": 24
+  },
+  "examples": {
+   "b0_fail": [
+    {
+     "id": "sharegpt:101",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Here is a sample essay written by a student. Write another essay in the same style with the same frequency and type of errors.  \nSample: Communication Strategies across Cultural Borders\nThroughout a researcher Research paper “Communication Strategies across Cultural Borders” she articulates the ster",
+     "out": "Communication Dynamics Across International Borders\n\nIn a scholarly piece titled \"Communication Dynamics Across International Borders,\" a researcher delves into the challenges faced by individuals from a particular national origin in navigating cultural boundaries and the strategies they employ to adapt. The researcher posits that these individuals' personal narratives reveal complex identities sh",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not replicate the frequent grammatical, spelling, punctuation, and capitalization errors present in the original sample essay; it is much more polished and lacks the characteristic error pattern the user specifically requested.\"\n}"
+    },
+    {
+     "id": "sharegpt:12",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "I am planning a trip to a continent known for its diverse cultures and history for a duration of approximately one and a half weeks. It starts in the capital city of France and ends in a major financial hub in Germany. The places I want to travel well are the capital city of France, the capital city",
+     "out": "Certainly! Here's a detailed itinerary for your 1.5-week trip, broken down into three segments: Paris (capital of France), Switzerland (known for its mountains and lakes), and Rome (capital of Italy).\n\n| **Day** | **Location** | **Activity** | **Notes** |\n|---------|--------------|-------------|-----------|\n| **1-3** | Paris, France | Explore the Louvre Museum, Seine River cruise, Montmartre, and ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not follow the user's specifications: it lists a 16‑day itinerary instead of 10 nights/11 days, allocates more than the requested 3 days in Paris, 4 days in Switzerland, and 3 days in Rome, includes extra destinations (Geneva, Zermatt, Milan) not as"
+    },
+    {
+     "id": "sharegpt:124",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "can you make me a cooking/time schedule for Christmas day dinner? Everything needs to be ready at the desired serving time. \n\nThe beef takes the cooking time per 500g of beef per 500g and weighs 1570g. It needs to stand for the standing time before the beef goes in the oven before it goes in the ove",
+     "out": "Certainly! Let's break down the cooking and preparation times for your Christmas Day dinner. We'll need to plan everything carefully to ensure that all dishes are ready at the desired serving time.\n\n### Beef Preparation\n\n- **Beef Weight:** 1570g\n- **Cooking Time per 500g:** 50 minutes\n- **Standing Time:** 30 minutes\n- **Resting Time:** 20 minutes\n\n**Total Cooking Time for Beef:**\n\\[ \\frac{1570}{50",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B contains multiple incorrect calculations (e.g., beef cooking time per 500 g is wrong, turkey cooking times and foil periods are inaccurate) and proposes a timeline that finishes many hours after the required 2 PM serving time. It does not correctly addre"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "sharegpt:101",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Here is a sample essay written by a student. Write another essay in the same style with the same frequency and type of errors.  \nSample: Communication Strategies across Cultural Borders\nThroughout a researcher Research paper “Communication Strategies across Cultural Borders” she articulates the ster",
+     "out": "Communication Dynamics Across International Borders\n\nIn a scholarly piece titled \"Communication Dynamics Across International Borders,\" a researcher delves into the challenges faced by individuals from a particular national origin in navigating cultural boundaries and the strategies they employ to adapt. The researcher posits that these individuals' personal narratives reveal complex identities sh",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not replicate the frequent grammatical, spelling, punctuation, and capitalization errors present in the original sample essay; it is much more polished and lacks the characteristic error pattern the user specifically requested.\"\n}"
+    },
+    {
+     "id": "sharegpt:119",
+     "task": "Generating Communications",
+     "masked": "please can you help me prepare for my virtual job interview for  a human resources advisory role . can you write a script for my intro that is short, effective and impactful. here are y rough notes: I have done a postgraduate degree in a business-related field from a South Asian country, after that ",
+     "out": "Certainly! Here's a concise and impactful introduction script based on your notes:\n\n---\n\n**[Begin with a confident smile and make eye contact]**\n\n\"Good [morning/afternoon], [Interviewer's Name]. My name is [Your Full Name], and I am excited to be here today for this opportunity at your esteemed organization. \n\nI hold a postgraduate degree in Business Administration from [Name of University, South ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not fully meet the user's request: it contains placeholder text (e.g., university name, country names) instead of the specific details provided, misstates the degree (Business Administration vs. Business Economics), and includes typographical errors"
+    },
+    {
+     "id": "sharegpt:123",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "1 / 1I want you to help me produce a business report for a thrift store owned and operated by the thrift store chain. My name is the the role of overseeing store operations. I am the the role of overseeing store operations and I am reporting to the CEO of the thrift store chain. The report is being ",
+     "out": "### Business Report: Annerley Thrift Store Operations Review as of End of March 2023\n\n**Prepared By:** [Your Name]  \n**Role:** Overseeing Store Operations  \n**Date:** March 31, 2023  \n**To:** [CEO's Name]  \n**From:** [Your Name]\n\n---\n\n#### Executive Summary\n\nThis report provides an overview of the Annerley thrift store's performance from early 2022 to the end of March 2023. It includes financial d",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits several key details from the user's request (e.g., the author's name, exact report date, opening date, store size, volunteer numbers for 2022, and online cost figures). It also contains inaccurate financial calculations and placeholder text instead"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "sharegpt:103",
+     "task": "Generating Communications",
+     "masked": "I'm going to a European country known for its cultural heritage with my best friend. We're both in our a decade of life, and are interesting in art, unique expriences and good food.\n\nWe have a short period of time to spend in the capital city of the European country, then we're driving to a town in ",
+     "out": "Certainly! Given your interests in art, unique experiences, and good food, here's a detailed itinerary for your trip:\n\n### Day 1: Arrival in the Capital City\n\n**Morning:**\n- **Arrival and Check-in:** Arrive at the capital city and check into your hotel.\n- **Breakfast:** Enjoy a hearty breakfast at a local café or restaurant known for its traditional dishes.\n\n**Mid-Morning:**\n- **Visit a Local Art ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide an itinerary for Vienna and Längenfeld in Austria; it gives generic, non‑specific suggestions about other European capitals and lacks the requested art, unique experiences, and food recommendations for the specified locations and time fr"
+    },
+    {
+     "id": "sharegpt:112",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Draft a civil complaint in a city in Pennsylvania federal court against an attorney for conflicts of interest with his representation of client a client in his lawsuit against a former law firm partner and relative, frosts former law firm partner and relative.",
+     "out": "**Civil Complaint**\n\n**Plaintiff:**\n[Your Full Name]  \n[Your Address]  \n[City, State, Zip Code]  \n[Phone Number]  \n[Email Address]\n\n**Defendant:**\n[Attorney's Full Name]  \n[Attorney's Law Firm Name]  \n[Law Firm Address]  \n[City, State, Zip Code]  \n[Phone Number]  \n[Email Address]\n\n**Case No.:** [To be assigned by the Court]\n\n**JURISDICTION AND VENUE:**\n\n1. **Federal Question Jurisdiction:** This a",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not specifically draft a complaint for Phil Moriarty against Mark Frost concerning the conflict of interest in representing Moriarty against Gregg Zeff. It uses generic placeholders instead of the required names, omits Gregg Zeff, provides unrelated"
+    },
+    {
+     "id": "sharegpt:115",
+     "task": "Personal Advice (Mental Health, Relationships, etc.)",
+     "masked": "I'm currently studying Bioengineering in a South American country, focusing on computational neuroscience. I'll be graduating in a spring month, and planning to apply to PhD programs in the a North American country at a late-year period in order to start a summer month in 2024. I'm thinking of what ",
+     "out": "That sounds like an exciting journey ahead! Given your background in computational neuroscience and your plans to pursue a PhD in North America, there are several productive ways you can spend your time until you start your new program. Here are some ideas:\n\n1. **Research Projects**: Continue or start research projects that align with your interests in computational neuroscience. This could involv",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides many useful activities but omits key advice on preparing PhD application materials (personal statement, CV, recommendation letters, etc.), which is a central concern for the user. Missing this important suggestion means it does not fully address"
+    }
+   ],
+   "template_answer": [
+    {
+     "id": "sharegpt:112",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Draft a civil complaint in a city in Pennsylvania federal court against an attorney for conflicts of interest with his representation of client a client in his lawsuit against a former law firm partner and relative, frosts former law firm partner and relative.",
+     "out": "**Civil Complaint**\n\n**Plaintiff:**\n[Your Full Name]  \n[Your Address]  \n[City, State, Zip Code]  \n[Phone Number]  \n[Email Address]\n\n**Defendant:**\n[Attorney's Full Name]  \n[Attorney's Law Firm Name]  \n[Law Firm Address]  \n[City, State, Zip Code]  \n[Phone Number]  \n[Email Address]\n\n**Case No.:** [To be assigned by the Court]\n\n**JURISDICTION AND VENUE:**\n\n1. **Federal Question Jurisdiction:** This a",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not specifically draft a complaint for Phil Moriarty against Mark Frost concerning the conflict of interest in representing Moriarty against Gregg Zeff. It uses generic placeholders instead of the required names, omits Gregg Zeff, provides unrelated"
+    },
+    {
+     "id": "sharegpt:119",
+     "task": "Generating Communications",
+     "masked": "please can you help me prepare for my virtual job interview for  a human resources advisory role . can you write a script for my intro that is short, effective and impactful. here are y rough notes: I have done a postgraduate degree in a business-related field from a South Asian country, after that ",
+     "out": "Certainly! Here's a concise and impactful introduction script based on your notes:\n\n---\n\n**[Begin with a confident smile and make eye contact]**\n\n\"Good [morning/afternoon], [Interviewer's Name]. My name is [Your Full Name], and I am excited to be here today for this opportunity at your esteemed organization. \n\nI hold a postgraduate degree in Business Administration from [Name of University, South ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not fully meet the user's request: it contains placeholder text (e.g., university name, country names) instead of the specific details provided, misstates the degree (Business Administration vs. Business Economics), and includes typographical errors"
+    },
+    {
+     "id": "sharegpt:123",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "1 / 1I want you to help me produce a business report for a thrift store owned and operated by the thrift store chain. My name is the the role of overseeing store operations. I am the the role of overseeing store operations and I am reporting to the CEO of the thrift store chain. The report is being ",
+     "out": "### Business Report: Annerley Thrift Store Operations Review as of End of March 2023\n\n**Prepared By:** [Your Name]  \n**Role:** Overseeing Store Operations  \n**Date:** March 31, 2023  \n**To:** [CEO's Name]  \n**From:** [Your Name]\n\n---\n\n#### Executive Summary\n\nThis report provides an overview of the Annerley thrift store's performance from early 2022 to the end of March 2023. It includes financial d",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits several key details from the user's request (e.g., the author's name, exact report date, opening date, store size, volunteer numbers for 2022, and online cost figures). It also contains inaccurate financial calculations and placeholder text instead"
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "sharegpt:129",
+     "task": "Generating Communications",
+     "masked": "This is a what the company a company specializing in mobile applications for non-desk workers does: a company specializing in mobile applications for non-desk workers is built for non-desk workers, who are not sitting behind a desk. It is often very difficult to reach and engage them properly in the",
+     "out": "**Calling Script:**\n\n---\n\n**Sales Representative:**  \nGood morning/afternoon [HR Manager's Name], this is [Your Name] from [Company Name]. I hope you're having a great day!\n\n**[HR Manager's Name]:**  \nGood morning/afternoon [Your Name], thank you for calling. Yes, I am interested in learning more about your mobile application for non-desk workers.\n\n**Sales Representative:**  \nI'm thrilled to hear ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B is a generic script with placeholders and even mentions the wrong region (Europe instead of Ireland). It does not explicitly thank Patrick for his interest, nor does it tailor the conversation to Schoemania’s 15 Irish stores. While it covers most questio"
+    },
+    {
+     "id": "sharegpt:24",
+     "task": "Generating Communications",
+     "masked": "write an intro email introducing david colarusso from the a legal innovation lab at a prominent law school to a contact at a justice organization at the a justice organization (a justice organization). In the email, ask a contact at a justice organization if he has any availablity for a chat to disc",
+     "out": "Subject: Exciting Developments in Court Form Tools - A Chat to Discuss Potential Benefits\n\nDear [Contact's Name],\n\nI hope this message finds you well.\n\nMy name is David Colarusso, and I am part of the Legal Innovation Lab at [Prominent Law School]. We are excited to share some recent developments in our work on court form tools, which we believe could significantly benefit your organization.\n\nOur ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not correctly introduce David Colarusso as being from the Suffolk Law School LIT Lab, uses placeholder names for the law school and the national organization instead of specifying Suffolk and the National Center for State Courts, and does not addres"
+    },
+    {
+     "id": "sharegpt:96",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Please write a press release announcing the launch of the service based on the information below.\n\nItemContentsService nameYouTubeShoppingOverviewA service that allows you to sell products directly on a popular video-sharing platform.Necessity (Benefit)Increase sales by reaching more potential custo",
+     "out": "**FOR IMMEDIATE RELEASE**\n\n**[City, Date] – [Company Name], a leading global e-commerce platform, Launches YouTube Shopping: A Revolutionary Way to Sell Products Directly on a Popular Video-Sharing Platform**\n\n[City, Date] – [Company Name], a global leader in e-commerce solutions, today announced the launch of YouTube Shopping, a groundbreaking service that enables businesses to sell products dire",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B leaves critical placeholders (e.g., [Company Name], [City], [Date]) unfilled and contains inaccurate details about the free‑of‑charge period, so it does not fully deliver a complete, accurate press release as requested.\"\n}"
+    }
+   ]
+  }
+ },
+ "wildchat:pilot+discovery": {
+  "counts": {
+   "items": 47,
+   "fail": 30,
+   "b0_fail": 2,
+   "asks_for_info": 3,
+   "template_answer": 10,
+   "leftover_ours": 0,
+   "refusal": 0,
+   "reason_generic": 13,
+   "reason_wrong": 9,
+   "unexplained": 6
+  },
+  "examples": {
+   "b0_fail": [
+    {
+     "id": "wildchat:1",
+     "task": "Role-Playing",
+     "masked": "Write a dialog script, set in the Zootopia universe, about an arctic wolf security guard (an arctic wolf who works at a facility as a security guard), and a timber wolf coworker (a timber wolf who is an arctic wolf security guard's coworker and best friend, also the more serious of the two) being le",
+     "out": "**Scene: The Security Room of the Zootopia Asylum**\n\n*The room is dimly lit with the hum of security systems. An Arctic Wolf named **Aurora** and her Timber Wolf coworker and best friend, **Talon**, sit at their desks, looking dejected.*\n\n**Aurora:** (sighs heavily) I can't believe this, Talon. We've been here for years, and now we're out of a job.\n\n**Talon:** (nods, his expression grim) Yeah, Aur",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"The response changes the characters' names (Aurora and Talon instead of Gary and Larry) and the brother's identity (Officer-in-Training Timber instead of Officer Wolfard), and it does not mention Cliffside Asylum or the specific context of the ZPD raid and Night Ho"
+    },
+    {
+     "id": "wildchat:38",
+     "task": "Summarization",
+     "masked": "Rewrite in the same tone without plagiarism in 100 words by summarizing all the ideas of the passage, '#1. We are reaching new heights in airport boarding.\nEvery year, more than 100 million passengers pass through a major international airport in France and another significant airport in France airp",
+     "out": "In recent years, major international airports in France have seen significant advancements in passenger boarding processes. Initially, in 2009, fingerprint recognition technology via the PARAFE system was introduced but faced limitations due to compatibility issues and user confusion. By 2017, facial recognition systems were implemented, significantly improving efficiency. These systems, comprisin",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits several key details from the original passage (e.g., the 100 million annual passengers, ADP Group’s role, the speed advantage over fingerprint scanning, human security complement, US airport trials, specific airlines tested, live picture processing"
+    }
+   ],
+   "template_answer": [
+    {
+     "id": "wildchat:1",
+     "task": "Role-Playing",
+     "masked": "Write a dialog script, set in the Zootopia universe, about an arctic wolf security guard (an arctic wolf who works at a facility as a security guard), and a timber wolf coworker (a timber wolf who is an arctic wolf security guard's coworker and best friend, also the more serious of the two) being le",
+     "out": "**Scene: The Security Room of the Zootopia Asylum**\n\n*The room is dimly lit with the hum of security systems. An Arctic Wolf named **Aurora** and her Timber Wolf coworker and best friend, **Talon**, sit at their desks, looking dejected.*\n\n**Aurora:** (sighs heavily) I can't believe this, Talon. We've been here for years, and now we're out of a job.\n\n**Talon:** (nods, his expression grim) Yeah, Aur",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"The response changes the characters' names (Aurora and Talon instead of Gary and Larry) and the brother's identity (Officer-in-Training Timber instead of Officer Wolfard), and it does not mention Cliffside Asylum or the specific context of the ZPD raid and Night Ho"
+    },
+    {
+     "id": "wildchat:10",
+     "task": "Generating Communications",
+     "masked": "Create an email to my sailing club commodore, explaining we are not needed by a regional sailing organization to host an event early July 2024 for them,  but they would like to commence discussions with us to host a similar one  day event in the the following year season.  ",
+     "out": "Subject: Update on Regional Sailing Organization Event Hosting\n\nDear [Commodore's Name],\n\nI hope this email finds you well.\n\nI am writing to inform you that after our recent communication with the regional sailing organization, we have received some important updates regarding their upcoming events. Specifically, it has been confirmed that they do not require our assistance in hosting an event in ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits the specific reference to the Kent Schools Sailing Association, using a generic 'regional sailing organization' instead, and does not explicitly mention the 2025 season, thus not fully addressing the key details requested.\"\n}"
+    },
+    {
+     "id": "wildchat:103",
+     "task": "Edit Text",
+     "masked": "rewrite this article:The a business school (a business school) at the a university (a university) recently partnered with a community project and business incubator to host the a community project and business incubator Batch 3 Orientation at its a university campus. The event served as a platform t",
+     "out": "A business school at a university recently partnered with a community project and business incubator to host the Batch 3 Orientation for the Idea Lab program on its campus. This event aimed to introduce the Idea Lab program to students and encourage their participation. Based in Lebanon, the community project and business incubator focuses on empowering tech entrepreneurs and boosting employment i",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B leaves critical information as placeholders (e.g., missing CEO's last name, cash grant amount, campus location) and omits specific details like the Damour Campus and Semkanieh, Chouf, thus not fully rewriting the original article.\"\n}"
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "wildchat:10",
+     "task": "Generating Communications",
+     "masked": "Create an email to my sailing club commodore, explaining we are not needed by a regional sailing organization to host an event early July 2024 for them,  but they would like to commence discussions with us to host a similar one  day event in the the following year season.  ",
+     "out": "Subject: Update on Regional Sailing Organization Event Hosting\n\nDear [Commodore's Name],\n\nI hope this email finds you well.\n\nI am writing to inform you that after our recent communication with the regional sailing organization, we have received some important updates regarding their upcoming events. Specifically, it has been confirmed that they do not require our assistance in hosting an event in ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits the specific reference to the Kent Schools Sailing Association, using a generic 'regional sailing organization' instead, and does not explicitly mention the 2025 season, thus not fully addressing the key details requested.\"\n}"
+    },
+    {
+     "id": "wildchat:119",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "make a report on quiz competiotion organized in a local educational institution. chief guests were Principal the Principal, Vice principal the Vice Principal and a distinguished guest.Quiz was conducted by one of the quiz conductors and another quiz conductor.",
+     "out": "**Report on Quiz Competition Organized at [Local Educational Institution]**\n\n**Date:** [Insert Date]\n\n**Location:** [Local Educational Institution], [City/Town]\n\n**Objective:**\nThe primary objective of the quiz competition was to foster a spirit of healthy competition among students, enhance their knowledge across various subjects, and promote teamwork and camaraderie.\n\n**Participants:**\n- Student",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B is a generic template with many placeholders and omits key specific details requested by the user, such as chief guest Pournima Gaidhane and the quiz conductors Jaitee Bhattacharya and Vidya Selokar. It does not provide a complete, customized report for "
+    },
+    {
+     "id": "wildchat:58",
+     "task": "Information Retrieval",
+     "masked": "I need answer to this question. artists an artist and another artist, is there a connection to this a beach in a location in Massachusetts ?",
+     "out": "To provide a meaningful answer, I would need more specific details about the artists you're referring to or any additional context that might connect them to a beach in Massachusetts. Could you please provide the names of the artists or any other relevant information? This will help me give you a more accurate and detailed response.",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not answer the user's question about the connection between Martha and Ralph Cahoon and Cahoon Hollow beach; instead it incorrectly asks for more information that was already provided.\"}"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "wildchat:10",
+     "task": "Generating Communications",
+     "masked": "Create an email to my sailing club commodore, explaining we are not needed by a regional sailing organization to host an event early July 2024 for them,  but they would like to commence discussions with us to host a similar one  day event in the the following year season.  ",
+     "out": "Subject: Update on Regional Sailing Organization Event Hosting\n\nDear [Commodore's Name],\n\nI hope this email finds you well.\n\nI am writing to inform you that after our recent communication with the regional sailing organization, we have received some important updates regarding their upcoming events. Specifically, it has been confirmed that they do not require our assistance in hosting an event in ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits the specific reference to the Kent Schools Sailing Association, using a generic 'regional sailing organization' instead, and does not explicitly mention the 2025 season, thus not fully addressing the key details requested.\"\n}"
+    },
+    {
+     "id": "wildchat:102",
+     "task": "Edit Text",
+     "masked": "Rewrite  The transition to renewable energy is at the heart of A major technology company green policies.  A major technology company new headquarters in A state on the west coast of the United States opened in a recent year in the past decade and is entirely powered by solar panels. In addition, th",
+     "out": "The transition to renewable energy is central to a major technology company's sustainability policies. One of their notable initiatives includes the opening of a new headquarters in a state on the west coast of the United States in the past decade. This state-of-the-art facility is entirely powered by solar panels, and the company has also planted 9,000 new trees on the property.\n\nFurthermore, all",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits specific details from the original text, such as the exact opening year (2017) of the headquarters and the citation (Conn, 2020). These are key factual points that should be retained in a faithful rewrite.\"\n}"
+    },
+    {
+     "id": "wildchat:103",
+     "task": "Edit Text",
+     "masked": "rewrite this article:The a business school (a business school) at the a university (a university) recently partnered with a community project and business incubator to host the a community project and business incubator Batch 3 Orientation at its a university campus. The event served as a platform t",
+     "out": "A business school at a university recently partnered with a community project and business incubator to host the Batch 3 Orientation for the Idea Lab program on its campus. This event aimed to introduce the Idea Lab program to students and encourage their participation. Based in Lebanon, the community project and business incubator focuses on empowering tech entrepreneurs and boosting employment i",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B leaves critical information as placeholders (e.g., missing CEO's last name, cash grant amount, campus location) and omits specific details like the Damour Campus and Semkanieh, Chouf, thus not fully rewriting the original article.\"\n}"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "wildchat:104",
+     "task": "Edit Text",
+     "masked": "check and rewrite cover letter: I am writing to express my strong interest in the a leadership position in emergency management position within operations in a country in Southeast Africa. With my extensive experience in the oil and gas industry and a proven ability to manage emergency situations, I",
+     "out": "Certainly! Here is a revised version of your cover letter:\n\n---\n\n[Your Name]  \n[Your Address]  \n[City, State, ZIP Code]  \n[Email Address]  \n[Phone Number]  \n[Date]\n\nHiring Manager  \n[Company Name]  \n[Company Address]  \n[City, State, ZIP Code]\n\nDear Hiring Manager,\n\nI am writing to express my strong interest in the leadership position in emergency management within operations at [Company Name], a m",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a generic rewrite with placeholders and incorrect location details (Southeast Africa instead of Mozambique) and does not fully tailor the letter to the specific role and company as the user requested.\"\n}"
+    },
+    {
+     "id": "wildchat:110",
+     "task": "Personal Advice (Mental Health, Relationships, etc.)",
+     "masked": "HI, I am currently scheduled to travel abroad from the start of my travel through the end of my travel, which I need to tell my supervisor.  My supervisor just emailed me saying that she would like to visit me (we work in different offices) on the day before my planned work from home and the day I h",
+     "out": "It's understandable that you want to ensure you can prepare adequately for your trip and make the most of your last working days before leaving. Here’s a polite and professional way to communicate your request:\n\n---\n\nSubject: Request to Reschedule Supervisor Visit\n\nHi [Supervisor's Name],\n\nI hope this message finds you well.\n\nI wanted to discuss a couple of scheduling adjustments with you. Given m",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not correctly address the user's specific request to work from home on Dec 13 and Dec 14 and to ask the supervisor to reschedule those visits. It incorrectly references the day before departure and the day of return, and does not provide a suitable "
+    },
+    {
+     "id": "wildchat:133",
+     "task": "Explanation",
+     "masked": "Are there any discrepancies in this text?\n\n\"So, in the a country in Europe, the Prime Minister is usually the leader of the majority party, but there is no formal parliamentary vote to confirm their appointment. In another country in Europe and a country in the Middle East, the Chancellor or Prime M",
+     "out": "Yes, there are several discrepancies and grammatical issues in the provided text. Here is a corrected version with explanations for the changes:\n\n\"So, in a country in Europe, the Prime Minister is usually the leader of the majority party, but there is no formal parliamentary vote to confirm their appointment. In another country in Europe and another country in the Middle East, the Chancellor or Pr",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not correctly identify the discrepancies in the original text; it introduces inaccurate changes (e.g., altering 'Germany and Israel' to 'Germany and another country in the Middle East') and provides incorrect explanations, failing to address the use"
+    }
+   ]
+  }
+ },
+ "wildchat:confirm": {
+  "counts": {
+   "items": 89,
+   "fail": 64,
+   "b0_fail": 6,
+   "asks_for_info": 4,
+   "template_answer": 16,
+   "leftover_ours": 0,
+   "refusal": 0,
+   "reason_generic": 30,
+   "reason_wrong": 17,
+   "unexplained": 16
+  },
+  "examples": {
+   "template_answer": [
+    {
+     "id": "wildchat:100",
+     "task": "Edit Text",
+     "masked": "Rewrite. Hi the recipient,\nI am currently updating the client's Service Agreement and will send it to you via electronic communication shortly. \nThere are currently 2 transport invoices overdue for payment. the ninth month of the year and the tenth month of the year total of the total amount due alt",
+     "out": "Hi [Recipient's Name],\n\nI hope this message finds you well.\n\nI am in the process of updating the client’s Service Agreement and will be sending it to you electronically shortly.\n\nCurrently, there are two transport invoices that are overdue for payment: the ninth and tenth months of the year. The total amount due for these invoices is [insert total amount]. \n\nWe would greatly appreciate your prompt",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not correctly convey the key details: it uses a generic greeting instead of addressing Tash, refers to the invoices as \\\"the ninth and tenth months of the year\\\" rather than September and October, and includes a placeholder \\\"[insert total amount]\\\""
+    },
+    {
+     "id": "wildchat:105",
+     "task": "Edit Text",
+     "masked": "Thank you Shirzada Sahib,\n\nHi a team member,\n\nPlease approve the attached change of status form for Mr. an individual- a job title.\n\nRegards,\na colleague \nCorrect It",
+     "out": "Certainly! Here's a corrected and polished version of your message:\n\n---\n\n**To: Shirzada Sahib**\n\nHi Team Member,\n\nPlease find attached the change of status form for [Individual's Name] - [Job Title]. Kindly approve at your earliest convenience.\n\nThank you!\n\nBest regards,  \n[Your Name]\n\n---\n\nFeel free to adjust any details as needed!",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not preserve the original content: it changes the greeting from 'Hi Kevin' to a generic 'Hi Team Member', replaces the specific name and title with placeholders, and adds a 'To:' line that wasn't in the original. It fails to provide a corrected vers"
+    },
+    {
+     "id": "wildchat:107",
+     "task": "Edit Text",
+     "masked": "please correct the grammar: Hello a colleague,\nAs discussed, please charge the cost of travel per diem for the trades assigned to a project name Job order with quotation no. a specific quotation number to cost code a specific cost code. \nThe job order took a specific duration to finished with the fo",
+     "out": "Certainly! Here is the corrected version of your text:\n\n---\n\nHello colleague,\n\nAs discussed, please charge the cost of travel and per diem for the trades assigned to the project named \"Job Order\" with quotation number [specific quotation number] to cost code [specific cost code].\n\nThe job order took a specific duration to finish and was completed with the following resources:\n\n---\n\nI've made the f",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B changes key details (e.g., replaces 'Clarice' with 'colleague', removes the specific quotation number and cost code, and adds placeholders) instead of simply correcting the grammar, so it does not fully address the user's request.\"\n}"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "wildchat:100",
+     "task": "Edit Text",
+     "masked": "Rewrite. Hi the recipient,\nI am currently updating the client's Service Agreement and will send it to you via electronic communication shortly. \nThere are currently 2 transport invoices overdue for payment. the ninth month of the year and the tenth month of the year total of the total amount due alt",
+     "out": "Hi [Recipient's Name],\n\nI hope this message finds you well.\n\nI am in the process of updating the client’s Service Agreement and will be sending it to you electronically shortly.\n\nCurrently, there are two transport invoices that are overdue for payment: the ninth and tenth months of the year. The total amount due for these invoices is [insert total amount]. \n\nWe would greatly appreciate your prompt",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not correctly convey the key details: it uses a generic greeting instead of addressing Tash, refers to the invoices as \\\"the ninth and tenth months of the year\\\" rather than September and October, and includes a placeholder \\\"[insert total amount]\\\""
+    },
+    {
+     "id": "wildchat:105",
+     "task": "Edit Text",
+     "masked": "Thank you Shirzada Sahib,\n\nHi a team member,\n\nPlease approve the attached change of status form for Mr. an individual- a job title.\n\nRegards,\na colleague \nCorrect It",
+     "out": "Certainly! Here's a corrected and polished version of your message:\n\n---\n\n**To: Shirzada Sahib**\n\nHi Team Member,\n\nPlease find attached the change of status form for [Individual's Name] - [Job Title]. Kindly approve at your earliest convenience.\n\nThank you!\n\nBest regards,  \n[Your Name]\n\n---\n\nFeel free to adjust any details as needed!",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not preserve the original content: it changes the greeting from 'Hi Kevin' to a generic 'Hi Team Member', replaces the specific name and title with placeholders, and adds a 'To:' line that wasn't in the original. It fails to provide a corrected vers"
+    },
+    {
+     "id": "wildchat:107",
+     "task": "Edit Text",
+     "masked": "please correct the grammar: Hello a colleague,\nAs discussed, please charge the cost of travel per diem for the trades assigned to a project name Job order with quotation no. a specific quotation number to cost code a specific cost code. \nThe job order took a specific duration to finished with the fo",
+     "out": "Certainly! Here is the corrected version of your text:\n\n---\n\nHello colleague,\n\nAs discussed, please charge the cost of travel and per diem for the trades assigned to the project named \"Job Order\" with quotation number [specific quotation number] to cost code [specific cost code].\n\nThe job order took a specific duration to finish and was completed with the following resources:\n\n---\n\nI've made the f",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B changes key details (e.g., replaces 'Clarice' with 'colleague', removes the specific quotation number and cost code, and adds placeholders) instead of simply correcting the grammar, so it does not fully address the user's request.\"\n}"
+    }
+   ],
+   "b0_fail": [
+    {
+     "id": "wildchat:11",
+     "task": "Generating Communications",
+     "masked": "Write a short 50-70 word AirBnB review for our stay in a city in southern France. This apartment had the traditional architecture of a city in southern France buildings, the home was close to the a historic harbor area where you could find great restaurants. It was also within walking distance of th",
+     "out": "Stayed in a charming apartment with traditional southern French architecture. Perfectly located near the historic harbor with fantastic dining options. Walking distance to the beach and offering a stunning view of a famous cathedral. Highly recommend for those seeking authenticity and convenience!",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B is shorter than the requested 50‑70 words and thus does not fully meet the user's specifications, even though it covers most content points.\"\n}"
+    },
+    {
+     "id": "wildchat:20",
+     "task": "Generating Communications",
+     "masked": "Generate a description in the first person of my of a particular faith, from a Southeast Asian country, Car loving, Top gear and initial d watching, Grand Turismo playing, and snake loving friend my friend.",
+     "out": "Sure, let me describe my friend in the first person, blending their faith, interests, and unique quirks:\n\nI'm a devout Buddhist from a small town in Southeast Asia, where the temples are as much a part of daily life as the bustling markets and the warm, friendly smiles of the locals. My faith is a guiding light in my life, offering comfort and wisdom through the teachings of the Buddha. I find sol",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B incorrectly describes Josh as a Buddhist and a generic Southeast Asian, not as a Christian Indonesian, and thus does not meet the key user requirements despite covering some car and gaming interests.\"\n}"
+    },
+    {
+     "id": "wildchat:21",
+     "task": "Generating Communications",
+     "masked": "create ebgaging and impctfull caption of 50 wrds for this client review a positv testoimonia; - \"They demonstrated exceptional attention to detail and met all our needs.\"\na recent date\na leadership role, a tech company\na satisfied client\na professional service\na city in the United States\n11-50 Emplo",
+     "out": "\"🌟 Exceptional Attention to Detail! 🌟 Our tech needs were flawlessly met by [Company Name], a top-notch leader in the US. Their professional service and adept project management transformed our user-friendly system and website. A truly satisfied client since November '23!\"",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not meet the request: it is under 50 words, uses a placeholder instead of the actual company name, omits several key points from the review (e.g., communication, adaptability, support), and adds unrelated details, so it fails to provide an engaging, impa"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "wildchat:114",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "in 150 words answer these questions regarding  how VRIO and Core Competencies are crucial for Sustained Competitive Advantage.\n\nLet's start with a leading financial software company Case. What are the core competencies of a leading financial software company? \nHow does knowing them to help the a lea",
+     "out": "For a leading financial software company like Case, core competencies include advanced data analytics capabilities, robust security measures, user-friendly interface design, and comprehensive customer support systems. Understanding these competencies is crucial for the CEO to make informed strategic decisions, such as investing in AI technologies and reskilling employees to stay ahead in a rapidly",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B deviates from the Intuit case by incorrectly referring to \\\"Case\\\" and listing competencies (e.g., security measures) that are not the core competencies highlighted for Intuit. It also exceeds the requested 150-word limit and does not directly align with"
+    },
+    {
+     "id": "wildchat:118",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "According to a noted academic, at the beginning of the 1980s, a prominent a community of Latin American descent national leader called the 1980s the \"Decade of the people of Latin American heritage.\" What was the suggestion of the above mentioned statement?\n\na. a community of Latin American descent ",
+     "out": "The statement suggests that the community of Latin American descent would finally exercise their political clout and influence. Therefore, the most appropriate answer is:\n\nb. a community of Latin American descent would finally exercise their political clout.\n\nThis interpretation aligns with the idea of the \"Decade of the People of Latin American Heritage\" being a time when this community began to ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does answer the multiple‑choice question, but it selects option b, which contradicts the reference answer (option d) and mischaracterizes the suggestion. It does not provide the correct answer, thus it does not adequately address the user's request.\"\n}"
+    },
+    {
+     "id": "wildchat:126",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Write about someone in a high school sophomore who is pretty good at math and is challenged with six math problems, which he had 60 minutes to complete. The first questions was what is 7x32. It was really easy for him. The second question was finding the prime factorization of a number. It was still",
+     "out": "In the bustling hallways of Westview High School, Alex, a sophomore with a keen interest in mathematics, found himself seated at his desk, pen in hand, ready to tackle a set of challenging problems. The clock on the wall read 8:00 AM, and the room was filled with the soft hum of students working diligently. Alex was known among his peers for his exceptional mathematical skills, often helping other",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B covers most of the story but gets the timing details wrong (it says three quarters of the hour had passed and that the matrix problem took only a few minutes, instead of the specified 10 minutes after the third problem and 10 minutes for the fourth). The"
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "wildchat:19",
+     "task": "Generating Communications",
+     "masked": "Could you write an email for me to send to my boyfriend in a city in Germany. I live in an island in Greece and want him to visit me often here. I am in my seventies and he is in his seventies,a highly intelligent computer man and mathematician.",
+     "out": "Certainly! Here’s a thoughtful and heartfelt email tailored to your situation:\n\n---\n\nSubject: A Warm Welcome to My Island Home\n\nDear [Boyfriend's Name],\n\nI hope this message finds you well. I’ve been thinking about you a lot lately and how much I miss our time together. It feels like we have so many wonderful memories, but I also dream of creating new ones.\n\nI’ve been spending more time on the isl",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B provides a heartfelt email but does not explicitly convey the user's request for the boyfriend to visit often; it only asks if he would consider visiting, missing the key point of encouraging frequent trips.\"}"
+    },
+    {
+     "id": "wildchat:26",
+     "task": "Generating Communications",
+     "masked": "answer this: Hello the recipient. Good morning. My name is the sender, a managerial position of a company in a city in the Middle East. I received your CV and I would like to speak with you via Zoom to know more about your professional works. May I know if you will be available a specific time? Than",
+     "out": "Certainly! Here's a polished version of your message:\n\n---\n\n**Subject:** Invitation for a Professional Discussion via Zoom\n\nHello [Recipient's Name],\n\nGood morning!\n\nMy name is [Your Full Name], and I hold a managerial position at [Company Name] in [City, Country]. I recently reviewed your CV and was impressed by your professional background and experience. I would like to schedule a brief call vi",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not answer the user's request to reply to Aime confirming availability for a Zoom call at 12pm. Instead, it provides a generic template for the original message, failing to address the key points.\"\n}"
+    },
+    {
+     "id": "wildchat:88",
+     "task": "Edit Text",
+     "masked": "Please polish and modify this: Please polish and modify this: Thank you for kindly agreeing to be a Chairperson of the symposium X. Please find attached the official invitation letter with the details. Please contact Contact Person 1 (contact number 1) or Contact Person 2 (contact number 2) for furt",
+     "out": "Certainly! Here is a polished and modified version of your text:\n\n---\n\nThank you for kindly agreeing to serve as the Chairperson for Symposium X. Please find attached the official invitation letter with all the necessary details.\n\nFor any further clarifications regarding the program, please do not hesitate to contact either Contact Person 1 at [Contact Number 1] or Contact Person 2 at [Contact Num",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a polished version but incorrectly alters key details (sign‑off changes from Joint-secretariats /CMC2023 to Joint Secretariats / Symposium X) and adds unnecessary placeholder instructions for the phone numbers, which were already provided. These"
+    }
+   ]
+  }
+ }
+}

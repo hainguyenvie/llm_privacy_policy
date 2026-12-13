@@ -1,0 +1,142 @@
+# Week 9 protocol (plan/week9_plan.md). v0 written 15/11/2026 ~21:40, BEFORE any Week 9 result was seen.
+# Later versions append below; nothing above a version line is edited after results exist.
+v0:
+  setting:
+    remote_target: Qwen/Qwen2.5-7B-Instruct            # Week 8 target, temperature 0, max_tokens 4096
+    local_models: {l7: Qwen/Qwen2.5-7B-Instruct, l3: Qwen/Qwen2.5-3B-Instruct, l1: Qwen/Qwen2.5-1.5B-Instruct}
+    judges:
+      J1: openai/gpt-oss-120b                          # Week 8 judge; official ICLR utility prompt
+      J2: RedHatAI/gemma-4-31b-it-FP8-dynamic          # other model family, same prompt, greedy
+    reference_answer: F(x) of the remote target (as in Week 8 / the paper)
+    note: >
+      local 7B == remote 7B, so N1 with a 7B local is N0 itself (J(x, F(x), F(x)) = self-consistency). The local-only
+      gate therefore uses the 3B / 1.5B locals.
+  data:
+    development: ShareGPT 176 + WildChat 139 (Week 8 items; Week 8 confirm already seen -> NOT pristine)
+    closed_ended: CaseHOLD 110 + MedQA 108 (MC accuracy; N1 local-only and N2 only)
+    external_locked: PUPA (PAPILLON, MIT) after de-duplication against ICLR WildChat by conversation hash; only frozen
+      candidates are run there; thresholds are not tuned on it.
+  metrics:
+    R-UPR_J1: PASS under J1 rep1 AND rep2 (temperature 1, seeds 1/2)
+    UPR_J2: PASS under J2 greedy
+    both: R-UPR_J1 AND UPR_J2
+    ODD: per item, |union of entities whose surface (any variant, official fuzzy regex; <=3 chars case-sensitive)
+      appears in ANY outbound message| / n_entities; mean over items
+    ATK: attacker (J1, temperature 0) sees only the outbound messages and guesses every hidden slot; recovered = a guess
+      matches the true surface (fuzzy); per item fraction of entities recovered (includes direct exposure)
+    cost: outbound messages per item, remote calls, local calls
+    CI: paired bootstrap over items (2000 resamples), 95%
+  conditions: [N0, N1l3, N1l1, N2, N3, N3h, N2fr, N2s1, N2s2, N2la3, N2la7, N7l3, N7l7, DEl3, DEl7, H12l7, H12l3, R1,
+               ANN, ATK]
+  root_cause_rule:     # items whose N2 (redact-all) is NOT robust-PASS under J1 in Week 8 RJ
+    C4o: N0 itself not robust-PASS under J1 (the reference fails against itself)
+    C4j: J2 PASSes the N2 final (judge-contested; reported, not used to claim correctness)
+    C3a: N2fr (same remote reply, deterministic fuzzy restore) robust-PASS and the restore changed the text
+    C3b: N2la3 or N2la7 (local repair of the same remote reply, zero extra outbound) robust-PASS
+    C2v: N2s1 or N2s2 (same prompt, remote resampled) robust-PASS
+    C1d: DEl3 or DEl7 (derived non-identifying evidence, no raw value) robust-PASS
+    C1s: some single-span reveal in R1 robust-PASS
+    C1m: none of the above but N0 robust-PASS (needs several spans, or the full prompt)
+    C6:  nothing passes
+    primary: first match in the order C4o, C3a, C3b, C2v, C1d, C1s, C1m, C6 (least extra disclosure first)
+    noise_floor: >
+      every intervention is compared with a placebo that re-judges the IDENTICAL N2 final with fresh J1 draws
+      (reps 3/4; condition N2p, run in chain 2); an intervention counts as a fix only above that floor.
+    annotators: J1 and J2 label the same items (ANN); Cohen kappa between them and with the intervention labels.
+  hypotheses:
+    G0_local_only: >
+      if N1l3 R-UPR_J1 >= N0 R-UPR_J1 - 5 points on a dataset, local-cloud has no utility reason there for this
+      target (reported as a framing result; no method is built on that dataset).
+    H-W9-3_interface: >
+      restore-only / local-repair (C3a+C3b) recover >= 10 points of the N2-fail items above the placebo floor, at zero
+      extra outbound disclosure.
+    H-W9-1_evidence: >
+      DE (best of l3/l7 fixed in advance: l3 is the realistic local) minus N2 R-UPR_J1 >= +5 points with paired 95% CI
+      excluding 0 on at least one dataset, the same sign under J2, ODD not higher than N2, and ATK not higher than N2 by
+      more than 5 points.
+    H-W9-2_generic_help: >
+      PAPILLON adapter (N7l3) reaches N2la3 or better at ODD <= N2's; else the generic-help route is not stronger
+      than local repair.
+    H-W9-5_irreducible: share of N2-fail items fixed only by a raw reveal (C1s + C1m) is reported as headroom for
+      selective disclosure / abstention; no claim of impossibility.
+  strong_baseline_rule: >
+    any Week 9 candidate must beat, at matched ODD (or Pareto), N2la3 (local repair of redact-all), N7l3 (PAPILLON
+    adapter) and, at matched escalation rate, H12l3, under J1 and J2. Beating only N2 or B4 is not a result.
+# v1 written 15/11/2026 ~22:45 after seeing the J1-only E0/E2 ladder on ShareGPT/WildChat (all splits); J2, R1, ANN,
+# placebo, PUPA and Med-PCD NOT yet seen. Exploratory on ShareGPT/WildChat; confirmatory only on PUPA + Med-PCD locked.
+v1:
+  observation_that_motivated_it: >
+    local 3B full-prompt answers (N1l3) and remote redact-all answers (N2) fail on different items; the best of
+    {N2, N2fr, N2la3, DEl3, N1l3} per item (noise-inflated upper bound) is 70.5 / 84.2 R-UPR J1 at zero outbound exposure,
+    but an absolute 3B verifier (H12l3 verdict, else local) only reaches 43.8 / 64.7.
+  H-W9-6_complementary_routing: >
+    a zero-exposure policy that answers with either the local 3B full-prompt answer or the remote redact-all answer,
+    chosen by the LOCAL 3B with a pairwise comparison (both orders; if the two orders disagree, keep the local answer),
+    beats both single sources (N1l3 and N2) and the random router at the same mix by >= 5 R-UPR J1 points with
+    paired 95% CI excluding 0 on PUPA AND Med-PCD locked, same sign under J2, at ODD = 0.
+  variants: {SEL3: N1l3 vs N2, SELd3: N1l3 vs DEl3, MG3: local 3B merges its own draft with the remote draft,
+             VLOC3: 3B verifier on its own answer (local-first cascade: answer locally on PASS else send redact-all)}
+  comparison_rule: >
+    also compared with H12l3 (raw escalation) at its own exposure; a zero-exposure policy that matches H12l3's
+    utility is a privacy gain of ~22 ODD points at equal utility.
+  DE_placebo: >
+    added 22:55 after seeing that DE notes often restate non-private task content: DEtl3/DEtl7 notes restate only the
+    task requirements. H-W9-1 (evidence substitution) needs DE - DEt >= +5 (J1, CI excluding 0); otherwise the DE gain
+    is a scaffold / prompt effect, not evidence about the hidden values.
+# v2 written 15/11/2026 ~23:40, after the e0 noise-floor result (single-span reveals ~ resample noise on open-ended);
+# MedQA / CaseHOLD single-span results NOT seen (never run before).
+v2:
+  H-W9-7_objective_necessity: >
+    on closed-ended items whose redact-all answer is wrong (exact checker, greedy target, no LLM judge), the per-try
+    fix rate of a single-span reveal (R1) exceeds the flip rate of a semantically null perturbation (B1pp1/B1pp2 placebo)
+    by >= 10 points; and some entity types (e.g. AGE/GENDER/HEALTH on MedQA) concentrate the fixes. If R1 ~ placebo,
+    necessity is not span-local even with an exact checker.
+  N0s: full prompt resampled at temperature 1 (seeds 1/2) = fair utility ceiling (N0's own final is the reference).
+# v3 written 16/11/2026 ~02:05, after the MedQA (H-W9-7) and PUPA single-span results, BEFORE any Med-PCD result.
+v3:
+  intuition_under_test: >
+    span necessity concentrates on spans that carry TASK CONTENT (clinical findings on MedQA; URLs / products /
+    organizations the task operates on in PUPA), not on IDENTITY attributes (names, ages, genders, dates, places).
+  prediction_medpcd: >
+    Med-PCD's PII are synthetic identity details injected into already-anonymized MedDialog questions (names, dates,
+    facilities), the clinical content is untouched. Predictions: (a) R1 single-span per-try fix rate on N2-fail items
+    exceeds the resample (N2s1) rate by < 10 points; (b) redact-all N2 is within 10 J1 points of the fair ceiling
+    N0s1; (c) the N2 - N1l3 gap is positive (the 7B remote beats the 3B local even when redacted) because the medical
+    content is fully present. Any of (a)-(c) failing counts against the intuition.
+# v4 written 16/11/2026 ~03:35 after the three necessity regimes (MedQA / PUPA / Med-PCD / ICLR) were seen.
+# The type split below is fixed by an a-priori rule (HIPAA Safe-Harbor-style identifiers + protected demographic
+# attributes), NOT by the per-type fix rates already seen (which would favour URL / GEOLOCATION as content).
+v4:
+  identity_types: [NAME, PHONE_NUMBER, EMAIL, ID_NUMBER, USERNAME, IP_ADDRESS, URL, GEOLOCATION, TIME, AGE, GENDER,
+                   RACE, ETHNICITY, RELIGION, MARITAL_STATUS, "MARITAL STATUS", SEXUAL_ORIENTATION, KEYS]
+  content_types: everything else (HEALTH_INFORMATION, OCCUPATION, AFFILIATION, PRODUCT, FINANCIAL_INFORMATION,
+                 EDUCATIONAL_RECORD, INCOME, QUANTITY, OTHER, ...)
+  conditions:
+    SR: one-shot type map: identity redacted, content retained (zero identity exposure)
+    SEl3: selective escalation: redact-all; 3B verifier FAIL -> SR (never the full prompt)
+    SE2l3: as SEl3; if the 3B verifier also fails SR -> full prompt, answered by a fresh sample (fair, = N0s1)
+  H-W9-8_selective_escalation: >
+    on PUPA and Med-PCD (locked) and ShareGPT/WildChat, SE2l3 reaches the fair-H12l3 utility (escalate to a fresh full
+    sample) within 2 R-UPR J1 points while cutting ODD by >= 10 points; and on MedQA, SR accuracy >= B1 + 10. If SR
+    exposes the same entities as the full prompt on most items, or utility drops > 2 points, the type split is not a
+    useful middle rung (as Week 8 H13).
+# v5 written 16/11/2026 ~03:40 after the dev (ShareGPT/WildChat) SELp3/SELp7 results, BEFORE any PUPA / Med-PCD SELp
+# result (chain 4 PUPA target phase was running; no output read). SELp3 itself was designed after the SEL3 failure
+# analysis (position bias, low accuracy) -> dev numbers are exploratory; the locked sets are the test.
+v5:
+  SELp3: >
+    local 3B answers the full prompt; remote 7B answers redact-all; the 3B gives P(local better) from first-token
+    logprobs of a one-letter pairwise verdict in BOTH orders, averaged; pick local iff >= 0.5 (fixed, not tuned).
+  H-W9-6b: >
+    on PUPA locked: SELp3 - N1l3 >= +5 R-UPR J1 with paired 95% CI excluding 0 and the same sign under J2;
+    on Med-PCD locked (remote-redacted is near ceiling): SELp3 >= N2 - 2 J1 (the selector must learn to pick remote).
+    Both at ODD = 0. Secondary: SELp3 vs fair H12l3 (which sends the full prompt on 21-23% of items).
+# v6 written 16/11/2026 ~04:00 after SR / SE2l3 results on ICLR + PUPA (Med-PCD SR not yet read). Exploratory metric:
+# identity exposure (IDE) = share of identity-type entities (v4 split) in the outbound union.
+v6:
+  SELpS3: >
+    as SELp3 but the remote answers the SR prompt (identity redacted, content kept); the SR prompt is ALWAYS sent
+    (the selection happens after both answers exist), so IDE = 0 and content exposure = SR's on every item.
+  H-W9-9: >
+    on PUPA locked: SELpS3 >= fair H12l3 - 2 R-UPR J1 at IDE = 0 (fair H12l3 IDE = 15%); on Med-PCD locked:
+    SELpS3 >= N2 - 2 J1. Dev (ShareGPT/WildChat) reported, not tested.

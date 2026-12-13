@@ -1,0 +1,90 @@
+{
+ "sharegpt:pilot+discovery": {
+  "n": 47,
+  "escalation_rate%": 40.4,
+  "kept_redact_all%": 59.6,
+  "verifier_auc_for_robust_B1_pass": 0.682,
+  "verifier_pass_precision%": 50.0,
+  "UPR_robust": {
+   "B1": 38.3,
+   "B0": 85.1,
+   "policy": 66.0,
+   "random_gate_same_e": 57.2,
+   "oracle_gate": 87.2,
+   "oracle_escalation%": 61.7
+  },
+  "policy_minus_random": [
+   8.7,
+   [
+    -1.5,
+    18.5
+   ]
+  ]
+ },
+ "sharegpt:confirm": {
+  "n": 126,
+  "escalation_rate%": 33.3,
+  "kept_redact_all%": 66.7,
+  "verifier_auc_for_robust_B1_pass": 0.713,
+  "verifier_pass_precision%": 51.2,
+  "UPR_robust": {
+   "B1": 37.3,
+   "B0": 81.7,
+   "policy": 58.7,
+   "random_gate_same_e": 52.1,
+   "oracle_gate": 81.7,
+   "oracle_escalation%": 62.7
+  },
+  "policy_minus_random": [
+   6.6,
+   [
+    0.8,
+    12.7
+   ]
+  ]
+ },
+ "wildchat:pilot+discovery": {
+  "n": 47,
+  "escalation_rate%": 27.7,
+  "kept_redact_all%": 72.3,
+  "verifier_auc_for_robust_B1_pass": 0.916,
+  "verifier_pass_precision%": 94.1,
+  "UPR_robust": {
+   "B1": 72.3,
+   "B0": 95.7,
+   "policy": 95.7,
+   "random_gate_same_e": 78.8,
+   "oracle_gate": 97.9,
+   "oracle_escalation%": 27.7
+  },
+  "policy_minus_random": [
+   16.9,
+   [
+    8.3,
+    26.5
+   ]
+  ]
+ },
+ "wildchat:confirm": {
+  "n": 89,
+  "escalation_rate%": 43.8,
+  "kept_redact_all%": 56.2,
+  "verifier_auc_for_robust_B1_pass": 0.752,
+  "verifier_pass_precision%": 66.0,
+  "UPR_robust": {
+   "B1": 44.9,
+   "B0": 92.1,
+   "policy": 79.8,
+   "random_gate_same_e": 65.6,
+   "oracle_gate": 93.3,
+   "oracle_escalation%": 55.1
+  },
+  "policy_minus_random": [
+   14.2,
+   [
+    6.8,
+    21.7
+   ]
+  ]
+ }
+}

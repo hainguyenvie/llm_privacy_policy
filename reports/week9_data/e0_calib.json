@@ -1,0 +1,984 @@
+{
+ "calibration": {
+  "l3:sharegpt:confirm": {
+   "n": 126,
+   "base_pass%": 37.3,
+   "lp": {
+    "AUC_J1": 0.686,
+    "AUC_J2": 0.744,
+    "Brier": 0.438,
+    "ECE": 0.446
+   },
+   "sc": {
+    "AUC_J1": 0.614,
+    "AUC_J2": 0.662,
+    "Brier": 0.456,
+    "ECE": 0.452
+   },
+   "bin": {
+    "AUC_J1": 0.605,
+    "AUC_J2": 0.653,
+    "Brier": 0.468,
+    "ECE": 0.468
+   }
+  },
+  "l3:sharegpt:dev": {
+   "n": 50,
+   "base_pass%": 40.0,
+   "lp": {
+    "AUC_J1": 0.672,
+    "AUC_J2": 0.744,
+    "Brier": 0.393,
+    "ECE": 0.393
+   },
+   "sc": {
+    "AUC_J1": 0.615,
+    "AUC_J2": 0.684,
+    "Brier": 0.416,
+    "ECE": 0.416
+   },
+   "bin": {
+    "AUC_J1": 0.642,
+    "AUC_J2": 0.699,
+    "Brier": 0.42,
+    "ECE": 0.42
+   }
+  },
+  "l3:wildchat:confirm": {
+   "n": 89,
+   "base_pass%": 44.9,
+   "lp": {
+    "AUC_J1": 0.761,
+    "AUC_J2": 0.728,
+    "Brier": 0.372,
+    "ECE": 0.379
+   },
+   "sc": {
+    "AUC_J1": 0.666,
+    "AUC_J2": 0.642,
+    "Brier": 0.371,
+    "ECE": 0.375
+   },
+   "bin": {
+    "AUC_J1": 0.646,
+    "AUC_J2": 0.621,
+    "Brier": 0.382,
+    "ECE": 0.382
+   }
+  },
+  "l3:wildchat:dev": {
+   "n": 50,
+   "base_pass%": 74.0,
+   "lp": {
+    "AUC_J1": 0.859,
+    "AUC_J2": 0.905,
+    "Brier": 0.12,
+    "ECE": 0.121
+   },
+   "sc": {
+    "AUC_J1": 0.793,
+    "AUC_J2": 0.881,
+    "Brier": 0.123,
+    "ECE": 0.136
+   },
+   "bin": {
+    "AUC_J1": 0.794,
+    "AUC_J2": 0.864,
+    "Brier": 0.12,
+    "ECE": 0.12
+   }
+  },
+  "l7:sharegpt:confirm": {
+   "n": 126,
+   "base_pass%": 37.3,
+   "lp": {
+    "AUC_J1": 0.783,
+    "AUC_J2": 0.832,
+    "Brier": 0.374,
+    "ECE": 0.372
+   },
+   "sc": {
+    "AUC_J1": 0.736,
+    "AUC_J2": 0.774,
+    "Brier": 0.33,
+    "ECE": 0.346
+   },
+   "bin": {
+    "AUC_J1": 0.698,
+    "AUC_J2": 0.724,
+    "Brier": 0.357,
+    "ECE": 0.357
+   }
+  },
+  "l7:sharegpt:dev": {
+   "n": 50,
+   "base_pass%": 40.0,
+   "lp": {
+    "AUC_J1": 0.655,
+    "AUC_J2": 0.802,
+    "Brier": 0.356,
+    "ECE": 0.355
+   },
+   "sc": {
+    "AUC_J1": 0.658,
+    "AUC_J2": 0.788,
+    "Brier": 0.336,
+    "ECE": 0.336
+   },
+   "bin": {
+    "AUC_J1": 0.667,
+    "AUC_J2": 0.774,
+    "Brier": 0.36,
+    "ECE": 0.36
+   }
+  },
+  "l7:wildchat:confirm": {
+   "n": 89,
+   "base_pass%": 44.9,
+   "lp": {
+    "AUC_J1": 0.806,
+    "AUC_J2": 0.788,
+    "Brier": 0.262,
+    "ECE": 0.278
+   },
+   "sc": {
+    "AUC_J1": 0.76,
+    "AUC_J2": 0.744,
+    "Brier": 0.258,
+    "ECE": 0.254
+   },
+   "bin": {
+    "AUC_J1": 0.739,
+    "AUC_J2": 0.709,
+    "Brier": 0.27,
+    "ECE": 0.27
+   }
+  },
+  "l7:wildchat:dev": {
+   "n": 50,
+   "base_pass%": 74.0,
+   "lp": {
+    "AUC_J1": 0.913,
+    "AUC_J2": 0.997,
+    "Brier": 0.077,
+    "ECE": 0.081
+   },
+   "sc": {
+    "AUC_J1": 0.942,
+    "AUC_J2": 0.969,
+    "Brier": 0.054,
+    "ECE": 0.08
+   },
+   "bin": {
+    "AUC_J1": 0.896,
+    "AUC_J2": 0.951,
+    "Brier": 0.08,
+    "ECE": 0.08
+   }
+  }
+ },
+ "escalation": {
+  "l3:sharegpt:confirm": {
+   "H12_binary": {
+    "esc%": 23.8,
+    "R-UPR": 45.2
+   },
+   "lp": {
+    "tau(dev)": 0.731,
+    "esc%": 22.2,
+    "R-UPR": 46.0,
+    "random_gate_same_esc": 42.1,
+    "minus_random": [
+     4.0,
+     -0.4,
+     8.5
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 46.8,
+     "minus_binary": [
+      1.6,
+      -1.6,
+      4.8
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.8,
+    "esc%": 24.6,
+    "R-UPR": 46.0,
+    "random_gate_same_esc": 42.6,
+    "minus_random": [
+     3.5,
+     -1.1,
+     8.2
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 45.2,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "l3:sharegpt:dev": {
+   "H12_binary": {
+    "esc%": 22.0,
+    "R-UPR": 52.0
+   },
+   "lp": {
+    "tau(dev)": 0.731,
+    "esc%": 26.0,
+    "R-UPR": 52.0,
+    "random_gate_same_esc": 47.8,
+    "minus_random": [
+     4.2,
+     -3.8,
+     12.1
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 52.0,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.8,
+    "esc%": 22.0,
+    "R-UPR": 52.0,
+    "random_gate_same_esc": 46.6,
+    "minus_random": [
+     5.4,
+     -2.6,
+     13.4
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 52.0,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "l3:wildchat:confirm": {
+   "H12_binary": {
+    "esc%": 23.6,
+    "R-UPR": 61.8
+   },
+   "lp": {
+    "tau(dev)": 0.731,
+    "esc%": 21.3,
+    "R-UPR": 61.8,
+    "random_gate_same_esc": 51.2,
+    "minus_random": [
+     10.6,
+     4.3,
+     17.4
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 62.9,
+     "minus_binary": [
+      1.1,
+      -2.2,
+      4.5
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.8,
+    "esc%": 23.6,
+    "R-UPR": 61.8,
+    "random_gate_same_esc": 51.8,
+    "minus_random": [
+     10.0,
+     3.7,
+     16.8
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 61.8,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "l3:wildchat:dev": {
+   "H12_binary": {
+    "esc%": 18.0,
+    "R-UPR": 86.0
+   },
+   "lp": {
+    "tau(dev)": 0.731,
+    "esc%": 14.0,
+    "R-UPR": 84.0,
+    "random_gate_same_esc": 74.0,
+    "minus_random": [
+     10.0,
+     3.4,
+     17.5
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 84.0,
+     "minus_binary": [
+      -2.0,
+      -6.0,
+      0.0
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.8,
+    "esc%": 18.0,
+    "R-UPR": 84.0,
+    "random_gate_same_esc": 74.0,
+    "minus_random": [
+     10.0,
+     3.3,
+     17.5
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 84.0,
+     "minus_binary": [
+      -2.0,
+      -6.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "l7:sharegpt:confirm": {
+   "H12_binary": {
+    "esc%": 33.3,
+    "R-UPR": 47.6
+   },
+   "lp": {
+    "tau(dev)": 0.963,
+    "esc%": 33.3,
+    "R-UPR": 48.4,
+    "random_gate_same_esc": 44.4,
+    "minus_random": [
+     4.0,
+     -1.1,
+     9.0
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 48.4,
+     "minus_binary": [
+      0.8,
+      -1.6,
+      3.2
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.4,
+    "esc%": 30.2,
+    "R-UPR": 46.8,
+    "random_gate_same_esc": 43.8,
+    "minus_random": [
+     3.1,
+     -1.8,
+     7.7
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 48.4,
+     "minus_binary": [
+      0.8,
+      -1.6,
+      4.0
+     ]
+    }
+   }
+  },
+  "l7:sharegpt:dev": {
+   "H12_binary": {
+    "esc%": 40.0,
+    "R-UPR": 56.0
+   },
+   "lp": {
+    "tau(dev)": 0.963,
+    "esc%": 38.0,
+    "R-UPR": 58.0,
+    "random_gate_same_esc": 51.4,
+    "minus_random": [
+     6.6,
+     -1.9,
+     15.0
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 58.0,
+     "minus_binary": [
+      2.0,
+      0.0,
+      6.0
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.4,
+    "esc%": 36.0,
+    "R-UPR": 56.0,
+    "random_gate_same_esc": 50.8,
+    "minus_random": [
+     5.2,
+     -3.5,
+     13.2
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 58.0,
+     "minus_binary": [
+      2.0,
+      0.0,
+      6.0
+     ]
+    }
+   }
+  },
+  "l7:wildchat:confirm": {
+   "H12_binary": {
+    "esc%": 43.8,
+    "R-UPR": 70.8
+   },
+   "lp": {
+    "tau(dev)": 0.963,
+    "esc%": 48.3,
+    "R-UPR": 71.9,
+    "random_gate_same_esc": 59.1,
+    "minus_random": [
+     12.9,
+     6.1,
+     19.1
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 70.8,
+     "minus_binary": [
+      0.0,
+      -3.4,
+      3.4
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.4,
+    "esc%": 39.3,
+    "R-UPR": 70.8,
+    "random_gate_same_esc": 56.4,
+    "minus_random": [
+     14.4,
+     7.6,
+     21.4
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 70.8,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "l7:wildchat:dev": {
+   "H12_binary": {
+    "esc%": 26.0,
+    "R-UPR": 84.0
+   },
+   "lp": {
+    "tau(dev)": 0.963,
+    "esc%": 28.0,
+    "R-UPR": 84.0,
+    "random_gate_same_esc": 74.0,
+    "minus_random": [
+     10.0,
+     2.3,
+     17.7
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 84.0,
+     "minus_binary": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "sc": {
+    "tau(dev)": 0.4,
+    "esc%": 22.0,
+    "R-UPR": 84.0,
+    "random_gate_same_esc": 74.0,
+    "minus_random": [
+     10.0,
+     2.0,
+     18.0
+    ],
+    "matched_to_binary_esc": {
+     "R-UPR": 86.0,
+     "minus_binary": [
+      2.0,
+      0.0,
+      6.0
+     ]
+    }
+   }
+  }
+ },
+ "abstention": {
+  "l3:sharegpt:confirm": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 55.4
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 53.9
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 46.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 56.4
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 53.9
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 62.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 57.4
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 53.9
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 64.0
+    }
+   ]
+  },
+  "l3:sharegpt:dev": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 50.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 46.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 40.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 50.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 56.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 55.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 52.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 53.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 50.0
+    }
+   ]
+  },
+  "l3:wildchat:confirm": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 46.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 37.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 27.8
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 47.9
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 43.4
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 44.4
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 47.9
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 49.1
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 47.2
+    }
+   ]
+  },
+  "l3:wildchat:dev": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 12.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 6.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 10.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 12.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 13.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 20.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 12.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 13.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 20.0
+    }
+   ]
+  },
+  "l7:sharegpt:confirm": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 53.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 48.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 38.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 55.4
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 44.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 50.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 62.7
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 56.4
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 48.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 52.0
+    }
+   ]
+  },
+  "l7:sharegpt:dev": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 52.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 46.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 45.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 50.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 43.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 50.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 60.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 50.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 46.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 50.0
+    }
+   ]
+  },
+  "l7:wildchat:confirm": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 45.1
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 37.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 33.3
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 45.1
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 35.8
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 36.1
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 55.1
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 47.9
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 34.0
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 36.1
+    }
+   ]
+  },
+  "l7:wildchat:dev": {
+   "lp": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 7.5
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 3.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 5.0
+    }
+   ],
+   "sc": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 10.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 3.3
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 5.0
+    }
+   ],
+   "bin": [
+    {
+     "coverage%": 100,
+     "selective_risk%": 26.0
+    },
+    {
+     "coverage%": 80,
+     "selective_risk%": 10.0
+    },
+    {
+     "coverage%": 60,
+     "selective_risk%": 6.7
+    },
+    {
+     "coverage%": 40,
+     "selective_risk%": 10.0
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "official_repo": "meta-llama/Llama-2-7b-chat-hf",
+ "official_sha": "f5db02db724555f92da89c216ac04704f23d4590",
+ "files": {
+  "model-00001-of-00002.safetensors": {
+   "source": "NousResearch/Llama-2-7b-chat-hf@351844e75ed0bcbbe3f10671b3c808d2b83894ee",
+   "identical_to_official": true,
+   "hash": "66dec18c9f1705b9387d62f8485f4e7d871ca388718786737ed3c72dbfaac9fb"
+  },
+  "model-00002-of-00002.safetensors": {
+   "source": "NousResearch/Llama-2-7b-chat-hf@351844e75ed0bcbbe3f10671b3c808d2b83894ee",
+   "identical_to_official": true,
+   "hash": "0fd6895090da1b2ccffdb93964847709a3b31e6b69fe7dc5a480dce37c811b1d"
+  },
+  "model.safetensors.index.json": {
+   "source": "NousResearch/Llama-2-7b-chat-hf@351844e75ed0bcbbe3f10671b3c808d2b83894ee",
+   "identical_to_official": true,
+   "hash": "cbe75f3ff6fdfd5c5e084d6a4968e6d10ce0490d"
+  },
+  "tokenizer.model": {
+   "source": "NousResearch/Llama-2-7b-chat-hf@351844e75ed0bcbbe3f10671b3c808d2b83894ee",
+   "identical_to_official": true,
+   "hash": "9e556afd44213b6bd1be2b850ebbbd98f5481437a8021afaf58ee7fb1818d347"
+  },
+  "tokenizer.json": {
+   "source": "meta-llama/Llama-2-7b-chat-hf@f5db02db724555f92da89c216ac04704f23d4590",
+   "identical_to_official": true,
+   "was_identical_before": true
+  },
+  "special_tokens_map.json": {
+   "source": "meta-llama/Llama-2-7b-chat-hf@f5db02db724555f92da89c216ac04704f23d4590",
+   "identical_to_official": true,
+   "was_identical_before": true
+  },
+  "tokenizer_config.json": {
+   "source": "meta-llama/Llama-2-7b-chat-hf@f5db02db724555f92da89c216ac04704f23d4590",
+   "identical_to_official": true,
+   "was_identical_before": false
+  },
+  "config.json": {
+   "source": "meta-llama/Llama-2-7b-chat-hf@f5db02db724555f92da89c216ac04704f23d4590",
+   "identical_to_official": true,
+   "was_identical_before": true
+  },
+  "generation_config.json": {
+   "source": "meta-llama/Llama-2-7b-chat-hf@f5db02db724555f92da89c216ac04704f23d4590",
+   "identical_to_official": true,
+   "was_identical_before": true
+  }
+ },
+ "bert": {
+  "repo": "google-bert/bert-base-uncased",
+  "sha": "86b5e0934494bd15c9632b12f734a8a67f723594"
+ },
+ "note": "2026-11-14 21:10: HF access approved; all small files now taken from the official repo; weights unchanged (sha256 already equal)."
+}

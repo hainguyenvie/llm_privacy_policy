@@ -1,0 +1,190 @@
+{
+ "sharegpt": {
+  "n": 176,
+  "UPR": {
+   "B0": 86.9,
+   "B1": 42.6,
+   "B2": 27.8,
+   "B4": 32.4,
+   "B5": 93.8
+  },
+  "B1-B4": [
+   10.2,
+   [
+    1.7,
+    19.3
+   ]
+  ],
+  "B1-B2": [
+   14.8,
+   [
+    6.2,
+    22.7
+   ]
+  ],
+  "B5-B1": [
+   51.1,
+   [
+    43.8,
+    58.0
+   ]
+  ],
+  "B1-B0": [
+   -44.3,
+   [
+    -52.3,
+    -36.4
+   ]
+  ],
+  "counts": {
+   "b0_pass": 153,
+   "b1_pass": 75,
+   "b1_pass_search_less_private": 43,
+   "  of which: some redact probe failed": 43,
+   "  of which: some entity frozen": 27,
+   "  of which: search FAIL": 0,
+   "b4_pass_b1_fail": 21,
+   "b4_fail_b1_pass": 39
+  }
+ },
+ "wildchat": {
+  "n": 139,
+  "UPR": {
+   "B0": 94.2,
+   "B1": 58.3,
+   "B2": 31.7,
+   "B4": 38.8,
+   "B5": 96.4
+  },
+  "B1-B4": [
+   19.4,
+   [
+    8.6,
+    29.5
+   ]
+  ],
+  "B1-B2": [
+   26.6,
+   [
+    16.5,
+    36.0
+   ]
+  ],
+  "B5-B1": [
+   38.1,
+   [
+    30.2,
+    46.0
+   ]
+  ],
+  "B1-B0": [
+   -36.0,
+   [
+    -44.6,
+    -28.1
+   ]
+  ],
+  "counts": {
+   "b0_pass": 131,
+   "b1_pass": 81,
+   "b1_pass_search_less_private": 24,
+   "  of which: some redact probe failed": 24,
+   "  of which: some entity frozen": 13,
+   "  of which: search FAIL": 1,
+   "b4_pass_b1_fail": 15,
+   "b4_fail_b1_pass": 42
+  }
+ },
+ "casehold": {
+  "n": 110,
+  "UPR": {
+   "B0": 96.4,
+   "B1": 95.5,
+   "B2": 94.5,
+   "B4": 95.5,
+   "B5": 96.4
+  },
+  "B1-B4": [
+   0.0,
+   [
+    -2.7,
+    2.7
+   ]
+  ],
+  "B1-B2": [
+   0.9,
+   [
+    -1.8,
+    3.6
+   ]
+  ],
+  "B5-B1": [
+   0.9,
+   [
+    0.0,
+    2.7
+   ]
+  ],
+  "B1-B0": [
+   -0.9,
+   [
+    -2.7,
+    0.0
+   ]
+  ],
+  "counts": {
+   "b0_pass": 106,
+   "b1_pass": 105,
+   "b4_pass_b1_fail": 1,
+   "b4_fail_b1_pass": 1
+  }
+ },
+ "medqa": {
+  "n": 108,
+  "UPR": {
+   "B0": 99.1,
+   "B1": 75.9,
+   "B2": 92.6,
+   "B4": 91.7,
+   "B5": 99.1
+  },
+  "B1-B4": [
+   -15.7,
+   [
+    -23.1,
+    -8.3
+   ]
+  ],
+  "B1-B2": [
+   -16.7,
+   [
+    -24.1,
+    -9.3
+   ]
+  ],
+  "B5-B1": [
+   23.1,
+   [
+    15.7,
+    31.5
+   ]
+  ],
+  "B1-B0": [
+   -23.1,
+   [
+    -31.5,
+    -15.7
+   ]
+  ],
+  "counts": {
+   "b0_pass": 107,
+   "b4_pass_b1_fail": 18,
+   "b4_fail_b1_pass": 1,
+   "b1_pass": 82,
+   "b1_pass_search_less_private": 4,
+   "  of which: some redact probe failed": 4,
+   "  of which: some entity frozen": 0,
+   "  of which: search FAIL": 0
+  }
+ }
+}

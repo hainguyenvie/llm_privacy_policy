@@ -1,0 +1,142 @@
+{
+  "ws": "/workspace/priv_aware_llm",
+  "code_root": "/workspace/priv_aware_llm/code",
+  "prep_dir": "/workspace/priv_aware_llm/data/w15/prepared",
+  "all_w15_frozen_hashes_match": true,
+  "frozen_w15_splits": {
+    "peep_tdev.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/peep_tdev.jsonl",
+      "n_rows": 160,
+      "sha256": "8cdae1c1873f9d82536356cfec6e40db27b68875b3f6b56213fc3e3b6763ed2d",
+      "expected_prefix": "8cdae1c1",
+      "hash_match": true
+    },
+    "peep_long.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/peep_long.jsonl",
+      "n_rows": 320,
+      "sha256": "b230beebf082f54dac18e4a10248677c5129c9b8abd6cc8411ea129441fbe7ac",
+      "expected_prefix": "b230beeb",
+      "hash_match": true
+    },
+    "peep_probes.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/peep_probes.jsonl",
+      "n_rows": 100,
+      "sha256": "760cc589f8120a7088d6b77efa3704dbb20602354bd57b0e0cc31792c405e53f",
+      "expected_prefix": "760cc589",
+      "hash_match": true
+    },
+    "privasis_zero.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/privasis_zero.jsonl",
+      "n_rows": 300,
+      "sha256": "7bee22ae48c96226f3ff307c898249eac8c04751135740f03e82a8ef9f9385ec",
+      "expected_prefix": "7bee22ae",
+      "hash_match": true
+    },
+    "quasileak_shift.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/quasileak_shift.jsonl",
+      "n_rows": 500,
+      "sha256": "40d3df0e9dfa4c2998836ecf1dc10532a082015bf7394cff915eddc0f12b3710",
+      "expected_prefix": "40d3df0e",
+      "hash_match": true
+    },
+    "redacbench.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/redacbench.jsonl",
+      "n_rows": 514,
+      "sha256": "9ea2992abbdd304cfdecec69fa34d761a2ed2c9c8441f4000231e9b21cd6c879",
+      "expected_prefix": "9ea2992a",
+      "hash_match": true
+    }
+  },
+  "untouched_train_splits": {
+    "quasileak_train": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/data/w15/quasileak/data/qlb/train.jsonl.gz",
+      "n_rows": 3500,
+      "overlap_test_ids": 0,
+      "overlap_test_docs": 0
+    },
+    "peep_train": {
+      "peep_fit.jsonl": {
+        "present": true,
+        "path": "/workspace/priv_aware_llm/code/data/w12/peep_fit.jsonl",
+        "n_rows": 2668,
+        "overlap_peep_tdev": 0,
+        "overlap_peep_long": 0
+      },
+      "peep_val.jsonl": {
+        "present": true,
+        "path": "/workspace/priv_aware_llm/code/data/w12/peep_val.jsonl",
+        "n_rows": 322,
+        "overlap_peep_tdev": 0,
+        "overlap_peep_long": 0
+      }
+    }
+  },
+  "models": {
+    "B1_Privasis-Cleaner-4B": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/models/Privasis-Cleaner-4B",
+      "has_config": true,
+      "n_safetensors": 2,
+      "size_gb": 7.507
+    },
+    "B2_Llama-3.1-8B-Instruct": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct",
+      "has_config": true,
+      "n_safetensors": 4,
+      "size_gb": 14.966
+    },
+    "B3_gemma-4-31b-it-FP8-dynamic": {
+      "present": false,
+      "path": "/workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic"
+    },
+    "judge_gpt-oss-120b": {
+      "present": false,
+      "path": "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    },
+    "B4_opf": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/models/opf",
+      "has_config": true,
+      "n_safetensors": 1,
+      "size_gb": 2.607
+    },
+    "opt_Qwen3-4B": {
+      "present": false,
+      "path": "/workspace/priv_aware_llm/models/Qwen3-4B"
+    },
+    "opt_Qwen2.5-3B-Instruct": {
+      "present": false,
+      "path": "/workspace/priv_aware_llm/models/Qwen2.5-3B-Instruct"
+    },
+    "opt_w14_j2": {
+      "present": false,
+      "path": "/workspace/priv_aware_llm/models/w14_j2"
+    }
+  },
+  "hf_hub_cached": [],
+  "cached_peep_full_refs": {
+    "remote_FULL__peep_tdev.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/runs/w15/remote_FULL__peep_tdev.jsonl",
+      "n_rows": 160
+    },
+    "remote_FULL__peep_long.jsonl": {
+      "present": true,
+      "path": "/workspace/priv_aware_llm/runs/w15/remote_FULL__peep_long.jsonl",
+      "n_rows": 320
+    }
+  },
+  "eval_scripts": {
+    "w15_eval.py": true,
+    "w15_audit.py": true,
+    "w15_run.py": true
+  }
+}

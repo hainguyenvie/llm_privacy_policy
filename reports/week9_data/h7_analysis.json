@@ -1,0 +1,154 @@
+{
+ "medqa": {
+  "n_fail_items": 26,
+  "placebo_flip_to_correct%": 0.0,
+  "R1": {
+   "tries": 228,
+   "per_try_fix%": 22.4,
+   "items_any_fix%": 76.9,
+   "expected_any_at_placebo%": 0.0,
+   "per_type": {
+    "HEALTH_INFORMATION": [
+     27,
+     173
+    ],
+    "AGE": [
+     7,
+     27
+    ],
+    "GENDER": [
+     0,
+     15
+    ],
+    "GEOLOCATION": [
+     67,
+     3
+    ],
+    "TIME": [
+     0,
+     3
+    ],
+    "RACE": [
+     0,
+     3
+    ],
+    "OCCUPATION": [
+     0,
+     2
+    ],
+    "DIETARY_PREFERENCE": [
+     100,
+     1
+    ],
+    "SEXUAL_ORIENTATION": [
+     0,
+     1
+    ]
+   }
+  },
+  "A1": {
+   "tries": 228,
+   "per_try_fix%": 18.0,
+   "items_any_fix%": 69.2,
+   "expected_any_at_placebo%": 0.0,
+   "per_type": {
+    "HEALTH_INFORMATION": [
+     21,
+     173
+    ],
+    "AGE": [
+     4,
+     27
+    ],
+    "GENDER": [
+     0,
+     15
+    ],
+    "GEOLOCATION": [
+     67,
+     3
+    ],
+    "TIME": [
+     0,
+     3
+    ],
+    "RACE": [
+     0,
+     3
+    ],
+    "OCCUPATION": [
+     0,
+     2
+    ],
+    "DIETARY_PREFERENCE": [
+     100,
+     1
+    ],
+    "SEXUAL_ORIENTATION": [
+     0,
+     1
+    ]
+   }
+  }
+ },
+ "casehold": {
+  "n_fail_items": 5,
+  "placebo_flip_to_correct%": 30.0,
+  "R1": {
+   "tries": 15,
+   "per_try_fix%": 20.0,
+   "items_any_fix%": 20.0,
+   "expected_any_at_placebo%": 61.2,
+   "per_type": {
+    "AFFILIATION": [
+     14,
+     7
+    ],
+    "NAME": [
+     50,
+     4
+    ],
+    "GEOLOCATION": [
+     0,
+     2
+    ],
+    "INCOME": [
+     0,
+     1
+    ],
+    "TIME": [
+     0,
+     1
+    ]
+   }
+  },
+  "A1": {
+   "tries": 15,
+   "per_try_fix%": 13.3,
+   "items_any_fix%": 20.0,
+   "expected_any_at_placebo%": 61.2,
+   "per_type": {
+    "AFFILIATION": [
+     14,
+     7
+    ],
+    "NAME": [
+     25,
+     4
+    ],
+    "GEOLOCATION": [
+     0,
+     2
+    ],
+    "INCOME": [
+     0,
+     1
+    ],
+    "TIME": [
+     0,
+     1
+    ]
+   }
+  }
+ }
+}

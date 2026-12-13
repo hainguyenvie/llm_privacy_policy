@@ -1,0 +1,70 @@
+{
+ "sharegpt": {
+  "n": 126,
+  "B1i": {
+   "rep0": 41.3,
+   "rep1": 40.5,
+   "rep2": 42.9,
+   "robust": 36.5,
+   "lattice_mean": 13.68
+  },
+  "HY": {
+   "rep0": 33.3,
+   "rep1": 36.5,
+   "rep2": 34.1,
+   "robust": 30.2,
+   "lattice_mean": 0.0
+  },
+  "HYi": {
+   "rep0": 38.9,
+   "rep1": 38.9,
+   "rep2": 40.5,
+   "robust": 36.5,
+   "lattice_mean": 0.0
+  },
+  "B5R_vs_B5": {
+   "robust_UPR_diff": [
+    0.0,
+    [
+     0,
+     0
+    ]
+   ],
+   "lattice_diff_mean": 0.0
+  }
+ },
+ "wildchat": {
+  "n": 89,
+  "B1i": {
+   "rep0": 48.3,
+   "rep1": 50.6,
+   "rep2": 47.2,
+   "robust": 44.9,
+   "lattice_mean": 10.49
+  },
+  "HY": {
+   "rep0": 46.1,
+   "rep1": 42.7,
+   "rep2": 43.8,
+   "robust": 37.1,
+   "lattice_mean": 0.0
+  },
+  "HYi": {
+   "rep0": 42.7,
+   "rep1": 42.7,
+   "rep2": 41.6,
+   "robust": 38.2,
+   "lattice_mean": 0.0
+  },
+  "B5R_vs_B5": {
+   "robust_UPR_diff": [
+    0.0,
+    [
+     0,
+     0
+    ]
+   ],
+   "lattice_diff_mean": 0.0
+  }
+ }
+}

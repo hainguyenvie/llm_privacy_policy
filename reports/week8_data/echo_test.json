@@ -1,0 +1,78 @@
+{
+ "sharegpt:pilot+discovery": {
+  "entities": 283,
+  "echo_share%": 56.9,
+  "redact_alone_pass%": {
+   "echo": 51.6,
+   "noecho": 76.2
+  },
+  "abstract_alone_pass%": {
+   "echo": 63.4,
+   "noecho": 77.9
+  },
+  "redact_pass_diff_echo_minus_noecho": [
+   -24.7,
+   [
+    -35.4,
+    -14.2
+   ]
+  ]
+ },
+ "sharegpt:confirm": {
+  "entities": 731,
+  "echo_share%": 60.9,
+  "redact_alone_pass%": {
+   "echo": 62.9,
+   "noecho": 76.9
+  },
+  "abstract_alone_pass%": {
+   "echo": 58.4,
+   "noecho": 79.0
+  },
+  "redact_pass_diff_echo_minus_noecho": [
+   -14.0,
+   [
+    -20.8,
+    -7.5
+   ]
+  ]
+ },
+ "wildchat:pilot+discovery": {
+  "entities": 315,
+  "echo_share%": 62.2,
+  "redact_alone_pass%": {
+   "echo": 78.1,
+   "noecho": 91.6
+  },
+  "abstract_alone_pass%": {
+   "echo": 63.3,
+   "noecho": 94.1
+  },
+  "redact_pass_diff_echo_minus_noecho": [
+   -13.5,
+   [
+    -20.9,
+    -5.6
+   ]
+  ]
+ },
+ "wildchat:confirm": {
+  "entities": 444,
+  "echo_share%": 73.4,
+  "redact_alone_pass%": {
+   "echo": 81.9,
+   "noecho": 69.5
+  },
+  "abstract_alone_pass%": {
+   "echo": 60.7,
+   "noecho": 70.3
+  },
+  "redact_pass_diff_echo_minus_noecho": [
+   12.4,
+   [
+    3.6,
+    22.0
+   ]
+  ]
+ }
+}

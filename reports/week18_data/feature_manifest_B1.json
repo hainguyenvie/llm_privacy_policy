@@ -1,0 +1,93 @@
+{
+  "backbone": "B1",
+  "datasets": {
+    "quasileak": {
+      "backbone": "B1",
+      "dataset": "quasileak",
+      "path": "/workspace/priv_aware_llm/runs/w18/features/B1__quasileak.pt",
+      "size_mb": 2901.64,
+      "n_docs": 1500,
+      "n_unit_arms": 20682,
+      "n_valid_all_layouts": 20682,
+      "n_unique_policies": 842,
+      "trunc_doc_arms": 0,
+      "trunc_units": 0,
+      "extracted_layers": [
+        0,
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "elapsed_sec": 515.7
+    },
+    "privasis": {
+      "backbone": "B1",
+      "dataset": "privasis",
+      "path": "/workspace/priv_aware_llm/runs/w18/features/B1__privasis.pt",
+      "size_mb": 413.73,
+      "n_docs": 300,
+      "n_unit_arms": 2826,
+      "n_valid_all_layouts": 2820,
+      "n_unique_policies": 600,
+      "trunc_doc_arms": 9,
+      "trunc_units": 6,
+      "extracted_layers": [
+        0,
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "elapsed_sec": 158.32
+    },
+    "peep": {
+      "backbone": "B1",
+      "dataset": "peep",
+      "path": "/workspace/priv_aware_llm/runs/w18/features/B1__peep.pt",
+      "size_mb": 566.55,
+      "n_docs": 1082,
+      "n_unit_arms": 3816,
+      "n_valid_all_layouts": 3816,
+      "n_unique_policies": 1081,
+      "trunc_doc_arms": 0,
+      "trunc_units": 0,
+      "extracted_layers": [
+        0,
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "elapsed_sec": 173.41
+    },
+    "redacbench": {
+      "backbone": "B1",
+      "dataset": "redacbench",
+      "path": "/workspace/priv_aware_llm/runs/w18/features/B1__redacbench.pt",
+      "size_mb": 821.44,
+      "n_docs": 514,
+      "n_unit_arms": 5787,
+      "n_valid_all_layouts": 5787,
+      "n_unique_policies": 513,
+      "trunc_doc_arms": 0,
+      "trunc_units": 0,
+      "extracted_layers": [
+        0,
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "elapsed_sec": 106.0
+    }
+  }
+}

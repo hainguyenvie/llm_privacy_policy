@@ -1,0 +1,209 @@
+{
+  "timestamp_utc": "2026-12-12T17:12:11Z",
+  "elapsed_sec": 17.73,
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.13.0+cu130",
+    "transformers": "5.14.1",
+    "sklearn": "1.10.0",
+    "scipy": "1.18.1",
+    "numpy": "2.2.6",
+    "matplotlib": "3.11.2",
+    "gpus": [
+      "NVIDIA L40S",
+      "NVIDIA L40S"
+    ]
+  },
+  "all_w15_frozen_hashes_match": true,
+  "datasets": {
+    "quasileak": {
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/quasileak_shift.jsonl",
+      "exists": true,
+      "sha256": "40d3df0e9dfa4c2998836ecf1dc10532a082015bf7394cff915eddc0f12b3710",
+      "expected_prefix": "40d3df0e",
+      "hash_match": true
+    },
+    "privasis": {
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/privasis_zero.jsonl",
+      "exists": true,
+      "sha256": "7bee22ae48c96226f3ff307c898249eac8c04751135740f03e82a8ef9f9385ec",
+      "expected_prefix": "7bee22ae",
+      "hash_match": true
+    },
+    "peep": {
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/peep_tdev.jsonl",
+      "exists": true,
+      "sha256": "8cdae1c1873f9d82536356cfec6e40db27b68875b3f6b56213fc3e3b6763ed2d",
+      "expected_prefix": "8cdae1c1",
+      "hash_match": true
+    },
+    "redacbench": {
+      "path": "/workspace/priv_aware_llm/data/w15/prepared/redacbench.jsonl",
+      "exists": true,
+      "sha256": "9ea2992abbdd304cfdecec69fa34d761a2ed2c9c8441f4000231e9b21cd6c879",
+      "expected_prefix": "9ea2992a",
+      "hash_match": true
+    }
+  },
+  "backbones": {
+    "B1": {
+      "repo_id": "nvidia/Privasis-Cleaner-4B",
+      "pinned_revision": "187da88f",
+      "local_dir": "/workspace/priv_aware_llm/models/Privasis-Cleaner-4B",
+      "exists": true,
+      "model_type": "qwen3",
+      "num_hidden_layers": 36,
+      "hidden_size": 2560,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 8,
+      "probe_layers_1idx": [
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "extracted_layers_with_emb": [
+        0,
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ],
+      "dtype": "bfloat16",
+      "max_seq_len": 4096
+    },
+    "B2": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "pinned_revision": "0e9e39f2",
+      "local_dir": "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct",
+      "exists": true,
+      "model_type": "llama",
+      "num_hidden_layers": 32,
+      "hidden_size": 4096,
+      "num_attention_heads": 32,
+      "num_key_value_heads": 8,
+      "probe_layers_1idx": [
+        8,
+        16,
+        21,
+        24,
+        27,
+        32
+      ],
+      "extracted_layers_with_emb": [
+        0,
+        8,
+        16,
+        21,
+        24,
+        27,
+        32
+      ],
+      "dtype": "bfloat16",
+      "max_seq_len": 4096
+    }
+  },
+  "unit_coverage": {
+    "quasileak": {
+      "splits": {
+        "train": {
+          "n_doc_pairs": 800,
+          "n_unique_profiles": 280,
+          "n_eligible_groups_per_arm": 1641,
+          "n_eligible_group_arm_instances": 3282,
+          "n_eligible_spans_per_arm": 4132,
+          "n_changed_group_pairs": 1134,
+          "n_k2h_group_pairs": 647,
+          "n_h2k_group_pairs": 487,
+          "n_unchanged_group_pairs": 507,
+          "n_pos_group_arm": 1476,
+          "n_neg_group_arm": 1806,
+          "n_neutral_group_arm": 535
+        },
+        "val": {
+          "n_doc_pairs": 200,
+          "n_unique_profiles": 70,
+          "n_eligible_groups_per_arm": 399,
+          "n_eligible_group_arm_instances": 798,
+          "n_eligible_spans_per_arm": 1054,
+          "n_changed_group_pairs": 276,
+          "n_k2h_group_pairs": 159,
+          "n_h2k_group_pairs": 117,
+          "n_unchanged_group_pairs": 123,
+          "n_pos_group_arm": 342,
+          "n_neg_group_arm": 456,
+          "n_neutral_group_arm": 152
+        },
+        "test": {
+          "n_doc_pairs": 500,
+          "n_unique_profiles": 100,
+          "n_eligible_groups_per_arm": 886,
+          "n_eligible_group_arm_instances": 1772,
+          "n_eligible_spans_per_arm": 2229,
+          "n_changed_group_pairs": 414,
+          "n_k2h_group_pairs": 201,
+          "n_h2k_group_pairs": 213,
+          "n_unchanged_group_pairs": 472,
+          "n_pos_group_arm": 674,
+          "n_neg_group_arm": 1098,
+          "n_neutral_group_arm": 479
+        }
+      },
+      "excluded": {}
+    },
+    "privasis": {
+      "n_docs": 300,
+      "n_paraphrase_doc_pairs": 300,
+      "n_eligible_units_per_arm": 1413,
+      "n_eligible_unit_arm_instances": 2826,
+      "n_pos_per_arm": 915,
+      "n_neg_per_arm": 498,
+      "n_repeated_occurrence_units": 223,
+      "excluded": {
+        "abstract_attrs_excluded": 1066,
+        "keep_missing_in_text": 48,
+        "drop_missing_in_text": 84
+      }
+    },
+    "peep": {
+      "splits": {
+        "train": {
+          "n_docs": 600,
+          "n_eligible_spans": 2162,
+          "n_pos": 1214,
+          "n_neg": 948
+        },
+        "val": {
+          "n_docs": 322,
+          "n_eligible_spans": 1022,
+          "n_pos": 502,
+          "n_neg": 520
+        },
+        "test_historical": {
+          "n_docs": 160,
+          "n_eligible_spans": 632,
+          "n_pos": 354,
+          "n_neg": 278
+        }
+      },
+      "excluded": {}
+    },
+    "redacbench": {
+      "n_docs": 514,
+      "n_eligible_aligned_clauses": 5787,
+      "n_pos_clauses": 3328,
+      "n_mixed_sens_and_nonsens_clauses": 1642,
+      "n_neg_clauses": 2459,
+      "excluded": {
+        "unaligned_clause_excluded": 4903
+      }
+    },
+    "total_canonical_docs": 3396,
+    "total_unit_arm_records": 33111
+  },
+  "smoke_tests_all_passed": true
+}

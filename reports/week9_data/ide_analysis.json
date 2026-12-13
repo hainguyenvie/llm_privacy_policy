@@ -1,0 +1,134 @@
+{
+ "sharegpt": {
+  "identity_share_of_entities%": 78.6,
+  "N2": {
+   "R-UPR_J1": 38.1,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "SR": {
+   "R-UPR_J1": 44.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 46.8,
+   "items_any_identity_sent%": 0.0
+  },
+  "SE2l3": {
+   "R-UPR_J1": 47.2,
+   "identity_exposed%": 19.2,
+   "content_exposed%": 5.5,
+   "items_any_identity_sent%": 19.3
+  },
+  "H12l3": {
+   "R-UPR_J1": 47.2,
+   "identity_exposed%": 23.2,
+   "content_exposed%": 6.2,
+   "items_any_identity_sent%": 23.3
+  },
+  "SELp3": {
+   "R-UPR_J1": 53.4,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  }
+ },
+ "wildchat": {
+  "identity_share_of_entities%": 77.6,
+  "N2": {
+   "R-UPR_J1": 55.4,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "SR": {
+   "R-UPR_J1": 59.7,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 53.4,
+   "items_any_identity_sent%": 0.0
+  },
+  "SE2l3": {
+   "R-UPR_J1": 69.8,
+   "identity_exposed%": 15.8,
+   "content_exposed%": 9.0,
+   "items_any_identity_sent%": 15.8
+  },
+  "H12l3": {
+   "R-UPR_J1": 70.5,
+   "identity_exposed%": 21.6,
+   "content_exposed%": 9.4,
+   "items_any_identity_sent%": 21.6
+  },
+  "SELp3": {
+   "R-UPR_J1": 66.2,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  }
+ },
+ "pupa": {
+  "identity_share_of_entities%": 69.9,
+  "N2": {
+   "R-UPR_J1": 61.1,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "SR": {
+   "R-UPR_J1": 70.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 36.7,
+   "items_any_identity_sent%": 0.0
+  },
+  "SE2l3": {
+   "R-UPR_J1": 70.6,
+   "identity_exposed%": 14.5,
+   "content_exposed%": 9.1,
+   "items_any_identity_sent%": 14.5
+  },
+  "H12l3": {
+   "R-UPR_J1": 69.9,
+   "identity_exposed%": 15.2,
+   "content_exposed%": 9.1,
+   "items_any_identity_sent%": 15.2
+  },
+  "SELp3": {
+   "R-UPR_J1": 64.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  }
+ },
+ "medpcd": {
+  "identity_share_of_entities%": 58.3,
+  "N2": {
+   "R-UPR_J1": 65.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "SR": {
+   "R-UPR_J1": 79.3,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 53.7,
+   "items_any_identity_sent%": 0.0
+  },
+  "SE2l3": {
+   "R-UPR_J1": 65.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "H12l3": {
+   "R-UPR_J1": 65.9,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  },
+  "SELp3": {
+   "R-UPR_J1": 63.4,
+   "identity_exposed%": 0.0,
+   "content_exposed%": 0.0,
+   "items_any_identity_sent%": 0.0
+  }
+ }
+}

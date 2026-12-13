@@ -1,0 +1,77 @@
+{
+ "source": "guillemram97/PEEP@aa0f6c104d6af746d01c6a7ddf1837eea18e4dc4 (ODC-BY): train split -> fit/val/tdev; W11 peep_pool (test split, unread) -> fresh/reserve",
+ "rules": "(protocol v0, written before any model output on these rows):\n  train source  PEEP official TRAIN split (peep_train.csv, guillemram97/PEEP@aa0f6c1). Same parsing / gold-span rules\n                as W11 (scripts/w11_prepare_peep.py: verbatim, word-bounded requisite values; NOT SHARE wins).\n                eligible = English, low_relevance False, 40 <= len <= 3000 chars, >= 1 gold span (SHARE or NOT SHARE).\n  dedup         drop a train row if its text is an exact / near duplicate (word-5-gram Jaccard >= 0.5) of ANY W11 PEEP\n                test-derived row (dev / lock / pool), of the W8-W10 / PUPA reference texts, or of an earlier train row\n                (near-duplicate groups collapse to the first member by idx_wildchat).\n  train split   bucket = int(sha256(\"w12-peep-train\" + idx_wildchat), 16) % 10:\n                  0 -> peep_val   (probe layer / threshold selection; offline only)\n                  1 -> peep_tdev  (E2E dev: rows with >= 1 NOT SHARE verbatim span, stratified 1 / 2-3 / 4+, 160)\n                  2..9 -> peep_fit (probe / text-only baseline training)\n  fresh holdout W11 peep_pool (624 rows of the PEEP TEST split, never read for any result): ordered by the W11 order\n                hash, stratified exactly like W11 -> peep_fresh 240 (read once, D6) and peep_reserve (the rest; kept\n                blind for Week 13).",
+ "stats": {
+  "train_rows": 10697,
+  "no_verbatim_span": 1274,
+  "len_out": 611,
+  "parse_fail": 290,
+  "eligible_before_dedup": 3502,
+  "dup_near_ref": 99,
+  "dup_exact_ref": 11,
+  "dup_near_within": 61,
+  "eligible_after_dedup": 3331
+ },
+ "files": {
+  "peep_fit": {
+   "n": 2668,
+   "sha256": "579db5aab88ac4fd19b3789fa3fe274c0d14beb464ba1d2dbd9abc9cc2c71b7b",
+   "strata": {
+    "0": 935,
+    "4+": 331,
+    "1": 851,
+    "2-3": 551
+   },
+   "notshare_spans": 4289,
+   "share_spans": 4770
+  },
+  "peep_val": {
+   "n": 322,
+   "sha256": "66a597147b9c179dcf27365eaf663c9b26ab718b350b03ca804c9fbfc20d73ba",
+   "strata": {
+    "1": 106,
+    "4+": 38,
+    "0": 115,
+    "2-3": 63
+   },
+   "notshare_spans": 502,
+   "share_spans": 520
+  },
+  "peep_tdev": {
+   "n": 160,
+   "sha256": "9f91b78c8461a6cdd4d897af0eac1eda3ad016d04ad00981b939c8207a79cbe7",
+   "strata": {
+    "1": 80,
+    "2-3": 54,
+    "4+": 26
+   },
+   "notshare_spans": 354,
+   "share_spans": 278
+  },
+  "peep_fresh": {
+   "n": 239,
+   "sha256": "7c606cb5f81e6ec1fa4950a10641492eac0ef54e5f55ff5a64701d5d209c3025",
+   "strata": {
+    "1": 118,
+    "2-3": 78,
+    "4+": 43
+   },
+   "notshare_spans": 595,
+   "share_spans": 343
+  },
+  "peep_reserve": {
+   "n": 385,
+   "sha256": "cadb7ce964b321467566404efe50646996a7c531cdf5d8b5776833e01e0a376f",
+   "strata": {
+    "4+": 70,
+    "2-3": 126,
+    "1": 189
+   },
+   "notshare_spans": 971,
+   "share_spans": 655
+  },
+  "tdev_rest_unused": {
+   "n": 181
+  }
+ }
+}

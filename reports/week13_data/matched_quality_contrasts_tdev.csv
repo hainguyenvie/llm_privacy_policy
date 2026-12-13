@@ -1,0 +1,20 @@
+contrast,exposure,dQ,lo,hi,p
+mlpls_HYBP vs w12p_HYBP,0.1,7.5,-0.6,14.3,0.0818
+mlpls_HYBP vs w12p_HYBP,0.2,4.5,-1.9,11.9,0.1651
+mlpls_HYBP vs w12p_HYBP,0.3,7.9,0.0,14.4,0.0508
+mlpls_HYBP vs w12p_HYBP,mean,6.6,0.8,12.1,0.025
+mlpls_HYBP vs PRF8,at_B_exposure,8.9,-2.6,19.4,0.1385
+typf_HYBP vs w12p_HYBP,0.1,7.3,0.3,16.2,0.0386
+typf_HYBP vs w12p_HYBP,0.2,2.8,-2.7,11.4,0.2368
+typf_HYBP vs w12p_HYBP,mean,5.0,-0.9,12.2,0.098
+typf_HYBP vs PRF8,at_B_exposure,8.1,-4.9,17.9,0.2831
+sft_HYBP vs w12p_HYBP,0.2,13.0,5.8,20.6,0.001
+sft_HYBP vs w12p_HYBP,0.3,15.9,7.2,22.9,0.0012
+sft_HYBP vs w12p_HYBP,mean,14.4,7.2,20.9,0.0
+sft_HYBP vs PRF8,at_B_exposure,15.5,4.6,26.0,0.0052
+P05_HYBP vs w12p_HYBP,0.1,5.2,-3.0,11.6,0.2684
+P05_HYBP vs w12p_HYBP,0.2,2.3,-3.9,9.1,0.4617
+P05_HYBP vs w12p_HYBP,0.3,5.2,-3.4,10.4,0.2183
+P05_HYBP vs w12p_HYBP,mean,4.2,-2.4,9.6,0.253
+P05_HYBP vs PRF8,at_B_exposure,5.2,-5.6,15.2,0.3874
+w12p_HYBP vs PRF8,at_B_exposure,0.7,-9.7,12.0,0.8862

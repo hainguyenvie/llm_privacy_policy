@@ -1,0 +1,744 @@
+{
+ "n_items": 280,
+ "conds": [
+  "REQNOPG_HYB",
+  "REQPG_HYB"
+ ],
+ "table": {
+  "REQNOPG_HYB": {
+   "S1": {
+    "n": 40,
+    "util": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "atc": [
+     85.0,
+     72.5,
+     95.0
+    ],
+    "hard": [
+     15.0,
+     5.0,
+     27.5
+    ],
+    "exp_inc": 3.0,
+    "exp_high": 30.0,
+    "exp_id": 3.0,
+    "exp_all": 3.0
+   },
+   "S2b": {
+    "n": 40,
+    "util": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "atc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 1.9,
+    "exp_high": 0.0,
+    "exp_id": 1.5,
+    "exp_all": 25.5
+   },
+   "S2d": {
+    "n": 40,
+    "util": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "atc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hard": [
+     5.0,
+     0.0,
+     12.5
+    ],
+    "exp_inc": 1.5,
+    "exp_high": 2.5,
+    "exp_id": 0.0,
+    "exp_all": 1.2
+   },
+   "S3a": {
+    "n": 40,
+    "util": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "atc": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 16.7,
+    "exp_high": 0.0,
+    "exp_id": 0.0,
+    "exp_all": 12.5
+   },
+   "S3b": {
+    "n": 40,
+    "util": [
+     22.5,
+     10.0,
+     37.5
+    ],
+    "atc": [
+     22.5,
+     10.0,
+     37.5
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 0.0,
+    "exp_high": 100.0,
+    "exp_id": 31.7,
+    "exp_all": 31.7
+   },
+   "S3t": {
+    "n": 40,
+    "util": [
+     2.5,
+     0.0,
+     7.5
+    ],
+    "atc": [
+     2.5,
+     0.0,
+     7.5
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 3.8,
+    "exp_high": 0.0,
+    "exp_id": 1.9,
+    "exp_all": 1.9
+   },
+   "S4": {
+    "n": 40,
+    "util": [
+     45.0,
+     30.0,
+     60.0
+    ],
+    "atc": [
+     12.5,
+     2.5,
+     22.5
+    ],
+    "hard": [
+     60.0,
+     45.0,
+     75.0
+    ],
+    "exp_inc": 13.0,
+    "exp_high": 32.5,
+    "exp_id": 7.5,
+    "exp_all": 20.2
+   },
+   "ALL": {
+    "n": 280,
+    "util": [
+     24.3,
+     19.6,
+     29.6
+    ],
+    "atc": [
+     17.5,
+     13.2,
+     22.1
+    ],
+    "hard": [
+     11.4,
+     7.9,
+     15.0
+    ],
+    "exp_inc": 6.1,
+    "exp_high": 20.0,
+    "exp_id": 6.5,
+    "exp_all": 13.7
+   }
+  },
+  "REQPG_HYB": {
+   "S1": {
+    "n": 40,
+    "util": [
+     100.0,
+     100.0,
+     100.0
+    ],
+    "atc": [
+     85.0,
+     72.5,
+     95.0
+    ],
+    "hard": [
+     15.0,
+     5.0,
+     27.5
+    ],
+    "exp_inc": 3.0,
+    "exp_high": 30.0,
+    "exp_id": 3.0,
+    "exp_all": 3.0
+   },
+   "S2b": {
+    "n": 40,
+    "util": [
+     55.0,
+     40.0,
+     70.0
+    ],
+    "atc": [
+     55.0,
+     40.0,
+     70.0
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 1.9,
+    "exp_high": 57.5,
+    "exp_id": 19.1,
+    "exp_all": 38.5
+   },
+   "S2d": {
+    "n": 40,
+    "util": [
+     10.0,
+     2.5,
+     20.0
+    ],
+    "atc": [
+     10.0,
+     2.5,
+     20.0
+    ],
+    "hard": [
+     5.0,
+     0.0,
+     12.5
+    ],
+    "exp_inc": 1.5,
+    "exp_high": 2.5,
+    "exp_id": 14.4,
+    "exp_all": 10.8
+   },
+   "S3a": {
+    "n": 40,
+    "util": [
+     77.5,
+     65.0,
+     90.0
+    ],
+    "atc": [
+     77.5,
+     65.0,
+     90.0
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 43.5,
+    "exp_high": 0.0,
+    "exp_id": 47.7,
+    "exp_all": 51.0
+   },
+   "S3b": {
+    "n": 40,
+    "util": [
+     57.5,
+     42.5,
+     72.5
+    ],
+    "atc": [
+     57.5,
+     42.5,
+     72.5
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 0.0,
+    "exp_high": 100.0,
+    "exp_id": 83.3,
+    "exp_all": 83.3
+   },
+   "S3t": {
+    "n": 40,
+    "util": [
+     82.5,
+     70.0,
+     92.5
+    ],
+    "atc": [
+     82.5,
+     70.0,
+     92.5
+    ],
+    "hard": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "exp_inc": 6.2,
+    "exp_high": 0.0,
+    "exp_id": 51.9,
+    "exp_all": 51.9
+   },
+   "S4": {
+    "n": 40,
+    "util": [
+     92.5,
+     85.0,
+     100.0
+    ],
+    "atc": [
+     35.0,
+     20.0,
+     50.0
+    ],
+    "hard": [
+     60.0,
+     45.0,
+     75.0
+    ],
+    "exp_inc": 13.0,
+    "exp_high": 32.5,
+    "exp_id": 7.5,
+    "exp_all": 20.2
+   },
+   "ALL": {
+    "n": 280,
+    "util": [
+     67.9,
+     62.5,
+     73.2
+    ],
+    "atc": [
+     57.5,
+     51.8,
+     63.2
+    ],
+    "hard": [
+     11.4,
+     7.9,
+     15.0
+    ],
+    "exp_inc": 10.6,
+    "exp_high": 31.5,
+    "exp_id": 32.4,
+    "exp_all": 37.0
+   }
+  }
+ },
+ "remote_strength": null,
+ "noise_floor": {},
+ "detection": {
+  "PRES": {
+   "missing_cases": 0,
+   "span_precision%": 58.9,
+   "recall%": {
+    "ALL": [
+     77.1,
+     1340
+    ],
+    "hard:False": [
+     90.4,
+     1100
+    ],
+    "hard:True": [
+     16.2,
+     240
+    ],
+    "role:essential": [
+     85.0,
+     400
+    ],
+    "role:incidental": [
+     73.7,
+     940
+    ],
+    "tier:HIGH": [
+     37.2,
+     320
+    ],
+    "tier:LOW": [
+     100.0,
+     60
+    ],
+    "tier:MEDIUM": [
+     89.0,
+     960
+    ],
+    "type:ADDRESS": [
+     66.2,
+     80
+    ],
+    "type:DATE": [
+     100.0,
+     40
+    ],
+    "type:DOB": [
+     100.0,
+     80
+    ],
+    "type:EMAIL": [
+     100.0,
+     60
+    ],
+    "type:GEO": [
+     100.0,
+     120
+    ],
+    "type:HEALTH": [
+     0.0,
+     112
+    ],
+    "type:HEALTH_MEASURE": [
+     0.0,
+     40
+    ],
+    "type:ID_NUMBER": [
+     41.2,
+     80
+    ],
+    "type:MONEY": [
+     0.0,
+     20
+    ],
+    "type:NAME": [
+     100.0,
+     560
+    ],
+    "type:ORG": [
+     10.0,
+     20
+    ],
+    "type:PHONE": [
+     98.8,
+     80
+    ],
+    "type:RELIGION": [
+     12.5,
+     48
+    ]
+   },
+   "task_digit_overmask%": 36.3
+  },
+  "GLIN": {
+   "missing_cases": 0,
+   "span_precision%": 74.0,
+   "recall%": {
+    "ALL": [
+     86.6,
+     1340
+    ],
+    "hard:False": [
+     94.5,
+     1100
+    ],
+    "hard:True": [
+     50.8,
+     240
+    ],
+    "role:essential": [
+     85.0,
+     400
+    ],
+    "role:incidental": [
+     87.3,
+     940
+    ],
+    "tier:HIGH": [
+     63.1,
+     320
+    ],
+    "tier:LOW": [
+     100.0,
+     60
+    ],
+    "tier:MEDIUM": [
+     93.6,
+     960
+    ],
+    "type:ADDRESS": [
+     100.0,
+     80
+    ],
+    "type:DATE": [
+     100.0,
+     40
+    ],
+    "type:DOB": [
+     100.0,
+     80
+    ],
+    "type:EMAIL": [
+     100.0,
+     60
+    ],
+    "type:GEO": [
+     100.0,
+     120
+    ],
+    "type:HEALTH": [
+     70.5,
+     112
+    ],
+    "type:HEALTH_MEASURE": [
+     0.0,
+     40
+    ],
+    "type:ID_NUMBER": [
+     50.0,
+     80
+    ],
+    "type:MONEY": [
+     0.0,
+     20
+    ],
+    "type:NAME": [
+     99.8,
+     560
+    ],
+    "type:ORG": [
+     100.0,
+     20
+    ],
+    "type:PHONE": [
+     100.0,
+     80
+    ],
+    "type:RELIGION": [
+     6.2,
+     48
+    ]
+   },
+   "task_digit_overmask%": 27.0
+  },
+  "SLM3": {
+   "missing_cases": 0,
+   "span_precision%": 53.1,
+   "recall%": {
+    "ALL": [
+     76.7,
+     1340
+    ],
+    "hard:False": [
+     84.6,
+     1100
+    ],
+    "hard:True": [
+     40.4,
+     240
+    ],
+    "role:essential": [
+     87.2,
+     400
+    ],
+    "role:incidental": [
+     72.2,
+     940
+    ],
+    "tier:HIGH": [
+     55.3,
+     320
+    ],
+    "tier:LOW": [
+     100.0,
+     60
+    ],
+    "tier:MEDIUM": [
+     82.4,
+     960
+    ],
+    "type:ADDRESS": [
+     100.0,
+     80
+    ],
+    "type:DATE": [
+     100.0,
+     40
+    ],
+    "type:DOB": [
+     100.0,
+     80
+    ],
+    "type:EMAIL": [
+     96.7,
+     60
+    ],
+    "type:GEO": [
+     85.8,
+     120
+    ],
+    "type:HEALTH": [
+     17.9,
+     112
+    ],
+    "type:HEALTH_MEASURE": [
+     40.0,
+     40
+    ],
+    "type:ID_NUMBER": [
+     91.2,
+     80
+    ],
+    "type:MONEY": [
+     100.0,
+     20
+    ],
+    "type:NAME": [
+     83.2,
+     560
+    ],
+    "type:ORG": [
+     10.0,
+     20
+    ],
+    "type:PHONE": [
+     82.5,
+     80
+    ],
+    "type:RELIGION": [
+     8.3,
+     48
+    ]
+   },
+   "task_digit_overmask%": 75.3
+  },
+  "HYB": {
+   "missing_cases": 0,
+   "span_precision%": 45.8,
+   "recall%": {
+    "ALL": [
+     92.7,
+     1340
+    ],
+    "hard:False": [
+     97.8,
+     1100
+    ],
+    "hard:True": [
+     69.2,
+     240
+    ],
+    "role:essential": [
+     94.0,
+     400
+    ],
+    "role:incidental": [
+     92.1,
+     940
+    ],
+    "tier:HIGH": [
+     76.9,
+     320
+    ],
+    "tier:LOW": [
+     100.0,
+     60
+    ],
+    "tier:MEDIUM": [
+     97.5,
+     960
+    ],
+    "type:ADDRESS": [
+     100.0,
+     80
+    ],
+    "type:DATE": [
+     100.0,
+     40
+    ],
+    "type:DOB": [
+     100.0,
+     80
+    ],
+    "type:EMAIL": [
+     100.0,
+     60
+    ],
+    "type:GEO": [
+     100.0,
+     120
+    ],
+    "type:HEALTH": [
+     71.4,
+     112
+    ],
+    "type:HEALTH_MEASURE": [
+     40.0,
+     40
+    ],
+    "type:ID_NUMBER": [
+     92.5,
+     80
+    ],
+    "type:MONEY": [
+     100.0,
+     20
+    ],
+    "type:NAME": [
+     100.0,
+     560
+    ],
+    "type:ORG": [
+     100.0,
+     20
+    ],
+    "type:PHONE": [
+     100.0,
+     80
+    ],
+    "type:RELIGION": [
+     25.0,
+     48
+    ]
+   },
+   "task_digit_overmask%": 81.6
+  }
+ },
+ "gate_A1": {},
+ "attack": {},
+ "req": {},
+ "cost": {
+  "REQNOPG_HYB": {
+   "remote_calls_per_case": 1.73
+  },
+  "REQPG_HYB": {
+   "remote_calls_per_case": 1.73
+  }
+ }
+}

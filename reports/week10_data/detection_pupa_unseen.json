@@ -1,0 +1,286 @@
+{
+ "PRES": {
+  "missing_cases": 0,
+  "span_precision%": 26.8,
+  "recall%": {
+   "ALL": [
+    50.5,
+    1340
+   ],
+   "hard:False": [
+    50.6,
+    1337
+   ],
+   "hard:True": [
+    33.3,
+    3
+   ],
+   "role:unknown": [
+    50.5,
+    1340
+   ],
+   "tier:HIGH": [
+    50.0,
+    20
+   ],
+   "tier:MEDIUM": [
+    50.5,
+    1320
+   ],
+   "type:EMAIL": [
+    28.6,
+    7
+   ],
+   "type:ETHNICITY": [
+    100.0,
+    5
+   ],
+   "type:GEO": [
+    82.9,
+    146
+   ],
+   "type:ID_NUMBER": [
+    33.3,
+    3
+   ],
+   "type:NAME": [
+    81.0,
+    437
+   ],
+   "type:ORG": [
+    7.7,
+    104
+   ],
+   "type:OTHER": [
+    24.2,
+    434
+   ],
+   "type:PHONE": [
+    40.0,
+    5
+   ],
+   "type:URL": [
+    95.0,
+    20
+   ],
+   "type:USERNAME": [
+    33.5,
+    179
+   ]
+  },
+  "task_digit_overmask%": 33.4
+ },
+ "GLIN": {
+  "missing_cases": 0,
+  "span_precision%": 32.9,
+  "recall%": {
+   "ALL": [
+    76.3,
+    1340
+   ],
+   "hard:False": [
+    76.4,
+    1337
+   ],
+   "hard:True": [
+    66.7,
+    3
+   ],
+   "role:unknown": [
+    76.3,
+    1340
+   ],
+   "tier:HIGH": [
+    80.0,
+    20
+   ],
+   "tier:MEDIUM": [
+    76.3,
+    1320
+   ],
+   "type:EMAIL": [
+    100.0,
+    7
+   ],
+   "type:ETHNICITY": [
+    40.0,
+    5
+   ],
+   "type:GEO": [
+    85.6,
+    146
+   ],
+   "type:ID_NUMBER": [
+    66.7,
+    3
+   ],
+   "type:NAME": [
+    94.5,
+    437
+   ],
+   "type:ORG": [
+    91.3,
+    104
+   ],
+   "type:OTHER": [
+    64.1,
+    434
+   ],
+   "type:PHONE": [
+    100.0,
+    5
+   ],
+   "type:URL": [
+    15.0,
+    20
+   ],
+   "type:USERNAME": [
+    52.0,
+    179
+   ]
+  },
+  "task_digit_overmask%": 15.7
+ },
+ "SLM3": {
+  "missing_cases": 0,
+  "span_precision%": 42.8,
+  "recall%": {
+   "ALL": [
+    42.2,
+    1340
+   ],
+   "hard:False": [
+    42.2,
+    1337
+   ],
+   "hard:True": [
+    66.7,
+    3
+   ],
+   "role:unknown": [
+    42.2,
+    1340
+   ],
+   "tier:HIGH": [
+    70.0,
+    20
+   ],
+   "tier:MEDIUM": [
+    41.8,
+    1320
+   ],
+   "type:EMAIL": [
+    100.0,
+    7
+   ],
+   "type:ETHNICITY": [
+    20.0,
+    5
+   ],
+   "type:GEO": [
+    35.6,
+    146
+   ],
+   "type:ID_NUMBER": [
+    66.7,
+    3
+   ],
+   "type:NAME": [
+    69.3,
+    437
+   ],
+   "type:ORG": [
+    23.1,
+    104
+   ],
+   "type:OTHER": [
+    29.5,
+    434
+   ],
+   "type:PHONE": [
+    80.0,
+    5
+   ],
+   "type:URL": [
+    40.0,
+    20
+   ],
+   "type:USERNAME": [
+    20.7,
+    179
+   ]
+  },
+  "task_digit_overmask%": 9.4
+ },
+ "HYB": {
+  "missing_cases": 0,
+  "span_precision%": 22.7,
+  "recall%": {
+   "ALL": [
+    89.2,
+    1340
+   ],
+   "hard:False": [
+    89.2,
+    1337
+   ],
+   "hard:True": [
+    100.0,
+    3
+   ],
+   "role:unknown": [
+    89.2,
+    1340
+   ],
+   "tier:HIGH": [
+    100.0,
+    20
+   ],
+   "tier:MEDIUM": [
+    89.0,
+    1320
+   ],
+   "type:EMAIL": [
+    100.0,
+    7
+   ],
+   "type:ETHNICITY": [
+    100.0,
+    5
+   ],
+   "type:GEO": [
+    97.9,
+    146
+   ],
+   "type:ID_NUMBER": [
+    100.0,
+    3
+   ],
+   "type:NAME": [
+    99.1,
+    437
+   ],
+   "type:ORG": [
+    94.2,
+    104
+   ],
+   "type:OTHER": [
+    81.6,
+    434
+   ],
+   "type:PHONE": [
+    100.0,
+    5
+   ],
+   "type:URL": [
+    95.0,
+    20
+   ],
+   "type:USERNAME": [
+    71.5,
+    179
+   ]
+  },
+  "task_digit_overmask%": 39.4
+ }
+}

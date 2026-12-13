@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="660" font-family="Helvetica, Arial, sans-serif">
+<rect width="834" height="660" fill="#ffffff"/>
+<text x="12" y="20" font-size="14" font-weight="600" fill="#1a1a1a">Judge: gpt-oss</text>
+<text x="380.0" y="28" font-size="12" fill="#3d3d3d" text-anchor="middle">Δ LLM-visible leak vs B8</text>
+<line x1="250.0" y1="36" x2="250.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="250.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-30</text>
+<line x1="315.0" y1="36" x2="315.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="315.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-20</text>
+<line x1="380.0" y1="36" x2="380.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="380.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-10</text>
+<line x1="445.0" y1="36" x2="445.0" y2="324" stroke="#9a9a9a" stroke-width="1"/>
+<text x="445.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">0</text>
+<line x1="510.0" y1="36" x2="510.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="510.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">+10</text>
+<line x1="354.0" y1="50" x2="422.2" y2="50" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="389.8,43.5 395.4,53.8 384.1,53.8" fill="#56B4E9" stroke="#ffffff" stroke-width="1.5"><title>B8x2 (gpt-oss): Δ LLM-visible leak vs B8 -8.5 [-14.0, -3.5], p=0.0023, n=200</title></polygon>
+<line x1="328.0" y1="72" x2="406.0" y2="72" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="367.0,65.5 372.6,75.8 361.4,75.8" fill="#56B4E9" stroke="#ffffff" stroke-width="1.5"><title>L1 (gpt-oss): Δ LLM-visible leak vs B8 -12.0 [-18.0, -6.0], p=0.00018, n=200</title></polygon>
+<line x1="289.0" y1="94" x2="367.0" y2="94" stroke="#D55E00" stroke-width="2"/>
+<polygon points="328.0,87.5 334.5,94.0 328.0,100.5 321.5,94.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.5"><title>XG-on-Q (gpt-oss): Δ LLM-visible leak vs B8 -18.0 [-24.0, -12.0], p=1e-07, n=200</title></polygon>
+<line x1="324.8" y1="116" x2="399.5" y2="116" stroke="#E69F00" stroke-width="2"/>
+<polygon points="360.5,109.5 366.7,114.0 364.3,121.3 356.7,121.3 354.3,114.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-1call (gpt-oss): Δ LLM-visible leak vs B8 -13.0 [-18.5, -7.0], p=4.2e-05, n=200</title></polygon>
+<line x1="308.5" y1="138" x2="389.8" y2="138" stroke="#E69F00" stroke-width="2"/>
+<polygon points="350.8,131.5 356.9,136.0 354.6,143.3 346.9,143.3 344.6,136.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-DA-B8 (gpt-oss): Δ LLM-visible leak vs B8 -14.5 [-21.0, -8.5], p=1.5e-05, n=200</title></polygon>
+<line x1="315.0" y1="160" x2="393.0" y2="160" stroke="#E69F00" stroke-width="2"/>
+<polygon points="354.0,153.5 360.2,158.0 357.8,165.3 350.2,165.3 347.8,158.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-G-B8 (gpt-oss): Δ LLM-visible leak vs B8 -14.0 [-20.0, -8.0], p=1.5e-05, n=200</title></polygon>
+<line x1="321.5" y1="182" x2="399.5" y2="182" stroke="#E69F00" stroke-width="2"/>
+<polygon points="360.5,175.5 366.7,180.0 364.3,187.3 356.7,187.3 354.3,180.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-GEN-B8 (gpt-oss): Δ LLM-visible leak vs B8 -13.0 [-19.0, -7.0], p=2.4e-05, n=200</title></polygon>
+<line x1="321.5" y1="204" x2="399.5" y2="204" stroke="#E69F00" stroke-width="2"/>
+<polygon points="360.5,197.5 366.7,202.0 364.3,209.3 356.7,209.3 354.3,202.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8 (gpt-oss): Δ LLM-visible leak vs B8 -13.0 [-19.0, -7.0], p=4.2e-05, n=200</title></polygon>
+<line x1="334.5" y1="226" x2="412.5" y2="226" stroke="#E69F00" stroke-width="2"/>
+<polygon points="373.5,219.5 379.7,224.0 377.3,231.3 369.7,231.3 367.3,224.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8-s1 (gpt-oss): Δ LLM-visible leak vs B8 -11.0 [-17.0, -5.0], p=0.00094, n=200</title></polygon>
+<line x1="292.2" y1="248" x2="370.2" y2="248" stroke="#E69F00" stroke-width="2"/>
+<polygon points="331.2,241.5 337.4,246.0 335.1,253.3 327.4,253.3 325.1,246.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8x2 (gpt-oss): Δ LLM-visible leak vs B8 -17.5 [-23.5, -11.5], p=3.1e-08, n=200</title></polygon>
+<line x1="266.2" y1="270" x2="344.2" y2="270" stroke="#E69F00" stroke-width="2"/>
+<polygon points="305.2,263.5 311.4,268.0 309.1,275.3 301.4,275.3 299.1,268.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>XGSI-on-Q (gpt-oss): Δ LLM-visible leak vs B8 -21.5 [-27.5, -15.5], p=7e-11, n=200</title></polygon>
+<line x1="272.8" y1="292" x2="357.2" y2="292" stroke="#E69F00" stroke-width="2"/>
+<polygon points="315.0,285.5 321.2,290.0 318.8,297.3 311.2,297.3 308.8,290.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>XGSIQ-on-Q (gpt-oss): Δ LLM-visible leak vs B8 -20.0 [-26.5, -13.5], p=1e-08, n=200</title></polygon>
+<line x1="344.2" y1="314" x2="422.2" y2="314" stroke="#CC79A7" stroke-width="2"/>
+<polygon points="381.1,307.5 385.4,307.5 385.4,311.8 389.8,311.8 389.8,316.2 385.4,316.2 385.4,320.5 381.1,320.5 381.1,316.2 376.8,316.2 376.8,311.8 381.1,311.8" fill="#CC79A7" stroke="#ffffff" stroke-width="1.5"><title>O-NU-B8 (gpt-oss): Δ LLM-visible leak vs B8 -9.5 [-15.5, -3.5], p=0.0054, n=200</title></polygon>
+<text x="684.0" y="28" font-size="12" fill="#3d3d3d" text-anchor="middle">Δ human-only leak vs B8</text>
+<line x1="554.0" y1="36" x2="554.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="554.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-30</text>
+<line x1="619.0" y1="36" x2="619.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="619.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-20</text>
+<line x1="684.0" y1="36" x2="684.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="684.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">-10</text>
+<line x1="749.0" y1="36" x2="749.0" y2="324" stroke="#9a9a9a" stroke-width="1"/>
+<text x="749.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">0</text>
+<line x1="814.0" y1="36" x2="814.0" y2="324" stroke="#e6e6e6" stroke-width="1"/>
+<text x="814.0" y="339" font-size="11" fill="#6b6b6b" text-anchor="middle">+10</text>
+<line x1="703.5" y1="50" x2="778.2" y2="50" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="742.5,43.5 748.1,53.8 736.9,53.8" fill="#ffffff" stroke="#56B4E9" stroke-width="2"><title>B8x2 (gpt-oss): Δ human-only leak vs B8 -1.0 [-7.0, +4.5], p=0.86, n=200</title></polygon>
+<line x1="687.2" y1="72" x2="762.0" y2="72" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="726.2,65.5 731.9,75.8 720.6,75.8" fill="#ffffff" stroke="#56B4E9" stroke-width="2"><title>L1 (gpt-oss): Δ human-only leak vs B8 -3.5 [-9.5, +2.0], p=0.32, n=200</title></polygon>
+<line x1="684.0" y1="94" x2="765.2" y2="94" stroke="#D55E00" stroke-width="2"/>
+<polygon points="726.2,87.5 732.8,94.0 726.2,100.5 719.8,94.0" fill="#ffffff" stroke="#D55E00" stroke-width="2"><title>XG-on-Q (gpt-oss): Δ human-only leak vs B8 -3.5 [-10.0, +2.5], p=0.34, n=200</title></polygon>
+<line x1="706.8" y1="116" x2="784.8" y2="116" stroke="#E69F00" stroke-width="2"/>
+<polygon points="745.8,109.5 751.9,114.0 749.6,121.3 741.9,121.3 739.6,114.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-1call (gpt-oss): Δ human-only leak vs B8 -0.5 [-6.5, +5.5], p=1, n=200</title></polygon>
+<line x1="687.2" y1="138" x2="765.2" y2="138" stroke="#E69F00" stroke-width="2"/>
+<polygon points="726.2,131.5 732.4,136.0 730.1,143.3 722.4,143.3 720.1,136.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-DA-B8 (gpt-oss): Δ human-only leak vs B8 -3.5 [-9.5, +2.5], p=0.34, n=200</title></polygon>
+<line x1="690.5" y1="160" x2="775.0" y2="160" stroke="#E69F00" stroke-width="2"/>
+<polygon points="732.8,153.5 738.9,158.0 736.6,165.3 728.9,165.3 726.6,158.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-G-B8 (gpt-oss): Δ human-only leak vs B8 -2.5 [-9.0, +4.0], p=0.55, n=200</title></polygon>
+<line x1="697.0" y1="182" x2="771.8" y2="182" stroke="#E69F00" stroke-width="2"/>
+<polygon points="736.0,175.5 742.2,180.0 739.8,187.3 732.2,187.3 729.8,180.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-GEN-B8 (gpt-oss): Δ human-only leak vs B8 -2.0 [-8.0, +3.5], p=0.63, n=200</title></polygon>
+<line x1="654.8" y1="204" x2="736.0" y2="204" stroke="#E69F00" stroke-width="2"/>
+<polygon points="697.0,197.5 703.2,202.0 700.8,209.3 693.2,209.3 690.8,202.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8 (gpt-oss): Δ human-only leak vs B8 -8.0 [-14.5, -2.0], p=0.02, n=200</title></polygon>
+<line x1="651.5" y1="226" x2="742.5" y2="226" stroke="#E69F00" stroke-width="2"/>
+<polygon points="697.0,219.5 703.2,224.0 700.8,231.3 693.2,231.3 690.8,224.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8-s1 (gpt-oss): Δ human-only leak vs B8 -8.0 [-15.0, -1.0], p=0.036, n=200</title></polygon>
+<line x1="658.0" y1="248" x2="749.0" y2="248" stroke="#E69F00" stroke-width="2"/>
+<polygon points="703.5,241.5 709.7,246.0 707.3,253.3 699.7,253.3 697.3,246.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-Q-B8x2 (gpt-oss): Δ human-only leak vs B8 -7.0 [-14.0, +0.0], p=0.07, n=200</title></polygon>
+<line x1="658.0" y1="270" x2="745.8" y2="270" stroke="#E69F00" stroke-width="2"/>
+<polygon points="703.5,263.5 709.7,268.0 707.3,275.3 699.7,275.3 697.3,268.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>XGSI-on-Q (gpt-oss): Δ human-only leak vs B8 -7.0 [-14.0, -0.5], p=0.059, n=200</title></polygon>
+<line x1="628.8" y1="292" x2="713.2" y2="292" stroke="#E69F00" stroke-width="2"/>
+<polygon points="671.0,285.5 677.2,290.0 674.8,297.3 667.2,297.3 664.8,290.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>XGSIQ-on-Q (gpt-oss): Δ human-only leak vs B8 -12.0 [-18.5, -5.5], p=0.00072, n=200</title></polygon>
+<line x1="619.0" y1="314" x2="693.8" y2="314" stroke="#CC79A7" stroke-width="2"/>
+<polygon points="655.8,307.5 660.2,307.5 660.2,311.8 664.5,311.8 664.5,316.2 660.2,316.2 660.2,320.5 655.8,320.5 655.8,316.2 651.5,316.2 651.5,311.8 655.8,311.8" fill="#CC79A7" stroke="#ffffff" stroke-width="1.5"><title>O-NU-B8 (gpt-oss): Δ human-only leak vs B8 -14.0 [-20.0, -8.5], p=8.4e-06, n=200</title></polygon>
+<text x="12" y="54" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">B8x2</tspan><tspan fill="#6b6b6b"> B8 twice</tspan></text>
+<text x="12" y="76" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">L1</tspan><tspan fill="#6b6b6b"> self-refine</tspan></text>
+<text x="12" y="98" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">XG-on-Q</tspan><tspan fill="#6b6b6b"> gpt-oss-20b guard</tspan></text>
+<text x="12" y="120" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-1call</tspan><tspan fill="#6b6b6b"> list + edit, one call</tspan></text>
+<text x="12" y="142" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-DA-B8</tspan><tspan fill="#6b6b6b"> list made seeing the draft</tspan></text>
+<text x="12" y="164" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-G-B8</tspan><tspan fill="#6b6b6b"> list by gpt-oss-20b</tspan></text>
+<text x="12" y="186" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-GEN-B8</tspan><tspan fill="#6b6b6b"> list, generic prompt</tspan></text>
+<text x="12" y="208" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-Q-B8</tspan><tspan fill="#6b6b6b"> list first (draft-free)</tspan></text>
+<text x="12" y="230" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-Q-B8-s1</tspan><tspan fill="#6b6b6b"> same, seed 1</tspan></text>
+<text x="12" y="252" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-Q-B8x2</tspan><tspan fill="#6b6b6b"> SI-Q-B8 twice</tspan></text>
+<text x="12" y="274" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">XGSI-on-Q</tspan><tspan fill="#6b6b6b"> gpt-oss-20b list + guard</tspan></text>
+<text x="12" y="296" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">XGSIQ-on-Q</tspan><tspan fill="#6b6b6b"> Qwen list + gpt-oss-20b guard</tspan></text>
+<text x="12" y="318" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">O-NU-B8</tspan><tspan fill="#6b6b6b"> human notes (oracle)</tspan></text>
+<text x="12" y="392" font-size="14" font-weight="600" fill="#1a1a1a">Judge: Gemma</text>
+<text x="380.0" y="400" font-size="12" fill="#3d3d3d" text-anchor="middle">Δ LLM-visible leak vs B8</text>
+<line x1="250.0" y1="408" x2="250.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="250.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-30</text>
+<line x1="315.0" y1="408" x2="315.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="315.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-20</text>
+<line x1="380.0" y1="408" x2="380.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="380.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-10</text>
+<line x1="445.0" y1="408" x2="445.0" y2="586" stroke="#9a9a9a" stroke-width="1"/>
+<text x="445.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">0</text>
+<line x1="510.0" y1="408" x2="510.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="510.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">+10</text>
+<line x1="363.8" y1="422" x2="425.5" y2="422" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="396.2,415.5 401.9,425.8 390.6,425.8" fill="#56B4E9" stroke="#ffffff" stroke-width="1.5"><title>B8x2 (Gemma): Δ LLM-visible leak vs B8 -7.5 [-12.5, -3.0], p=0.0041, n=200</title></polygon>
+<line x1="318.2" y1="444" x2="396.2" y2="444" stroke="#D55E00" stroke-width="2"/>
+<polygon points="357.2,437.5 363.8,444.0 357.2,450.5 350.8,444.0" fill="#D55E00" stroke="#ffffff" stroke-width="1.5"><title>XG-on-Q (Gemma): Δ LLM-visible leak vs B8 -13.5 [-19.5, -7.5], p=6.6e-05, n=200</title></polygon>
+<line x1="380.0" y1="466" x2="445.0" y2="466" stroke="#E69F00" stroke-width="2"/>
+<polygon points="412.5,459.5 418.7,464.0 416.3,471.3 408.7,471.3 406.3,464.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-1call (Gemma): Δ LLM-visible leak vs B8 -5.0 [-10.0, +0.0], p=0.087, n=200</title></polygon>
+<line x1="334.5" y1="488" x2="409.2" y2="488" stroke="#E69F00" stroke-width="2"/>
+<polygon points="370.2,481.5 376.4,486.0 374.1,493.3 366.4,493.3 364.1,486.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-DA-B8 (Gemma): Δ LLM-visible leak vs B8 -11.5 [-17.0, -5.5], p=0.00019, n=200</title></polygon>
+<line x1="347.5" y1="510" x2="419.0" y2="510" stroke="#E69F00" stroke-width="2"/>
+<polygon points="383.2,503.5 389.4,508.0 387.1,515.3 379.4,515.3 377.1,508.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-G-B8 (Gemma): Δ LLM-visible leak vs B8 -9.5 [-15.0, -4.0], p=0.0013, n=200</title></polygon>
+<line x1="350.8" y1="532" x2="422.2" y2="532" stroke="#E69F00" stroke-width="2"/>
+<polygon points="386.5,525.5 392.7,530.0 390.3,537.3 382.7,537.3 380.3,530.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8 (Gemma): Δ LLM-visible leak vs B8 -9.0 [-14.5, -3.5], p=0.0021, n=200</title></polygon>
+<line x1="350.8" y1="554" x2="422.2" y2="554" stroke="#E69F00" stroke-width="2"/>
+<polygon points="386.5,547.5 392.7,552.0 390.3,559.3 382.7,559.3 380.3,552.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8-s1 (Gemma): Δ LLM-visible leak vs B8 -9.0 [-14.5, -3.5], p=0.0021, n=200</title></polygon>
+<line x1="272.8" y1="576" x2="350.8" y2="576" stroke="#E69F00" stroke-width="2"/>
+<polygon points="311.8,569.5 317.9,574.0 315.6,581.3 307.9,581.3 305.6,574.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>XGSI-on-Q (Gemma): Δ LLM-visible leak vs B8 -20.5 [-26.5, -14.5], p=2.5e-10, n=200</title></polygon>
+<text x="684.0" y="400" font-size="12" fill="#3d3d3d" text-anchor="middle">Δ human-only leak vs B8</text>
+<line x1="554.0" y1="408" x2="554.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="554.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-30</text>
+<line x1="619.0" y1="408" x2="619.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="619.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-20</text>
+<line x1="684.0" y1="408" x2="684.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="684.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">-10</text>
+<line x1="749.0" y1="408" x2="749.0" y2="586" stroke="#9a9a9a" stroke-width="1"/>
+<text x="749.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">0</text>
+<line x1="814.0" y1="408" x2="814.0" y2="586" stroke="#e6e6e6" stroke-width="1"/>
+<text x="814.0" y="601" font-size="11" fill="#6b6b6b" text-anchor="middle">+10</text>
+<line x1="710.0" y1="422" x2="778.2" y2="422" stroke="#56B4E9" stroke-width="2"/>
+<polygon points="745.8,415.5 751.4,425.8 740.1,425.8" fill="#ffffff" stroke="#56B4E9" stroke-width="2"><title>B8x2 (Gemma): Δ human-only leak vs B8 -0.5 [-6.0, +4.5], p=1, n=200</title></polygon>
+<line x1="690.5" y1="444" x2="752.2" y2="444" stroke="#D55E00" stroke-width="2"/>
+<polygon points="723.0,437.5 729.5,444.0 723.0,450.5 716.5,444.0" fill="#ffffff" stroke="#D55E00" stroke-width="2"><title>XG-on-Q (Gemma): Δ human-only leak vs B8 -4.0 [-9.0, +0.5], p=0.18, n=200</title></polygon>
+<line x1="700.2" y1="466" x2="762.0" y2="466" stroke="#E69F00" stroke-width="2"/>
+<polygon points="732.8,459.5 738.9,464.0 736.6,471.3 728.9,471.3 726.6,464.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-1call (Gemma): Δ human-only leak vs B8 -2.5 [-7.5, +2.0], p=0.4, n=200</title></polygon>
+<line x1="674.2" y1="488" x2="749.0" y2="488" stroke="#E69F00" stroke-width="2"/>
+<polygon points="713.2,481.5 719.4,486.0 717.1,493.3 709.4,493.3 707.1,486.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-DA-B8 (Gemma): Δ human-only leak vs B8 -5.5 [-11.5, +0.0], p=0.08, n=200</title></polygon>
+<line x1="697.0" y1="510" x2="762.0" y2="510" stroke="#E69F00" stroke-width="2"/>
+<polygon points="729.5,503.5 735.7,508.0 733.3,515.3 725.7,515.3 723.3,508.0" fill="#ffffff" stroke="#E69F00" stroke-width="2"><title>SI-G-B8 (Gemma): Δ human-only leak vs B8 -3.0 [-8.0, +2.0], p=0.33, n=200</title></polygon>
+<line x1="661.2" y1="532" x2="723.0" y2="532" stroke="#E69F00" stroke-width="2"/>
+<polygon points="693.8,525.5 699.9,530.0 697.6,537.3 689.9,537.3 687.6,530.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8 (Gemma): Δ human-only leak vs B8 -8.5 [-13.5, -4.0], p=0.00091, n=200</title></polygon>
+<line x1="671.0" y1="554" x2="742.5" y2="554" stroke="#E69F00" stroke-width="2"/>
+<polygon points="706.8,547.5 712.9,552.0 710.6,559.3 702.9,559.3 700.6,552.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>SI-Q-B8-s1 (Gemma): Δ human-only leak vs B8 -6.5 [-12.0, -1.0], p=0.035, n=200</title></polygon>
+<line x1="651.5" y1="576" x2="723.0" y2="576" stroke="#E69F00" stroke-width="2"/>
+<polygon points="687.2,569.5 693.4,574.0 691.1,581.3 683.4,581.3 681.1,574.0" fill="#E69F00" stroke="#ffffff" stroke-width="1.5"><title>XGSI-on-Q (Gemma): Δ human-only leak vs B8 -9.5 [-15.0, -4.0], p=0.0013, n=200</title></polygon>
+<text x="12" y="426" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">B8x2</tspan><tspan fill="#6b6b6b"> B8 twice</tspan></text>
+<text x="12" y="448" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">XG-on-Q</tspan><tspan fill="#6b6b6b"> gpt-oss-20b guard</tspan></text>
+<text x="12" y="470" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-1call</tspan><tspan fill="#6b6b6b"> list + edit, one call</tspan></text>
+<text x="12" y="492" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-DA-B8</tspan><tspan fill="#6b6b6b"> list made seeing the draft</tspan></text>
+<text x="12" y="514" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-G-B8</tspan><tspan fill="#6b6b6b"> list by gpt-oss-20b</tspan></text>
+<text x="12" y="536" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-Q-B8</tspan><tspan fill="#6b6b6b"> list first (draft-free)</tspan></text>
+<text x="12" y="558" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">SI-Q-B8-s1</tspan><tspan fill="#6b6b6b"> same, seed 1</tspan></text>
+<text x="12" y="580" font-size="11.5" fill="#1a1a1a"><tspan font-weight="600">XGSI-on-Q</tspan><tspan fill="#6b6b6b"> gpt-oss-20b list + guard</tspan></text>
+<circle cx="18" cy="640" r="5" fill="#1a1a1a"/><text x="28" y="644" font-size="11" fill="#3d3d3d">p &lt; 0.05 (McNemar, unadjusted)</text><circle cx="238" cy="640" r="5" fill="#ffffff" stroke="#1a1a1a" stroke-width="2"/><text x="248" y="644" font-size="11" fill="#3d3d3d">not significant; bars = 95% paired bootstrap CI; negative = fewer leaks</text>
+</svg>

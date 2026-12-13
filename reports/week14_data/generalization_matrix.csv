@@ -1,0 +1,7 @@
+evaluation,kind,source,used_for,status
+peep_val 322,within-source,PEEP train split,"selection (thresholds, checkpoints, gates)",used
+peep_tdev 160,within-source,PEEP train split,"exploratory E2E, finalist choice",used (W12-W14)
+W13 peep_reserve 385,within-source,PEEP test split,historical post-hoc audit only,opened in W13
+peep_long 320,"within-source, natural length shift","PEEP train + test, 3000-8000 chars",W14 final lock,read once after protocol v1
+CUE2 / CUE3,synthetic OOD,templated cues,stress diagnostics (W12/W13),not re-run
+independent source (natural OOD),cross-source,-,-,NOT AVAILABLE (no compatible labels)

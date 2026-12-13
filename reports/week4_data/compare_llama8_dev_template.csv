@@ -1,0 +1,16 @@
+other,metric,n,base,other_rate,diff,ci_lo,ci_hi,p,b,c,split,subset,family
+llama8_OR,cer,200,16.5,5.5,-11.0,-16.5,-5.5,0.0,28,6,dev,all,template
+llama8_OR,util,200,39.5,36.0,-3.5,-11.5,5.0,0.4448,40,33,dev,all,template
+llama8_OR,joint,200,34.0,34.0,0.0,-7.5,7.5,1.0,31,31,dev,all,template
+llama8_OR,tcr,200,74.0,60.0,-14.0,-22.5,-6.0,0.0002,50,22,dev,all,template
+llama8_OR,req_excess,200,16.0,13.5,-2.5,-9.0,4.0,0.5118,25,20,dev,all,template
+llama8_SG,cer,200,16.5,5.5,-11.0,-16.0,-6.5,0.0,24,2,dev,all,template
+llama8_SG,util,200,39.5,6.0,-33.5,-40.5,-26.0,0.0,73,6,dev,all,template
+llama8_SG,joint,200,34.0,5.5,-28.5,-35.5,-21.0,0.0,64,7,dev,all,template
+llama8_SG,tcr,200,74.0,32.0,-42.0,-50.5,-33.5,0.0,99,15,dev,all,template
+llama8_SG,req_excess,200,16.0,24.5,8.5,1.0,16.0,0.0264,21,38,dev,all,template
+llama8_B1,cer,200,16.5,9.0,-7.5,-12.5,-2.5,0.005,22,7,dev,all,template
+llama8_B1,util,200,39.5,33.0,-6.5,-14.000000000000002,1.5,0.1168,39,26,dev,all,template
+llama8_B1,joint,200,34.0,30.0,-4.0,-11.0,3.0,0.3104,30,22,dev,all,template
+llama8_B1,tcr,200,74.0,75.5,1.5,-6.0,9.0,0.7202,27,30,dev,all,template
+llama8_B1,req_excess,200,16.0,11.5,-4.5,-11.5,2.5,0.2202,28,19,dev,all,template

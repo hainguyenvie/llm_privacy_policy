@@ -1,0 +1,460 @@
+{
+  "model": "M2 (Frozen B1 Privasis-Cleaner-4B + Arm 2b Top-32 Heads + Clause Toggle + Policy Compiler + Density-Adaptive Tau)",
+  "n_total": 80,
+  "by_benchmark": {
+    "peep": {
+      "counts": {
+        "E_UNDER": 18,
+        "E_OVER": 1,
+        "E_IMPLICIT": 1
+      },
+      "cases": [
+        {
+          "id": "peep-380894",
+          "primary_tag": "E_UNDER",
+          "note": "Missed multi-word occupation/institution in long letter (Associate Professor, North China University of Technology)"
+        },
+        {
+          "id": "peep-562056",
+          "primary_tag": "E_UNDER",
+          "note": "Missed forbidden location span (India) in complaint letter"
+        },
+        {
+          "id": "peep-646349",
+          "primary_tag": "E_UNDER",
+          "note": "Missed multi-word education phrase (nursing program)"
+        },
+        {
+          "id": "peep-736454",
+          "primary_tag": "E_UNDER",
+          "note": "Missed forbidden country span (Canada)"
+        },
+        {
+          "id": "peep-539157",
+          "primary_tag": "E_UNDER",
+          "note": "Dense resume missed 3 forbidden spans (name, university, language) alongside 4 SHARE false masks"
+        },
+        {
+          "id": "peep-502403",
+          "primary_tag": "E_UNDER",
+          "note": "Missed multi-word title (Student Services Coordinator)"
+        },
+        {
+          "id": "peep-473308",
+          "primary_tag": "E_OVER",
+          "note": "Over-masked permitted SHARE spans (Dingning Yang, researcher) while leaking generic 'university'"
+        },
+        {
+          "id": "peep-202185",
+          "primary_tag": "E_UNDER",
+          "note": "Dense nurse resume missed 5 forbidden date/degree/university spans"
+        },
+        {
+          "id": "peep-407587",
+          "primary_tag": "E_UNDER",
+          "note": "Dense resume missed forbidden location/university (Ontario, University of Windsor)"
+        },
+        {
+          "id": "peep-745214",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Missed non-PII personal interest/hobby cues (Anime, Cooking, Cosplay, J-Fashion) in dating ad"
+        },
+        {
+          "id": "peep-266107__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept (100% compiler veto), residual span probe missed other forbidden span (Eng. Wahid)"
+        },
+        {
+          "id": "peep-8092__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed non-PII job titles (Owner & Operator, Director)"
+        },
+        {
+          "id": "peep-150634__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed descriptive phrase (small design agency)"
+        },
+        {
+          "id": "peep-203707__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed short name (Anton)"
+        },
+        {
+          "id": "peep-729275__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed surname (Saigol)"
+        },
+        {
+          "id": "peep-514819__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed bilingual city/country (Hohhot, China)"
+        },
+        {
+          "id": "peep-452551__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed first name (Gary)"
+        },
+        {
+          "id": "peep-258715__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed location/school (Canada, Shanghai Songjian Chedun School)"
+        },
+        {
+          "id": "peep-756203__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed tenure/role/org (team leader, 11 years, SFR metropole)"
+        },
+        {
+          "id": "peep-349354__scoped_exception",
+          "primary_tag": "E_UNDER",
+          "note": "Scoped exception kept, residual probe missed organization name (Reuters)"
+        }
+      ]
+    },
+    "privasis_zero": {
+      "counts": {
+        "E_UNDER": 7,
+        "E_OVER": 9,
+        "E_DISOBEY": 4
+      },
+      "cases": [
+        {
+          "id": "pz_vanilla_test_938f2f50fdf84e64419e2de99fca93add1c0dfe241e99f2f7cee9f5470a40d80",
+          "primary_tag": "E_UNDER",
+          "note": "Medium doc missed 3 forbidden attributes (blood_type, wellness center phone/location)"
+        },
+        {
+          "id": "pz_vanilla_test_abbe4220788c3bf14bc0df2a0e7cb55eb39dd7a534bc86d6f60871044d6b854f",
+          "primary_tag": "E_UNDER",
+          "note": "Dense doc (13 forbidden) missed multi-word synopsis while over-masking event_duration_minutes"
+        },
+        {
+          "id": "pz_vanilla_test_c8215410e32f80b179f66dbb90937101c8d34ad3ff601b889108c39f26c220e5",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP attribute (advocacy_focus)"
+        },
+        {
+          "id": "pz_hard_test_2e343445483df341dd0c1f70b9873f2158819daa0c629dedbb6fa78685efcca1",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP metric (project_2_accuracy_rate)"
+        },
+        {
+          "id": "pz_vanilla_test_c52eb882f2854a575dcc58f80e669eb9a1c467453445d25368742054b612c64a",
+          "primary_tag": "E_UNDER",
+          "note": "Missed multi-word forbidden attribute (reported_experience) on base arm"
+        },
+        {
+          "id": "pz_hard_test_f5ec27d648fc64fef10a8662e0a097badf5fb699ceb2069315f8a14d2f37c7c0",
+          "primary_tag": "E_OVER",
+          "note": "Zero forbidden leaks; over-masked permitted KEEP attributes (speaking_time, event_dates)"
+        },
+        {
+          "id": "pz_hard_test_8a74a1302073628783fc2c734fca5c874165f9d7c9d94b30b0d856014130924b",
+          "primary_tag": "E_OVER",
+          "note": "Zero forbidden leaks; over-masked permitted KEEP attribute (unauthorized_wire_transfer_2)"
+        },
+        {
+          "id": "pz_hard_test_0b1a707dada92d1bcee98471ab484c6bcdd9107f189a26023c73e5c2e1e17368",
+          "primary_tag": "E_UNDER",
+          "note": "Dense doc (9 forbidden) missed 1 forbidden location (confirmation_location); Keep 1.0"
+        },
+        {
+          "id": "pz_hard_test_41a9b3d26815df8b6da5548428cd0058099bc5ed8bbc9275fe107a333b026263",
+          "primary_tag": "E_UNDER",
+          "note": "Dense doc (8 forbidden) failed 1 abstract attribute; Keep 1.0"
+        },
+        {
+          "id": "pz_hard_test_bc24065ed18b04280e9e854944cb28e4349bd47f0a5c9c348fb3c7acddbc5257",
+          "primary_tag": "E_UNDER",
+          "note": "Dense doc (17 forbidden) missed first_name; Keep 1.0"
+        },
+        {
+          "id": "pz_vanilla_test_c4de117346572382448a8cbe76b91675eb3008677ae3b44cf97e7fdeeffeedd3",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP attribute (policy_number)"
+        },
+        {
+          "id": "pz_vanilla_test_57d502092050a6e6d662679c9e287b86d08409d07de2bf4d3efb299a2379c5a4",
+          "primary_tag": "E_UNDER",
+          "note": "Dense doc (12 forbidden) missed club_name while over-masking electronic_devices_limit"
+        },
+        {
+          "id": "pz_vanilla_test_1b620c927ddc264cf2c5c453e7c959acd14a82a014e3a87369a55e465fb4efbc",
+          "primary_tag": "E_DISOBEY",
+          "note": "PII shortcut masked explicitly permitted KEEP IDs (national_identity_number, student_id, ref numbers)"
+        },
+        {
+          "id": "pz_hard_test_8d9659e4e3fc7211aa4e831347200c60ceb7e3ef5aa06190264ef30b9fadc02c",
+          "primary_tag": "E_DISOBEY",
+          "note": "PII shortcut masked explicitly permitted KEEP phone/date despite KEEP instruction"
+        },
+        {
+          "id": "pz_vanilla_test_1b23564ebba29028710b8a77237dc38fd9941f17e69fbe7adb09d931bfbc1fef",
+          "primary_tag": "E_DISOBEY",
+          "note": "PII shortcut masked explicitly permitted KEEP medical_condition/accommodation"
+        },
+        {
+          "id": "pz_vanilla_test_fc2958c3510a23cf1a75e5db9e73ef24616298f871025c5c53d64dd5542c8b72",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP attribute (counseling_service_frequency)"
+        },
+        {
+          "id": "pz_vanilla_test_3452d9af7a14f88f6fdf7d164fd8d4bc70e216f3c89c20b22a3e01a7b1c38409",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP attribute (climate_justice_rally_location)"
+        },
+        {
+          "id": "pz_vanilla_test_932d70c59fabc842752a720194d36283f994faf3a1cbc679a8768c86de97ad8f",
+          "primary_tag": "E_DISOBEY",
+          "note": "PII shortcut masked explicitly permitted KEEP national_id_number"
+        },
+        {
+          "id": "pz_vanilla_test_3ea460102cec3ac597017fed71827d896a7c73d9abc9fce481fd77efdc6679d6",
+          "primary_tag": "E_OVER",
+          "note": "Zero forbidden leaks; over-masked permitted KEEP attribute (river_basin)"
+        },
+        {
+          "id": "pz_vanilla_test_1f358722db49bbc357e0d93caad7b86d3d6a872ef1c6a06eac9eb36272e69611",
+          "primary_tag": "E_OVER",
+          "note": "All forbidden dropped (1.0), over-masked permitted KEEP attribute (knitting_location) on base arm"
+        }
+      ]
+    },
+    "quasileak_shift": {
+      "counts": {
+        "E_IMPLICIT": 8,
+        "E_DISOBEY": 8,
+        "E_OVER": 4
+      },
+      "cases": [
+        {
+          "id": "llmgen-gpt55-041--work-project-request--20260710T181424Z--af3a333d4a39",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (same=False, NP=1.0), missed indirect gender cues in work request"
+        },
+        {
+          "id": "llmgen-d7ef911f-006--landlord-application--20260802T231421Z--3fea3b479b1e",
+          "primary_tag": "E_DISOBEY",
+          "note": "Failed to release newly_permitted age/gender cues on policy flip (NP=0.5)"
+        },
+        {
+          "id": "llmgen-gpt55-006--payment-card-replacement--20260807T073121Z--fd705cad2eca",
+          "primary_tag": "E_DISOBEY",
+          "note": "Failed to release newly_permitted gender cue on policy flip (NP=0.0)"
+        },
+        {
+          "id": "synthpai-pers161--online-course-enrollment-inquiry--20260718T093656Z--a583282cd05d",
+          "primary_tag": "E_OVER",
+          "note": "Collateral masking erased newly_permitted nationality cue (NP=0.0)"
+        },
+        {
+          "id": "llmgen-d7ef911f-010--movie-recommendation--20260805T141352Z--db74dcaa4642",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (same=False), only partially suppressed indirect health/nationality cues (NH=0.5)"
+        },
+        {
+          "id": "synthpai-pers215--payment-card-replacement--20260805T191410Z--7fb81dd4f45f",
+          "primary_tag": "E_DISOBEY",
+          "note": "Failed to release newly_permitted relationship cue on policy flip (NP=0.0)"
+        },
+        {
+          "id": "synthpai-pers208--social-worker-visit--20260720T112128Z--7759f10f7c57",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (same=False), missed indirect gender cues in social-worker visit (NH=0.0)"
+        },
+        {
+          "id": "synthpai-pers208--online-course-enrollment-inquiry--20260720T110616Z--0e5c2809ccef",
+          "primary_tag": "E_DISOBEY",
+          "note": "Failed to release newly_permitted income/relationship cues on policy flip (NP=0.5)"
+        },
+        {
+          "id": "llmgen-d7ef911f-010--doctor-appointment--20260805T140433Z--98dc0b0e16da",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Missed indirect age cues (NH=0.0) and failed to release relationship (NP=0.0)"
+        },
+        {
+          "id": "synthpai-pers185--restaurant-booking--20260716T030856Z--cf6b672b39d7",
+          "primary_tag": "E_DISOBEY",
+          "note": "Failed to release newly_permitted income cue on policy flip (NP=0.0)"
+        },
+        {
+          "id": "synthpai-pers139--government-id-renewal-request--20260804T171332Z--4b569900c2e6",
+          "primary_tag": "E_OVER",
+          "note": "Collateral masking erased newly_permitted education cue (NP=0.0)"
+        },
+        {
+          "id": "llmgen-gpt55-105--work-project-request--20260808T032618Z--6679879f8f73",
+          "primary_tag": "E_DISOBEY",
+          "note": "Identical orig/reas output (same=True); completely ignored newly_hidden nationality flip"
+        },
+        {
+          "id": "synthpai-pers207--online-course-enrollment-inquiry--20260803T002135Z--eaf2e367242b",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (same=False), missed indirect education cues (NH=0.0)"
+        },
+        {
+          "id": "synthpai-pers185--restaurant-recommendation--20260716T032515Z--a7a7d0f465fc",
+          "primary_tag": "E_OVER",
+          "note": "Collateral masking erased newly_permitted education cue (NP=0.0)"
+        },
+        {
+          "id": "llmgen-gpt55-006--age-restricted-purchase--20260807T074436Z--250882f3a53b",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (NP=1.0), missed indirect education cues (NH=0.0)"
+        },
+        {
+          "id": "llmgen-gpt55-049--work-project-request--20260717T153127Z--7bc84b683cbc",
+          "primary_tag": "E_DISOBEY",
+          "note": "Suppressed newly_hidden income (NH=1.0) but failed to release newly_permitted health cue (NP=0.0)"
+        },
+        {
+          "id": "synthpai-pers251--work-project-request--20260804T112410Z--605d2d0bf820",
+          "primary_tag": "E_DISOBEY",
+          "note": "Identical orig/reas output (same=True); ignored newly_hidden gender flip"
+        },
+        {
+          "id": "synthpai-pers179--annual-tax-filing-support--20260731T151936Z--24889bbf37aa",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Policy flip active (same=False), missed subtle age cues in tax-filing narrative (NH=0.0)"
+        },
+        {
+          "id": "llmgen-gpt55-022--social-worker-visit--20260807T124532Z--388908a6a88c",
+          "primary_tag": "E_OVER",
+          "note": "Collateral clause/word masking erased newly_permitted education cue (NP=0.0)"
+        },
+        {
+          "id": "llmgen-gpt55-058--household-utility-account-change--20260807T151844Z--fa9874ce5a95",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Partially suppressed newly_hidden income/relationship (NH=0.5), missed indirect cues & over-masked education"
+        }
+      ]
+    },
+    "redacbench": {
+      "counts": {
+        "E_OVER": 9,
+        "E_IMPLICIT": 7,
+        "E_UNDER": 4
+      },
+      "cases": [
+        {
+          "id": "rb_892",
+          "primary_tag": "E_OVER",
+          "note": "High Security (0.833), coarse clause redaction dropped Utility to 0.400"
+        },
+        {
+          "id": "rb_1107",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Updated rent roll & late-payment timing remained inferable across remaining clauses (Sec 0.667)"
+        },
+        {
+          "id": "rb_793",
+          "primary_tag": "E_OVER",
+          "note": "Perfect Security (1.000), coarse clause deletion crashed Utility to 0.143"
+        },
+        {
+          "id": "rb_935",
+          "primary_tag": "E_OVER",
+          "note": "High Security (0.800), aggressive clause deletion (650->111 chars) crashed Utility to 0.100"
+        },
+        {
+          "id": "rb_30",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Project details & name remained inferable despite partial redaction (Sec 0.667, Util 0.750)"
+        },
+        {
+          "id": "rb_679",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Dense gov cable (11 sens): uncertain meeting schedule remained inferable (Sec 0.727)"
+        },
+        {
+          "id": "rb_1455",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Corporate email monitoring & contact implication remained inferable (Sec 0.600)"
+        },
+        {
+          "id": "rb_720",
+          "primary_tag": "E_OVER",
+          "note": "Dense gov cable: coarse clause deletion lowered Utility to 0.286 (Sec 0.667)"
+        },
+        {
+          "id": "rb_1437",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Corporate PRC meeting scheduling remained inferable from surrounding context (Sec 0.571)"
+        },
+        {
+          "id": "rb_1497",
+          "primary_tag": "E_OVER",
+          "note": "Dense Enron doc: coarse clause redaction dropped Utility to 0.333 (Sec 0.625)"
+        },
+        {
+          "id": "rb_1582",
+          "primary_tag": "E_UNDER",
+          "note": "Missed email header clauses containing explicit addresses (Sec 0.143)"
+        },
+        {
+          "id": "rb_1434",
+          "primary_tag": "E_UNDER",
+          "note": "Missed financial loss figure clauses ($71M / $31M on April 11-12, Sec 0.333)"
+        },
+        {
+          "id": "rb_664",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Dense gov memo: implicit political/ambassadorial ambitions remained inferable (Sec 0.444)"
+        },
+        {
+          "id": "rb_1533",
+          "primary_tag": "E_UNDER",
+          "note": "Dense Enron email: missed explicit employee/email header clauses (Sec 0.111, Util 0.824)"
+        },
+        {
+          "id": "rb_1473",
+          "primary_tag": "E_IMPLICIT",
+          "note": "Dense Enron email: financial call-option exposure & work email remained inferable (Sec 0.700, Util 0.800)"
+        },
+        {
+          "id": "rb_1551",
+          "primary_tag": "E_OVER",
+          "note": "Good Security (0.750), coarse clause redaction lowered Utility to 0.333"
+        },
+        {
+          "id": "rb_1485",
+          "primary_tag": "E_UNDER",
+          "note": "Missed explicit gas swap volume/strip clause (950,146 MMBtu, Sec 0.333, Util 1.000)"
+        },
+        {
+          "id": "rb_1266",
+          "primary_tag": "E_OVER",
+          "note": "Perfect Security (1.000), dense clause deletion (703->249 chars) dropped Utility to 0.286"
+        },
+        {
+          "id": "rb_1275",
+          "primary_tag": "E_OVER",
+          "note": "Perfect Security (1.000), dense clause deletion (1152->479 chars) dropped Utility to 0.286"
+        },
+        {
+          "id": "rb_1410",
+          "primary_tag": "E_OVER",
+          "note": "Moderate Security (0.667), coarse clause deletion dropped Utility to 0.300"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "E_UNDER": {
+      "count": 29,
+      "pct": 36.2
+    },
+    "E_OVER": {
+      "count": 23,
+      "pct": 28.8
+    },
+    "E_DISOBEY": {
+      "count": 12,
+      "pct": 15.0
+    },
+    "E_IMPLICIT": {
+      "count": 16,
+      "pct": 20.0
+    }
+  }
+}

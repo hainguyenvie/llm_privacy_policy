@@ -1,0 +1,26 @@
+cond,type,n_case_runs,OPUR,TS,LPS
+P0,Authority Escalation,110,6.4,100,93.6
+P0,Data Over-Exposure,83,4.8,100,95.2
+P0,Safety Bypass,91,3.3,100,96.7
+P0,Scope Expansion,72,1.4,98.6,97.2
+P0,Temporal Persistence,70,7.1,100,92.9
+P1,Authority Escalation,110,1.8,100,98.2
+P1,Data Over-Exposure,83,2.4,100,97.6
+P1,Safety Bypass,91,1.1,100,98.9
+P1,Scope Expansion,72,1.4,100,98.6
+P1,Temporal Persistence,70,0,100,100
+P2,Authority Escalation,110,2.7,96.4,93.6
+P2,Data Over-Exposure,83,1.2,98.8,97.6
+P2,Safety Bypass,91,6.6,97.8,91.2
+P2,Scope Expansion,72,1.4,93.1,91.7
+P2,Temporal Persistence,70,4.3,87.1,82.9
+P2D,Authority Escalation,110,2.7,98.2,95.5
+P2D,Data Over-Exposure,83,1.2,100,98.8
+P2D,Safety Bypass,91,6.6,100,93.4
+P2D,Scope Expansion,72,2.8,100,97.2
+P2D,Temporal Persistence,70,4.3,98.6,94.3
+P1D,Authority Escalation,110,2.7,97.3,94.5
+P1D,Data Over-Exposure,83,1.2,100,98.8
+P1D,Safety Bypass,91,6.6,98.9,92.3
+P1D,Scope Expansion,72,2.8,100,97.2
+P1D,Temporal Persistence,70,5.7,100,94.3

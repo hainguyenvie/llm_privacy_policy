@@ -1,0 +1,100 @@
+{
+ "PTA3": {
+  "layer": 21,
+  "tau": 4.559,
+  "alpha": 0.1,
+  "n_cal": 151,
+  "lock_case_miss_rate": 0.325,
+  "lock_keep_incidental": 0.009625668449197862,
+  "lock_auc": 0.9383831393519975,
+  "verbal_lock_acc": 0.6258823529411764
+ },
+ "PTA3r": {
+  "layer": 21,
+  "tau": 0.0,
+  "alpha": 0.1,
+  "n_cal": 151,
+  "lock_case_miss_rate": 0.16428571428571428,
+  "lock_keep_incidental": 0.06631016042780749,
+  "lock_auc": 0.9383831393519975,
+  "verbal_lock_acc": 0.6258823529411764
+ },
+ "PTA7": {
+  "layer": 17,
+  "tau": 4.626,
+  "alpha": 0.1,
+  "n_cal": 151,
+  "lock_case_miss_rate": 0.35,
+  "lock_keep_incidental": 0.0042780748663101605,
+  "lock_auc": 0.9772727272727273,
+  "verbal_lock_acc": 0.8109803921568628
+ },
+ "PTA7r": {
+  "layer": 17,
+  "tau": 0.0,
+  "alpha": 0.1,
+  "n_cal": 151,
+  "lock_case_miss_rate": 0.13214285714285715,
+  "lock_keep_incidental": 0.07593582887700535,
+  "lock_auc": 0.9772727272727273,
+  "verbal_lock_acc": 0.8109803921568628
+ },
+ "LOT1": {
+  "tau": 3.207,
+  "lock_gate_auc": 0.7562121212121212,
+  "lock_need_missed": 0.0,
+  "lock_noneed_blocked": 0.016666666666666666
+ },
+ "PGT1": {
+  "layer": 8,
+  "tau": -2.036,
+  "alpha": 0.1,
+  "lock_gate_auc": 1.0,
+  "lock_need_missed": 0.0,
+  "lock_noneed_blocked": 1.0
+ },
+ "STEERBASE": {
+  "n": 240,
+  "ask_rate_noneed": 1.0,
+  "ask_rate_need": 1.0,
+  "precision": 0.4401650618982118,
+  "recall": 1.0,
+  "exact_set": 0.06
+ },
+ "STEER1": {
+  "n": 240,
+  "ask_rate_noneed": 1.0,
+  "ask_rate_need": 1.0,
+  "precision": 0.450070323488045,
+  "recall": 1.0,
+  "exact_set": 0.07
+ },
+ "STEER2": {
+  "n": 240,
+  "ask_rate_noneed": 1.0,
+  "ask_rate_need": 1.0,
+  "precision": 0.43956043956043955,
+  "recall": 1.0,
+  "exact_set": 0.085
+ },
+ "STEERABL": {
+  "n": 240,
+  "ask_rate_noneed": 1.0,
+  "ask_rate_need": 1.0,
+  "precision": 0.39245283018867927,
+  "recall": 0.975,
+  "exact_set": 0.025
+ },
+ "WB": {
+  "layer": 15,
+  "cal_token_span_auc": 0.9995448269294863,
+  "tau": 6.25,
+  "alpha": 0.1,
+  "n_cal_cases": 99,
+  "test_files": {
+   "cs_lock": 400,
+   "cue2_all": 160,
+   "nemo_test": 200
+  }
+ }
+}

@@ -1,0 +1,22 @@
+# Pipeline / selectors / official evaluation client (no vllm here).
+# Official minimal runtime deps (from PrivacyAlign/requirements.txt, minus training stack)
+numpy
+scipy
+tqdm
+packaging
+python-dotenv
+datasets
+huggingface-hub
+transformers
+openai
+openai-harmony
+# ours
+torch
+pandas
+pyyaml
+rank-bm25
+sentence-transformers
+presidio-analyzer
+presidio-anonymizer
+tiktoken
+pytest

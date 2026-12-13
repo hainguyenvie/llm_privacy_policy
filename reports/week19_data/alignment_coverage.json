@@ -1,0 +1,35 @@
+{
+  "quasileak": {
+    "train": {
+      "eligible_pairs": 1241,
+      "hide->keep": 487,
+      "keep->hide": 382,
+      "excluded_neutral_pair": 400,
+      "hide->hide": 171,
+      "keep->keep": 201
+    },
+    "val": {
+      "eligible_pairs": 286,
+      "keep->hide": 85,
+      "excluded_neutral_pair": 113,
+      "hide->keep": 117,
+      "hide->hide": 33,
+      "keep->keep": 51
+    },
+    "test": {
+      "eligible_pairs": 468,
+      "keep->hide": 108,
+      "hide->hide": 130,
+      "excluded_neutral_pair": 418,
+      "hide->keep": 119,
+      "keep->keep": 111
+    }
+  },
+  "privasis": {
+    "b1_valid": 1410,
+    "b2_valid": 1410,
+    "common_valid": 1410,
+    "b1_only": [],
+    "b2_only": []
+  }
+}

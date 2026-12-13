@@ -1,0 +1,8 @@
+vllm
+# official judge (--backend vllm) runtime deps
+python-dotenv
+datasets
+scipy
+tqdm
+openai
+openai-harmony

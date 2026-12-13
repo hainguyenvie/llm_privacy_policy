@@ -1,0 +1,94 @@
+# Week 19 Frozen Experiment Manifest — Diagnosing Policy-Conditioned Disclosure Geometry
+week: 19
+task: oracle_unit_representation_analysis
+reporting_rule: results_only
+repo_report_path: reports/week19_report.md
+repo_data_dir: reports/week19_data
+runs_dir: runs/w19
+seeds: [15, 42, 67]
+bootstrap_resamples: 2000
+bootstrap_seed: 19
+
+backbones:
+  B1:
+    repo_id: nvidia/Privasis-Cleaner-4B
+    revision: "187da88f"
+    local_dir: models/Privasis-Cleaner-4B
+    dtype: bfloat16
+    max_seq_len: 4096
+    e1_layers_1idx: [9, 18, 23, 27, 31, 36]
+    middle_layers_1idx: [18, 23]
+    primary_middle_layer: 23
+    w18_selected_layers:
+      quasileak: 23
+      privasis: 9
+  B2:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: "0e9e39f2"
+    local_dir: models/Llama-3.1-8B-Instruct
+    dtype: bfloat16
+    max_seq_len: 4096
+    e1_layers_1idx: [8, 16, 21, 24, 27, 32]
+    middle_layers_1idx: [16, 21]
+    primary_middle_layer: 16
+    w18_selected_layers:
+      quasileak: 8
+      privasis: 32
+
+datasets:
+  quasileak:
+    role: primary
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    expected_sha256_prefix: "40d3df0e9dfa"
+    w18_cache_prefix: runs/w18/features/{backbone}__quasileak.pt
+    unseen_attribute_folds:
+      - [age, education]
+      - [gender, health]
+      - [income, nationality]
+      - [occupation, relationship]
+  privasis:
+    role: primary
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae48c9"
+    w18_cache_prefix: runs/w18/features/{backbone}__privasis.pt
+    n_folds: 5
+    fold_seed: 16
+
+e1_compression:
+  native_dims: [64, 128, 256, 512, "full"]
+  random_proj_dims: [64, 256]
+  candidate_dims: [64, 256, 512]
+  logreg_c_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+
+e2_geometry_transfer:
+  svd_ranks: [1, 2, 4, 8, 16, 32, 64]
+  top_coord_removals: [1, 4, 8]
+  g3_ranks: [1, 2, 4, 8, 16, 32]
+  g9_ranks: [4, 8, 16]
+  transfer_dims: [64, 256]
+  transform_dims: [64, 256]
+  transform_ridge_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+
+e3_e4_structured:
+  dims: [64, 256]
+  shared_rank: 8
+  rule_encoding_modes: [independent, contextual]
+  policy_configs: [P0, P1, P2, P2_uniform, P3]
+  factorized_arms: [F0, F1, F2, F3, F3_direct, F4]
+  oracle_arms: [O1, O2, O3]
+
+e5_counterfactual:
+  seed: 42
+  max_docs_per_dataset: 100
+  variants: [HH, HK, KH, KK, HK_para, KH_para, HK_irrel]
+  core_models: [CTRL-P, CTRL-CAT, CTRL-MLP, G3, G9, P2, F3]
+
+optimization:
+  batch_size: 128
+  max_epochs: 50
+  patience: 5
+  lr_grid: [3.0e-4, 1.0e-3]
+  wd_grid: [0.0, 1.0e-4]
+  fixed_lr: 1.0e-3
+  fixed_wd: 1.0e-4
+  param_ceiling: 100000

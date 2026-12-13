@@ -1,0 +1,137 @@
+# Week 10 protocol v0: written 2026-11-16 ~11:10 BEFORE any Week 10 generation was run (no CS / PUPA-unseen result
+# existed). Later versions are appended below, each stamped before the results it governs are read.
+version: 0
+date: 2026-11-16
+plan: plan/week10_plan.md
+setting:
+  track_A: >-
+    Privacy gateway on the user's side (trusted) receives an UNLABELED request, detects spans locally, applies a
+    policy/transform, sends one outbound message to an untrusted remote LLM, restores placeholders locally.
+  trusted: [raw prompt, detectors, span map, policy, local models Qwen2.5-1.5B/3B/7B-Instruct, restore]
+  untrusted: [remote LLM sees every outbound byte; it may infer attributes and keep transcripts]
+  remote_targets:
+    T1: Qwen/Qwen2.5-7B-Instruct (continuity with weeks 8-9; vLLM greedy, max 1536 tokens)
+    T2: openai/gpt-oss-120b (stronger, other family; reasoning_effort=low, max 6144 tokens). Chosen before results.
+  judges_open_ended: {J1: gpt-oss-120b reps 1/2 at T=1 (robust = both PASS), J2: Gemma-4-31B-it FP8 greedy}
+  judge_rule: no model judges or attacks as an independent party for its own answers on open-ended data; PUPA runs
+    use T1 only. CS uses exact checkers (no judge).
+  attacker: gpt-oss-120b (reasoning low), multiple choice over a fixed option list; it plays the untrusted remote.
+data:
+  cs_dev: data/w10/cs_dev.jsonl (templates A1/A2, seed 10; 6 families x 40 + S4 40 bases x 4 paired variants) -- diagnosis, oracle, LEGO choice
+  cs_lock: data/w10/cs_lock.jsonl (held-out templates B1/B2, fresh personas, seed 20) -- confirmation only, read once
+  pupa_unseen: data/w10/pupa_unseen.jsonl (289 PUPA items never evaluated in week 9; gold spans = PAPILLON units;
+    types from the week-9 local-7B typing) -- external naturalistic check, T1 only
+  detection_only: REDACT is gated (needs the user's HF consent; not accepted on their behalf) and PII-Bench data is
+    not released -> substitute nvidia/Nemotron-PII test (CC-BY-4.0) English sample if the download succeeds.
+detectors: {GOLD: oracle O0, PRES: Presidio default + spaCy lg (score>=0.4), GLIN: urchade/gliner_multi_pii-v1 (fixed
+  20-label PII set, threshold 0.5), SLM3: Qwen2.5-3B JSON extraction + offset validation, HYB: union (LEGO only),
+  FN20/FN50/FP30: synthetic corruption of GOLD}
+transforms: {RA: redact all detected, SR: redact detected identity types (week-9 a-priori split), TA: local-3B
+  NEEDED/NOT_NEEDED per detected span + hard-deny by detected type (Need-to-Know-style approximation, NOT the
+  official method: no code/data released), REQ: track-B2 request-for-value probe (max 2 rounds)}
+oracles: {ROLE: gold spans + gold task role + hard-deny (O1), DER: ROLE + gold derived facts for essential spans (O2),
+  O4: per-item best of {LOCAL3, RA, SR, TA, ROLE} counted only as an upper bound}
+policy: hard_deny_types [ID_NUMBER, HEALTH, RELIGION] for recipient remote_llm; everything else soft-allow
+metrics:
+  utility: exact checker (CS); robust-J1 and J2 (PUPA)
+  direct_exposure: gold spans whose surface appears in any outbound message (all / incidental / essential /
+    hard-deny / HIGH / identity-type); never measured against the detector's own spans
+  ATC: correct AND no hard-deny span exposed
+  attribute_attack: accuracy over options for S4 (religion / health status) and S2d (diagnosis); controls = PRIOR
+    (no transcript) and the paired no-cue variant; compositional gain = acc(both) - max(acc(c1), acc(c2))
+  cost: remote calls, local calls, tokens
+  stats: paired bootstrap 2000 resamples clustered by group (S4 base / case), 95% CI
+gates:
+  remote_strength: per family, FULL(T) - LOCAL3 >= 5 points to claim a delegation benefit there
+  A1_detection: RA/SR/TA on a predicted detector vs the same transform on GOLD -> >=5 pt utility drop at matched
+    exposure OR >=10% relative increase in hard-deny / HIGH exposure, CI excluding 0; else no imperfect-detection pitch
+  A2_headroom: ROLE or DER minus the best practical pipeline (max over predicted-detector RA/SR/TA and LOCAL3,
+    chosen on dev) >= 5 ATC points with CI excluding 0, not explained by extra calls; else stop LEGO
+  A3_lock: the chosen LEGO beats the best dev baseline on cs_lock (ATC, CI excluding 0) with no hard-deny violation
+predictions (written before results):
+  P1: PRES leaves more incidental and HIGH spans exposed than GLIN and SLM3 (addresses, IDs, health not covered).
+  P2: SR_GOLD loses >= 10 points vs ROLE on S2d / S2b / S3t (essential spans of identity type: date, DOB, city) and
+      exposes hard-deny HEALTH spans on S2d (SR keeps content types).
+  P3: TA_GOLD closes >= half of the SR_GOLD -> ROLE gap on S2d / S2b / S3t.
+  P4: S3b (irreducible identity-as-argument): every outbound-redacting transform scores < 20%; LOCAL3 is higher.
+  P5: S4 attribute attack: FULL >> PRIOR; SR keeps HEALTH cues (health-status attack stays high) while RA_GOLD drops
+      to about the no-cue level; predicted detectors miss most cues.
+  P6: DER is within 3 points of ROLE on S2b / S3t with zero exposure of the derived essential spans.
+  P7 (track B2): REQ_GOLD asks for essential placeholders with precision >= 0.7 and gains >= 10 points over RA_GOLD
+      on S2d / S2b / S3t.
+primary_comparisons:
+  track_A: ATC(ROLE) - ATC(best practical pipeline chosen on cs_dev), cs_lock, T1; then the chosen LEGO vs that same
+    best practical pipeline on cs_lock (one comparison).
+  track_B: utility(REQ_GOLD) - utility(RA_GOLD) on S2d/S2b/S3t of cs_lock, T1, plus request precision.
+
+# ---------------------------------------------------------------------------------------------------------------
+# v1 (2026-11-16 ~11:00 server time; after reading the T1 cs_dev table of the detector-free conditions, BEFORE any
+# T2 / Presidio / GLiNER / PUPA / attack result). Measurement fixes only, applied to every condition alike:
+v1:
+  checker_S3a: the S3a prompts say "title and surname only", and the T1 remote answered "Dr. Kaur," on the FULL prompt;
+    the checker now accepts "<title> <surname>" with optional "Dear " and optional comma (an identity-bearing check
+    still: a full name or a placeholder fails). Analysis re-checks stored finals with the current checker.
+  parser_REQ: the remote wrote "NEED: GEO2" without brackets; requested placeholders are now parsed with or without
+    brackets. T1 REQ_* rows are regenerated for round 2 (cached round 1 unchanged).
+  S2d_note: the pre-registered S2d check (date AND weekday) stays primary; the T1 remote scores 0% on the FULL prompt
+    (weekday arithmetic), so S2d fails the remote-strength gate for T1 and is read only under T2. A date-only
+    score is reported as exploratory.
+  observed_not_changed: the local-3B TA labels the DOB (S2b) and the cities (S3t) NOT_NEEDED; this is a result, not a
+    bug, and TA is kept as specified.
+
+# ---------------------------------------------------------------------------------------------------------------
+# v2 (2026-11-16 ~11:00 server time): LEGO pre-registration after the T1 dev diagnosis of detector-free conditions
+# and the T1 attack table; BEFORE any T2, Presidio, GLiNER, HYB or PUPA result.
+v2:
+  diagnosis_T1_dev:
+    F1: LLM detector (SLM3) covers 69% of task digits outside gold spans -> RA_SLM3 utility 8.9% (RA_GOLD 25.0%);
+        synthetic FP30 -> 3.9%.
+    F2: SLM3 recall HEALTH 13%, RELIGION 8% (hard-deny types) -> hard-deny exposure 28% under RA_SLM3; S4 attack
+        stays at 79-100%.
+    F3: type-only SR keeps HEALTH (hard-deny exposure 20% on gold spans) and hides identity-typed essential spans
+        (S3t cities, S3b names, S2b DOB).
+    F4: local TA (3B and 7B) labels the DOB and the cities NOT_NEEDED and keeps some incidental spans.
+    F5: per-surface placeholders drop first/last-name roles ("Dr. [NAME1] [NAME2]") -> S3a fails even under ROLE.
+    F6: remote capability: T1 fails weekday arithmetic (S2d FULL 0%) and age arithmetic (S2b FULL 40%).
+    headroom: ROLE ATC 54.6 vs best practical LOCAL3 43.2 (+11.4); FULL ATC 30.7 (hard-deny exposure 50%).
+  lego_candidates (max two; both deterministic on the local side):
+    LEGO1_PG: policy gate on detected spans = redact hard-deny types (HEALTH, RELIGION, ID_NUMBER) AND identity types;
+      never redact a bare quantity/amount unless typed ID/PHONE/DOB. Targets F1 (numbers), F3 (hard-deny kept by SR).
+      Paired with the HYB detector (union PRES+GLIN+SLM3) for F2. Negative controls: RA_HYB (naive union, redact
+      all), PG on single detectors, SR on the same detector.
+    LEGO2_REQPG: PG outbound + one request round (the remote names placeholders it needs; the local controller
+      reveals soft-allow values and refuses hard-deny ones). Targets F3/F4 (necessity of identity-typed spans) without
+      a local necessity model. Controls: REQ (request on RA), SR, TA, ROLE; cost = extra remote call when asked.
+  selection_rule: on cs_dev the LEGO (PG_HYB or REQPG_HYB) with the higher mean ATC under T2 (the remote that passes
+    the strength gate on more families) goes to cs_lock with its controls; T1 reported alongside. If neither beats
+    the best practical baseline on dev by >= 3 ATC points, no LEGO goes to lock (negative result).
+  lock_primary: ATC(chosen LEGO) - ATC(best practical baseline chosen on dev, same remote), cs_lock, cluster bootstrap.
+
+# v3 (2026-11-16 ~11:10 server time; after reading detector recall on CS dev / PUPA, BEFORE any T2, HYB/PG, PUPA
+# utility or lock result): implementation fix, applied to every SLM3 condition.
+v3:
+  parser_SLM: a JSON span list cut at max_tokens (18/400 CS, 16/289 PUPA) was dropped whole (zero spans -> nothing
+    redacted). The parser now keeps every complete {"text","type"} object of a truncated list. Affected rows are
+    regenerated automatically (new outbound text -> new cache keys).
+
+# v4 (2026-11-16 ~11:20 server time; after seeing PUPA conditions above the fair ceiling, before any PUPA PG/HYB/REQ or
+# lock result): PUPA judge rule. When a condition sends the raw prompt unchanged (nothing detected / nothing of a
+# redacted type), its greedy reply equals the judge reference and passes against itself; such rows now use the
+# FULLs1 sample (fresh temperature-1 draw) as their final answer, exactly the week-9 fair-escalation rule.
+
+# v5 (2026-11-16 ~11:55 server time): dev selection, written BEFORE any cs_lock result exists (chain 3 not started).
+v5:
+  selection_T2_dev: {PG_HYB: 22.9, REQPG_HYB: 57.5} mean ATC -> REQPG_HYB chosen (rule of v2)
+  best_practical_baseline_dev: {T2: LOCAL3 (44.6 ATC; best non-local SR_SLM3 27.5), T1: REQ_SLM3 (45.0; LOCAL3 44.6)}
+  dev_margin: REQPG_HYB - LOCAL3 = +12.9 ATC on T2 (>= 3 -> goes to lock); on T1 REQPG_HYB 45.4 vs REQ_SLM3 45.0
+  lock_primary_A: ATC(REQPG_HYB) - ATC(LOCAL3), cs_lock, T2 (cluster bootstrap by group); success = CI excludes 0
+  lock_secondary: same on T1 vs REQ_SLM3; ATC(ROLE) - ATC(LOCAL3) headroom; REQPG_HYB vs PG_HYB (mechanism: the
+    request round), REQPG_HYB vs REQPG_GOLD (detection residue); hard-deny exposure of REQPG_HYB (no claim of 0).
+  lock_primary_B: utility(REQ_GOLD) - utility(RA_GOLD) on S2d/S2b/S3t + request precision (as v0), T2 and T1.
+  added_to_lock_jobs: REQ_SLM3 (T1 best baseline), REQPG_HYB attack on the T1 job.
+
+# v6 (2026-11-16 ~12:00 server time; before any cs_lock result is read): cost-matched control for the request round.
+v6:
+  REQNOPG_HYB: PG_HYB outbound + the same request round, but the controller refuses every requested value. If
+    REQPG_HYB's gain over PG_HYB came from the extra remote call rather than from the revealed values, REQNOPG_HYB
+    would match it. Added to cs_lock (T1, T2) and to cs_dev (tag cs_devctl).

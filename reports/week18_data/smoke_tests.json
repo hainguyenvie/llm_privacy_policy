@@ -1,0 +1,49 @@
+{
+  "paired_layout_alignment": {
+    "passed": true,
+    "n_checked": 5
+  },
+  "scoring_and_paired_metrics": {
+    "passed": true
+  },
+  "math_equivalence_and_orthogonality": {
+    "passed": true,
+    "g8_orthogonality_fro_err": 6.011021582708054e-07,
+    "g8_pairwise_dist_max_err": 3.814697265625e-06,
+    "g8_hyperplane_equiv_max_err": 2.384185791015625e-07,
+    "g7_hyperplane_equiv_max_err": 1.9371509552001953e-07,
+    "g9_hyperplane_equiv_max_err": 2.980232238769531e-07,
+    "g3_qr_orthogonality_fro_err": 5.321438152350311e-07
+  },
+  "live_n2_causal_mask_control": {
+    "B1": {
+      "passed": true,
+      "n_units_checked": 6,
+      "max_abs_diff_N2_causal_control": 0.0,
+      "max_abs_diff_N1_policy_conditioned": 9.26171875,
+      "probe_layers_1idx": [
+        9,
+        18,
+        23,
+        27,
+        31,
+        36
+      ]
+    },
+    "B2": {
+      "passed": true,
+      "n_units_checked": 6,
+      "max_abs_diff_N2_causal_control": 0.0,
+      "max_abs_diff_N1_policy_conditioned": 1.0377604961395264,
+      "probe_layers_1idx": [
+        8,
+        16,
+        21,
+        24,
+        27,
+        32
+      ]
+    }
+  },
+  "all_passed": true
+}

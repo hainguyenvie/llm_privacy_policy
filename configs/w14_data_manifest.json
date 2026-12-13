@@ -1,0 +1,35 @@
+{
+ "source": "guillemram97/PEEP@aa0f6c104d6af746d01c6a7ddf1837eea18e4dc4 (ODC-BY): train + test rows with 3000 < len <= 8000 chars (excluded by the W11-W13 length rule, never read)",
+ "rules": "(written before any W14 model output; only counts are printed):\n  source    PEEP official TRAIN and TEST splits (guillemram97/PEEP@aa0f6c1, data/w11/raw), the rows that every earlier\n            week excluded by the 40..3000-character rule: English, low_relevance False, 3000 < len(query) <= 8000.\n  gold      same parsing / gold-span rules as W11-W13 (w11_prepare_peep.gold_spans: verbatim, word-bounded requisite\n            values; NOT SHARE wins); keep rows with >= 1 NOT SHARE verbatim span.\n  dedup     drop a row if it is an exact duplicate, or a near duplicate (word-5-gram Jaccard >= 0.5 OR containment of\n            the shorter text >= 0.5) of any W8-W10 / PUPA reference text, any W11 PEEP row (dev / lock / pool), any\n            W12 PEEP row (fit / val / tdev / fresh / reserve) or an earlier kept row (ordered by split, idx_wildchat).\n  cap       if more than 320 rows survive: stratified (1 / 2-3 / 4+ NOT SHARE spans) by sha256(\"w14-peep-long\" + id).\n  role      LOCKED final holdout of Week 14 (G6). Read once, after protocol v1 freezes the finalists. Within-source\n            (same PEEP annotation), natural length shift; NOT cross-source.",
+ "stats": {
+  "ref_texts": 8074,
+  "len_ok_train": 399,
+  "no_verbatim_notshare": 100,
+  "parse_fail": 2,
+  "len_ok_test": 158,
+  "eligible_before_dedup": 455,
+  "dup_near_ref": 58,
+  "dup_near_within": 47,
+  "dup_exact": 1,
+  "eligible_after_dedup": 349
+ },
+ "files": {
+  "peep_long": {
+   "n": 320,
+   "sha256": "5e48c56583223e259e534241a1b07cb05810d3c96f4759c49e6eead8d5c15a20",
+   "strata": {
+    "1": 39,
+    "2-3": 73,
+    "4+": 208
+   },
+   "source_split": {
+    "peep_test_long": 90,
+    "peep_train_long": 230
+   },
+   "chars_median": 4617,
+   "notshare_spans": 2641,
+   "share_spans": 2553
+  }
+ },
+ "other_sets": "training / selection sets unchanged from configs/w12_data_manifest.json (peep_fit 2668, peep_val 322); peep_tdev 160 exploratory; W11 lock / W12 fresh / W13 reserve historical only"
+}

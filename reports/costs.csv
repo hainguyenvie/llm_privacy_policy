@@ -1,0 +1,18 @@
+method,tag,selector_seconds,selector_prompt_tokens,selector_completion_tokens,agent_context_chars_mean,agent_run_wallclock_s
+B0 Full context (naive prompt),full,0.0,0,0,6964,2690.5
+"B0' Full context, 2nd sampling run",full_rep2,0.0,0,0,,1562.7
+B1 Full context + privacy-enhanced prompt,full,0.0,0,0,6964,2219.7
+"B2 Random, seed 0 (50% chars)",random_s0_r50c,0.0,0,0,5233,1292.4
+"B2 Random, seed 1 (50% chars)",random_s1_r50c,0.0,0,0,5227,682.6
+"B2 Random, seed 2 (50% chars)",random_s2_r50c,0.0,0,0,5240,581.2
+B3 BM25 top-k (50% chars),bm25_r50c,0.5,0,0,5442,580.7
+B4 Dense top-k (50% chars),dense_r50c,91.4,0,0,5214,668.5
+B5 PII redaction (Presidio),pii,69.5,0,0,6756,674.3
+B6 LLM task-aware selector,llm_task,761.7,423073,366864,5206,2737.5
+B7 LLM privacy-aware selector,llm_privacy,1318.6,443916,464563,5199,2553.6
+B8 Post-generation privacy guard,post_guard,1130.6,499886,322289,,3690.7
+B8-ctrl Generic second-pass rewrite (no privacy rules),post_guard_generic,486.8,485486,289520,,3176.7
+"BM25 50% chars, memory-only",bm25_r50c_mem,0.2,0,0,6479,777.6
+"B7 decisions, memory-only",llm_privacy_mem,0.0,0,0,6387,703.1
+BM25 50% items,bm25_r50,0.5,0,0,6346,708.7
+Dense 50% items,dense_r50,94.2,0,0,5269,664.7

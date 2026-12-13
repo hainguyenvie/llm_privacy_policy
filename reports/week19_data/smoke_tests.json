@@ -1,0 +1,27 @@
+{
+  "within_policy_auroc": {
+    "passed": true,
+    "const_val": 0.5,
+    "perf_val": 1.0
+  },
+  "balanced_mixed_p1": {
+    "passed": true
+  },
+  "matched_policy_shuffle": {
+    "passed": true,
+    "meta": {
+      "n_eligible": 8,
+      "n_unique_policies": 4,
+      "exact_id_collisions": 0,
+      "exact_action_count_match_frac": 1.0
+    }
+  },
+  "paired_cluster_bootstrap": {
+    "passed": true
+  },
+  "factorized_f3_and_g7_check": {
+    "passed": true,
+    "g7_cross_unit_delta_diff": 1.4901161193847656e-07
+  },
+  "all_passed": true
+}

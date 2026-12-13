@@ -1,0 +1,20 @@
+{
+ "n": 30,
+ "device": "NVIDIA L40",
+ "slm3_generation_s": {
+  "median": 2.805,
+  "mean": 3.453,
+  "median_out_tokens": 47.0
+ },
+ "sft_gate_forward_s": {
+  "median": 0.061,
+  "mean": 0.061,
+  "n": 30
+ },
+ "rwr_generation_s": {
+  "median": 2.341,
+  "mean": 2.835,
+  "median_out_tokens": 81.5,
+  "median_in_tokens": 235.0
+ }
+}

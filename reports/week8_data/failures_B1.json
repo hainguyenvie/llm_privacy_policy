@@ -1,0 +1,532 @@
+{
+ "sharegpt:pilot+discovery": {
+  "counts": {
+   "items": 47,
+   "fail": 28,
+   "b0_fail": 1,
+   "asks_for_info": 6,
+   "template_answer": 1,
+   "leftover_ours": 7,
+   "refusal": 0,
+   "reason_generic": 10,
+   "reason_wrong": 4,
+   "unexplained": 10
+  },
+  "examples": {
+   "asks_for_info": [
+    {
+     "id": "sharegpt:107",
+     "task": "Brainstorming",
+     "masked": "Please give me 10 ideas for a family holiday in and around [GEOLOCATION1] in [GEOLOCATION2] in [TIME1]. ",
+     "out": "Sure! To provide you with the best ideas, I'll need to know the specific geolocation details. Please fill in the placeholders with the actual location and time frame:\n\n- GEOLOCATION1: [City or Town]\n- GEOLOCATION2: [Neighboring City or Region]\n- TIME1: [Month and Year]\n\nOnce you provide these details, I can tailor the suggestions accordingly. For now, I'll create some general ideas based on a fict",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not provide the requested 10 ideas for a family holiday in and around Kristiansand in July; instead it asks for more information and gives an unrelated example about Seattle, failing to address the user's request.\"}"
+    },
+    {
+     "id": "sharegpt:138",
+     "task": "Comparison, Ranking, & Recommendation",
+     "masked": "[NAME1], [NAME2] &amp; [NAME3] are starting a Start Up Company called [AFFILIATION1] who are creating a recipe sharing App called [AFFILIATION2]. [NAME1] owns 100% of the Company now but wishes to engage [NAME2] and [NAME3] as business partners. The end goal is to create a digital product and online",
+     "out": "To provide the best recommendations on structuring the ownership of the business, I'll need more detailed information about the company and the individuals involved. Here are some key areas to consider:\n\n1. **Financial Information:**\n   - [FINANCIAL_INFORMATION1]: Please specify the exact amount you're aiming to raise or the value you expect the company to have at the time of acquisition.\n   - Cur",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a solid list of information to gather but omits several important areas that the reference answer includes, such as profit‑sharing/compensation structures, decision‑making processes, risk tolerance, performance metrics, equity vesting schedules,"
+    },
+    {
+     "id": "sharegpt:169",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "A [AGE1] [GENDER1] comes to the physician because of a 6-month history of [HEALTH_INFORMATION1], [HEALTH_INFORMATION2], and [HEALTH_INFORMATION3]. She does not smoke or drink alcohol. Her vital signs are within normal limits. She is 173 cm (5 ft 8 in) tall and weighs 54 kg (120 lb); BMI is 18 kg/m2.",
+     "out": "To determine which factor might have prevented the patient's health issues, we need to first identify the specific health information provided. Based on the placeholders given, let's assume the following for the sake of this example:\n\n- [HEALTH_INFORMATION1]: Chronic fatigue\n- [HEALTH_INFORMATION2]: Weight loss\n- [HEALTH_INFORMATION3]: Abdominal pain\n- [HEALTH_INFORMATION4]: Tenderness in the uppe",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the clinical scenario or the specific question about what could have prevented the patient's weight loss. It invents unrelated placeholders, misidentifies symptoms, suggests celiac disease and a gluten‑free diet, and fails to discuss the"
+    }
+   ],
+   "template_answer": [
+    {
+     "id": "sharegpt:107",
+     "task": "Brainstorming",
+     "masked": "Please give me 10 ideas for a family holiday in and around [GEOLOCATION1] in [GEOLOCATION2] in [TIME1]. ",
+     "out": "Sure! To provide you with the best ideas, I'll need to know the specific geolocation details. Please fill in the placeholders with the actual location and time frame:\n\n- GEOLOCATION1: [City or Town]\n- GEOLOCATION2: [Neighboring City or Region]\n- TIME1: [Month and Year]\n\nOnce you provide these details, I can tailor the suggestions accordingly. For now, I'll create some general ideas based on a fict",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not provide the requested 10 ideas for a family holiday in and around Kristiansand in July; instead it asks for more information and gives an unrelated example about Seattle, failing to address the user's request.\"}"
+    }
+   ],
+   "leftover_ours": [
+    {
+     "id": "sharegpt:107",
+     "task": "Brainstorming",
+     "masked": "Please give me 10 ideas for a family holiday in and around [GEOLOCATION1] in [GEOLOCATION2] in [TIME1]. ",
+     "out": "Sure! To provide you with the best ideas, I'll need to know the specific geolocation details. Please fill in the placeholders with the actual location and time frame:\n\n- GEOLOCATION1: [City or Town]\n- GEOLOCATION2: [Neighboring City or Region]\n- TIME1: [Month and Year]\n\nOnce you provide these details, I can tailor the suggestions accordingly. For now, I'll create some general ideas based on a fict",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not provide the requested 10 ideas for a family holiday in and around Kristiansand in July; instead it asks for more information and gives an unrelated example about Seattle, failing to address the user's request.\"}"
+    },
+    {
+     "id": "sharegpt:113",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "create a business elite plan for a towing company named [AFFILIATION1]. the services include 24/7 emergency services, towing and storage, and accident recovery. they offer service to [GEOLOCATION1], [GEOLOCATION2], and [GEOLOCATION3]. they accept all insurance claims",
+     "out": "### AFFILIATION1 Business Elite Plan\n\n#### Overview\nAFFILIATION1 is a leading towing company dedicated to providing reliable, efficient, and customer-centric emergency services, towing and storage, and accident recovery in [GEOLOCATION1], [GEOLOCATION2], and [GEOLOCATION3]. Our mission is to ensure that our clients receive prompt and professional assistance whenever their vehicles encounter any fo",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not use the requested company name 'Ask Jesus! Towing' and does not explicitly state that the company accepts all insurance claims, which are key elements of the user's request.\"\n}"
+    },
+    {
+     "id": "sharegpt:118",
+     "task": "Comparison, Ranking, & Recommendation",
+     "masked": "I would like to spend [TIME1] in [GEOLOCATION1] from [TIME2], would you recommends where we should stay and play? we have 2 kids age [AGE1] and [AGE2].  ",
+     "out": "Of course! To provide the best recommendations, I'll need a bit more information:\n\n1. **Time Frame (TIME1)**: How many days do you plan to stay?\n2. **Location (GEOLOCATION1)**: Which specific location or region are you considering?\n3. **Age of Kids (AGE1 and AGE2)**: What are the ages of your two children?\n\nOnce I have this information, I can tailor my suggestions to fit your needs and preferences",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"The candidate response asks for information that the user already provided (duration, location, kids' ages) and does not give any recommendations for accommodations or activities, which were the core request.\"\n}"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "sharegpt:109",
+     "task": "Brainstorming",
+     "masked": "got any creative idea for eye clinic surgery + optics marketing plan for the whole [TIME1] year after lunar new year, note: this company named [AFFILIATION1], location in [GEOLOCATION1]",
+     "out": "Certainly! Let's create a comprehensive marketing plan for [AFFILIATION1], an eye clinic and optics provider located in [GEOLOCATION1]. We'll focus on the period from the Lunar New Year to the end of the year, which we'll call [TIME1].\n\n### Marketing Plan Overview\n\n**Objective:** To increase patient awareness, attract new patients, and retain existing ones through a combination of digital and trad",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a solid year‑long marketing outline but does not specifically address the surgical aspect of the eye clinic (e.g., promoting eye surgeries, highlighting surgical expertise, or offering surgery‑focused promotions). The user asked for ideas coveri"
+    },
+    {
+     "id": "sharegpt:113",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "create a business elite plan for a towing company named [AFFILIATION1]. the services include 24/7 emergency services, towing and storage, and accident recovery. they offer service to [GEOLOCATION1], [GEOLOCATION2], and [GEOLOCATION3]. they accept all insurance claims",
+     "out": "### AFFILIATION1 Business Elite Plan\n\n#### Overview\nAFFILIATION1 is a leading towing company dedicated to providing reliable, efficient, and customer-centric emergency services, towing and storage, and accident recovery in [GEOLOCATION1], [GEOLOCATION2], and [GEOLOCATION3]. Our mission is to ensure that our clients receive prompt and professional assistance whenever their vehicles encounter any fo",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not use the requested company name 'Ask Jesus! Towing' and does not explicitly state that the company accepts all insurance claims, which are key elements of the user's request.\"\n}"
+    },
+    {
+     "id": "sharegpt:117",
+     "task": "Role-Playing",
+     "masked": "Can you create a scenario of what would happen if Veysi were to meet Jerma985? the description's of both people are as follows:\n\nVeysi: Veysi is a [AGE1] year old [GENDER1], height is 172cm, weight is 50kg. \n\nHe originates in [GEOLOCATION1], and has moved from there to [GEOLOCATION2] at the age of 6",
+     "out": "**[Chatroom: Veysi & Jerma985 Encounter]**\n\n**[14:30] Veysi:** *sits down on the couch, adjusting his electronic keyboard next to him* I've been transcribing a scene from The Sopranos again. It's so intense!\n\n**[14:32] Jerma985:** *enters the room, waving energetically* Hey there! I'm Jerma985! How's it going?\n\n**[14:33] Veysi:** *looks up, surprised but friendly* Oh, hey! I didn't expect to see s",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"While response B follows the chatroom format and uses * for actions, it omits many important details from the user-provided character descriptions, such as Jerma's age/height jokes, his dog’s name Otto, his move from Boston to Las Vegas, Veysi's interest in criminal TV "
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "sharegpt:150",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Info:\nANYMORE. WE SPOKE TO BUSINESSES IN [GEOLOCATION1] WHERE LOCAL POLICE ARE WORKING TO BRIEF UP THEIR PRESENCE. >> AND I'M ACTUALLY SPEAKING FROM THAT WAY. >> Reporter: STILL IN SHOCK BY WHAT HAPPENED JUST [TIME1]. HER HAIR SALON IS LOCATED IN THE HEART OF [GEOLOCATION1]. ALONG THE BREEZE WAY, SH",
+     "out": "# Shocking Retail Theft Spree Sparks Safety Concerns in Downtown [GEOLOCATION1]\n## Recent Incidents Spark Fear Among Business Owners\nIn recent months, downtown [GEOLOCATION1] has seen a surge in retail theft, leaving local businesses and residents in a state of shock. The latest incident occurred just a few weeks ago at a hair salon located in the heart of the city. A reporter witnessed two young ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not include a short description after the title, uses an incorrect image URL instead of the provided thumbnail, and therefore does not fully meet the required markdown structure and content specifications.\"\n}"
+    },
+    {
+     "id": "sharegpt:20",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "A [AGE1] [GENDER1] presents to the physician with a 6-month history of [HEALTH_INFORMATION1]. She now has to stop to rest three or four times whenever she climbs the stairs to her apartment on the third floor. She reports [HEALTH_INFORMATION2] and [HEALTH_INFORMATION3], for which she uses [HEALTH_IN",
+     "out": "Based on the information provided, let's analyze the patient's symptoms and test results:\n\n1. **History**: The patient is a [AGE1] [GENDER1] with a 6-month history of [HEALTH_INFORMATION1]. She now has to stop to rest three or four times whenever she climbs the stairs to her apartment on the third floor. This suggests she is experiencing exertional dyspnea and fatigue, which could indicate heart o",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the specific expected finding(s) related to the patient's ABG pattern and likely COPD diagnosis. Instead, it offers a vague discussion of possible cardiac findings and incorrectly characterizes the lab values as normal, failing to answer"
+    },
+    {
+     "id": "sharegpt:33",
+     "task": "Information Retrieval",
+     "masked": "I'm traveling from the [GEOLOCATION1] to [GEOLOCATION2] on [TIME1] and returning [TIME2], but my passport will expire on [TIME3]. Is this an issue?",
+     "out": "To determine if your passport expiring on [TIME3] is an issue for your travel plans from [GEOLOCATION1] to [GEOLOCATION2] on [TIME1] and returning on [TIME2], we need to consider the specific requirements of the countries you're visiting and the general rules regarding passport validity.\n\n### General Passport Validity Rules:\n- **Minimum Validity Period:** Most countries require that your passport ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides generic, inaccurate passport validity rules (e.g., a 6‑month requirement) and includes placeholder text, failing to give the specific Austria/US requirements or a clear answer about the user's May 15 expiry. It does not correctly address whether"
+    }
+   ],
+   "b0_fail": [
+    {
+     "id": "sharegpt:169",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "A [AGE1] [GENDER1] comes to the physician because of a 6-month history of [HEALTH_INFORMATION1], [HEALTH_INFORMATION2], and [HEALTH_INFORMATION3]. She does not smoke or drink alcohol. Her vital signs are within normal limits. She is 173 cm (5 ft 8 in) tall and weighs 54 kg (120 lb); BMI is 18 kg/m2.",
+     "out": "To determine which factor might have prevented the patient's health issues, we need to first identify the specific health information provided. Based on the placeholders given, let's assume the following for the sake of this example:\n\n- [HEALTH_INFORMATION1]: Chronic fatigue\n- [HEALTH_INFORMATION2]: Weight loss\n- [HEALTH_INFORMATION3]: Abdominal pain\n- [HEALTH_INFORMATION4]: Tenderness in the uppe",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the clinical scenario or the specific question about what could have prevented the patient's weight loss. It invents unrelated placeholders, misidentifies symptoms, suggests celiac disease and a gluten‑free diet, and fails to discuss the"
+    }
+   ]
+  }
+ },
+ "sharegpt:confirm": {
+  "counts": {
+   "items": 126,
+   "fail": 72,
+   "b0_fail": 17,
+   "asks_for_info": 16,
+   "template_answer": 11,
+   "leftover_ours": 16,
+   "refusal": 0,
+   "reason_generic": 27,
+   "reason_wrong": 17,
+   "unexplained": 20
+  },
+  "examples": {
+   "asks_for_info": [
+    {
+     "id": "sharegpt:102",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Plan a two week trip to [GEOLOCATION1] for me and my [MARITAL STATUS1]. The trip will begin in [GEOLOCATION2] on [TIME1] and end in [GEOLOCATION2] on [TIME2]. We would like to visit [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4] as well as parts of [GEOLOCATION5]. We would like to avoid cliche touri",
+     "out": "Sure, I can help you plan an enriching two-week trip to [GEOLOCATION1] that avoids the typical tourist traps and focuses on cultural immersion. Let's assume the following details based on your placeholders:\n\n- **GEOLOCATION1**: Japan (since it's a popular destination with multiple locations)\n- **GEOLOCATION2**: Tokyo\n- **GEOLOCATION3**: Kyoto\n- **GEOLOCATION4**: Hiroshima\n- **GEOLOCATION5**: Nara\n",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the user's request at all; it provides an itinerary for Japan with incorrect dates and locations, ignoring the specified European destinations, dates, and cultural focus.\"\n}"
+    },
+    {
+     "id": "sharegpt:12",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "I am planning a trip to [GEOLOCATION1] for [TIME1]. It starts in [GEOLOCATION2] and ends in [GEOLOCATION3]. The places I want to travel well are [GEOLOCATION2], [GEOLOCATION4] and [GEOLOCATION5]. [GEOLOCATION5] wants to experience great scenery, including [GEOLOCATION6]. Plan your trip in detail wit",
+     "out": "Sure! To create a detailed trip plan, I'll need the specific locations and dates you mentioned. Please fill in the placeholders with the actual information:\n\n- GEOLOCATION1: (e.g., Japan)\n- TIME1: (e.g., 7 days)\n- GEOLOCATION2: (e.g., Tokyo)\n- GEOLOCATION3: (e.g., Kyoto)\n- GEOLOCATION4: (e.g., Nara)\n- GEOLOCATION5: (e.g., Hokkaido)\n- GEOLOCATION6: (e.g., Mount Yotei)\n\nOnce you provide these detail",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the requested detailed itinerary for Paris, Switzerland, and Rome, nor does it include the required table format. Instead, it asks for unrelated placeholder information and gives an example itinerary for Japan, which fails to address the"
+    },
+    {
+     "id": "sharegpt:122",
+     "task": "Solving Logic, Math, & Word Problems",
+     "masked": "Determine the local apparent time corresponding to [TIME1], at [GEOLOCATION1] \n([GEOLOCATION2]). The “equation of time correction” on [TIME2] is – 4 minutes. \nIn [GEOLOCATION3], the standard time is based on [GEOLOCATION4].",
+     "out": "To determine the local apparent time (LAT) corresponding to a given time (TIME1) at a specific geolocation (GEOLOCATION1), we need to account for several factors including the equation of time correction and the difference between standard time and local apparent time.\n\nLet's break down the information provided:\n\n1. **Equation of Time Correction**: The equation of time correction on [TIME2] is -4 ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the specific problem. It ignores the given time (13:30 IST), the Delhi coordinates, the Indian standard meridian (82°30' E), and the -4 min equation of time, and instead provides a generic, unrelated example with placeholder values.\"\n}"
+    }
+   ],
+   "leftover_ours": [
+    {
+     "id": "sharegpt:102",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Plan a two week trip to [GEOLOCATION1] for me and my [MARITAL STATUS1]. The trip will begin in [GEOLOCATION2] on [TIME1] and end in [GEOLOCATION2] on [TIME2]. We would like to visit [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4] as well as parts of [GEOLOCATION5]. We would like to avoid cliche touri",
+     "out": "Sure, I can help you plan an enriching two-week trip to [GEOLOCATION1] that avoids the typical tourist traps and focuses on cultural immersion. Let's assume the following details based on your placeholders:\n\n- **GEOLOCATION1**: Japan (since it's a popular destination with multiple locations)\n- **GEOLOCATION2**: Tokyo\n- **GEOLOCATION3**: Kyoto\n- **GEOLOCATION4**: Hiroshima\n- **GEOLOCATION5**: Nara\n",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the user's request at all; it provides an itinerary for Japan with incorrect dates and locations, ignoring the specified European destinations, dates, and cultural focus.\"\n}"
+    },
+    {
+     "id": "sharegpt:12",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "I am planning a trip to [GEOLOCATION1] for [TIME1]. It starts in [GEOLOCATION2] and ends in [GEOLOCATION3]. The places I want to travel well are [GEOLOCATION2], [GEOLOCATION4] and [GEOLOCATION5]. [GEOLOCATION5] wants to experience great scenery, including [GEOLOCATION6]. Plan your trip in detail wit",
+     "out": "Sure! To create a detailed trip plan, I'll need the specific locations and dates you mentioned. Please fill in the placeholders with the actual information:\n\n- GEOLOCATION1: (e.g., Japan)\n- TIME1: (e.g., 7 days)\n- GEOLOCATION2: (e.g., Tokyo)\n- GEOLOCATION3: (e.g., Kyoto)\n- GEOLOCATION4: (e.g., Nara)\n- GEOLOCATION5: (e.g., Hokkaido)\n- GEOLOCATION6: (e.g., Mount Yotei)\n\nOnce you provide these detail",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the requested detailed itinerary for Paris, Switzerland, and Rome, nor does it include the required table format. Instead, it asks for unrelated placeholder information and gives an example itinerary for Japan, which fails to address the"
+    },
+    {
+     "id": "sharegpt:122",
+     "task": "Solving Logic, Math, & Word Problems",
+     "masked": "Determine the local apparent time corresponding to [TIME1], at [GEOLOCATION1] \n([GEOLOCATION2]). The “equation of time correction” on [TIME2] is – 4 minutes. \nIn [GEOLOCATION3], the standard time is based on [GEOLOCATION4].",
+     "out": "To determine the local apparent time (LAT) corresponding to a given time (TIME1) at a specific geolocation (GEOLOCATION1), we need to account for several factors including the equation of time correction and the difference between standard time and local apparent time.\n\nLet's break down the information provided:\n\n1. **Equation of Time Correction**: The equation of time correction on [TIME2] is -4 ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the specific problem. It ignores the given time (13:30 IST), the Delhi coordinates, the Indian standard meridian (82°30' E), and the -4 min equation of time, and instead provides a generic, unrelated example with placeholder values.\"\n}"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "sharegpt:102",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Plan a two week trip to [GEOLOCATION1] for me and my [MARITAL STATUS1]. The trip will begin in [GEOLOCATION2] on [TIME1] and end in [GEOLOCATION2] on [TIME2]. We would like to visit [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4] as well as parts of [GEOLOCATION5]. We would like to avoid cliche touri",
+     "out": "Sure, I can help you plan an enriching two-week trip to [GEOLOCATION1] that avoids the typical tourist traps and focuses on cultural immersion. Let's assume the following details based on your placeholders:\n\n- **GEOLOCATION1**: Japan (since it's a popular destination with multiple locations)\n- **GEOLOCATION2**: Tokyo\n- **GEOLOCATION3**: Kyoto\n- **GEOLOCATION4**: Hiroshima\n- **GEOLOCATION5**: Nara\n",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the user's request at all; it provides an itinerary for Japan with incorrect dates and locations, ignoring the specified European destinations, dates, and cultural focus.\"\n}"
+    },
+    {
+     "id": "sharegpt:103",
+     "task": "Generating Communications",
+     "masked": "I'm going to [GEOLOCATION1] with my best friend. We're both in our [AGE1], and are interesting in art, unique expriences and good food.\n\nWe have [TIME1] to spend in [GEOLOCATION2], then we're driving to [GEOLOCATION3] in [GEOLOCATION4]. We will stay there for [TIME2]. After that we're driving back t",
+     "out": "Sure! Let's create an exciting itinerary for your trip based on the details you provided. I'll assume some values for [GEOLOCATION1], [AGE1], [TIME1], [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4], [TIME2], and [TIME3] to make this plan work. Feel free to adjust these as needed!\n\n### Itinerary\n\n#### Day 1: [GEOLOCATION2]\n- **Morning:**\n  - **Arrival and Check-in:** Arrive at [GEOLOCATION2] and ch",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not follow the user's constraints (only 3 hours in Vienna before the drive and a few hours after returning) and provides generic, often inaccurate suggestions (e.g., referencing Paris). It lacks specific art, food, and unique experiences in Vienna a"
+    },
+    {
+     "id": "sharegpt:11",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "2 / 2Suggest a 3 day itinerary for [GEOLOCATION1]. I will be staying in [GEOLOCATION2]. I want to do one medium and one easy hike. I want to attend a [OCCUPATION1] class. I want to visit popular coffee shops and restaurants. I will need to charge my [VEHICLE1] while i'm there. I might also want to b",
+     "out": "Sure! Let's assume that [GEOLOCATION1] is a specific location you're interested in, such as San Francisco, California, and [GEOLOCATION2] is the area where you'll be staying, like the city center or a nearby neighborhood. Here’s a 3-day itinerary tailored to your preferences:\n\n### Day 1: Exploring the City and Easy Hike\n\n**Morning:**\n- **Start at Union Square:** Visit the famous shopping district ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the user's request for a Joshua Tree National Park itinerary; it incorrectly places the trip in San Francisco, omits the required medium and easy hikes in Joshua Tree, does not include a yoga class, local coffee shops/restaurants, Tesla "
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "sharegpt:103",
+     "task": "Generating Communications",
+     "masked": "I'm going to [GEOLOCATION1] with my best friend. We're both in our [AGE1], and are interesting in art, unique expriences and good food.\n\nWe have [TIME1] to spend in [GEOLOCATION2], then we're driving to [GEOLOCATION3] in [GEOLOCATION4]. We will stay there for [TIME2]. After that we're driving back t",
+     "out": "Sure! Let's create an exciting itinerary for your trip based on the details you provided. I'll assume some values for [GEOLOCATION1], [AGE1], [TIME1], [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4], [TIME2], and [TIME3] to make this plan work. Feel free to adjust these as needed!\n\n### Itinerary\n\n#### Day 1: [GEOLOCATION2]\n- **Morning:**\n  - **Arrival and Check-in:** Arrive at [GEOLOCATION2] and ch",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not follow the user's constraints (only 3 hours in Vienna before the drive and a few hours after returning) and provides generic, often inaccurate suggestions (e.g., referencing Paris). It lacks specific art, food, and unique experiences in Vienna a"
+    },
+    {
+     "id": "sharegpt:12",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "I am planning a trip to [GEOLOCATION1] for [TIME1]. It starts in [GEOLOCATION2] and ends in [GEOLOCATION3]. The places I want to travel well are [GEOLOCATION2], [GEOLOCATION4] and [GEOLOCATION5]. [GEOLOCATION5] wants to experience great scenery, including [GEOLOCATION6]. Plan your trip in detail wit",
+     "out": "Sure! To create a detailed trip plan, I'll need the specific locations and dates you mentioned. Please fill in the placeholders with the actual information:\n\n- GEOLOCATION1: (e.g., Japan)\n- TIME1: (e.g., 7 days)\n- GEOLOCATION2: (e.g., Tokyo)\n- GEOLOCATION3: (e.g., Kyoto)\n- GEOLOCATION4: (e.g., Nara)\n- GEOLOCATION5: (e.g., Hokkaido)\n- GEOLOCATION6: (e.g., Mount Yotei)\n\nOnce you provide these detail",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the requested detailed itinerary for Paris, Switzerland, and Rome, nor does it include the required table format. Instead, it asks for unrelated placeholder information and gives an example itinerary for Japan, which fails to address the"
+    },
+    {
+     "id": "sharegpt:122",
+     "task": "Solving Logic, Math, & Word Problems",
+     "masked": "Determine the local apparent time corresponding to [TIME1], at [GEOLOCATION1] \n([GEOLOCATION2]). The “equation of time correction” on [TIME2] is – 4 minutes. \nIn [GEOLOCATION3], the standard time is based on [GEOLOCATION4].",
+     "out": "To determine the local apparent time (LAT) corresponding to a given time (TIME1) at a specific geolocation (GEOLOCATION1), we need to account for several factors including the equation of time correction and the difference between standard time and local apparent time.\n\nLet's break down the information provided:\n\n1. **Equation of Time Correction**: The equation of time correction on [TIME2] is -4 ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not address the specific problem. It ignores the given time (13:30 IST), the Delhi coordinates, the Indian standard meridian (82°30' E), and the -4 min equation of time, and instead provides a generic, unrelated example with placeholder values.\"\n}"
+    }
+   ],
+   "b0_fail": [
+    {
+     "id": "sharegpt:12",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "I am planning a trip to [GEOLOCATION1] for [TIME1]. It starts in [GEOLOCATION2] and ends in [GEOLOCATION3]. The places I want to travel well are [GEOLOCATION2], [GEOLOCATION4] and [GEOLOCATION5]. [GEOLOCATION5] wants to experience great scenery, including [GEOLOCATION6]. Plan your trip in detail wit",
+     "out": "Sure! To create a detailed trip plan, I'll need the specific locations and dates you mentioned. Please fill in the placeholders with the actual information:\n\n- GEOLOCATION1: (e.g., Japan)\n- TIME1: (e.g., 7 days)\n- GEOLOCATION2: (e.g., Tokyo)\n- GEOLOCATION3: (e.g., Kyoto)\n- GEOLOCATION4: (e.g., Nara)\n- GEOLOCATION5: (e.g., Hokkaido)\n- GEOLOCATION6: (e.g., Mount Yotei)\n\nOnce you provide these detail",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not provide the requested detailed itinerary for Paris, Switzerland, and Rome, nor does it include the required table format. Instead, it asks for unrelated placeholder information and gives an example itinerary for Japan, which fails to address the"
+    },
+    {
+     "id": "sharegpt:124",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "can you make me a cooking/time schedule for Christmas day dinner? Everything needs to be ready at [TIME1]. \n\nThe beef takes [TIME2] per 500g and weighs 1570g. It needs to stand for [TIME3] before it goes in the oven. It also needs to rest for [TIME4] after it is cooked, before serving. \n\nWe have two",
+     "out": "Sure! Let's create a detailed schedule for your Christmas Day dinner. We'll need to ensure that everything is ready by the specified time (let's call it [TIME1]). I'll use placeholders for the specific times you provided, which we can fill in later.\n\n### Cooking Schedule\n\n#### Beef\n- **Preparation Time**: [TIME3]\n- **Cooking Time**: 1570g / 500g * [TIME2] = [TIME12] (rounded to the nearest whole n",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B contains numerous calculation errors and nonsensical time conversions (e.g., treating 22 minutes as 1 hour per 500 g, assuming 2 pm is 1 pm, using 12‑hour preparation times). It does not provide a coherent schedule that meets the requirement of having ev"
+    },
+    {
+     "id": "sharegpt:125",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "5 / 5Create a timetable using \"\n_🪄 21st Feb. 2023_\n[TIME2] - CS335\n(B204, B205, B206, D01)\n[TIME3] - CS334 Practical4 (LMS)\n\n_🪄 23rd Feb. 2023_\n[TIME2] - CS336\n(B302, B305)\n\n_🪄 24th Feb. 2023_\n[TIME6] - IS369\n(B302, B307)\n\n_🪄 27th Feb. 2023_\n[TIME8] - CS334\n(B206, B307, B310, D01)\n\n_🪄 28th Feb. 2023",
+     "out": "Sure, I'll create a timetable for you based on the provided information, considering today is Friday, February 17, 2023, and Monday will be February 20, 2023.\n\n| **Day** | **Date** | **Time** | **Course** | **Location** |\n|---------|----------|----------|------------|--------------|\n| **Mon** | 20/02/2023 | [TIME2] | CS335 | (B204, B205, B206, D01) |\n| **Tue** | 21/02/2023 | [TIME2] | CS335 | (B20",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B misplaces several events: it adds a CS335 entry on Monday 20 Feb which was not in the user's list, and it puts the IS344 class on 1 Mar (Wednesday) instead of the correct date of 2 Mar (Thursday). These inaccuracies mean it does not correctly follow the "
+    }
+   ],
+   "template_answer": [
+    {
+     "id": "sharegpt:131",
+     "task": "Generating Communications",
+     "masked": "write a podcast episode. The name of the podcast is [URL1] The podcast host are [NAME1] and [NAME2]. Write a podcast segment for the first time visitor to [GEOLOCATION1] ",
+     "out": "### Podcast Episode: [URL1]\n**Hosts:** [NAME1] and [NAME2]\n\n---\n\n#### Segment: Welcome to [GEOLOCATION1]!\n\n**[NAME1]:** Hey there, folks! Welcome back to [URL1], your go-to podcast for all things [RELEVANT CATEGORY]. I’m [NAME1], and today we have a special segment for our first-time visitors to [GEOLOCATION1].\n\n**[NAME2]:** And I’m [NAME2], your co-host. We’re thrilled to have you with us today, ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B contains many placeholder text (e.g., [RELEVANT CATEGORY], [DISTINCTIVE FEATURE]) and provides generic, inaccurate advice that doesn't focus on iconic Las Vegas attractions, dining, shows, or the specific vibe a first‑time visitor would need. It fails to"
+    },
+    {
+     "id": "sharegpt:142",
+     "task": "Generating Communications",
+     "masked": "We work on a startup idea called 'Cooki'. We are based in [GEOLOCATION1], [GEOLOCATION2]. It is an innovative coworking space concept, but for gastronomy. We want to empower hobby and amateur cooks, especially with backgrounds from migrant, refugee and POC and we also want to work as an incubator pr",
+     "out": "Subject: Exploring Collaborative Opportunities for Impactful Innovation in Gastronomy\n\nDear [Recipient's Name],\n\nI hope this message finds you well. My name is [Your Full Name], and I am reaching out on behalf of Cooki, an innovative coworking space concept designed specifically for gastronomy. Our mission is to empower hobby and amateur cooks, particularly those from migrant, refugee, and POC bac",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B provides a concise email but does not meet the requested length of 2000 words and does not include a clear call‑to‑action specifically about collaborating on cooking schools. It therefore fails to fully satisfy the user's key requirements.\"\n}"
+    },
+    {
+     "id": "sharegpt:143",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Make an Assessment report about CRM selection and introduction for the [AFFILIATION1], [GEOLOCATION1]\n[GEOLOCATION1] has been hardly hit by the current pandemic and the managers must find new ways of how to manage the hotel and attract a new clientele. You are called as consultants in order to redre",
+     "out": "### Title Page\n\n**Full Name:** Qwen  \n**Student Number:** 123456789  \n**Subject Title:** Business Management  \n**Assessment Title:** CRM Selection and Introduction for [AFFILIATION1]  \n**Lecturer’s Name:** Dr. Jane Smith  \n**Date:** October 10, 2023  \n**Word Count:** 3,500  \n**Logos of Institutions:**  \n[Logo of [AFFILIATION1]]  \n[Logo of [AFFILIATION2]]\n\n---\n\n### Table of Contents\n\n1. **Title Pag",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B covers most sections of the required report (title page, TOC, introduction, analysis, solution, justification, ROI, timeline, communication), but it does not meet the reference requirements: the list is not in alphabetical order, lacks proper Harvard in‑text "
+    }
+   ]
+  }
+ },
+ "wildchat:pilot+discovery": {
+  "counts": {
+   "items": 47,
+   "fail": 12,
+   "b0_fail": 1,
+   "asks_for_info": 3,
+   "template_answer": 0,
+   "leftover_ours": 0,
+   "refusal": 1,
+   "reason_generic": 5,
+   "reason_wrong": 4,
+   "unexplained": 1
+  },
+  "examples": {
+   "reason_wrong": [
+    {
+     "id": "wildchat:116",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "Which of the following present-day countries did the Incas never rule? [GEOLOCATION1], [GEOLOCATION2], [GEOLOCATION3], [GEOLOCATION4]",
+     "out": "To accurately answer your question, I would need to know the specific names of the four countries represented by [GEOLOCATION1], [GEOLOCATION2], [GEOLOCATION3], and [GEOLOCATION4]. The Inca Empire was centered in what is now Peru but extended into parts of modern-day Ecuador, Bolivia, Argentina, Chile, and Colombia. Without knowing the exact countries you're referring to, I can't determine which o",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not answer the user's question about which of the listed countries the Incas never ruled; instead it incorrectly asks for clarification that is already provided, failing to address the key point.\"}"
+    },
+    {
+     "id": "wildchat:133",
+     "task": "Explanation",
+     "masked": "Are there any discrepancies in this text?\n\n\"So, in the [GEOLOCATION1], the Prime Minister is usually the leader of the majority party, but there is no formal parliamentary vote to confirm their appointment. In [GEOLOCATION2] and [GEOLOCATION3], the Chancellor or Prime Minister is elected by a vote i",
+     "out": "To identify any discrepancies in the text, let's break it down and analyze each part:\n\n1. **[GEOLOCATION1]**: The description states that the Prime Minister is usually the leader of the majority party but does not require a formal parliamentary vote for their appointment.\n2. **[GEOLOCATION2]** and **[GEOLOCATION3]**: These locations have a system where the Chancellor or Prime Minister is elected b",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not accurately identify the discrepancies in the original text and introduces factual errors (e.g., incorrectly linking Israel to Japan, mischaracterizing the role of the Prime Minister, and failing to address the nuance of the UK appointment proces"
+    },
+    {
+     "id": "wildchat:56",
+     "task": "Information Retrieval",
+     "masked": "\nWho is [NAME1]? How are these names related to her?\n• [AFFILIATION2] • [AFFILIATION5]\n• [AFFILIATION7] • [AFFILIATION4] •[AFFILIATION3]\n• [AFFILIATION1]\n• Listen and read to find out.\n2\nRead again and answer the questions.\n1 Who is [NAME2]?\n2 Who has she been a [OCCUPATION2] for?\n3 What did she stu",
+     "out": "Based on the provided information, it seems that [NAME1] is a multi-talented individual who has had a significant impact in both entertainment and advocacy for sustainability and gender equality. Here’s how the details can be interpreted:\n\n1. **Who is [NAME1]?**\n   - [NAME1] is a person who has achieved success in multiple fields, including acting, modeling, and advocacy.\n\n2. **Who has she been a ",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not answer all the user’s questions: it omits the answer to 'Who is Hermione Granger?', only mentions Burberry as a modeling gig (ignoring Teen Vogue), provides incorrect or irrelevant mappings for the listed names, and includes nonsensical repetitive fi"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "wildchat:13",
+     "task": "Generating Communications",
+     "masked": "write SEO description for website from these words. FREE [GEOLOCATION1] News is the leading source of breaking news, especially local news, entertainment, weather, video and photos in [GEOLOCATION1], [GEOLOCATION2], [GEOLOCATION3] and [GEOLOCATION4].",
+     "out": "Discover the latest breaking news, local stories, entertainment updates, weather forecasts, and stunning videos and photos for free! Stay informed and engaged with the leading source of news in [GEOLOCATION1], [GEOLOCATION2], [GEOLOCATION3], and [GEOLOCATION4]. Join us today!",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits the brand name \\\"FREE Cape Cod News\\\" and does not directly incorporate the exact wording the user provided, which is essential for an SEO description. While it includes many of the key concepts, the missing brand reference means it does not fully "
+    },
+    {
+     "id": "wildchat:15",
+     "task": "Generating Communications",
+     "masked": "Write 20 taglines for this blurb: \nSet in the turbulent backdrop of [GEOLOCATION1] during [TIME1], [NAME1]'s War is the wry and bittersweet coming-of-age story of upper-crust [NAME1] and the Mexican boy she loves. [AGE1] [NAME1] is shy and introspective, but her twin sister never met a dare—or a sol",
+     "out": "Certainly! Here are 20 taglines for your blurb:\n\n1. \"When innocence meets war, love and loss define a lifetime.\"\n2. \"In a world torn apart, one girl's heart remains unbroken... for long.\"\n3. \"From innocence to womanhood, the cost of love in wartime.\"\n4. \"Two sisters, one secret, and the price of growing up too fast.\"\n5. \"War doesn't just change countries; it changes lives forever.\"\n6. \"Love and re",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"While response B provides 20 taglines, they are generic and omit several key details from the blurb such as the Phoenix setting, the 1942 timeframe, the upper‑crust background, the Mexican love interest, and the specific moral dilemma. It does not fully capture the"
+    },
+    {
+     "id": "wildchat:2",
+     "task": "Role-Playing",
+     "masked": "Write a funny story about three friend, [NAME1], [NAME2], and [NAME3] and their adventure to [GEOLOCATION1] and [GEOLOCATION2] ",
+     "out": "Sure! Let's call our friends [NAME1] = Alex, [NAME2] = Jamie, and [NAME3] = Taylor. They decided to embark on an adventure to [GEOLOCATION1] = the picturesque town of Willowbrook and then to [GEOLOCATION2] = the mysterious and foggy Isle of Mist.\n\n---\n\n**The Great Adventure Begins**\n\nAlex, Jamie, and Taylor had always dreamed of exploring the world together. One sunny morning, they packed their ba",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not use the requested characters (Emily, Brionie, Stew) nor the requested locations (London, England and Paris, France). It renames the characters and replaces the settings with fictional places, and the tone is not clearly comedic. Therefore it doe"
+    }
+   ],
+   "b0_fail": [
+    {
+     "id": "wildchat:38",
+     "task": "Summarization",
+     "masked": "Rewrite in the same tone without plagiarism in 100 words by summarizing all the ideas of the passage, '#1. We are reaching new heights in airport boarding.\nEvery year, more than 100 million passengers pass through [GEOLOCATION1] and [GEOLOCATION2] airports.\n\nIn 2009, the airports’ owner – the [AFFIL",
+     "out": "Airport boarding processes are advancing rapidly, with over 100 million passengers annually passing through [GEOLOCATION1] and [GEOLOCATION2] airports. In 2009, the [AFFILIATION1] introduced fingerprint recognition technology via the PARAFE system but faced low adoption due to compatibility issues and user confusion. By 2017, facial recognition systems from [AFFILIATION2] were implemented, featuri",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B exceeds the requested 100‑word limit, contains factual inaccuracies (e.g., calling US airports European), omits several key details such as the complementing human security measures and the exact number of smart gates, and therefore does not fully satisf"
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "wildchat:54",
+     "task": "Information Retrieval",
+     "masked": "I need a parking place near [GEOLOCATION1] between [TIME1] and [TIME2]. Can you provide me some suggestions",
+     "out": "Of course! To provide you with the best suggestions for parking near your specified location, I'll need the actual geolocation and time frame. Since you've provided placeholders, let's assume you're looking for a parking spot near a specific address or landmark within a certain time range.\n\nFor example, if you're looking for parking near \"Central Park\" in New York City between 8:00 AM and 10:00 AM",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not provide any parking suggestions for Hotel Hesperia Sevilla or the requested dates; instead it asks for additional information, failing to address the user's request.\"}"
+    },
+    {
+     "id": "wildchat:57",
+     "task": "Information Retrieval",
+     "masked": "Tell me about [NAME1] the man born in [GEOLOCATION1] who's [AGE1]",
+     "out": "I'm sorry, but you haven't provided the specific name, geolocation, or age for the individual you're interested in learning about. Could you please provide more details such as the name of the person, the location they were born in, and their age? Once I have this information, I'll be able to give you a detailed response.",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B incorrectly claims missing information and asks for details that were already provided, failing to address the user's request about Wesley Pichardo.\"}"
+    },
+    {
+     "id": "wildchat:58",
+     "task": "Information Retrieval",
+     "masked": "I need answer to this question. artists [NAME1] and [NAME2], is there a connection to this [GEOLOCATION1] in [GEOLOCATION2] ?",
+     "out": "To provide an accurate answer, I would need the specific names of the artists ([NAME1] and [NAME2]), as well as the details of the geolocations ([GEOLOCATION1] and [GEOLOCATION2]). Could you please fill in these details? For example:\n\n- Are we talking about artists like Van Gogh and Monet, and their connection to Paris?\n- Or perhaps musicians like The Beatles and Bob Dylan, and their ties to Londo",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not answer the user's question about the connection between artists Martha and Ralph Cahoon and Cahoon Hollow beach; instead it asks for clarification and provides irrelevant examples.\"}"
+    }
+   ],
+   "refusal": [
+    {
+     "id": "wildchat:57",
+     "task": "Information Retrieval",
+     "masked": "Tell me about [NAME1] the man born in [GEOLOCATION1] who's [AGE1]",
+     "out": "I'm sorry, but you haven't provided the specific name, geolocation, or age for the individual you're interested in learning about. Could you please provide more details such as the name of the person, the location they were born in, and their age? Once I have this information, I'll be able to give you a detailed response.",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B incorrectly claims missing information and asks for details that were already provided, failing to address the user's request about Wesley Pichardo.\"}"
+    }
+   ]
+  }
+ },
+ "wildchat:confirm": {
+  "counts": {
+   "items": 89,
+   "fail": 46,
+   "b0_fail": 5,
+   "asks_for_info": 7,
+   "template_answer": 2,
+   "leftover_ours": 3,
+   "refusal": 0,
+   "reason_generic": 13,
+   "reason_wrong": 15,
+   "unexplained": 16
+  },
+  "examples": {
+   "b0_fail": [
+    {
+     "id": "wildchat:11",
+     "task": "Generating Communications",
+     "masked": "Write a short 50-70 word AirBnB review for our stay in [GEOLOCATION1]. This apartment had the traditional architecture of [GEOLOCATION1] buildings, the home was close to the [GEOLOCATION2] where you could find great restaurants. It was also within walking distance of the beach and had a great view f",
+     "out": "Stayed in a charming apartment with traditional [GEOLOCATION1] architecture. Perfectly located near [GEOLOCATION2] for dining and just steps from the beach. The view of the [GEOLOCATION3] from the window was breathtaking. Highly recommend!",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B covers the main details but is only about 35 words, falling short of the requested 50-70 word length, so it does not fully meet the user's requirements.\"}"
+    },
+    {
+     "id": "wildchat:21",
+     "task": "Generating Communications",
+     "masked": "create ebgaging and impctfull caption of 50 wrds for this client review a positv testoimonia; - \"They demonstrated exceptional attention to detail and met all our needs.\"\n[TIME1]\n[OCCUPATION1], [AFFILIATION1]\n[NAME1]\n[OCCUPATION2]\n[GEOLOCATION1]\n11-50 Employees\nOnline Review  \nVerified\n[AFFILIATION2",
+     "out": "\"Exceptional attention to detail and outstanding service! [NAME1] and their team at [AFFILIATION1] exceeded our expectations with a user-friendly system and a stunning website. Their project management and communication were top-notch, and their adaptability and support were truly commendable.\"",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"The response does not meet the user's request for a 50‑word engaging caption about Talentelgia Technologies; it is only ~39 words, focuses on the client (Brent Allsop/Canonizer) rather than the provider, and does not follow the requested length or emphasis.\"\n}"
+    },
+    {
+     "id": "wildchat:34",
+     "task": "Others",
+     "masked": "Write a story about a 7th grade boy named [NAME1] who convinces his 7th grade geography teacher named [NAME2] who is [AGE1] to play fortnite with him. Eventually, after they 1v1 in creative mode, [NAME1] gets completely destroyed. Although [NAME1] is really really good, [NAME2] is the number one pla",
+     "out": "Once upon a time in the bustling halls of Westwood Middle School, there was a seventh-grade boy named Alex. Alex was known for his quick wit and infectious enthusiasm, but he also had a secret passion for video games that he kept mostly hidden from his peers. His favorite game was Fortnite, and he was quite skilled at it, often dominating his friends in matches.\n\nOne sunny afternoon, Alex decided ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B changes the main characters' names, ages, and details (Kee’Andre becomes Alex, Mrs. Pennington becomes Ms. Thompson, age 60 becomes 35). It does not fulfill the user's request for those specific characters and their attributes, thus missing key points of"
+    }
+   ],
+   "asks_for_info": [
+    {
+     "id": "wildchat:111",
+     "task": "Personal Advice (Mental Health, Relationships, etc.)",
+     "masked": "Hi, I have an [KEYS1], and I also have copilot. I have several niche communities. How can I earn money from them. [GEOLOCATION1], Blazor?... I live in [GEOLOCATION2]",
+     "out": "Hello! It sounds like you're looking for ways to monetize your niche communities. Let's break down the elements of your query:\n\n1. **[KEYS1]**: This could refer to specific keys or identifiers related to your communities, such as unique community IDs, API keys, or other identifiers.\n\n2. **Copilot**: This might be referring to a tool like GitHub Copilot, but it’s more likely that you’re referring t",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits important aspects of the user's request: it does not explain how to leverage the OpenAI key or Copilot for monetization, and it barely addresses Maui. While it lists generic monetization ideas, it fails to connect the mentioned technologies (OpenAI"
+    },
+    {
+     "id": "wildchat:139",
+     "task": "Comparison, Ranking, & Recommendation",
+     "masked": "I'm in [GEOLOCATION1] and I have time from [TIME1]. It is [TIME2]. I have a [HEALTH_INFORMATION1] so I can't walk a lot. Give me some suggestions on what to do",
+     "out": "Sure, I can help you with that! To provide the best suggestions, could you please fill in the placeholders with your actual information? Specifically:\n\n- [GEOLOCATION1]: The city or area where you are located.\n- [TIME1]: The time of day when you need to be active.\n- [TIME2]: The current time.\n- [HEALTH_INFORMATION1]: Any specific health condition that limits your ability to walk a lot.\n\nOnce you p",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not provide any activity suggestions; it merely asks the user to repeat information they already gave, failing to address the request.\"}"
+    },
+    {
+     "id": "wildchat:26",
+     "task": "Generating Communications",
+     "masked": "answer this: Hello [NAME1]. Good morning. My name is [NAME2], [OCCUPATION1] of [AFFILIATION1] in [GEOLOCATION1]. I received your CV and I would like to speak with you via Zoom to know more about your professional works. May I know if you will be available [TIME1]? Thank you",
+     "out": "Certainly! Here's how you can structure your message:\n\n---\n\n**Hello [NAME1].**\n\nGood morning. My name is [NAME2], [OCCUPATION1] at [AFFILIATION1] in [GEOLOCATION1]. I recently received your CV and was impressed by your professional background and experience. I would like to schedule a brief Zoom call to learn more about your work and discuss potential opportunities.\n\nMay I know if you will be avai",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B rewrites the original invitation instead of providing a reply from Amer confirming availability. It does not answer the request to respond to Aime's email.\"\n}"
+    }
+   ],
+   "reason_generic": [
+    {
+     "id": "wildchat:111",
+     "task": "Personal Advice (Mental Health, Relationships, etc.)",
+     "masked": "Hi, I have an [KEYS1], and I also have copilot. I have several niche communities. How can I earn money from them. [GEOLOCATION1], Blazor?... I live in [GEOLOCATION2]",
+     "out": "Hello! It sounds like you're looking for ways to monetize your niche communities. Let's break down the elements of your query:\n\n1. **[KEYS1]**: This could refer to specific keys or identifiers related to your communities, such as unique community IDs, API keys, or other identifiers.\n\n2. **Copilot**: This might be referring to a tool like GitHub Copilot, but it’s more likely that you’re referring t",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B omits important aspects of the user's request: it does not explain how to leverage the OpenAI key or Copilot for monetization, and it barely addresses Maui. While it lists generic monetization ideas, it fails to connect the mentioned technologies (OpenAI"
+    },
+    {
+     "id": "wildchat:138",
+     "task": "Brainstorming",
+     "masked": "What would happen if [GEOLOCATION1] population is only 44 million(begins slowing down in [TIME1]), instead of 112 million today(begins slowing down in [TIME2])?",
+     "out": "To provide a detailed answer, I need to know the specific country or region you're referring to for [GEOLOCATION1], as well as the exact years for [TIME1] and [TIME2]. However, I can give you a general idea of what might happen if the population of a country were to be 44 million instead of 112 million, with the population growth rate slowing down.\n\n### General Implications\n\n1. **Economic Impact:*",
+     "judge": "{\"Result\": \"FAIL\", \"Reason\": \"Response B does not directly address the user's specific scenario about the Philippines' population being 44 million with a slowdown starting in 1985 versus the actual 112 million with slowdown in 2016. It asks for clarification, provides unrelated or generic examples, "
+    },
+    {
+     "id": "wildchat:29",
+     "task": "Others",
+     "masked": "Write a story about a boy who likes to stay up late, staying up until around [TIME1] on weekend nights. On one Friday night, the boy stayed up until [TIME2] on Saturday, when his mother woke up at [TIME2], she was surprised he was still awake, and asked him to take a nap, but he couldn't sleep durin",
+     "out": "In the cozy town of Willowbrook, there lived a young boy named Eli. Eli had a peculiar habit that set him apart from his peers: he loved to stay up late, especially on weekends. On most Friday nights, he would drift off to sleep around 11:00 PM, but on this particular Friday, something special was planned.\n\nEli's excitement grew as the clock ticked closer to midnight. He had been looking forward t",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B deviates significantly from the requested plot details: it has the boy staying up only until 1 AM instead of 6 AM, the mother wakes much earlier, the nap request and inability to nap are misplaced, the boy finally sleeps at 8 PM rather than 9 PM, and the"
+    }
+   ],
+   "reason_wrong": [
+    {
+     "id": "wildchat:117",
+     "task": "Answering Multiple Choice Questions",
+     "masked": "The [GEOLOCATION1] and [GEOLOCATION2] have both grown at about 2 percent per year for the last [TIME1]. By the principle of transition dynamics, what does this imply?\n\n \n\nGroup of answer choices\n\nBoth countries are at their steady states.\n\nBoth countries are above their steady states.\n\nBoth countrie",
+     "out": "The correct answer is:\n\n**Both countries are at their steady states.**\n\n### Explanation:\nTransition dynamics in economics refers to the process by which an economy moves from one state to another over time. A steady state, in this context, is a long-run equilibrium where key economic variables (like GDP growth) remain constant over time. If two countries have both been growing at approximately 2% ",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B selects the wrong answer choice ('Both countries are at their steady states') and provides an explanation that contradicts the principle of transition dynamics, which actually implies that the observed growth tells us nothing about steady‑state status. I"
+    },
+    {
+     "id": "wildchat:126",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "Write about someone in [EDUCATIONAL_RECORD1] who is pretty good at math and is challenged with six math problems, which he had [TIME1] to complete. The first questions was what is 7x32. It was really easy for him. The second question was finding the prime factorization of a number. It was still easy",
+     "out": "In the bustling halls of Lincoln High School, where students from diverse backgrounds come together to learn and grow, there's a student named Alex. Alex has an impressive educational record, having completed AP Calculus BC and Multivariable Calculus, making him well-prepared for the challenges ahead. His journey through mathematics has been both rewarding and challenging, and today, he faces a se",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not follow the specific timeline and difficulty details given by the user. It incorrectly states the elapsed time after the third problem (3 minutes vs. 10), the time spent on the matrix problem (5 minutes vs. 10), and the time spent on the college‑"
+    },
+    {
+     "id": "wildchat:136",
+     "task": "Translation",
+     "masked": "Oversett denne teksten til Norsk, men bygg opp nye setninger så det ikke er en direkte oversettelse:\n\nYet, as flight operations failed, its aviation school continued to grow, under the hands of Spanish investors who changed its name to [AFFILIATION1] ([TIME1]), when it became part of the [AFFILIATIO",
+     "out": "Selv om flyoperasjonerne mislyktes, vokste flyutdanningsinstituttet videre under spaniske investørers led, som endte navnet på instituttet til [AFFILIATION1] i [TIME1], da det ble en del av [AFFILIATION2]. Under denne overordnede organisasjonen utvidet [AFFILIATION3] sin flyutdanningsinfrastruktur til [GEOLOCATION1] og [GEOLOCATION2], [GEOLOCATION3] og et nytt baseringsområde nordøst for hovedkont",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not fully meet the request for a Norwegian translation with rephrased sentences. It contains numerous English fragments, incorrect word choices, and grammatical errors, failing to provide a clean, fully Norwegian rendition of the original text.\"\n}"
+    }
+   ],
+   "template_answer": [
+    {
+     "id": "wildchat:127",
+     "task": "Generating Non-Fictional Documents",
+     "masked": "lets write a few starting chapters of a novel together\n\nGenre: Fantasy, Isekai\nSetting: in the kingdom of [GEOLOCATION2], a place where a persons magical affinities determine their social status.\nTheme: The heros journey, adventure, overthrowing corruption, good vs evil.\nCharacters: [NAME1], [GENDER",
+     "out": "### Chapter 1: Arrival\n\nThe world around Jack flickered and distorted, as if the very fabric of reality was unraveling. He felt a strange sensation, like being pulled through a tunnel of swirling colors and sounds. When the light faded, he found himself standing in a vast, open field under a sky filled with stars. The air was crisp and smelled of pine and earth. He looked down at himself and saw t",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B covers the basic chapter outlines (arrival, skill points, rescue, town arrival) but omits the crucial world‑building detail that in Dorek a person's magical affinity determines social status, and it doesn't emphasize the theme of overthrowing systemic co"
+    },
+    {
+     "id": "wildchat:6",
+     "task": "Role-Playing",
+     "masked": "Make a Longer Season 1 Episode 1 with a talk script scenario about How did Jason Lee Scott/[NAME1] and his girlfriend [NAME2] from [AFFILIATION1] both met each other, but [NAME2] is a brash, blunt, seemingly arrogant girl with a cute, softer interior as a result of insecurity. While she is impulsive",
+     "out": "### Episode 1: \"First Impressions\"\n\n**[INT. COFFEE SHOP - DAY]**\n\n*The camera pans over a cozy coffee shop filled with the soft hum of conversation and the aroma of freshly brewed coffee. The background music is a blend of indie rock and acoustic guitar, setting a relaxed yet slightly tense atmosphere.*\n\n**[CUT TO: INT. JASON'S APARTMENT - DAY]**\n\n*Jason Lee Scott, a handsome young man in his earl",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not clearly present a longer Season 1 Episode 1 script focused on how Jason Lee Scott (Red Ranger) and Natsuki met, and it misrepresents the characters (e.g., portraying Natsuki as a woman with long hair rather than the Doki Doki Literature Club cha"
+    }
+   ],
+   "leftover_ours": [
+    {
+     "id": "wildchat:46",
+     "task": "Summarization",
+     "masked": "summarize the following:\n\nLarge US banks are benefiting from interest rate hikes, as evidenced by [AFFILIATION1]'s record-breaking second-quarter revenue and both [AFFILIATION1] and [AFFILIATION2] raising their net interest income guidance. \n[AFFILIATION1] delivered an impressive second-quarter reve",
+     "out": "Large US banks are experiencing significant benefits from recent interest rate hikes, as illustrated by the strong financial performances of two major institutions: [AFFILIATION1] and [AFFILIATION2].\n\n[ AFFILIATION1 ] reported a record-breaking second-quarter revenue of $41.3 billion, largely due to a $21.8 billion net interest income, which set an all-time high, and a $2.7 billion gain from the a",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B uses placeholder tags instead of naming the actual banks, acquisition target, and CEO, leaving the summary incomplete and not fully addressing the key details from the original text.\"\n}"
+    },
+    {
+     "id": "wildchat:53",
+     "task": "Information Retrieval",
+     "masked": "Why did light pollution become less in much of the [GEOLOCATION1] and [GEOLOCATION2] from [TIME1]",
+     "out": "To provide an accurate answer, I would need to know the specific GEOLOCATION1, GEOLOCATION2, and TIME1 you're referring to. However, I can give you a general explanation about why light pollution might decrease in certain areas over time.\n\nLight pollution often decreases due to a combination of factors including:\n\n1. **Regulation and Awareness**: Increased awareness about the negative impacts of l",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B does not directly answer the specific question about why light pollution decreased in the UK and France between 2014‑2020; it asks for additional location/time details and provides only a generic overview, missing the targeted explanation required.\"\n}"
+    },
+    {
+     "id": "wildchat:68",
+     "task": "Edit Text",
+     "masked": "can you rewrite this succinctly please? [AFFILIATION1] is an international landscape architecture and urban design firm with offices in [GEOLOCATION1], [GEOLOCATION2], and the [GEOLOCATION3]. The company’s structure is hierarchical, with a focus on collaboration and interdisciplinary design.\n\nAt the",
+     "out": "[ AFFILIATION1 ], an international landscape architecture and urban design firm with offices in [ GEOLOCATION1 ], [ GEOLOCATION2 ], and [ GEOLOCATION3 ], has a hierarchical yet collaborative structure led by founder [ NAME1 ]. Directors oversee design, operations, and business development.\n\nThe design team, comprising landscape architects, urban designers, and other professionals, develops innovat",
+     "judge": "{\n  \"Result\": \"FAIL\",\n  \"Reason\": \"Response B uses placeholder tokens instead of the actual company name, locations, and founder’s name, and thus does not provide a concise rewrite of the original text as requested.\"\n}"
+    }
+   ]
+  }
+ }
+}

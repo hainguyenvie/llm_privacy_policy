@@ -1,0 +1,34 @@
+# infra / server guides / secrets
+infra.env
+.env
+.env.*
+secrets/
+*.key
+*.pem
+*kubeconfig*
+SERVER_GUIDE.md
+COLAB_GUIDE.md
+
+# lab-specific server / SSH orchestration scripts
+scripts/server/
+scripts/chain_*.sh
+scripts/judge_driver2.sh
+scripts/local_judge_driver.sh
+scripts/w17_master_pipeline.sh
+
+# external & nested git repositories
+PrivacyAlign/
+external/
+
+# datasets, checkpoints, caches, and generated run outputs
+data/
+runs/
+scratch/
+.cache/
+.pytest_cache/
+__pycache__/
+*.pyc
+.venv*/
+envs/
+logs/
+_trash_*/

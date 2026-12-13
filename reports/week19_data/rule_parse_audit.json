@@ -1,0 +1,46 @@
+{
+  "quasileak": {
+    "n_policy_arms": 3000,
+    "parse_status_counts": {
+      "OK": 3000
+    },
+    "exact_match_with_policy_dict": 3000,
+    "exact_match_rate": 1.0,
+    "mean_rules_per_policy": 8.0
+  },
+  "privasis": {
+    "base": {
+      "n_policies": 300,
+      "parse_status_counts": {
+        "OK": 296,
+        "PARTIAL": 4
+      },
+      "n_policies_with_binary_rules": 272,
+      "total_parsed_rules": 1638,
+      "mean_rules_per_policy": 5.46,
+      "total_unresolved_clauses": 5,
+      "action_label_counts": {
+        "ABSTRACT": 599,
+        "PROTECT": 685,
+        "PERMIT": 354
+      }
+    },
+    "smoothed": {
+      "n_policies": 300,
+      "parse_status_counts": {
+        "OK": 238,
+        "PARTIAL": 60,
+        "UNSUPPORTED_PARSE": 2
+      },
+      "n_policies_with_binary_rules": 220,
+      "total_parsed_rules": 1064,
+      "mean_rules_per_policy": 3.55,
+      "total_unresolved_clauses": 138,
+      "action_label_counts": {
+        "ABSTRACT": 454,
+        "PROTECT": 402,
+        "PERMIT": 208
+      }
+    }
+  }
+}

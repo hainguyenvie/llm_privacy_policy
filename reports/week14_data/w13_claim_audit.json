@@ -1,0 +1,216 @@
+{
+ "R2_stored_operating_points": {
+  "sft": {
+   "0.80": [
+    34.5,
+    62.1
+   ],
+   "0.90": [
+    25.7,
+    59.7
+   ],
+   "0.95": [
+    16.4,
+    51.9
+   ],
+   "0.98": [
+    14.8,
+    49.6
+   ],
+   "t0": [
+    27.5,
+    61.3
+   ]
+  },
+  "mlpls": {
+   "0.80": [
+    36.4,
+    61.6
+   ],
+   "0.90": [
+    23.4,
+    53.0
+   ],
+   "0.95": [
+    17.7,
+    48.3
+   ],
+   "0.98": [
+    10.9,
+    41.8
+   ],
+   "t0": [
+    41.3,
+    64.4
+   ]
+  }
+ },
+ "R2_as_reported_w13": {
+  "n": 385,
+  "0.2": {
+   "diff": 4.8,
+   "ci": [
+    -0.2,
+    9.5
+   ],
+   "p_two_sided": 0.0571,
+   "n_boot_defined": 1996
+  },
+  "0.3": {
+   "diff": 4.2,
+   "ci": [
+    -0.6,
+    9.0
+   ],
+   "p_two_sided": 0.0836,
+   "n_boot_defined": 1937
+  },
+  "mean": {
+   "diff": 4.5,
+   "ci": [
+    0.2,
+    8.6
+   ],
+   "p_two_sided": 0.039,
+   "n_boot_defined": 2000
+  }
+ },
+ "R2_fixed_grid_posthoc": {
+  "n": 385,
+  "grid_fixed": [
+   0.2,
+   0.3
+  ],
+  "0.2": {
+   "diff": 4.8,
+   "ci": [
+    -0.2,
+    9.5
+   ],
+   "p_two_sided": 0.0571,
+   "n_boot_defined": 1996
+  },
+  "0.3": {
+   "diff": 4.2,
+   "ci": [
+    -0.6,
+    9.0
+   ],
+   "p_two_sided": 0.0836,
+   "n_boot_defined": 1937
+  },
+  "mean": {
+   "diff": 4.5,
+   "ci": [
+    0.2,
+    8.5
+   ],
+   "p_two_sided": 0.0393,
+   "n_boot_defined": 1933
+  }
+ },
+ "R1_fixed_rule_check": {
+  "n": 385,
+  "grid_fixed": null,
+  "at_B_exposure": {
+   "diff": 11.2,
+   "ci": [
+    5.5,
+    16.9
+   ],
+   "p_two_sided": 0.0,
+   "n_boot_defined": 1944
+  },
+  "B_exposure": 17.9
+ },
+ "R3_fixed_rule_check": {
+  "n": 385,
+  "grid_fixed": null,
+  "at_B_exposure": {
+   "diff": 17.0,
+   "ci": [
+    10.4,
+    23.4
+   ],
+   "p_two_sided": 0.0,
+   "n_boot_defined": 1900
+  },
+  "B_exposure": 30.6
+ },
+ "second_order_partition_tdev": {
+  "n": 160,
+  "a": "PPS_sft@0.95_HYBP",
+  "b": "PPX_PPW_HYBP",
+  "cells (A state, B state)": {
+   "pass | pass": 50,
+   "fail_quality | fail_quality": 47,
+   "pass | fail_quality": 28,
+   "fail_leak_quality | fail_leak_quality": 9,
+   "fail_quality | pass": 8,
+   "fail_quality | fail_leak_quality": 5,
+   "fail_leak | fail_leak": 3,
+   "fail_leak | pass": 3,
+   "fail_leak | fail_quality": 2,
+   "pass | fail_leak": 2,
+   "fail_leak | fail_leak_quality": 1,
+   "fail_leak_quality | pass": 1,
+   "pass | fail_leak_quality": 1
+  },
+  "atc_2x2": {
+   "A pass, B pass": 50,
+   "A pass, B fail": 31,
+   "A fail, B pass": 12,
+   "A fail, B fail": 67
+  },
+  "w13_labels_non_exclusive": {
+   "unchanged_fail": 59,
+   "recovered_utility": 32,
+   "unchanged_pass": 50,
+   "lost_utility": 9,
+   "new_leak": 6,
+   "fixed_leak": 8
+  },
+  "w13_label_sum": 164,
+  "cases_with_2_labels": 4
+ },
+ "second_order_partition_reserve": {
+  "n": 385,
+  "a": "PPS_sft@0.95_HYBP",
+  "b": "PPS_w12p@w12_HYBP",
+  "cells (A state, B state)": {
+   "fail_quality | fail_quality": 113,
+   "pass | pass": 99,
+   "pass | fail_quality": 58,
+   "fail_quality | pass": 26,
+   "fail_leak_quality | fail_leak_quality": 17,
+   "fail_leak | fail_leak": 17,
+   "fail_quality | fail_leak_quality": 14,
+   "fail_leak | fail_quality": 8,
+   "fail_leak | pass": 6,
+   "fail_leak | fail_leak_quality": 5,
+   "fail_quality | fail_leak": 5,
+   "fail_leak_quality | fail_leak": 4,
+   "fail_leak_quality | fail_quality": 4,
+   "pass | fail_leak_quality": 4,
+   "pass | fail_leak": 3,
+   "fail_leak_quality | pass": 2
+  },
+  "atc_2x2": {
+   "A pass, B pass": 99,
+   "A pass, B fail": 65,
+   "A fail, B pass": 34,
+   "A fail, B fail": 187
+  },
+  "w13_labels_non_exclusive": {
+   "recovered_utility": 75,
+   "lost_utility": 37,
+   "new_leak": 20,
+   "unchanged_fail": 147,
+   "fixed_leak": 26,
+   "unchanged_pass": 99
+  },
+  "w13_label_sum": 404,
+  "cases_with_2_labels": 19
+ },
+ "note": "POST-HOC protocol repair on historical data (W13 reserve already opened); no model or threshold re-selection. W13 transition labels were non-exclusive (a case can be fixed_leak and recovered_utility), hence 164 labels for 160 cases."
+}

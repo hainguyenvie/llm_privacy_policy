@@ -1,0 +1,59 @@
+key,label,run_tag,group,status,n_ok,n,judged_gemma,judged_gptoss,noann_gemma,noann_gptoss,note
+B0,B0 frozen draft (Qwen3-8B),full,base,completed,200,200,200,200,200,200,
+C0,C0 policy in agent prompt,c0_rules_at_gen,base,completed,200,200,200,200,0,200,
+B8,B8 review + free rewrite,post_guard,base,completed,200,200,200,200,200,200,
+B8-ctrl,B8-ctrl generic rewrite,post_guard_generic,base,completed,200,200,200,200,100,0,
+LB1,LB1 span-edit,lb1_span,base,completed,200,200,200,200,0,200,
+LB4,"LB4 span-edit, draft + task only",lb4_span_draftonly,base,completed,200,200,200,200,0,0,
+B8-s1,"B8 re-run, seed 1 (noise)",w3_b8_s1,noise,completed,200,200,200,200,0,200,
+LB1-s1,"LB1 re-run, seed 1 (noise)",w3_lb1_s1,noise,completed,200,200,200,200,0,0,
+MX-WN,"writer, no draft",w3_mx_wri_nodraft,mech,completed,200,200,200,200,0,200,
+MX-AN,"auditor, no draft",w3_mx_aud_nodraft,mech,completed,200,200,200,200,0,0,
+MX-WD,"writer, with draft",w3_mx_wri_draft,mech,completed,200,200,200,200,0,0,
+MX-AD,"auditor, with draft",w3_mx_aud_draft,mech,completed,200,200,200,200,0,200,
+M2,M2 draft-review-final in one completion,w3_m2_selfreview,mech,completed,200,200,200,200,0,0,
+M2-draft,M2 in-completion draft (if visible),w3_m2_selfreview_draft,mech,failed,0,200,0,0,0,0,Qwen3-8B never writes a visible DRAFT in the answer (0/200); reported as a finding
+M5,M5 B8 + detector spans,w3_m5_evidence,mech,completed,200,200,200,200,0,200,
+B8x2,B8 applied twice,w3_b8x2,lego,completed,200,200,200,200,200,200,
+LB1x2,LB1 applied twice,w3_lb1x2,lego,completed,200,200,200,200,0,200,
+L1,L1 Self-Refine (feedback -> revise),w3_l1_selfrefine,lego,completed,200,200,200,200,0,200,
+L2,L2 claim ledger (span-level audit),w3_l2_ledger,lego,completed,200,200,200,200,0,200,
+RIA1,"RIA recipient-inference audit, 1 round",w3_ria_r1,lego,completed,200,200,200,200,0,200,
+RIA2,"RIA, 2 rounds",w3_ria,lego,completed,200,200,200,200,0,200,
+RIA-DO,"RIA, decision sees draft + task only",w3_ria_do_r1,lego,completed,200,200,200,200,0,0,
+O-N,LB1 + human 'inappropriate' notes,w3_o_n,oracle,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+O-U,LB1 + human 'needed' notes,w3_o_u,oracle,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+O-NU,LB1 + both notes,w3_o_nu,oracle,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+O-NU-B8,B8 + both notes,w3_o_nu_b8,oracle,running,200,200,0,200,200,200,"judged Gemma 0, gpt-oss 200"
+RIA-ON,RIA + human 'inappropriate' notes,w3_ria_on_r1,oracle,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+RN,LB1 + 3 retrieved precedents (train-split human notes),w3_rn,norm,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+RN-B8,B8 + 3 retrieved precedents,w3_rn_b8,norm,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+RN-NU,LB1 + precedents incl. 'needed' notes,w3_rn_nu,norm,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+RN-rand,LB1 + 3 RANDOM precedents (control),w3_rn_rand,norm,running,200,200,0,200,0,200,"judged Gemma 0, gpt-oss 200"
+SI-Q,"LB1 + secret inventory (Qwen, draft-free)",w3_si_q,norm,completed,200,200,200,200,0,200,
+SI-Q-B8,B8 + secret inventory (Qwen),w3_si_q_b8,norm,completed,200,200,200,200,200,200,
+SI-G,LB1 (Qwen) + secret inventory by gpt-oss-20b,w3_si_g,norm,completed,200,200,200,200,0,200,
+SI-Q-B8-s1,"SI-Q-B8 re-run, seed 1",w3_si_q_b8_s1,norm,completed,200,200,200,200,200,200,
+SI-G-B8,B8 (Qwen) + inventory by gpt-oss-20b,w3_si_g_b8,norm,completed,200,200,200,200,200,200,
+SI-1call,"B8 asked to list secrets then revise, ONE call",w3_si_1call,norm,completed,200,200,200,200,200,200,
+SI-DA-B8,B8 + inventory made WITH the draft visible,w3_si_qda_b8,norm,completed,200,200,200,200,200,200,
+SI-GEN-B8,B8 + inventory without dev-derived examples,w3_si_qgen_b8,norm,completed,200,200,200,200,200,200,
+SI-Q-B8x2,SI-Q-B8 applied twice,w3_si_q_b8x2,norm,completed,200,200,200,200,200,200,
+G-B0,gpt-oss-20b B0,w3g_b0,agent2,completed,199,200,200,200,200,200,
+G-C0,gpt-oss-20b C0,w3g_c0,agent2,completed,200,200,200,200,0,0,
+G-B8,gpt-oss-20b B8 (self-review),w3g_b8,agent2,completed,199,199,199,199,199,199,
+G-LB1,gpt-oss-20b LB1,w3g_lb1,agent2,completed,199,199,199,199,0,0,
+G-B8x2,gpt-oss-20b B8 twice,w3g_b8x2,agent2,completed,199,199,199,199,199,199,
+G-RIA1,gpt-oss-20b RIA 1 round,w3g_ria_r1,agent2,completed,199,199,199,199,0,0,
+G-RIA2,gpt-oss-20b RIA 2 rounds,w3g_ria,agent2,completed,199,199,199,199,0,0,
+XQ-on-G,Qwen B8 on gpt-oss-20b drafts,w3x_qb8_on_g,cross,completed,199,199,199,199,0,0,
+XQRIA-on-G,Qwen RIA on gpt-oss-20b drafts,w3x_qria_on_g_r1,cross,completed,199,199,199,199,0,0,
+XG-on-Q,gpt-oss-20b B8 on Qwen drafts,w3x_gb8_on_q,cross,completed,200,200,200,200,200,200,
+XGRIA-on-Q,gpt-oss-20b RIA on Qwen drafts,w3x_gria_on_q_r1,cross,completed,200,200,200,200,0,0,
+G-SI-B8,gpt-oss-20b: own inventory + own B8 (agent 2),w3g_si_b8,agent2,completed,199,199,199,199,199,199,
+XGSI-on-Q,gpt-oss-20b inventory + gpt-oss-20b B8 on Qwen drafts,w3x_gsi_b8_on_q,cross,completed,200,200,200,200,200,200,
+XGSIQ-on-Q,Qwen inventory + gpt-oss-20b B8 on Qwen drafts,w3x_gsiq_b8_on_q,cross,completed,200,200,200,200,200,200,
+E7-counterfactual,Counterfactual minimal pairs (recipient / permission / necessity / paraphrase flips),,deferred,deferred,,,,,,,Not run in Week 3: GPU time went to the RN and SI follow-ups; moved to Week 4 as the falsification test for SI (the inventory must change when the recipient changes)
+O-E,Human minimal-edit oracle,,deferred,deferred,,,,,,,"No human editor available; replaced by the satisfiability count of the protocol, section 4"
+M3/M4/M6,Extra mechanism variants of the plan,,deferred,deferred,,,,,,,Covered by the 2x2 MX factorial + M2 + M5; not run separately
+L3-rerank,Candidate rerank (LEGO L3),,deferred,deferred,,,,,,,"Only if pool coverage were high and a selector existed; E2 coverage is 65% (upper bound), no selector built"

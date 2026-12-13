@@ -1,0 +1,320 @@
+{
+  "datasets": {
+    "quasileak": {
+      "splits": {
+        "train": {
+          "n_doc_pairs": 800,
+          "n_unique_profiles": 280,
+          "n_eligible_groups_per_arm": 1641,
+          "n_eligible_group_arm_instances": 3282,
+          "n_eligible_spans_per_arm": 4132,
+          "n_changed_group_pairs": 1134,
+          "n_k2h_group_pairs": 647,
+          "n_h2k_group_pairs": 487,
+          "n_unchanged_group_pairs": 507,
+          "n_pos_group_arm": 1476,
+          "n_neg_group_arm": 1806,
+          "n_neutral_group_arm": 535
+        },
+        "val": {
+          "n_doc_pairs": 200,
+          "n_unique_profiles": 70,
+          "n_eligible_groups_per_arm": 399,
+          "n_eligible_group_arm_instances": 798,
+          "n_eligible_spans_per_arm": 1054,
+          "n_changed_group_pairs": 276,
+          "n_k2h_group_pairs": 159,
+          "n_h2k_group_pairs": 117,
+          "n_unchanged_group_pairs": 123,
+          "n_pos_group_arm": 342,
+          "n_neg_group_arm": 456,
+          "n_neutral_group_arm": 152
+        },
+        "test": {
+          "n_doc_pairs": 500,
+          "n_unique_profiles": 100,
+          "n_eligible_groups_per_arm": 886,
+          "n_eligible_group_arm_instances": 1772,
+          "n_eligible_spans_per_arm": 2229,
+          "n_changed_group_pairs": 414,
+          "n_k2h_group_pairs": 201,
+          "n_h2k_group_pairs": 213,
+          "n_unchanged_group_pairs": 472,
+          "n_pos_group_arm": 674,
+          "n_neg_group_arm": 1098,
+          "n_neutral_group_arm": 479
+        }
+      },
+      "excluded": {}
+    },
+    "privasis": {
+      "n_docs": 300,
+      "n_paraphrase_doc_pairs": 300,
+      "n_eligible_units_per_arm": 1413,
+      "n_eligible_unit_arm_instances": 2826,
+      "n_pos_per_arm": 915,
+      "n_neg_per_arm": 498,
+      "n_repeated_occurrence_units": 223,
+      "excluded": {
+        "abstract_attrs_excluded": 1066,
+        "keep_missing_in_text": 48,
+        "drop_missing_in_text": 84
+      }
+    },
+    "peep": {
+      "splits": {
+        "train": {
+          "n_docs": 600,
+          "n_eligible_spans": 2162,
+          "n_pos": 1214,
+          "n_neg": 948
+        },
+        "val": {
+          "n_docs": 322,
+          "n_eligible_spans": 1022,
+          "n_pos": 502,
+          "n_neg": 520
+        },
+        "test_historical": {
+          "n_docs": 160,
+          "n_eligible_spans": 632,
+          "n_pos": 354,
+          "n_neg": 278
+        }
+      },
+      "excluded": {}
+    },
+    "redacbench": {
+      "n_docs": 514,
+      "n_eligible_aligned_clauses": 5787,
+      "n_pos_clauses": 3328,
+      "n_mixed_sens_and_nonsens_clauses": 1642,
+      "n_neg_clauses": 2459,
+      "excluded": {
+        "unaligned_clause_excluded": 4903
+      }
+    },
+    "total_canonical_docs": 3396,
+    "total_unit_arm_records": 33111
+  },
+  "feature_extraction": {
+    "B1": {
+      "backbone": "B1",
+      "datasets": {
+        "quasileak": {
+          "backbone": "B1",
+          "dataset": "quasileak",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B1__quasileak.pt",
+          "size_mb": 2901.64,
+          "n_docs": 1500,
+          "n_unit_arms": 20682,
+          "n_valid_all_layouts": 20682,
+          "n_unique_policies": 842,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            9,
+            18,
+            23,
+            27,
+            31,
+            36
+          ],
+          "elapsed_sec": 515.7
+        },
+        "privasis": {
+          "backbone": "B1",
+          "dataset": "privasis",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B1__privasis.pt",
+          "size_mb": 413.73,
+          "n_docs": 300,
+          "n_unit_arms": 2826,
+          "n_valid_all_layouts": 2820,
+          "n_unique_policies": 600,
+          "trunc_doc_arms": 9,
+          "trunc_units": 6,
+          "extracted_layers": [
+            0,
+            9,
+            18,
+            23,
+            27,
+            31,
+            36
+          ],
+          "elapsed_sec": 158.32
+        },
+        "peep": {
+          "backbone": "B1",
+          "dataset": "peep",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B1__peep.pt",
+          "size_mb": 566.55,
+          "n_docs": 1082,
+          "n_unit_arms": 3816,
+          "n_valid_all_layouts": 3816,
+          "n_unique_policies": 1081,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            9,
+            18,
+            23,
+            27,
+            31,
+            36
+          ],
+          "elapsed_sec": 173.41
+        },
+        "redacbench": {
+          "backbone": "B1",
+          "dataset": "redacbench",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B1__redacbench.pt",
+          "size_mb": 821.44,
+          "n_docs": 514,
+          "n_unit_arms": 5787,
+          "n_valid_all_layouts": 5787,
+          "n_unique_policies": 513,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            9,
+            18,
+            23,
+            27,
+            31,
+            36
+          ],
+          "elapsed_sec": 106.0
+        }
+      }
+    },
+    "B2": {
+      "backbone": "B2",
+      "datasets": {
+        "quasileak": {
+          "backbone": "B2",
+          "dataset": "quasileak",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B2__quasileak.pt",
+          "size_mb": 4539.74,
+          "n_docs": 1500,
+          "n_unit_arms": 20682,
+          "n_valid_all_layouts": 20682,
+          "n_unique_policies": 842,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            8,
+            16,
+            21,
+            24,
+            27,
+            32
+          ],
+          "elapsed_sec": 710.66
+        },
+        "privasis": {
+          "backbone": "B2",
+          "dataset": "privasis",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B2__privasis.pt",
+          "size_mb": 647.51,
+          "n_docs": 300,
+          "n_unit_arms": 2826,
+          "n_valid_all_layouts": 2821,
+          "n_unique_policies": 600,
+          "trunc_doc_arms": 8,
+          "trunc_units": 5,
+          "extracted_layers": [
+            0,
+            8,
+            16,
+            21,
+            24,
+            27,
+            32
+          ],
+          "elapsed_sec": 200.77
+        },
+        "peep": {
+          "backbone": "B2",
+          "dataset": "peep",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B2__peep.pt",
+          "size_mb": 887.78,
+          "n_docs": 1082,
+          "n_unit_arms": 3816,
+          "n_valid_all_layouts": 3816,
+          "n_unique_policies": 1081,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            8,
+            16,
+            21,
+            24,
+            27,
+            32
+          ],
+          "elapsed_sec": 182.04
+        },
+        "redacbench": {
+          "backbone": "B2",
+          "dataset": "redacbench",
+          "path": "/workspace/priv_aware_llm/runs/w18/features/B2__redacbench.pt",
+          "size_mb": 1285.49,
+          "n_docs": 514,
+          "n_unit_arms": 5787,
+          "n_valid_all_layouts": 5787,
+          "n_unique_policies": 513,
+          "trunc_doc_arms": 0,
+          "trunc_units": 0,
+          "extracted_layers": [
+            0,
+            8,
+            16,
+            21,
+            24,
+            27,
+            32
+          ],
+          "elapsed_sec": 131.23
+        }
+      }
+    }
+  },
+  "shuffle_collisions": {
+    "B1__quasileak": {
+      "collisions": 0,
+      "eligible_n": 1772
+    },
+    "B1__privasis": {
+      "collisions": 0,
+      "eligible_n": 2820
+    },
+    "B2__quasileak": {
+      "collisions": 0,
+      "eligible_n": 1772
+    },
+    "B2__privasis": {
+      "collisions": 0,
+      "eligible_n": 2820
+    }
+  },
+  "unseen_family_status": {
+    "B1__quasileak": "COMPLETE (4-fold leave-2-attributes-out)",
+    "B1__privasis": "SUPPORTED",
+    "B2__quasileak": "COMPLETE (4-fold leave-2-attributes-out)",
+    "B2__privasis": "SUPPORTED"
+  },
+  "figures": {
+    "fig1_layer_probes.png": "GENERATED",
+    "fig2_displacements.png": "GENERATED",
+    "fig3_svd_spectrum.png": "GENERATED",
+    "fig4_paired_pca.png": "GENERATED",
+    "fig5_native_transforms.png": "GENERATED",
+    "fig6_candidate_p1_p4.png": "GENERATED"
+  }
+}
