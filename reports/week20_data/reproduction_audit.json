@@ -1,0 +1,90 @@
+{
+  "checks": [
+    {
+      "check_id": "B1_quasileak_N1_L23_logreg",
+      "w20_auroc": 0.810082,
+      "w19_ref_auroc": 0.810082,
+      "abs_diff": 0.0,
+      "n": 1772
+    },
+    {
+      "check_id": "B1_quasileak_P2_N0_k256_seed15",
+      "w20_auroc": 0.881816,
+      "w20_macro_f1": 0.781456,
+      "w19_ref_3seed_mean_auroc": 0.902,
+      "n": 1772
+    },
+    {
+      "check_id": "B1_quasileak_F3_N0_k256_seed15",
+      "w20_auroc": 0.944194,
+      "w20_macro_f1": 0.898915,
+      "w19_ref_3seed_mean_auroc": 0.942,
+      "scope_pca_d_out": 7,
+      "n": 1772
+    },
+    {
+      "check_id": "B2_quasileak_N1_L16_logreg",
+      "w20_auroc": 0.671757,
+      "w19_ref_auroc": 0.671757,
+      "abs_diff": 0.0,
+      "n": 1772
+    },
+    {
+      "check_id": "B2_quasileak_P2_N0_k256_seed15",
+      "w20_auroc": 0.921931,
+      "w20_macro_f1": 0.845662,
+      "w19_ref_3seed_mean_auroc": 0.922,
+      "n": 1772
+    },
+    {
+      "check_id": "B2_quasileak_F3_N0_k256_seed15",
+      "w20_auroc": 0.969122,
+      "w20_macro_f1": 0.927432,
+      "w19_ref_3seed_mean_auroc": 0.968,
+      "scope_pca_d_out": 7,
+      "n": 1772
+    }
+  ],
+  "discrepancy_audits": {
+    "b2_privasis_n1_t2_vs_t8": {
+      "w19_t2_reported_auroc": 0.92,
+      "w19_t8_reported_auroc": 0.908,
+      "reproduced_path_A_double_standardscaler_auroc": 0.91958,
+      "reproduced_path_A_macro_f1": 0.832409,
+      "reproduced_path_B_single_gpu_std_auroc": 0.907977,
+      "reproduced_path_B_macro_f1": 0.833136,
+      "max_abs_prob_diff_A_vs_B": 0.53296,
+      "n_dims_std_below_1e5": 0,
+      "factual_code_diff": "w19_e1_compression.py (T2) wrapped H_n1 in FlexibleProjector(mode='full', post_standardize=True) (double StandardScaler, zero-std->scale=1.0) before fit_predict_logreg_gpu, whereas w19_e5_shortcuts_cf.py (T8) passed raw H_n1 directly to fit_predict_logreg_gpu (single torch std clamp_min=1e-6)."
+    },
+    "quasileak_oracle_o1_tie_audit": {
+      "n_total": 1772,
+      "n_exact_p_eq_0_5": 479,
+      "n_exact_p_eq_0_5_with_y_eq_0_neutral": 479,
+      "w19_rule_p_ge_0_5": {
+        "auroc": 1.0,
+        "macro_f1": 0.729423,
+        "paired_flip": 0.548309,
+        "permit_recall": 0.563752
+      },
+      "strict_tie_rule_p_gt_0_5": {
+        "auroc": 1.0,
+        "macro_f1": 1.0,
+        "paired_flip": 1.0,
+        "permit_recall": 1.0
+      },
+      "strict_hk_subset_p_ge_0_5": {
+        "n": 936,
+        "auroc": 1.0,
+        "macro_f1": 1.0
+      }
+    },
+    "w19_ctrl_prior_surface_arg_swap": {
+      "v1_swapped_args_feature_std_max": 0.0,
+      "v2_fixed_args_feature_std_max": 29.995588,
+      "v1_quasileak_auroc": 0.5,
+      "v2_quasileak_auroc": 0.689739,
+      "factual_code_diff": "w19_e5_shortcuts_cf.py:265 called extract_policy_surface_stats(p, dname) instead of (dname, p)."
+    }
+  }
+}

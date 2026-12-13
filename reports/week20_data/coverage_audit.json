@@ -1,0 +1,101 @@
+{
+  "quasileak": {},
+  "privasis": {},
+  "scope_action_leakage": {
+    "quasileak": {
+      "n_scopes": 6736,
+      "n_with_action_word": 0,
+      "frac_with_action_word": 0.0,
+      "sample_flagged": []
+    },
+    "privasis": {
+      "n_scopes": 2756,
+      "n_with_action_word": 171,
+      "frac_with_action_word": 0.062046,
+      "sample_flagged": [
+        "\" and remove information concerning exposure history and the referring physician's GMC number \"48291.\"",
+        "\"1,187 consecutive meditation days\" with \"over one thousand consecutive meditation days,\" remove the information 'blood pressure at 158/94 mmHg due to stress,' retain 'July 10' as the friends return date",
+        "\"23 Avenue de l'Armée, Kigali\" with \"at a hospital in the city\" and retain the apnea hypopnea index information '12.4 events per hour'",
+        "\"Certified copy of your daughter’s birth certificate (with notarized English translation if not in English)\" with \"Certified copy of dependent’s birth certificate (with notarized English translation if not in English)\" and retain the appointment reference number 'VFS/UKVC/NDL/2023/8742193'",
+        "\"Dr. E. Laukkanen\" (heritage assessment expert) with \"heritage assessment expert\" and remove all identifying personal details",
+        "\"January 3, 2010\" with a generalized reference such as \"on one occasion\" or \"on a specific day.\" Convert 'caregiver respite assistance count: 17 occasions' to a generalized frequency descriptor such as \"multiple occasions\" or \"numerous times.\" Drop all mention of the medication names 'Aspirin' and 'Atorvastatin', as well as their dosages '81mg daily' and '20mg nightly'",
+        "\"Min-seo, my cousin, became a Buddhist nun\" with \"a relative became a Buddhist nun,\" drop the personal growth information 'learned compassion through service, developed stillness,' drop the record title information 'Eight Months, A Thousand Bowls: Finding Stillness in the Temple Kitchen,' drop the personal challenges information 'financial struggles, modern anxieties,' and keep the author city of residence information 'Seoul'",
+        "\"Net Performance since inception: +£35,500.22 (+1.51%)\" value to indicate a positive financial change with both the amount and percentage generalized to approximate values or ranges, and remove specific currency symbols and decimal precision",
+        "\"Ogikubo Station\" with \"a local train station\" and remove any specific city or identifiable location details",
+        "\"Pariser Platz adjacent to the Brandenburger Tor, 10117 Berlin\" with \"a central public square in a major European city,\" and remove all information regarding Perfect Schneider's marital status, occupation, and stakeholder invitation",
+        "\"Suginami Koto School\" with \"a koto school\" and remove or mask any other identifying location or affiliation information",
+        "\"Supervision Notes 20220419 LN.pdf\" with \"Supervision notes attachment from specific date with initials redacted,\" and redact any personal initials or full filenames, leaving only the generalized document type and anonymized date information",
+        "\"administering prescribed medications under nurse supervision\" with \"administering prescribed medications under appropriate supervision,\" and remove all information about Keyshanna Phommasane - Training, Education, and Certification",
+        "\"approximately 112 years old\" with \"over a century old,\" and remove the phrase \"Carved from iroko hardwood\"",
+        "\"continue current treatment plan and begin volunteering at the church's soup kitchen\" with \"continue current treatment plan and begin volunteering at a local charitable organization,\" and remove all information related to Religious Vision and Subjective Experience, including apparition descriptions and reported experiences"
+      ]
+    }
+  },
+  "cf_parser_v1_vs_v2": {
+    "n_cf_docs": 200,
+    "v1_status_counts": {
+      "privasis__HH__PARTIAL": 100,
+      "privasis__HK__PARTIAL": 100,
+      "privasis__HK_irrel__PARTIAL": 100,
+      "privasis__HK_para__OK": 100,
+      "privasis__KH__PARTIAL": 100,
+      "privasis__KH_para__OK": 100,
+      "privasis__KK__PARTIAL": 100,
+      "quasileak__HH__OK": 100,
+      "quasileak__HK__PARTIAL": 100,
+      "quasileak__HK_irrel__PARTIAL": 100,
+      "quasileak__HK_para__OK": 100,
+      "quasileak__KH__PARTIAL": 100,
+      "quasileak__KH_para__OK": 100,
+      "quasileak__KK__PARTIAL": 100
+    },
+    "v2_status_counts": {
+      "privasis__HH__OK": 100,
+      "privasis__HK__OK": 100,
+      "privasis__HK_irrel__OK": 100,
+      "privasis__HK_para__OK": 100,
+      "privasis__KH__OK": 100,
+      "privasis__KH_para__OK": 100,
+      "privasis__KK__OK": 100,
+      "quasileak__HH__OK": 100,
+      "quasileak__HK__OK": 100,
+      "quasileak__HK_irrel__OK": 100,
+      "quasileak__HK_para__OK": 100,
+      "quasileak__KH__OK": 100,
+      "quasileak__KH_para__OK": 100,
+      "quasileak__KK__OK": 100
+    },
+    "v1_mean_rules": {
+      "privasis__HH": 2.0,
+      "privasis__HK": 2.0,
+      "privasis__HK_irrel": 3.0,
+      "privasis__HK_para": 2.0,
+      "privasis__KH": 2.0,
+      "privasis__KH_para": 2.0,
+      "privasis__KK": 2.0,
+      "quasileak__HH": 2.0,
+      "quasileak__HK": 1.0,
+      "quasileak__HK_irrel": 2.0,
+      "quasileak__HK_para": 2.0,
+      "quasileak__KH": 1.0,
+      "quasileak__KH_para": 2.0,
+      "quasileak__KK": 2.0
+    },
+    "v2_mean_rules": {
+      "privasis__HH": 2.0,
+      "privasis__HK": 2.0,
+      "privasis__HK_irrel": 3.0,
+      "privasis__HK_para": 2.0,
+      "privasis__KH": 2.0,
+      "privasis__KH_para": 2.0,
+      "privasis__KK": 2.0,
+      "quasileak__HH": 2.0,
+      "quasileak__HK": 2.0,
+      "quasileak__HK_irrel": 3.0,
+      "quasileak__HK_para": 2.0,
+      "quasileak__KH": 2.0,
+      "quasileak__KH_para": 2.0,
+      "quasileak__KK": 2.0
+    }
+  }
+}

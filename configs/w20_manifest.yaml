@@ -1,0 +1,101 @@
+# Week 20 Frozen Experiment Manifest — Exploratory Geometry Learning for Policy-Conditioned Disclosure
+week: 20
+task: oracle_unit_representation_analysis
+reporting_rule: results_only
+repo_report_path: reports/week20_report.md
+repo_data_dir: reports/week20_data
+runs_dir: runs/w20
+seeds: [15, 42, 67]
+bootstrap_resamples: 2000
+bootstrap_seed: 20
+
+backbones:
+  B1:
+    repo_id: nvidia/Privasis-Cleaner-4B
+    revision: "187da88f"
+    local_dir: models/Privasis-Cleaner-4B
+    dtype: bfloat16
+    max_seq_len: 4096
+    hidden_dim: 2560
+    n_layers: 36
+    headroom_layers_1idx: [9, 23, 31]
+    primary_middle_layer: 23
+  B2:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: "0e9e39f2"
+    local_dir: models/Llama-3.1-8B-Instruct
+    dtype: bfloat16
+    max_seq_len: 4096
+    hidden_dim: 4096
+    n_layers: 32
+    headroom_layers_1idx: [8, 16, 27]
+    primary_middle_layer: 16
+
+datasets:
+  quasileak:
+    role: primary
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    expected_sha256_prefix: "40d3df0e9dfa"
+    w18_cache_prefix: runs/w18/features/{backbone}__quasileak.pt
+    w19_rule_cache_prefix: runs/w19/rule_features/{backbone}__quasileak__L{layer}_rules.pt
+    unseen_attribute_folds:
+      - [age, education]
+      - [gender, health]
+      - [income, nationality]
+      - [occupation, relationship]
+  privasis:
+    role: primary
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae48c9"
+    w18_cache_prefix: runs/w18/features/{backbone}__privasis.pt
+    w19_rule_cache_prefix: runs/w19/rule_features/{backbone}__privasis__L{layer}_rules.pt
+    n_folds: 5
+    fold_seed: 16
+
+extraction:
+  max_unit_tokens: 32
+  max_scope_tokens: 16
+  cf_manifest_path: reports/week19_data/counterfactual_manifest.jsonl
+  cf_variants: [HH, HK, KH, KK, HK_para, KH_para, HK_irrel]
+
+headroom_probes:
+  widths: [64, 256, "full"]
+  rank: 8
+  logreg_c_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+
+geometry_screen:
+  primary_dim: 256
+  sensitivity_dim: 64
+  primary_rank: 8
+  rank_sensitivity: [8, 16, 32]
+  lambda_geo_grid: [0.01, 0.1, 1.0]
+  g1_margin: 1.0
+  g1_infonce_temp: 0.1
+  g2_margin: 0.5
+  g2_t_clip: [0.2, 0.8]
+  g2_var_floor_weight: 0.05
+  g3_logvar_clip: [-4.0, 4.0]
+  g3_logvar_reg: 1.0e-3
+  g5_eps: 1.0e-4
+  g5_rp_directions: 64
+  g5_rp_t_grid: [0.5, 1.0, 2.0, 4.0]
+  g6_flip_margin: 0.5
+  g7_ot_eps: 0.1
+  g7_ot_iters: 20
+  g7_unbal_tau: 0.5
+  g8b_betas: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+combinations:
+  C1: [G1_dist_margin, G6_all]
+  C2: [G2_segment, G5_vc]
+  C3: [G3_diag_gauss, G6_inv]
+  C4: [G8a_ns_all, G1_dist_margin]
+
+optimization:
+  batch_size: 128
+  max_epochs: 50
+  patience: 5
+  fixed_lr: 1.0e-3
+  fixed_wd: 1.0e-4
+  grad_clip: 5.0
+  selection_metric: val_macro_f1

@@ -1,0 +1,24 @@
+{
+  "week": 20,
+  "run_status": {
+    "E0_audit": "COMPLETED",
+    "GPU_extraction_B1_B2": "COMPLETED",
+    "E1_headroom_Q0_Q6": "COMPLETED",
+    "E3_geometry_screen_G0_G8": "COMPLETED",
+    "E4_combinations_C1_C4": "COMPLETED",
+    "E5_postprobes_geometry_bootstrap": "COMPLETED",
+    "strict_policy_text_excl_quasileak": "UNSUPPORTED_SPLIT",
+    "NS_pair_optional": "NOT_RUN_BUDGET",
+    "distillation_optional": "NOT_RUN_BUDGET"
+  },
+  "row_counts": {
+    "headroom_probe_metrics": 208,
+    "geometry_screen_metrics": 206,
+    "combination_metrics": 40,
+    "transfer_metrics": 80,
+    "counterfactual_metrics": 116,
+    "posttraining_probe_metrics": 400,
+    "geometry_diagnostics": 128,
+    "bootstrap_deltas": 104
+  }
+}

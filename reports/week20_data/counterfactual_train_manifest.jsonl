@@ -1,0 +1,16 @@
+{"backbone": "B1", "dataset": "quasileak", "split": "train", "pair_type": "real_action_flip", "verified_count": 1134, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "quasileak", "split": "train", "pair_type": "real_unaffected_other_flip", "verified_count": 507, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "quasileak", "split": "train", "pair_type": "synth_equiv_scope_paraphrase", "verified_count": 3282, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "quasileak", "split": "train", "pair_type": "synth_irrel_rule_addition", "verified_count": 800, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "quasileak", "split": "train", "pair_type": "synth_single_action_flip", "verified_count": 2747, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "privasis", "split": "fold0_train", "pair_type": "real_equiv_paraphrase", "verified_count": 884, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "privasis", "split": "fold0_train", "pair_type": "synth_irrel_rule_addition", "verified_count": 798, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B1", "dataset": "privasis", "split": "fold0_train", "pair_type": "synth_single_action_flip", "verified_count": 1624, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "quasileak", "split": "train", "pair_type": "real_action_flip", "verified_count": 1134, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "quasileak", "split": "train", "pair_type": "real_unaffected_other_flip", "verified_count": 507, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "quasileak", "split": "train", "pair_type": "synth_equiv_scope_paraphrase", "verified_count": 3282, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "quasileak", "split": "train", "pair_type": "synth_irrel_rule_addition", "verified_count": 800, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "quasileak", "split": "train", "pair_type": "synth_single_action_flip", "verified_count": 2747, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "privasis", "split": "fold0_train", "pair_type": "real_equiv_paraphrase", "verified_count": 884, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "privasis", "split": "fold0_train", "pair_type": "synth_irrel_rule_addition", "verified_count": 798, "provenance": "source_train_val_only_zero_test_overlap"}
+{"backbone": "B2", "dataset": "privasis", "split": "fold0_train", "pair_type": "synth_single_action_flip", "verified_count": 1624, "provenance": "source_train_val_only_zero_test_overlap"}

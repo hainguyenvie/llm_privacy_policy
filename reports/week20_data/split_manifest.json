@@ -1,0 +1,140 @@
+{
+  "quasileak": {
+    "n_cached_b1": 20682,
+    "n_cached_b2": 20682,
+    "meta_len_match_b1_b2": true,
+    "train_pairs": 1641,
+    "val_pairs": 399,
+    "test_pairs": 886,
+    "train_profiles": 280,
+    "val_profiles": 70,
+    "test_profiles": 100,
+    "profile_overlap_tr_va": 0,
+    "profile_overlap_tr_te": 0,
+    "profile_overlap_va_te": 0,
+    "test_changed_pairs": 414,
+    "test_unchanged_pairs": 472,
+    "test_strict_hk_arms": 936,
+    "test_neutral_arms": 836,
+    "unseen_folds": [
+      {
+        "fold": 0,
+        "held_families": [
+          "age",
+          "education"
+        ],
+        "test_pairs": 224,
+        "test_unit_arms": 448,
+        "unit_label_excl_train_pairs": 1202,
+        "strict_doc_unit_excl_train_pairs": 696,
+        "strict_doc_unit_excl_val_pairs": 194,
+        "strict_policy_text_excl_train_policies": 0,
+        "strict_policy_text_excl_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 1,
+        "held_families": [
+          "gender",
+          "health"
+        ],
+        "test_pairs": 229,
+        "test_unit_arms": 458,
+        "unit_label_excl_train_pairs": 1196,
+        "strict_doc_unit_excl_train_pairs": 712,
+        "strict_doc_unit_excl_val_pairs": 183,
+        "strict_policy_text_excl_train_policies": 0,
+        "strict_policy_text_excl_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 2,
+        "held_families": [
+          "income",
+          "nationality"
+        ],
+        "test_pairs": 215,
+        "test_unit_arms": 430,
+        "unit_label_excl_train_pairs": 1277,
+        "strict_doc_unit_excl_train_pairs": 828,
+        "strict_doc_unit_excl_val_pairs": 187,
+        "strict_policy_text_excl_train_policies": 0,
+        "strict_policy_text_excl_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 3,
+        "held_families": [
+          "occupation",
+          "relationship"
+        ],
+        "test_pairs": 218,
+        "test_unit_arms": 436,
+        "unit_label_excl_train_pairs": 1248,
+        "strict_doc_unit_excl_train_pairs": 771,
+        "strict_doc_unit_excl_val_pairs": 184,
+        "strict_policy_text_excl_train_policies": 0,
+        "strict_policy_text_excl_status": "UNSUPPORTED_SPLIT"
+      }
+    ]
+  },
+  "privasis": {
+    "n_cached_b1": 2826,
+    "n_cached_b2": 2826,
+    "valid_paired_units_b1": 1410,
+    "valid_paired_units_b2": 1410,
+    "n_docs": 293,
+    "fold_unit_counts": {
+      "0": 228,
+      "1": 298,
+      "2": 281,
+      "3": 285,
+      "4": 318
+    },
+    "class_support_base": {
+      "PROTECT": 914,
+      "PERMIT": 496
+    },
+    "strict_doc_excl_families": [
+      {
+        "family": "contact_location",
+        "n_docs": 113,
+        "n_units": 228,
+        "train_docs_excl_family": 187
+      },
+      {
+        "family": "demographic_org",
+        "n_docs": 51,
+        "n_units": 85,
+        "train_docs_excl_family": 249
+      },
+      {
+        "family": "financial_id",
+        "n_docs": 96,
+        "n_units": 185,
+        "train_docs_excl_family": 204
+      },
+      {
+        "family": "identity_name",
+        "n_docs": 81,
+        "n_units": 151,
+        "train_docs_excl_family": 219
+      },
+      {
+        "family": "medical_health",
+        "n_docs": 47,
+        "n_units": 68,
+        "train_docs_excl_family": 253
+      },
+      {
+        "family": "other",
+        "n_docs": 160,
+        "n_units": 370,
+        "train_docs_excl_family": 140
+      },
+      {
+        "family": "temporal_age",
+        "n_docs": 153,
+        "n_units": 323,
+        "train_docs_excl_family": 147
+      }
+    ]
+  }
+}

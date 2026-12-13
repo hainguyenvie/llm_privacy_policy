@@ -1,0 +1,51 @@
+{
+  "module_bilinear": {
+    "passed": true,
+    "params": 850
+  },
+  "module_bilinear_norm": {
+    "passed": true,
+    "params": 514
+  },
+  "module_euclid": {
+    "passed": true,
+    "params": 514
+  },
+  "module_diag_gauss": {
+    "passed": true,
+    "params": 778
+  },
+  "module_bilinear_cap": {
+    "passed": true,
+    "params": 778
+  },
+  "losses_G1_G5_backward": {
+    "passed": true,
+    "g2_degen": 0
+  },
+  "g7_mean_ctrl": {
+    "passed": true,
+    "params": 514
+  },
+  "g7_max_cos": {
+    "passed": true,
+    "params": 514
+  },
+  "g7_tok_attn": {
+    "passed": true,
+    "params": 532
+  },
+  "g7_ot_bal": {
+    "passed": true,
+    "params": 514
+  },
+  "g7_ot_unbal": {
+    "passed": true,
+    "params": 514
+  },
+  "euclid_vs_unit_var_gauss_equiv": {
+    "passed": true,
+    "max_abs_diff": 0.0
+  },
+  "all_passed": true
+}

@@ -1,0 +1,103 @@
+{
+  "week": 20,
+  "python": "3.12.3",
+  "torch": "2.13.0+cu130",
+  "cuda_available": true,
+  "gpu_count": 2,
+  "gpu_names": [
+    "NVIDIA L40S",
+    "NVIDIA L40S"
+  ],
+  "datasets": {
+    "quasileak": {
+      "path": "data/w15/prepared/quasileak_shift.jsonl",
+      "exists": true,
+      "sha256": "40d3df0e9dfa4c2998836ecf1dc10532a082015bf7394cff915eddc0f12b3710",
+      "expected_prefix": "40d3df0e9dfa",
+      "hash_match": true
+    },
+    "privasis": {
+      "path": "data/w15/prepared/privasis_zero.jsonl",
+      "exists": true,
+      "sha256": "7bee22ae48c96226f3ff307c898249eac8c04751135740f03e82a8ef9f9385ec",
+      "expected_prefix": "7bee22ae48c9",
+      "hash_match": true
+    }
+  },
+  "backbones": {
+    "B1": {
+      "repo_id": "nvidia/Privasis-Cleaner-4B",
+      "revision": "187da88f",
+      "local_dir_exists": true,
+      "resolved_path": "/workspace/priv_aware_llm/models/Privasis-Cleaner-4B",
+      "hidden_dim": 2560,
+      "n_layers": 36,
+      "primary_middle_layer": 23,
+      "headroom_layers_1idx": [
+        9,
+        23,
+        31
+      ]
+    },
+    "B2": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f2",
+      "local_dir_exists": true,
+      "resolved_path": "/mnt/sv16_arch/cache/hf/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+      "hidden_dim": 4096,
+      "n_layers": 32,
+      "primary_middle_layer": 16,
+      "headroom_layers_1idx": [
+        8,
+        16,
+        27
+      ]
+    }
+  },
+  "w18_caches": {
+    "B1__quasileak": {
+      "path": "runs/w18/features/B1__quasileak.pt",
+      "exists": true,
+      "bytes": 3042588063
+    },
+    "B2__quasileak": {
+      "path": "runs/w18/features/B2__quasileak.pt",
+      "exists": true,
+      "bytes": 4760258507
+    },
+    "B1__privasis": {
+      "path": "runs/w18/features/B1__privasis.pt",
+      "exists": true,
+      "bytes": 433830226
+    },
+    "B2__privasis": {
+      "path": "runs/w18/features/B2__privasis.pt",
+      "exists": true,
+      "bytes": 678962002
+    }
+  },
+  "w19_rule_caches": {
+    "B1__quasileak": {
+      "path": "runs/w19/rule_features/B1__quasileak__L23_rules.pt",
+      "exists": true,
+      "bytes": 139390109
+    },
+    "B2__quasileak": {
+      "path": "runs/w19/rule_features/B2__quasileak__L16_rules.pt",
+      "exists": true,
+      "bytes": 222168221
+    },
+    "B1__privasis": {
+      "path": "runs/w19/rule_features/B1__privasis__L23_rules.pt",
+      "exists": true,
+      "bytes": 57865141
+    },
+    "B2__privasis": {
+      "path": "runs/w19/rule_features/B2__privasis__L16_rules.pt",
+      "exists": true,
+      "bytes": 91737205
+    }
+  },
+  "untouched_official_holdout_status": "NONE_AVAILABLE_REUSED_DIAGNOSTIC_TEST",
+  "untouched_official_holdout_note": "QuasiLeak official sft_policy_shift/test.jsonl.gz (500 pairs) and Privasis-Zero 300-doc OOF panel were inspected in W18/W19 and are treated strictly as reused diagnostic evaluation panels. QuasiLeak official train.jsonl.gz contains 3,500 rows (350 profiles), of which W18/W19 used 800 train + 200 val."
+}
