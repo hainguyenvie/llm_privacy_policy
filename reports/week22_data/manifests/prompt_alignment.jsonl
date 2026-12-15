@@ -1,0 +1,16 @@
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "013f54400c82", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "68bf0109c6f8", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "de9feaea8b66", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "62484e22a6a5", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "00cf141f881d", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "0f540d3e12e3", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "3d7f19555f1d", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B1", "dataset": "quasileak", "scope_hash": "28d9e7bbbf81", "target_pref_toks": 8, "neutral_pref_toks": 8, "exact_pref_match": true, "doc_t0_c2": 8, "doc_t0_c1": 8, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "013f54400c82", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "68bf0109c6f8", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "de9feaea8b66", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "62484e22a6a5", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "00cf141f881d", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "0f540d3e12e3", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "3d7f19555f1d", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}
+{"backbone": "B2", "dataset": "quasileak", "scope_hash": "28d9e7bbbf81", "target_pref_toks": 9, "neutral_pref_toks": 9, "exact_pref_match": true, "doc_t0_c2": 9, "doc_t0_c1": 9, "exact_doc_tok_match": true}

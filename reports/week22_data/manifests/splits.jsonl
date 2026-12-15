@@ -1,0 +1,11 @@
+{"dataset": "quasileak", "fold": 0, "held_families": ["age", "education"], "u_text_status": "UNSUPPORTED_SPLIT"}
+{"dataset": "quasileak", "fold": 1, "held_families": ["gender", "health"], "u_text_status": "UNSUPPORTED_SPLIT"}
+{"dataset": "quasileak", "fold": 2, "held_families": ["income", "nationality"], "u_text_status": "UNSUPPORTED_SPLIT"}
+{"dataset": "quasileak", "fold": 3, "held_families": ["occupation", "relationship"], "u_text_status": "UNSUPPORTED_SPLIT"}
+{"dataset": "privasis", "fold": 0, "held_families": ["contact_location"], "n_held_docs": 113, "n_held_docs_containing_other_families_ulabel_overlap": 106, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 1, "held_families": ["demographic_org"], "n_held_docs": 51, "n_held_docs_containing_other_families_ulabel_overlap": 49, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 2, "held_families": ["financial_id"], "n_held_docs": 96, "n_held_docs_containing_other_families_ulabel_overlap": 88, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 3, "held_families": ["identity_name"], "n_held_docs": 81, "n_held_docs_containing_other_families_ulabel_overlap": 74, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 4, "held_families": ["medical_health"], "n_held_docs": 47, "n_held_docs_containing_other_families_ulabel_overlap": 40, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 5, "held_families": ["other"], "n_held_docs": 160, "n_held_docs_containing_other_families_ulabel_overlap": 138, "u_text_status": "SUPPORTED"}
+{"dataset": "privasis", "fold": 6, "held_families": ["temporal_age"], "n_held_docs": 153, "n_held_docs_containing_other_families_ulabel_overlap": 121, "u_text_status": "SUPPORTED"}
