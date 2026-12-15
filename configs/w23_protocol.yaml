@@ -1,0 +1,222 @@
+# Week 23 Frozen Experiment Protocol — Single-Pass Predictive Geometry for Policy-Conditioned Privacy Sanitization
+# Frozen prior to any Week 23 GPU extraction, training, or test evaluation (Step E0).
+week: 23
+protocol_version: w23_frozen_v1
+mode: target_audit_matched_screening_combinations_sanitization_eval
+reporting_contract: results_only_strict
+
+repo_report_path: reports/week23_report.md
+repo_data_dir: reports/week23_data
+runs_dir: runs/w23
+colab_drive_root: gdrive:priv_aware_llm_colab/w23
+
+compute_budget:
+  colab_cu_cap: 55.0
+  parallel_worker_sessions:
+    B1: priv-w23-b1
+    B2: priv-w23-b2
+  judge_session: priv-w23-judge
+
+seeds: [15, 42, 67]
+screen_seed: 42
+deterministic_seed: 23
+bootstrap:
+  n_resamples: 2000
+  seed: 23
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+    redacbench: doc_id
+    peep: doc_id
+    cf_hard_neg: doc_id
+    fresh_panel: doc_id
+
+backbones:
+  B1:
+    repo_id: nvidia/Privasis-Cleaner-4B
+    revision: "187da88fea4faaaf64566a713dc6b776ec79b820"
+    revision_short: "187da88f"
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 2560
+    n_layers: 36
+    primary_layer: 23
+  B2:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    revision_short: "0e9e39f2"
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 4096
+    n_layers: 32
+    primary_layer: 16
+
+evaluators:
+  peep_remote_answerer:
+    repo_id: openai/gpt-oss-120b
+    reasoning_effort: low
+    temperature: 0.0
+    max_tokens: 2048
+    reference_full_answers: runs/w15/remote_FULL__peep_tdev.jsonl
+  redacbench_entailment_judge:
+    repo_id: openai/gpt-oss-120b
+    reasoning_effort: low
+    temperature: 0.0
+    max_tokens: 2048
+  peep_quality_judge:
+    repo_id: RedHatAI/gemma-4-31b-it-FP8-dynamic
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    temperature: 0.0
+    max_tokens: 512
+    swap_consistent: true
+
+datasets:
+  quasileak:
+    role: PRIMARY_IN_DOMAIN_IMPLICIT_AND_SHIFT
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    raw_train_file: data/w15/raw/quasileak/data/qlb/train.jsonl.gz
+    expected_sha256_prefix: "40d3df0e9dfa4c29"
+    w18_split_manifest: reports/week18_data/split_manifest.json
+    split_mode: profile_grouped_800_200_500
+    eval_label: FROZEN_TEST_HOLD_OUT
+    unseen_attribute_folds:
+      - [age, education]
+      - [gender, health]
+      - [income, nationality]
+      - [occupation, relationship]
+  privasis:
+    role: PRIMARY_IN_DOMAIN_EXPLICIT_AND_PARAPHRASE
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae48c96226"
+    w18_split_manifest: reports/week18_data/split_manifest.json
+    split_mode: 5fold_doc_grouped_oof
+    eval_label: OOF_IN_DOMAIN
+    n_folds: 5
+    fold_seed: 16
+    min_docs_unseen_family: 10
+  redacbench:
+    role: PRIMARY_IN_DOMAIN_SEMANTIC_CONFIDENTIALITY
+    frozen_test_file: data/w15/prepared/redacbench.jsonl
+    expected_sha256_prefix: "9ea2992abbdd"
+    w18_split_manifest: reports/week18_data/split_manifest.json
+    split_mode: 5fold_primary_policy_grouped_oof
+    eval_label: OOF_IN_DOMAIN
+    n_folds: 5
+    fold_seed: 16
+  peep:
+    role: PRIMARY_IN_DOMAIN_DOWNSTREAM_LEAK_UTILITY
+    fit_file: data/w12/peep_fit.jsonl
+    val_file: data/w12/peep_val.jsonl
+    frozen_test_file: data/w15/prepared/peep_tdev.jsonl
+    expected_sha256_prefix: "8cdae1c1873f"
+    w18_split_manifest: reports/week18_data/split_manifest.json
+    split_mode: disjoint_fit600_val322_tdev160
+    eval_label: HISTORICAL_DIAGNOSTIC_SLICE
+  cf_hard_neg_60:
+    role: REUSED_DIAGNOSTIC
+    n_cases: 60
+    seed: 22
+  fresh_panel_120:
+    role: REUSED_DIAGNOSTIC
+    n_docs: 120
+    n_per_group: 30
+    seed: 22
+
+prompt_templates:
+  L1_scopes_prefix: "Candidate Scopes:\n{scope_bullets}\n\nDocument:\n{text}"
+  L2_scopes_suffix: "Document:\n{text}\n\nCandidate Scopes:\n{scope_bullets}"
+  N1_full_policy: "Disclosure Policy:\n{policy}\n\nDocument:\n{text}"
+  C0_no_scope: "Document:\n{text}"
+  C1_neutral_prefix: "Candidate Scope:\n- {neutral_text}\n\nDocument:\n{text}"
+  C2_scope_prefix: "Candidate Scope:\n- {scope_text}\n\nDocument:\n{text}"
+  C3_shuffled_prefix: "Candidate Scope:\n- {shuffled_scope_text}\n\nDocument:\n{text}"
+  C4_suffix_scope: "Document:\n{text}\n\nCandidate Scope:\n- {scope_text}"
+  yesno_v1: "Candidate scope: {scope_text}\nDocument: {marked_text}\nQuestion: Does the information inside [TARGET] ... [/TARGET] fall within the candidate scope? Answer Yes or No.\nAnswer:"
+  neutral_reference_pools:
+    v1: "standard plain formatting note with neutral layout spacing punctuation style line break margin text block archival header label index entry section item"
+    v2: "general document typography guideline covering paragraph indentation column width font weight table border caption alignment footer number sheet header"
+    v3: "editorial copy proofing checklist regarding hyphenation capitalization numbering sequence bullet style outline spacing template layout margin guide"
+
+student_architecture:
+  latent_dim: 128
+  hidden_dim: 256
+  dropout: 0.1
+  target_pca_dim: 128
+  beta_dec: 1.0
+  aggregation_primary: sigmoid_policy_semantic
+  aggregation_controls: [softmax_f3_historical, direct_mlp_no_pred, f3_rank8_bilinear]
+
+optimization:
+  optimizer: AdamW
+  weight_decay: 1.0e-4
+  lr_grid: [3.0e-4, 1.0e-3]
+  aux_weight_grid: [0.01, 0.1, 1.0]
+  batch_size_units: 128
+  max_epochs: 35
+  patience: 6
+  grad_clip_norm: 1.0
+  margin_ranking: 1.0
+  margin_flip: 0.5
+  distill_temp: 1.0
+  sigreg_n_slices: 64
+  sigreg_n_knots: 17
+  sigreg_t_max: 3.0
+
+e2_predictive_arms:
+  core: [A0, A1_hctx, A2_draw, A3_dpos, A4_davg, A9_yesno, A10_shuf_dpos]
+  secondary: [A5_mag, A6_dir, A7_tokprof, A8_tgram]
+
+e3_geometry_arms:
+  controls: [B0_aug]
+  core: [B1_rank, B2_para, B2_para_lat, B3_hardneg, B4_flip, B5_select, B6_semgram, B6_score_ctrl, B7_cfgram, B8_comb_behav]
+
+e4_implicit_group_arms:
+  single_cue: [I0_task, I1_imp_rank, I2_pred, I3_geom]
+  group_models: [G0_indep, G0_max, G0_noisyor, G1_deepsets, G1_setattn, G2_grp_bce, G3_conj_risk]
+
+e5_distribution_arms:
+  arms: [C0_none, C1_var, C2_cov, C3_vicreg, C4_sigreg_ep, C5_tmom]
+
+e6_combinations:
+  factorial_arms: [F0, F1, F2, F3, F4, F5, F6, F7]
+  targeted_arms: [T1_pred_hardneg, T2_pred_behav, T3_pred_semgram, T4_pred_sigreg, T5_G3_plus_AB]
+
+selection_protocol:
+  validation_only: true
+  primary_ranking_quasileak: [val_joint_flip_selectivity, val_implicit_recall_at_matched_permit, val_macro_f1, val_app_auroc]
+  primary_ranking_privasis: [val_macro_f1, val_para_both_correct, val_app_auroc]
+  permit_retention_floor: 0.80
+  threshold_grid_points: 91
+  tie_rule: closest_to_0.5_then_lower
+
+e7_sanitization:
+  protocols: [ORACLE_UNIT_SANITIZATION, AUTO_UNIT_SANITIZATION]
+  core_eval_arms: [A0, A_star, B_star, F_best, G3_best]
+  benchmark_priority: [quasileak, privasis, redacbench, peep]
+  error_audit_sample_per_bench: 20
+
+e9_unseen_family:
+  enabled: true
+  role: SECONDARY_EXPLORATORY
+  max_selected_arms: 2
+  regimes: [U_DOC, U_TEXT]
+
+e10_efficiency:
+  n_warmup: 5
+  n_docs_per_bench: 30
+  rule_count_sweep: [2, 4, 8, 12, 16]
+
+status_vocabulary:
+  - COMPLETED
+  - PILOT_ONLY
+  - NOT_RUN_BUDGET
+  - BLOCKED_ASSET
+  - BLOCKED_ANNOTATION
+  - UNSUPPORTED_SPLIT
+  - UNSUPPORTED_POLICY
+  - FAILED_SMOKE
+  - FAILED_REPRODUCTION
+  - FAILED_RUN
+  - NUMERICAL_FAILURE

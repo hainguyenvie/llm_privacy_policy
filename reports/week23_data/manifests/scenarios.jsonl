@@ -1,0 +1,7 @@
+{"dataset": "quasileak", "split": "train", "scenario": "verified_conjunctive_multi_cue", "count_cue_arms": 8264, "count_singleton_revealing": 0, "label_source": "BENCHMARK_GOLD"}
+{"dataset": "quasileak", "split": "val", "scenario": "verified_conjunctive_multi_cue", "count_cue_arms": 2108, "count_singleton_revealing": 0, "label_source": "BENCHMARK_GOLD"}
+{"dataset": "quasileak", "split": "test", "scenario": "verified_conjunctive_multi_cue", "count_cue_arms": 4458, "count_singleton_revealing": 0, "label_source": "BENCHMARK_GOLD"}
+{"dataset": "privasis", "split": "5fold_oof", "scenario": "explicit_disclosure_and_paraphrase", "count_drop": 910, "count_abstract": 955, "count_keep": 498, "label_source": "BENCHMARK_GOLD"}
+{"dataset": "redacbench", "split": "5fold_oof", "scenario": "semantic_confidentiality_multi_policy", "n_docs": 514, "n_clauses": 10690, "n_propositions": 8053, "label_source": "PROPOSITION_ALIGNED_TRAIN_ONLY"}
+{"dataset": "cf_hard_neg_60", "split": "reused_diagnostic", "scenario": "same_family_referent_role_time", "n_cases": 60, "label_source": "REUSED_W22_SYNTHETIC_SPEC"}
+{"dataset": "fresh_panel_120", "split": "reused_diagnostic", "scenario": "4_strata_novel_referent_mixed_lex", "n_docs": 120, "label_source": "REUSED_W22_SYNTHETIC_SPEC"}

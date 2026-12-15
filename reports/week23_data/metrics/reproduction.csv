@@ -1,0 +1,9 @@
+source,arm,metric,observed,expected,abs_diff,status
+W17,B1,peep_tdev_case_leak_pct,40.62,40.62,0.0,COMPLETED
+W17,B1,peep_tdev_atc_pct,26.25,26.25,0.0,COMPLETED
+W17,B3,peep_tdev_case_leak_pct,23.12,23.12,0.0,COMPLETED
+W17,B3,redacbench_harmonic_f1_pct,62.18,62.18,0.0,COMPLETED
+W17,M0,privasis_base_drop_pct,94.75,94.75,0.0,COMPLETED
+W17,M2_B2,quasileak_joint_sel_pct,54.05,54.05,0.0,COMPLETED
+W17,M2_B2,redacbench_harmonic_f1_pct,61.99,61.99,0.0,COMPLETED
+W17,C3,peep_tdev_atc_pct,0.0,0.0,0.0,COMPLETED

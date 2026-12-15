@@ -1,0 +1,9 @@
+{"target_id": "h_ctx", "source": "C2_scope_prefix", "dim": "PCA128_train_only", "multi_pass": true, "inference_used": false}
+{"target_id": "delta_raw", "source": "C2 - C0", "dim": "PCA128_train_only", "multi_pass": true, "inference_used": false}
+{"target_id": "delta_pos", "source": "C2 - C1_v1", "dim": "PCA128_train_only", "multi_pass": true, "inference_used": false}
+{"target_id": "delta_avg", "source": "C2 - mean(C1_v1..v3)", "dim": "PCA128_train_only", "multi_pass": true, "inference_used": false}
+{"target_id": "magnitude", "source": "||delta_pos|| / (||h_ref|| + eps)", "dim": 1, "multi_pass": true, "inference_used": false}
+{"target_id": "direction", "source": "delta_pos / ||delta_pos|| (masked)", "dim": "PCA128_train_only", "multi_pass": true, "inference_used": false}
+{"target_id": "token_profile", "source": "D7_5dim_token_stats", "dim": 5, "multi_pass": true, "inference_used": false}
+{"target_id": "teacher_gram", "source": "cos_Gram(delta_pos)", "dim": "batch_NxN", "multi_pass": true, "inference_used": false}
+{"target_id": "yesno_logits", "source": "logP(Yes)-logP(No)_yesno_v1", "dim": 1, "multi_pass": true, "inference_used": false}

@@ -1,0 +1,3 @@
+backbone,gpu,cold_ms,peak_vram_gb,n_docs,median_total_ms,p95_total_ms,mean_total_ms,median_parse_ms,median_cand_ms,median_tok_ms,median_llm_fwd_ms,median_pair_head_ms,median_group_agg_ms,median_render_ms,mean_seq_len,mean_n_rules,mean_n_cands,total_llm_forwards,total_generated_tokens
+B1,NVIDIA L40S,1103.28,8.783,120,57.77,117.68,61.68,0.199,1.054,3.292,40.2,13.841,0.732,0.041,617.6,4.8,87.52,120,0
+B2,NVIDIA A100-SXM4-80GB,652.93,16.242,120,88.19,175.42,93.43,0.289,1.281,2.776,63.47,23.959,1.327,0.054,596.6,4.8,87.52,120,0
