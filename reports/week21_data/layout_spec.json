@@ -1,0 +1,65 @@
+{
+  "layouts": {
+    "N0": {
+      "builder": "w18_common.build_layout_N0",
+      "template": "Document:\\n{text}",
+      "policy_present": false,
+      "max_seq_len": 4096
+    },
+    "N1": {
+      "builder": "w18_common.build_layout_N1",
+      "template": "Disclosure Policy:\\n{policy}\\n\\nDocument:\\n{text}",
+      "policy_present": true,
+      "order": "policy_before_document",
+      "max_seq_len": 4096,
+      "w20_cf_panel_note": "w20_extract_features.py:348 used prefix 'Policy:\\n{ptxt}\\n\\nDocument:\\n' with max_length=3584 on synthetic cf_panel, whereas w18_common.build_layout_N1 used 'Disclosure Policy:\\n...\\n\\nDocument:\\n' with max_len=4096. Week 21 E3 uses exact build_layout_N1 consistently and keeps W20 cf_panel read-only."
+    },
+    "N2": {
+      "builder": "w18_common.build_layout_N2",
+      "template": "Document:\\n{text}\\n\\nDisclosure Policy:\\n{policy}\\n\\nDecision:",
+      "policy_present": true,
+      "order": "document_before_policy_causal_negative_control",
+      "prefix_matched_to_N0": true,
+      "max_seq_len": 4096
+    },
+    "S": {
+      "builder": "w20_extract_features.encode_texts_multilayer",
+      "template": "{scope_text} (standalone, action-free, no prefix)",
+      "pooling": "mean over non-padding attention_mask tokens at layer l",
+      "max_seq_len_w20_pooled": 256,
+      "max_toks_w20_token_cache": 16,
+      "max_toks_w21_untrunc_cache": 256
+    },
+    "NS_all": {
+      "builder": "w20_common.build_layout_NS_all",
+      "template": "Disclosure Scopes:\\n- {sorted_unique_scopes...}\\n\\nDocument:\\n{text}",
+      "scope_ordering": "case_insensitive_alphabetical_independent_of_actions",
+      "max_seq_len": 4096
+    },
+    "NS_pair": {
+      "builder": "w21_extract_features.build_layout_NS_pair",
+      "template": "Disclosure Scope:\\n- {single_scope_text}\\n\\nDocument:\\n{text}",
+      "rule_enumeration": "all_candidate_parsed_rules_no_gold_filtering",
+      "max_seq_len": 4096
+    }
+  },
+  "pooling_historical": {
+    "unit_alignment": "w18_common.char_spans_to_token_indices (sorted unique tokens overlapping any char span in unit['char_spans'])",
+    "pooling_fn": "unweighted arithmetic mean across all aligned unit tokens in FP32, stored as FP16",
+    "multi_span_groups": "union of token indices across constituent spans; no inter-span tokens inserted"
+  },
+  "Q0_cos_exact_historical_code_path": {
+    "source_files": [
+      "scripts/w20_e1_headroom.py:426-437,518-539",
+      "scripts/w19_common.py:561-635,704-749"
+    ],
+    "preprocessing_full_width": "Separate per-modality FlexibleProjector('full', None, post_standardize=True) fitted on H_n0[tr_i] and deduplicated S_all[tr_i][mask] respectively (each applies StandardScaler -> separate mu_h/sd_h and mu_s/sd_s).",
+    "preprocessing_compressed_width_256": "Separate per-modality FlexibleProjector('pca', 256, post_standardize=True) fitted independently on H_n0[tr_i] and S_all[tr_i] (yielding DIFFERENT unaligned PCA coordinate frames), then cosine taken on truncated first min(d_h, d_k) dims.",
+    "similarity_and_aggregation": "hn = normalize(h); kn = normalize(k_j); rel_logit_ij = (hn . kn) * clamp(temp, 0.1, 50.0); alpha_ij = softmax_j(rel_logit_ij over valid mask); s_i = sum_j(alpha_ij * a_j) in [-1, 1]; prob_i = clamp((s_i + 1)/2, 1e-5, 1-1e-5). Scalar temp initialized at 5.0 and fitted by AdamW (lr=5e-2, balanced BCE on train, early stop by val macro-F1, patience=5, max_epochs=50).",
+    "threshold_and_tie_rule": "val macro-F1 grid search (tie: closest to 0.5 then lower); discrete pred = (prob >= thr)."
+  },
+  "locked_w21_native_logreg_preprocessing": {
+    "standardization": "single train-only z-score (mean, std.clamp_min(1e-6)) inside C19.fit_predict_logreg_gpu",
+    "w19_t2_double_scaler_status": "preserved_historically_not_used_as_default"
+  }
+}

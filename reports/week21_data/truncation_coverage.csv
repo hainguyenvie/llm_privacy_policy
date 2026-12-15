@@ -1,0 +1,5 @@
+backbone,dataset,layer,n_uniq_units,u_len_p50,u_len_p95,u_len_max,w20_u_cap,w20_n_u_trunc,w21_n_u_trunc,n_uniq_scopes,s_len_p50,s_len_p95,s_len_max,w20_s_cap,w20_n_s_trunc,w21_n_s_trunc
+B1,quasileak,23,2926,9.0,15.0,32,32,0,0,9,1.0,2.5999999999999996,3,16,0,0
+B1,privasis,23,1413,9.0,28.0,64,32,44,0,2554,18.0,58.34999999999991,264,16,1399,2
+B2,quasileak,16,2926,8.0,15.0,24,32,0,0,9,1.0,2.5999999999999996,3,16,0,0
+B2,privasis,16,1413,7.0,23.0,56,32,25,0,2554,16.0,55.0,263,16,1195,1

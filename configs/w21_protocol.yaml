@@ -1,0 +1,162 @@
+# Week 21 Frozen Experiment Protocol — Representation Bottlenecks, Generalization, and Selective Policy Response
+# Frozen prior to any new Week 21 evaluation runs (Checkpoint D0).
+week: 21
+mode: diagnose_matched_controls_factorial_interventions
+task_scope: oracle_unit_representation_analysis
+reporting_contract: results_only_strict
+repo_report_path: reports/week21_report.md
+repo_data_dir: reports/week21_data
+runs_dir: runs/w21
+
+seeds: [15, 42, 67]
+deterministic_seed: 15
+bootstrap:
+  n_resamples: 2000
+  seed: 21
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+
+backbones:
+  B1:
+    repo_id: nvidia/Privasis-Cleaner-4B
+    revision: "187da88f"
+    local_dir: models/Privasis-Cleaner-4B
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 2560
+    n_layers: 36
+    primary_layer: 23
+    compact_layers_1idx: [9, 23, 31]
+    all_probe_layers_1idx: [9, 18, 23, 27, 31, 36]
+  B2:
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    revision: "0e9e39f2"
+    local_dir: models/Llama-3.1-8B-Instruct
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 4096
+    n_layers: 32
+    primary_layer: 16
+    compact_layers_1idx: [8, 16, 27]
+    all_probe_layers_1idx: [8, 16, 21, 24, 27, 32]
+
+datasets:
+  quasileak:
+    role: primary
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    expected_sha256_prefix: "40d3df0e9dfa"
+    w18_cache: runs/w18/features/{backbone}__quasileak.pt
+    w19_rule_cache: runs/w19/rule_features/{backbone}__quasileak__L{layer}_rules.pt
+    w20_ns_all_cache: runs/w20/features/{backbone}__quasileak__ns_all.pt
+    w20_ml_scopes_cache: runs/w20/features/{backbone}__quasileak__ml_scopes.pt
+    w20_tokens_cache: runs/w20/features/{backbone}__quasileak__tokens.pt
+    w20_cf_panel_cache: runs/w20/features/{backbone}__quasileak__cf_panel.pt
+    unseen_attribute_folds:
+      - [age, education]
+      - [gender, health]
+      - [income, nationality]
+      - [occupation, relationship]
+  privasis:
+    role: primary
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae48c9"
+    w18_cache: runs/w18/features/{backbone}__privasis.pt
+    w19_rule_cache: runs/w19/rule_features/{backbone}__privasis__L{layer}_rules.pt
+    w20_ns_all_cache: runs/w20/features/{backbone}__privasis__ns_all.pt
+    w20_ml_scopes_cache: runs/w20/features/{backbone}__privasis__ml_scopes.pt
+    w20_tokens_cache: runs/w20/features/{backbone}__privasis__tokens.pt
+    w20_cf_panel_cache: runs/w20/features/{backbone}__privasis__cf_panel.pt
+    n_folds: 5
+    fold_seed: 16
+    min_docs_unseen_family: 10
+
+locked_preprocessing:
+  native_logreg_standardization: single_train_zscore_clamp_1e6
+  w19_t2_double_scaler_recorded_separately: true
+  threshold_selection_metric: val_macro_f1
+  threshold_tie_rule: closest_to_0_5_then_lower
+  discrete_decision_rule: ge_threshold
+  exact_0_5_tie_reported_both_ge_and_gt_for_oracle: true
+  reproduction_auroc_abs_tol: 0.002
+
+e0_audit:
+  w20_headroom_csv: reports/week20_data/headroom_probe_metrics.csv
+  w20_transfer_csv: reports/week20_data/transfer_metrics.csv
+  w19_cf_manifest: reports/week19_data/counterfactual_manifest.jsonl
+
+e1_bottleneck:
+  compression_widths: [64, 128, 256, 512, "full_rank"]
+  random_proj_widths: [64, 128, 256, 512]
+  historical_path_widths: [64, 256, "full"]
+  shared_pca_modality_weighting: balanced_50_50
+  shared_pca_also_log_unweighted: true
+  pooling_max_unit_tokens_untrunc: 256
+  pooling_max_scope_tokens_untrunc: 256
+  readout_ranks: [8, 64]
+  readout_f3_rank: 8
+  logreg_c_grid: [1.0e-3, 1.0e-2, 1.0e-1, 1.0, 10.0]
+
+e2_generalization:
+  regimes: [REG, U-LABEL, U-DOC, U-TEXT, SIZE, RAND]
+  arms:
+    - A0_prior
+    - A0_uniform
+    - A1_cos_raw
+    - A1_cos_hist
+    - A2_shared_pca256_cos
+    - A2_shared_rand256_cos
+    - A3_f3_256_W
+    - A3_f3_256_A
+    - A3_f3_shared256_W
+    - A3_f3_shared256_A
+    - A4_f3_full_W
+    - A4_f3_full_A
+    - A5_n1_logreg
+    - A6_ns_all_cos
+    - A6_ns_all_f3_W
+    - A6_ns_all_f3_A
+    - A6_ns_pair_cos
+    - A6_ns_pair_f3_W
+    - A6_ns_pair_f3_A
+    - A7_lexical_bm25
+  learning_curve_fracs: [0.25, 0.50, 1.00]
+  size_match_seed: 21
+
+e3_selectivity:
+  cf_variants_extended:
+    - HH
+    - HK
+    - KH
+    - KK
+    - HK_para
+    - KH_para
+    - HK_irrel
+    - HK_repeat
+    - HK_reorder
+    - HK_neutral_edit
+  direction_transfer_ks: [1, 4, 8, 16]
+
+e4_patching:
+  enabled: true
+  n_docs_per_dataset: 50
+  seed: 21
+  site_layers_rel: ["early", "mid_minus_4", "primary"]
+  controls: [no_op_self_patch, reverse_patch, unaffected_unit_patch, random_position_patch]
+
+e5_extensions:
+  enabled: true
+  residual_gammas: [0.0, 0.1, 0.25, 0.5, 1.0]
+  fusion_betas: [0.0, 0.25, 0.5, 0.75, 1.0]
+
+optimization:
+  batch_size: 128
+  max_epochs: 50
+  patience: 5
+  fixed_lr: 1.0e-3
+  fixed_wd: 1.0e-4
+  grad_clip: 5.0
+  cosine_temp_lr: 5.0e-2
+  selection_metric: val_macro_f1

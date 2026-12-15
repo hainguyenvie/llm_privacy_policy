@@ -1,0 +1,227 @@
+{
+  "quasileak": {
+    "train_pairs": 1641,
+    "val_pairs": 399,
+    "test_pairs": 886,
+    "test_unit_arms": 1772,
+    "train_profiles": 280,
+    "val_profiles": 70,
+    "test_profiles": 100,
+    "profile_overlaps": {
+      "tr_va": 0,
+      "tr_te": 0,
+      "va_te": 0
+    },
+    "test_class_counts": {
+      "PROTECT": 674,
+      "PERMIT": 1098
+    },
+    "test_strict_hk_arms": 936,
+    "test_neutral_arms": 836,
+    "unseen_folds": [
+      {
+        "fold": 0,
+        "held_families": [
+          "age",
+          "education"
+        ],
+        "test_pairs": 224,
+        "test_arms": 448,
+        "u_label_train_pairs": 1202,
+        "u_doc_train_pairs": 696,
+        "u_doc_val_pairs": 194,
+        "u_profile_train_pairs": 238,
+        "u_text_train_policies_remaining": 0,
+        "u_text_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 1,
+        "held_families": [
+          "gender",
+          "health"
+        ],
+        "test_pairs": 229,
+        "test_arms": 458,
+        "u_label_train_pairs": 1196,
+        "u_doc_train_pairs": 712,
+        "u_doc_val_pairs": 183,
+        "u_profile_train_pairs": 212,
+        "u_text_train_policies_remaining": 0,
+        "u_text_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 2,
+        "held_families": [
+          "income",
+          "nationality"
+        ],
+        "test_pairs": 215,
+        "test_arms": 430,
+        "u_label_train_pairs": 1277,
+        "u_doc_train_pairs": 828,
+        "u_doc_val_pairs": 187,
+        "u_profile_train_pairs": 352,
+        "u_text_train_policies_remaining": 0,
+        "u_text_status": "UNSUPPORTED_SPLIT"
+      },
+      {
+        "fold": 3,
+        "held_families": [
+          "occupation",
+          "relationship"
+        ],
+        "test_pairs": 218,
+        "test_arms": 436,
+        "u_label_train_pairs": 1248,
+        "u_doc_train_pairs": 771,
+        "u_doc_val_pairs": 184,
+        "u_profile_train_pairs": 273,
+        "u_text_train_policies_remaining": 0,
+        "u_text_status": "UNSUPPORTED_SPLIT"
+      }
+    ]
+  },
+  "privasis": {
+    "n_docs": 293,
+    "n_paired_units": 1410,
+    "fold_unit_counts": {
+      "0": 228,
+      "1": 298,
+      "2": 281,
+      "3": 285,
+      "4": 318
+    },
+    "class_counts_base": {
+      "PROTECT": 914,
+      "PERMIT": 496
+    },
+    "unseen_families": [
+      {
+        "family": "contact_location",
+        "n_docs": 113,
+        "n_units": 228,
+        "u_doc_train_docs": 180,
+        "u_text_train_docs_remaining": 180,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "demographic_org",
+        "n_docs": 51,
+        "n_units": 85,
+        "u_doc_train_docs": 242,
+        "u_text_train_docs_remaining": 242,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "financial_id",
+        "n_docs": 96,
+        "n_units": 185,
+        "u_doc_train_docs": 197,
+        "u_text_train_docs_remaining": 197,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "identity_name",
+        "n_docs": 81,
+        "n_units": 151,
+        "u_doc_train_docs": 212,
+        "u_text_train_docs_remaining": 212,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "medical_health",
+        "n_docs": 47,
+        "n_units": 68,
+        "u_doc_train_docs": 246,
+        "u_text_train_docs_remaining": 246,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "other",
+        "n_docs": 160,
+        "n_units": 370,
+        "u_doc_train_docs": 133,
+        "u_text_train_docs_remaining": 128,
+        "u_text_status": "SUPPORTED"
+      },
+      {
+        "family": "temporal_age",
+        "n_docs": 153,
+        "n_units": 323,
+        "u_doc_train_docs": 140,
+        "u_text_train_docs_remaining": 140,
+        "u_text_status": "SUPPORTED"
+      }
+    ]
+  },
+  "w20_token_truncation": {
+    "B1__quasileak": {
+      "n_uniq_units": 2926,
+      "n_unit_trunc_w20": 0,
+      "max_unit_len_w20": 32,
+      "n_uniq_scopes": 9,
+      "n_scope_trunc_w20": 0,
+      "max_scope_len_w20": 16
+    },
+    "B1__privasis": {
+      "n_uniq_units": 1413,
+      "n_unit_trunc_w20": 44,
+      "max_unit_len_w20": 32,
+      "n_uniq_scopes": 2554,
+      "n_scope_trunc_w20": 1399,
+      "max_scope_len_w20": 16
+    },
+    "B2__quasileak": {
+      "n_uniq_units": 2926,
+      "n_unit_trunc_w20": 0,
+      "max_unit_len_w20": 32,
+      "n_uniq_scopes": 9,
+      "n_scope_trunc_w20": 0,
+      "max_scope_len_w20": 16
+    },
+    "B2__privasis": {
+      "n_uniq_units": 1413,
+      "n_unit_trunc_w20": 25,
+      "max_unit_len_w20": 32,
+      "n_uniq_scopes": 2554,
+      "n_scope_trunc_w20": 1195,
+      "max_scope_len_w20": 16
+    }
+  },
+  "deep_scope_audit": {
+    "quasileak": {
+      "n_unique_scopes": 8,
+      "n_occurrences": 6736,
+      "unique_action_kw": 0,
+      "unique_compound_clause": 0,
+      "unique_negation": 0,
+      "unique_quoted_text": 0,
+      "unique_audited_action_free": 8,
+      "occ_action_kw": 0,
+      "occ_action_kw_frac": 0.0,
+      "occ_compound_clause": 0,
+      "occ_compound_clause_frac": 0.0,
+      "occ_negation": 0,
+      "occ_quoted_text": 0,
+      "occ_audited_action_free": 6736,
+      "occ_audited_action_free_frac": 1.0
+    },
+    "privasis": {
+      "n_unique_scopes": 2553,
+      "n_occurrences": 2756,
+      "unique_action_kw": 257,
+      "unique_compound_clause": 149,
+      "unique_negation": 31,
+      "unique_quoted_text": 2267,
+      "unique_audited_action_free": 2296,
+      "occ_action_kw": 259,
+      "occ_action_kw_frac": 0.093977,
+      "occ_compound_clause": 149,
+      "occ_compound_clause_frac": 0.054064,
+      "occ_negation": 34,
+      "occ_quoted_text": 2447,
+      "occ_audited_action_free": 2497,
+      "occ_audited_action_free_frac": 0.906023
+    }
+  }
+}

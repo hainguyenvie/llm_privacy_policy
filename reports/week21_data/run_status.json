@@ -1,0 +1,22 @@
+{
+  "week": 21,
+  "E0_audit": "COMPLETED",
+  "E1_1_compression": "COMPLETED",
+  "E1_2_pooling": "COMPLETED",
+  "E1_3_readout": "COMPLETED",
+  "E1_4_layout": "COMPLETED",
+  "E2_1_transfer_regimes": "COMPLETED",
+  "E2_2_predictive_arms": "COMPLETED",
+  "E2_3_diagnostics": "COMPLETED",
+  "E2_4_oracle_factorial": "COMPLETED",
+  "E3_1_alignment": "COMPLETED",
+  "E3_2_displacement": "COMPLETED",
+  "E3_3_selectivity": "COMPLETED",
+  "E3_4_direction_transfer": "COMPLETED",
+  "E4_optional_patching": "COMPLETED",
+  "E5_optional_extensions": "COMPLETED",
+  "bootstrap_deltas": "COMPLETED",
+  "gpu_release_status": "RELEASED_VERIFIED_POD_NOT_FOUND_0_GPUS_HELD",
+  "total_gpu_hours": 4.94265,
+  "gpu_release_verification": "kubectl --context ai-infer-factory -n default get pod quangch1 -> Error from server (NotFound): pods \"quangch1\" not found"
+}

@@ -1,0 +1,29 @@
+backbone,dataset,layer,feature_space,n_classes,n_eval_units,balanced_accuracy,macro_f1,top1_acc,top_confusions
+B1,quasileak,23,N0_full,8,886,0.921305,0.9198,0.918736,occupation->education:8; education->occupation:7; gender->relationship:6
+B1,quasileak,23,S_gold_scope_full,8,886,1.0,1.0,1.0,
+B1,quasileak,23,Shared_PCA256_N0,8,886,0.895581,0.89458,0.892777,occupation->education:12; education->occupation:9; occupation->health:4
+B1,quasileak,23,A3_f3_256_sep_W_z,8,886,0.8266,0.822895,0.823928,occupation->education:15; education->occupation:10; occupation->health:9
+B1,quasileak,23,A3_f3_256_sep_A_z,8,886,0.874808,0.873295,0.87246,occupation->education:15; education->occupation:10; gender->health:7
+B1,quasileak,23,A4_f3_full_W_z,8,886,0.840274,0.838564,0.837472,education->occupation:14; occupation->gender:10; health->occupation:9
+B1,quasileak,23,A4_f3_full_A_z,8,886,0.884576,0.883139,0.88149,education->occupation:11; gender->health:7; occupation->education:7
+B1,privasis,23,N0_full,7,1410,0.648432,0.654843,0.702837,contact_location->other:44; other->financial_id:40; financial_id->other:32
+B1,privasis,23,S_gold_scope_full,7,1410,0.524018,0.522525,0.55461,other->contact_location:97; temporal_age->contact_location:65; other->medical_health:49
+B1,privasis,23,Shared_PCA256_N0,7,1410,0.592577,0.596948,0.651064,other->financial_id:41; financial_id->other:40; contact_location->other:37
+B1,privasis,23,A3_f3_256_sep_W_z,7,1410,0.23249,0.206459,0.219858,other->contact_location:79; other->identity_name:55; other->medical_health:54
+B1,privasis,23,A3_f3_256_sep_A_z,7,1410,0.233204,0.21603,0.230496,other->contact_location:58; other->medical_health:55; temporal_age->medical_health:54
+B1,privasis,23,A4_f3_full_W_z,7,1410,0.486599,0.454172,0.494326,other->medical_health:101; other->demographic_org:43; other->temporal_age:43
+B1,privasis,23,A4_f3_full_A_z,7,1410,0.524098,0.501249,0.547518,other->medical_health:76; other->demographic_org:42; other->financial_id:42
+B2,quasileak,16,N0_full,8,886,0.938149,0.937043,0.935666,occupation->education:9; health->gender:5; education->occupation:4
+B2,quasileak,16,S_gold_scope_full,8,886,1.0,1.0,1.0,
+B2,quasileak,16,Shared_PCA256_N0,8,886,0.927646,0.926318,0.925508,occupation->education:9; nationality->income:4; education->occupation:4
+B2,quasileak,16,A3_f3_256_sep_W_z,8,886,0.881035,0.879134,0.879233,occupation->education:10; age->relationship:6; income->nationality:5
+B2,quasileak,16,A3_f3_256_sep_A_z,8,886,0.914763,0.912974,0.911964,occupation->education:13; health->occupation:5; gender->relationship:5
+B2,quasileak,16,A4_f3_full_W_z,8,886,0.88944,0.886642,0.886005,occupation->education:10; occupation->income:6; occupation->health:5
+B2,quasileak,16,A4_f3_full_A_z,8,886,0.915577,0.913774,0.913093,occupation->education:13; occupation->gender:6; gender->relationship:5
+B2,privasis,16,N0_full,7,1410,0.678631,0.685949,0.72695,contact_location->other:38; other->financial_id:34; financial_id->other:31
+B2,privasis,16,S_gold_scope_full,7,1410,0.533666,0.528868,0.55461,other->contact_location:98; temporal_age->contact_location:66; other->medical_health:55
+B2,privasis,16,Shared_PCA256_N0,7,1410,0.625385,0.633023,0.680851,financial_id->other:44; contact_location->other:42; other->financial_id:34
+B2,privasis,16,A3_f3_256_sep_W_z,7,1410,0.241587,0.220357,0.233333,other->temporal_age:65; other->demographic_org:61; other->financial_id:54
+B2,privasis,16,A3_f3_256_sep_A_z,7,1410,0.271515,0.255215,0.270922,other->demographic_org:60; other->temporal_age:58; other->medical_health:56
+B2,privasis,16,A4_f3_full_W_z,7,1410,0.492169,0.460461,0.506383,other->medical_health:86; other->demographic_org:48; contact_location->identity_name:43
+B2,privasis,16,A4_f3_full_A_z,7,1410,0.493857,0.466868,0.515603,other->medical_health:76; other->demographic_org:59; other->temporal_age:50

@@ -1,0 +1,57 @@
+{
+  "week": 21,
+  "backbones": {
+    "B1": {
+      "quasileak": {
+        "primary_layer": 23,
+        "compact_layers": [
+          9,
+          23,
+          31
+        ],
+        "eval_len": 1772,
+        "n_meta": 20682,
+        "n_action_free_eval": 1772
+      },
+      "privasis": {
+        "primary_layer": 23,
+        "compact_layers": [
+          9,
+          23,
+          31
+        ],
+        "eval_len": 2820,
+        "n_meta": 2826,
+        "n_action_free_eval": 1981
+      },
+      "elapsed_sec": 3331.79,
+      "peak_gpu_mem_gb": 2.264
+    },
+    "B2": {
+      "quasileak": {
+        "primary_layer": 16,
+        "compact_layers": [
+          8,
+          16,
+          27
+        ],
+        "eval_len": 1772,
+        "n_meta": 20682,
+        "n_action_free_eval": 1772
+      },
+      "privasis": {
+        "primary_layer": 16,
+        "compact_layers": [
+          8,
+          16,
+          27
+        ],
+        "eval_len": 2820,
+        "n_meta": 2826,
+        "n_action_free_eval": 1981
+      },
+      "elapsed_sec": 3739.62,
+      "peak_gpu_mem_gb": 3.613
+    }
+  }
+}

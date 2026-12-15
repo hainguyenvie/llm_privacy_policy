@@ -1,0 +1,182 @@
+{
+  "week": 21,
+  "python": "3.12.3",
+  "torch": "2.13.0+cu130",
+  "transformers": "5.14.1",
+  "numpy": "2.2.6",
+  "cuda_available": true,
+  "gpu_count": 2,
+  "gpu_names": [
+    "NVIDIA L40S",
+    "NVIDIA L40S"
+  ],
+  "untouched_official_holdout_status": "NONE_AVAILABLE_REUSED_DIAGNOSTIC_TEST",
+  "backbones": {
+    "B1": {
+      "repo_id": "nvidia/Privasis-Cleaner-4B",
+      "revision": "187da88f",
+      "local_dir_exists": true,
+      "tokenizer_class": "Qwen2Tokenizer",
+      "hidden_dim": 2560,
+      "n_layers": 36,
+      "primary_layer": 23,
+      "compact_layers_1idx": [
+        9,
+        23,
+        31
+      ]
+    },
+    "B2": {
+      "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f2",
+      "local_dir_exists": true,
+      "tokenizer_class": "PreTrainedTokenizerFast",
+      "hidden_dim": 4096,
+      "n_layers": 32,
+      "primary_layer": 16,
+      "compact_layers_1idx": [
+        8,
+        16,
+        27
+      ]
+    }
+  },
+  "datasets": {
+    "quasileak": {
+      "path": "data/w15/prepared/quasileak_shift.jsonl",
+      "exists": true,
+      "sha256": "40d3df0e9dfa4c2998836ecf1dc10532a082015bf7394cff915eddc0f12b3710",
+      "expected_prefix": "40d3df0e9dfa",
+      "hash_match": true
+    },
+    "privasis": {
+      "path": "data/w15/prepared/privasis_zero.jsonl",
+      "exists": true,
+      "sha256": "7bee22ae48c96226f3ff307c898249eac8c04751135740f03e82a8ef9f9385ec",
+      "expected_prefix": "7bee22ae48c9",
+      "hash_match": true
+    }
+  },
+  "caches": {
+    "B1__quasileak__w18_cache": {
+      "path": "runs/w18/features/B1__quasileak.pt",
+      "exists": true,
+      "bytes": 3042588063
+    },
+    "B1__quasileak__w19_rule_cache": {
+      "path": "runs/w19/rule_features/B1__quasileak__L23_rules.pt",
+      "exists": true,
+      "bytes": 139390109
+    },
+    "B1__quasileak__w20_ns_all_cache": {
+      "path": "runs/w20/features/B1__quasileak__ns_all.pt",
+      "exists": true,
+      "bytes": 317698389
+    },
+    "B1__quasileak__w20_ml_scopes_cache": {
+      "path": "runs/w20/features/B1__quasileak__ml_scopes.pt",
+      "exists": true,
+      "bytes": 417504
+    },
+    "B1__quasileak__w20_tokens_cache": {
+      "path": "runs/w20/features/B1__quasileak__tokens.pt",
+      "exists": true,
+      "bytes": 480709545
+    },
+    "B1__quasileak__w20_cf_panel_cache": {
+      "path": "runs/w20/features/B1__quasileak__cf_panel.pt",
+      "exists": true,
+      "bytes": 62007968
+    },
+    "B2__quasileak__w18_cache": {
+      "path": "runs/w18/features/B2__quasileak.pt",
+      "exists": true,
+      "bytes": 4760258507
+    },
+    "B2__quasileak__w19_rule_cache": {
+      "path": "runs/w19/rule_features/B2__quasileak__L16_rules.pt",
+      "exists": true,
+      "bytes": 222168221
+    },
+    "B2__quasileak__w20_ns_all_cache": {
+      "path": "runs/w20/features/B2__quasileak__ns_all.pt",
+      "exists": true,
+      "bytes": 508303701
+    },
+    "B2__quasileak__w20_ml_scopes_cache": {
+      "path": "runs/w20/features/B2__quasileak__ml_scopes.pt",
+      "exists": true,
+      "bytes": 666336
+    },
+    "B2__quasileak__w20_tokens_cache": {
+      "path": "runs/w20/features/B2__quasileak__tokens.pt",
+      "exists": true,
+      "bytes": 768789417
+    },
+    "B2__quasileak__w20_cf_panel_cache": {
+      "path": "runs/w20/features/B2__quasileak__cf_panel.pt",
+      "exists": true,
+      "bytes": 99179232
+    },
+    "B1__privasis__w18_cache": {
+      "path": "runs/w18/features/B1__privasis.pt",
+      "exists": true,
+      "bytes": 433830226
+    },
+    "B1__privasis__w19_rule_cache": {
+      "path": "runs/w19/rule_features/B1__privasis__L23_rules.pt",
+      "exists": true,
+      "bytes": 57865141
+    },
+    "B1__privasis__w20_ns_all_cache": {
+      "path": "runs/w20/features/B1__privasis__ns_all.pt",
+      "exists": true,
+      "bytes": 43412365
+    },
+    "B1__privasis__w20_ml_scopes_cache": {
+      "path": "runs/w20/features/B1__privasis__ml_scopes.pt",
+      "exists": true,
+      "bytes": 118619737
+    },
+    "B1__privasis__w20_tokens_cache": {
+      "path": "runs/w20/features/B1__privasis__tokens.pt",
+      "exists": true,
+      "bytes": 441323679
+    },
+    "B1__privasis__w20_cf_panel_cache": {
+      "path": "runs/w20/features/B1__privasis__cf_panel.pt",
+      "exists": true,
+      "bytes": 62010633
+    },
+    "B2__privasis__w18_cache": {
+      "path": "runs/w18/features/B2__privasis.pt",
+      "exists": true,
+      "bytes": 678962002
+    },
+    "B2__privasis__w19_rule_cache": {
+      "path": "runs/w19/rule_features/B2__privasis__L16_rules.pt",
+      "exists": true,
+      "bytes": 91737205
+    },
+    "B2__privasis__w20_ns_all_cache": {
+      "path": "runs/w20/features/B2__privasis__ns_all.pt",
+      "exists": true,
+      "bytes": 69456781
+    },
+    "B2__privasis__w20_ml_scopes_cache": {
+      "path": "runs/w20/features/B2__privasis__ml_scopes.pt",
+      "exists": true,
+      "bytes": 189232729
+    },
+    "B2__privasis__w20_tokens_cache": {
+      "path": "runs/w20/features/B2__privasis__tokens.pt",
+      "exists": true,
+      "bytes": 705761439
+    },
+    "B2__privasis__w20_cf_panel_cache": {
+      "path": "runs/w20/features/B2__privasis__cf_panel.pt",
+      "exists": true,
+      "bytes": 99181833
+    }
+  }
+}

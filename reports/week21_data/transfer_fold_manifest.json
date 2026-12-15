@@ -1,0 +1,561 @@
+{
+  "week": 21,
+  "datasets": {
+    "quasileak": {
+      "REG": [
+        {
+          "fold": 0,
+          "held_families": [
+            "ALL"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "REG_on_held": [
+        {
+          "fold": 0,
+          "held_families": [
+            "age",
+            "education"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "gender",
+            "health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "income",
+            "nationality"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "occupation",
+            "relationship"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "U-LABEL": [
+        {
+          "fold": 0,
+          "held_families": [
+            "age",
+            "education"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "gender",
+            "health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "income",
+            "nationality"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "occupation",
+            "relationship"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "U-DOC": [
+        {
+          "fold": 0,
+          "held_families": [
+            "age",
+            "education"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "gender",
+            "health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "income",
+            "nationality"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "occupation",
+            "relationship"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "U-TEXT": [
+        {
+          "fold": 0,
+          "held_families": [
+            "age",
+            "education"
+          ],
+          "status": "UNSUPPORTED_SPLIT"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "gender",
+            "health"
+          ],
+          "status": "UNSUPPORTED_SPLIT"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "income",
+            "nationality"
+          ],
+          "status": "UNSUPPORTED_SPLIT"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "occupation",
+            "relationship"
+          ],
+          "status": "UNSUPPORTED_SPLIT"
+        }
+      ],
+      "SIZE": [
+        {
+          "fold": 0,
+          "held_families": [
+            "age",
+            "education"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "gender",
+            "health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "income",
+            "nationality"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "occupation",
+            "relationship"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "RAND": [
+        {
+          "fold": 0,
+          "held_families": [
+            "rand_cohort_0"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "rand_cohort_1"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "rand_cohort_2"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "rand_cohort_3"
+          ],
+          "status": "SUPPORTED"
+        }
+      ]
+    },
+    "privasis": {
+      "REG": [
+        {
+          "fold": 0,
+          "held_families": [
+            "doc_fold_0"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "doc_fold_1"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "doc_fold_2"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "doc_fold_3"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "doc_fold_4"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "REG_on_held": [
+        {
+          "fold": 0,
+          "held_families": [
+            "contact_location"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "demographic_org"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "financial_id"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "identity_name"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "medical_health"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "other"
+          ],
+          "status": "FROM_REG_OOF"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "temporal_age"
+          ],
+          "status": "FROM_REG_OOF"
+        }
+      ],
+      "U-LABEL": [
+        {
+          "fold": 0,
+          "held_families": [
+            "contact_location"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "demographic_org"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "financial_id"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "identity_name"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "medical_health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "other"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "temporal_age"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "U-DOC": [
+        {
+          "fold": 0,
+          "held_families": [
+            "contact_location"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "demographic_org"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "financial_id"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "identity_name"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "medical_health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "other"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "temporal_age"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "U-TEXT": [
+        {
+          "fold": 0,
+          "held_families": [
+            "contact_location"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "demographic_org"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "financial_id"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "identity_name"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "medical_health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "other"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "temporal_age"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "SIZE": [
+        {
+          "fold": 0,
+          "held_families": [
+            "contact_location"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "demographic_org"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "financial_id"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "identity_name"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "medical_health"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "other"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "temporal_age"
+          ],
+          "status": "SUPPORTED"
+        }
+      ],
+      "RAND": [
+        {
+          "fold": 0,
+          "held_families": [
+            "rand_cohort_0"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 1,
+          "held_families": [
+            "rand_cohort_1"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 2,
+          "held_families": [
+            "rand_cohort_2"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 3,
+          "held_families": [
+            "rand_cohort_3"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 4,
+          "held_families": [
+            "rand_cohort_4"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 5,
+          "held_families": [
+            "rand_cohort_5"
+          ],
+          "status": "SUPPORTED"
+        },
+        {
+          "fold": 6,
+          "held_families": [
+            "rand_cohort_6"
+          ],
+          "status": "SUPPORTED"
+        }
+      ]
+    }
+  }
+}
