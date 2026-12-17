@@ -1,0 +1,156 @@
+{
+  "backbone": "BB2",
+  "repo_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "primary_layer": 16,
+  "sentinel_id": 12488,
+  "sentinel_decoded": "***",
+  "benchmarks": {
+    "quasileak": {
+      "status": "COMPLETED",
+      "elapsed_s": 565.11,
+      "n_ctx_items": 3000,
+      "n_ref_items": 2000,
+      "n_multi_chunk_docs": 0,
+      "n_pol_truncated_docs": 0,
+      "total_ctx_tokens": 2454346,
+      "external_target": {
+        "pca_mode": "single_train_split",
+        "pca_hash": "333bb33fce95bb1c",
+        "explained_var_ratio": 0.5766,
+        "target_mean_var": 0.9383,
+        "target_eff_rank": 240.41
+      },
+      "internal_target": {
+        "pca_mode": "single_train_split",
+        "pca_hash": "70a6de3dd67c1c2c",
+        "explained_var_ratio": 0.8197,
+        "target_mean_var": 1.0059,
+        "target_eff_rank": 250.67,
+        "empty_bin_frac": 0.0
+      }
+    },
+    "privasis": {
+      "status": "COMPLETED",
+      "elapsed_s": 214.19,
+      "n_ctx_items": 600,
+      "n_ref_items": 600,
+      "n_multi_chunk_docs": 8,
+      "n_pol_truncated_docs": 4,
+      "total_ctx_tokens": 671306,
+      "external_target": {
+        "pca_mode": "5fold_inner_train_only",
+        "pca_hashes": {
+          "0": "f7766beaed664d52",
+          "1": "f7153d7137dace99",
+          "2": "bc361b9a330a096c",
+          "3": "a1343f92d9de8c73",
+          "4": "a749b978626fcd09"
+        },
+        "explained_var_ratio": {
+          "0": 0.5337,
+          "1": 0.5328,
+          "2": 0.5317,
+          "3": 0.5349,
+          "4": 0.5386
+        },
+        "target_mean_var_f0": 0.9323,
+        "target_eff_rank_f0": 237.13
+      },
+      "internal_target": {
+        "pca_mode": "5fold_inner_train_only",
+        "pca_hashes": {
+          "0": "eb42780dd2f863c9",
+          "1": "dd71853041bb3c0d",
+          "2": "589d4a1e28952246",
+          "3": "9f328591fd1f9f75",
+          "4": "a2770c57f1eda30a"
+        },
+        "explained_var_ratio": {
+          "0": 0.8011,
+          "1": 0.8005,
+          "2": 0.8013,
+          "3": 0.8033,
+          "4": 0.8054
+        },
+        "target_mean_var_f0": 0.9668,
+        "target_eff_rank_f0": 249.94,
+        "empty_bin_frac": 0.0
+      }
+    },
+    "redacbench": {
+      "status": "COMPLETED",
+      "elapsed_s": 73.05,
+      "n_ctx_items": 514,
+      "n_ref_items": 514,
+      "n_multi_chunk_docs": 0,
+      "n_pol_truncated_docs": 0,
+      "total_ctx_tokens": 302953,
+      "external_target": {
+        "pca_mode": "5fold_inner_train_only",
+        "pca_hashes": {
+          "0": "8cf486ad1e2f230f",
+          "1": "f258851cddcae964",
+          "2": "a85a6a711fcd4df4",
+          "3": "dec79d882b71a7ad",
+          "4": "96f5e4be5a464828"
+        },
+        "explained_var_ratio": {
+          "0": 0.6706,
+          "1": 0.6778,
+          "2": 0.6724,
+          "3": 0.6693,
+          "4": 0.6638
+        },
+        "target_mean_var_f0": 1.1704,
+        "target_eff_rank_f0": 224.86
+      },
+      "internal_target": {
+        "pca_mode": "5fold_inner_train_only",
+        "pca_hashes": {
+          "0": "b853d7b74497cae7",
+          "1": "ba5f37b24962d1bc",
+          "2": "e15ded2c553d2295",
+          "3": "244a740bc209751c",
+          "4": "0f6cb720258c506e"
+        },
+        "explained_var_ratio": {
+          "0": 0.7532,
+          "1": 0.7574,
+          "2": 0.759,
+          "3": 0.7601,
+          "4": 0.7561
+        },
+        "target_mean_var_f0": 0.959,
+        "target_eff_rank_f0": 253.92,
+        "empty_bin_frac": 0.0
+      }
+    },
+    "peep": {
+      "status": "COMPLETED",
+      "elapsed_s": 60.37,
+      "n_ctx_items": 1082,
+      "n_ref_items": 922,
+      "n_multi_chunk_docs": 0,
+      "n_pol_truncated_docs": 0,
+      "total_ctx_tokens": 238362,
+      "external_target": {
+        "pca_mode": "single_train_split",
+        "pca_hash": "f961374fb3e26688",
+        "explained_var_ratio": 0.5455,
+        "target_mean_var": 0.9537,
+        "target_eff_rank": 244.33
+      },
+      "internal_target": {
+        "pca_mode": "single_train_split",
+        "pca_hash": "237fffbff41fca01",
+        "explained_var_ratio": 0.6929,
+        "target_mean_var": 1.0114,
+        "target_eff_rank": 252.53,
+        "empty_bin_frac": 0.002644
+      }
+    }
+  },
+  "total_elapsed_s": 925.65,
+  "peak_vram_gb": 15.89
+}

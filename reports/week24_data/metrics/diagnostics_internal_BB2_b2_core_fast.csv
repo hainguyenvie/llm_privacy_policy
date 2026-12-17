@@ -1,0 +1,5 @@
+backbone,branch,benchmark,fold,arm,seed,val_jepa_smooth_l1,val_jepa_cosine,val_mean_target_ctrl_l1,val_shuffle_target_ctrl_l1,pred_var_mean,target_var_mean,pred_eff_rank,target_eff_rank,gate_value,train_elapsed_s,peak_vram_gb,mean_train_gen_loss,mean_train_jepa_loss
+BB2,internal,privasis,0,B2-noJEPA,42,1.17768,0.00179,0.33771,0.57462,0.00172,0.76618,47.17,226.1,0.019972,772.95,21.34,0.2184,
+BB2,internal,privasis,0,B2,42,0.33551,0.08758,0.33771,0.57462,0.00353,0.76618,53.01,226.1,0.01596,774.41,21.34,0.2191,0.3878
+BB2,internal,quasileak,-1,B2-noJEPA,42,0.89287,-4e-05,0.40784,0.67551,0.00208,0.95516,41.53,243.2,0.015031,1539.96,21.42,0.0039,
+BB2,internal,quasileak,-1,B2,42,0.39175,0.21102,0.40784,0.67551,0.04244,0.95516,38.32,243.2,0.014072,1590.69,21.42,0.0041,0.4026

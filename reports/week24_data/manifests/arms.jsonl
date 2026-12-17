@@ -1,0 +1,15 @@
+{"arm": "H-W17", "family": "Historical", "text_obj": "Historical", "latent_obj": "None", "priv_sup": "None", "priority": "P0"}
+{"arm": "H-W23", "family": "Historical_AUTO", "text_obj": "Historical", "latent_obj": "Historical", "priv_sup": "Historical", "priority": "P0"}
+{"arm": "N0", "family": "Internal_ZeroShot", "text_obj": "None", "latent_obj": "None", "priv_sup": "None", "priority": "P0"}
+{"arm": "A0", "family": "External_JEPA", "text_obj": "L_edit", "latent_obj": "None", "priv_sup": "None", "priority": "P0"}
+{"arm": "A1", "family": "External_JEPA", "text_obj": "L_edit", "latent_obj": "Aligned_Target_JEPA", "priv_sup": "None", "priority": "P0"}
+{"arm": "A1-shuffle", "family": "External_JEPA", "text_obj": "L_edit", "latent_obj": "Permuted_Target", "priv_sup": "None", "priority": "P1"}
+{"arm": "A0-group", "family": "External_JEPA", "text_obj": "L_edit", "latent_obj": "None", "priv_sup": "Cue_Survival_L_group", "priority": "P1"}
+{"arm": "A2", "family": "External_JEPA", "text_obj": "L_edit", "latent_obj": "Aligned_Target_JEPA", "priv_sup": "Cue_Survival_L_group", "priority": "P1"}
+{"arm": "B0", "family": "Internal_JEPA", "text_obj": "SFT_K16_Slots", "latent_obj": "None", "priv_sup": "None", "priority": "P0"}
+{"arm": "B1", "family": "Internal_JEPA", "text_obj": "SFT_K16_Slots", "latent_obj": "Aux_Output_JEPA", "priv_sup": "None", "priority": "P0"}
+{"arm": "B2-noJEPA", "family": "Internal_JEPA", "text_obj": "SFT_K16_Intervention", "latent_obj": "None", "priv_sup": "None", "priority": "P0"}
+{"arm": "B2", "family": "Internal_JEPA", "text_obj": "SFT_K16_Intervention", "latent_obj": "Output_JEPA", "priv_sup": "None", "priority": "P0"}
+{"arm": "B2-shuffle", "family": "Internal_JEPA", "text_obj": "SFT_K16_Intervention", "latent_obj": "Permuted_Target", "priv_sup": "None", "priority": "P1"}
+{"arm": "B2-noJEPA-pref", "family": "Internal_JEPA", "text_obj": "SFT_K16_Intervention", "latent_obj": "None", "priv_sup": "Verified_DPO_Pref", "priority": "P2"}
+{"arm": "B3", "family": "Internal_JEPA", "text_obj": "SFT_K16_Intervention", "latent_obj": "Output_JEPA", "priv_sup": "Verified_DPO_Pref", "priority": "P2"}

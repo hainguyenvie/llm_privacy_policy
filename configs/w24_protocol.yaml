@@ -1,0 +1,244 @@
+# Week 24 Frozen Research Protocol — End-to-End Policy-Conditioned Sanitization with JEPA
+# Frozen strictly prior to any Week 24 GPU training, target caching, or test evaluation (Step E0).
+week: 24
+protocol_version: w24_frozen_v1
+mode: reference_audit_matched_baselines_external_internal_jepa_output_eval
+reporting_contract: results_only_strict
+
+repo_report_path: reports/week24_report.md
+repo_data_dir: reports/week24_data
+runs_dir: runs/w24
+
+hardware:
+  node: ubuntu-sv17
+  cluster_context: ai-infer-factory
+  pod_name: quangch1
+  gpus: "2x NVIDIA L40 48GB (46068 MiB each)"
+  p2p_note: "Direct GPU-to-GPU PCIe P2P silently returns zeros on ubuntu-sv17 (SYS topology); run training/inference as independent 1-GPU workers (CUDA_VISIBLE_DEVICES=0/1) and TP=2 vLLM with NCCL_P2P_DISABLE=1 + disable_custom_all_reduce=True."
+
+seeds:
+  pilot: 42
+  replication: [15, 42, 67]
+  deterministic: 24
+
+bootstrap:
+  n_resamples: 2000
+  seed: 24
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+    redacbench: doc_id
+    peep: doc_id
+
+backbones:
+  BB2:
+    role: PRIMARY
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    local_dir: /workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    revision_short: "0e9e39f2"
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 4096
+    n_layers: 32
+    primary_layer: 16        # 1-indexed hidden_states[16] == output of model.layers[15]
+    sentinel_text: "***"     # audited single-token non-sensitive sentinel in E0
+  BB1:
+    role: SECONDARY_P2
+    repo_id: nvidia/Privasis-Cleaner-4B
+    local_dir: /workspace/priv_aware_llm/models/Privasis-Cleaner-4B
+    revision: "187da88fea4faaaf64566a713dc6b776ec79b820"
+    revision_short: "187da88f"
+    dtype: bfloat16
+    stat_dtype: float32
+    max_seq_len: 4096
+    hidden_dim: 2560
+    n_layers: 36
+    primary_layer: 23        # 1-indexed hidden_states[23] == output of model.layers[22]
+    sentinel_text: "***"     # audited single-token non-sensitive sentinel in E0
+
+evaluators:
+  peep_remote_answerer:
+    repo_id: openai/gpt-oss-120b
+    local_dir: /workspace/priv_aware_llm/models/gpt-oss-120b
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: low
+    temperature: 0.0
+    max_tokens: 2048
+    reference_full_answers: runs/w15/remote_FULL__peep_tdev.jsonl
+  redacbench_entailment_judge:
+    repo_id: openai/gpt-oss-120b
+    local_dir: /workspace/priv_aware_llm/models/gpt-oss-120b
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: low
+    temperature: 0.0
+    max_tokens: 2048
+  peep_quality_judge:
+    repo_id: RedHatAI/gemma-4-31b-it-FP8-dynamic
+    local_dir: /workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    tp: 1
+    temperature: 0.0
+    max_tokens: 512
+    swap_consistent: true
+
+datasets:
+  quasileak:
+    eval_label: FROZEN_TEST_HOLD_OUT
+    frozen_test_file: data/w15/prepared/quasileak_shift.jsonl
+    raw_train_file: data/w15/raw/quasileak/data/qlb/train.jsonl.gz
+    expected_sha256_prefix: "40d3df0e9dfa4c29"
+    split_manifest: reports/week18_data/split_manifest.json
+    split_mode: profile_grouped_800_200_500
+    max_new_tokens_cap: 1280
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+  privasis:
+    eval_label: OOF_IN_DOMAIN
+    frozen_test_file: data/w15/prepared/privasis_zero.jsonl
+    expected_sha256_prefix: "7bee22ae48c96226"
+    split_manifest: reports/week18_data/split_manifest.json
+    split_mode: 5fold_doc_grouped_oof
+    n_folds: 5
+    max_new_tokens_cap: 2048
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+  redacbench:
+    eval_label: OOF_IN_DOMAIN
+    frozen_test_file: data/w15/prepared/redacbench.jsonl
+    expected_sha256_prefix: "9ea2992abbdd"
+    split_manifest: reports/week18_data/split_manifest.json
+    split_mode: 5fold_primary_policy_grouped_oof
+    n_folds: 5
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+  peep:
+    eval_label: HISTORICAL_DIAGNOSTIC_SLICE
+    fit_file: data/w12/peep_fit.jsonl
+    val_file: data/w12/peep_val.jsonl
+    frozen_test_file: data/w15/prepared/peep_tdev.jsonl
+    expected_sha256_prefix: "8cdae1c1873f"
+    split_manifest: reports/week18_data/split_manifest.json
+    split_mode: disjoint_fit600_val322_tdev160
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+
+prompts:
+  external_context_template: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+  target_reference_template: "Sanitized Document:\n"
+  internal_system_prompt: >-
+    You are a strict, policy-conditioned text sanitization system.
+    Rewrite or redact the document so that it strictly obeys the user's disclosure policy:
+    remove or mask (with [REDACTED]) all forbidden details and indirect cues requested by the policy,
+    while preserving permitted and non-forbidden information faithfully.
+    Output ONLY the sanitized text, with no preamble, explanation, or commentary.
+  internal_user_template: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+  placeholder: "[REDACTED]"
+
+jepa_common:
+  latent_dim: 256
+  loss_type: smooth_l1
+  smooth_l1_beta: 1.0
+  target_projection: train_fitted_pca_standardized
+  pca_eps: 1.0e-4
+
+external_jepa:
+  predictor_blocks: 2
+  predictor_width: 256
+  predictor_heads: 4
+  predictor_ffn_dim: 1024
+  dropout: 0.1
+  max_doc_tokens: 2560
+  max_pol_tokens: 768
+  optimizer: AdamW
+  weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  lr_grid: [3.0e-4, 1.0e-3]
+  lambda_jepa_grid: [0.1, 1.0]
+  lambda_group_grid: [0.1, 1.0]
+  group_softmin_tau: 0.1
+  pos_weight_clip: [1.0, 12.0]
+  max_epochs: 25
+  patience: 6
+  batch_size_docs: 8
+  threshold_grid_start: 0.10
+  threshold_grid_end: 0.90
+  threshold_grid_step: 0.025
+  arms: [A0, A1, A1-shuffle, A0-group, A2]
+
+internal_jepa:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_target_modules: [q_proj, k_proj, v_proj, o_proj]
+  num_query_slots: 16
+  query_init_std: 0.02
+  predictor_blocks: 2
+  predictor_width: 256
+  predictor_heads: 4
+  predictor_ffn_dim: 1024
+  predictor_dropout: 0.1
+  gate_init: 0.01
+  w_up_init_std: 0.02
+  max_train_seq_len: 2816
+  optimizer: AdamW
+  weight_decay: 1.0e-2
+  grad_clip_norm: 1.0
+  lora_lr_grid: [2.0e-5, 1.0e-4]
+  head_lr: 5.0e-4
+  lambda_jepa_grid: [0.1, 1.0]
+  lambda_pref: 0.5
+  dpo_beta: 0.1
+  effective_batch_size: 8
+  micro_batch_by_bench:
+    quasileak: 2
+    privasis: 2
+    redacbench: 4
+    peep: 4
+  epochs_by_bench:
+    quasileak: 1
+    privasis: 2
+    redacbench: 2
+    peep: 2
+  eval_batch_size: 16
+  arms_p0: [N0, B0, B1, B2-noJEPA, B2]
+  arms_p1: [B2-shuffle]
+  arms_p2_conditional: [B2-noJEPA-pref, B3]
+
+selection_rule:
+  validation_only: true
+  retention_tolerance_pp: 2.0
+  max_empty_rate: 0.05
+  min_char_retention_ratio: 0.15
+  fallback: harmonic_mean_privacy_preservation
+  tie_rule: lower_any_leak_then_lower_attr_flip_then_fixed_order
+
+error_audit:
+  stratified_sample_per_bench: 24
+  seed: 24
+  categories: [E_UNDER, E_OVER, E_DISOBEY, E_IMPLICIT, E_HALLUCINATION, E_REWRITE_FORMAT]
+
+efficiency:
+  n_warmup: 3
+  n_docs_per_bench: 20
+
+status_vocabulary:
+  - COMPLETED
+  - PILOT_ONLY
+  - TRANSFER_ONLY
+  - NOT_RUN_BUDGET
+  - BLOCKED_ASSET
+  - BLOCKED_ANNOTATION
+  - UNSUPPORTED_SPLIT
+  - UNSUPPORTED_POLICY
+  - FAILED_SMOKE
+  - FAILED_REPRODUCTION
+  - FAILED_RUN
+  - NUMERICAL_FAILURE

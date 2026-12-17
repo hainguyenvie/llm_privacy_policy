@@ -1,0 +1,5 @@
+backbone,branch,benchmark,fold,arm,seed,stage,lr,lambda_j,lambda_p,threshold,primary_score,priv_score,ret_score,empty_rate,refusal_rate,trunc_rate,char_ret_ratio,train_elapsed_s,peak_vram_gb,gate_final
+BB2,internal,quasileak,-1,B0,42,hp_sweep,2e-05,0.0,0.0,,44.0,46.54,69.23,0.0,0.0,0.0,0.9953,1550.11,21.27,
+BB2,internal,quasileak,-1,B0,42,hp_sweep,0.0001,0.0,0.0,,76.5,82.39,83.76,0.0,0.0,0.0,0.9939,1553.47,21.27,
+BB2,internal,quasileak,-1,B1,42,hp_sweep,0.0001,0.1,0.0,,73.0,81.13,79.49,0.0,0.0,0.0,0.9937,1551.99,21.4,
+BB2,internal,quasileak,-1,B1,42,hp_sweep,0.0001,1.0,0.0,,75.5,81.76,82.91,0.0,0.0,0.0,0.994,1556.19,21.4,

@@ -1,0 +1,2 @@
+backbone,branch,benchmark,fold,arm,seed,val_jepa_smooth_l1,val_jepa_cosine,val_mean_target_ctrl_l1,val_shuffle_target_ctrl_l1,pred_var_mean,target_var_mean,pred_eff_rank,target_eff_rank,gate_value,train_elapsed_s,peak_vram_gb,mean_train_gen_loss,mean_train_jepa_loss
+BB2,internal,quasileak,-1,B2-shuffle,42,0.40468,0.08412,0.40784,0.67551,0.00914,0.95516,23.27,243.2,0.013662,1537.49,21.42,0.0039,0.4166
