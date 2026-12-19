@@ -12,3 +12,14 @@ llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 3 (Ablation),A2-J-common,8
 llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 3 (Ablation),A2-J-diff,90.5,97.48,86.32,88.18,"[84.12, 91.89]",97.01,85.92,68.66,90.23
 qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B0,37.0,37.11,68.38,47.3,"[41.89, 53.04]",37.31,69.01,13.43,49.27
 qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B1,32.0,23.9,82.91,47.97,"[42.23, 53.38]",22.89,89.2,2.99,54.54
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B2,90.5,94.97,90.6,82.77,"[78.38, 86.82]",89.05,85.45,70.65,83.9
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B3,86.0,99.37,76.92,78.04,"[73.65, 82.77]",98.01,69.95,78.11,87.24
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 2 (Main),A1,90.5,93.71,92.31,83.11,"[79.05, 87.5]",88.06,86.38,70.15,85.14
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 2 (Main),A2,90.0,97.48,86.32,88.85,"[85.14, 92.23]",94.03,89.67,65.17,87.28
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 2 (Main),A1-J,91.5,97.48,88.89,88.18,"[84.46, 91.89]",95.52,86.85,77.11,89.91
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 2 (Main),A2-J,93.0,98.74,89.74,87.84,"[84.12, 91.55]",93.53,87.79,67.66,87.07
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 3 (Ablation),A2-J-shuf,91.0,98.74,86.32,86.15,"[82.43, 90.2]",94.53,83.57,70.65,85.68
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 3 (Ablation),A2-J-common,93.0,99.37,88.89,87.16,"[83.45, 90.88]",94.03,85.92,72.64,86.53
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 3 (Ablation),A2-J-diff,92.0,98.74,88.03,87.16,"[83.45, 90.88]",95.52,85.45,71.14,88.06
+qwen4_35b,Qwen4-35B-A3B,Hybrid MoE + Sparse Attn + Gated Residual,Group 1 (Baseline),B0,61.0,66.67,76.07,60.81,"[55.07, 66.22]",64.68,75.12,23.88,66.25
+qwen4_35b,Qwen4-35B-A3B,Hybrid MoE + Sparse Attn + Gated Residual,Group 1 (Baseline),B1,57.0,62.89,74.36,57.43,"[52.03, 62.84]",59.7,71.36,23.88,61.74

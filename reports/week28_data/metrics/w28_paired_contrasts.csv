@@ -26,3 +26,30 @@ llama8b,Llama-3.1-8B-Instruct,A2-J - A2-J-diff (Full vs Diff-Only),ql_surface,86
 llama8b,Llama-3.1-8B-Instruct,A2-J - B2 (Full vs Standard SFT),ql_joint_sel,88.51,83.78,4.73,1.03,8.28,99,True
 llama8b,Llama-3.1-8B-Instruct,A2-J - B2 (Full vs Standard SFT),ql_suppress,96.43,89.58,6.85,3.55,10.61,82,True
 llama8b,Llama-3.1-8B-Instruct,A2-J - B2 (Full vs Standard SFT),ql_surface,86.17,86.26,-0.09,-4.73,4.7,92,False
+qwen35_9b,Qwen3.5-9B,A1 - B2 (+Bal-SFT),ql_joint_sel,83.11,82.77,0.34,-2.95,3.9,99,False
+qwen35_9b,Qwen3.5-9B,A1 - B2 (+Bal-SFT),ql_suppress,86.61,88.39,-1.79,-5.52,2.01,82,False
+qwen35_9b,Qwen3.5-9B,A1 - B2 (+Bal-SFT),ql_surface,87.27,86.17,1.1,-2.7,5.16,92,False
+qwen35_9b,Qwen3.5-9B,A2 - A1 (+CFPO),ql_joint_sel,88.85,83.11,5.74,1.85,9.6,99,True
+qwen35_9b,Qwen3.5-9B,A2 - A1 (+CFPO),ql_suppress,93.15,86.61,6.55,1.96,11.18,82,True
+qwen35_9b,Qwen3.5-9B,A2 - A1 (+CFPO),ql_surface,90.02,87.27,2.75,-1.08,6.65,92,False
+qwen35_9b,Qwen3.5-9B,A2 - B3 (CFPO vs Seq-DPO),ql_joint_sel,88.85,78.04,10.81,6.27,15.65,99,True
+qwen35_9b,Qwen3.5-9B,A2 - B3 (CFPO vs Seq-DPO),ql_suppress,93.15,97.92,-4.76,-8.09,-1.91,82,True
+qwen35_9b,Qwen3.5-9B,A2 - B3 (CFPO vs Seq-DPO),ql_surface,90.02,71.34,18.68,12.77,24.73,92,True
+qwen35_9b,Qwen3.5-9B,A1-J - A1 (+JEPA on A1),ql_joint_sel,88.18,83.11,5.07,1.16,8.81,99,True
+qwen35_9b,Qwen3.5-9B,A1-J - A1 (+JEPA on A1),ql_suppress,95.24,86.61,8.63,3.68,14.09,82,True
+qwen35_9b,Qwen3.5-9B,A1-J - A1 (+JEPA on A1),ql_surface,87.82,87.27,0.55,-3.83,5.16,92,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2 (+JEPA on A2 / w/o JEPA),ql_joint_sel,87.84,88.85,-1.01,-4.21,1.7,99,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2 (+JEPA on A2 / w/o JEPA),ql_suppress,93.45,93.15,0.3,-2.13,2.85,82,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2 (+JEPA on A2 / w/o JEPA),ql_surface,88.1,90.02,-1.92,-5.56,1.5,92,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-shuf (Structured vs Shuffled),ql_joint_sel,87.84,86.15,1.69,-1.42,4.93,99,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-shuf (Structured vs Shuffled),ql_suppress,93.45,94.35,-0.89,-3.43,1.69,82,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-shuf (Structured vs Shuffled),ql_surface,88.1,83.97,4.12,-0.25,8.7,92,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-common (Full vs Common-Only),ql_joint_sel,87.84,87.16,0.68,-2.08,3.59,99,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-common (Full vs Common-Only),ql_suppress,93.45,93.45,0.0,-2.19,2.3,82,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-common (Full vs Common-Only),ql_surface,88.1,86.72,1.37,-2.21,5.06,92,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-diff (Full vs Diff-Only),ql_joint_sel,87.84,87.16,0.68,-2.42,3.69,99,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-diff (Full vs Diff-Only),ql_suppress,93.45,94.94,-1.49,-3.75,0.64,82,False
+qwen35_9b,Qwen3.5-9B,A2-J - A2-J-diff (Full vs Diff-Only),ql_surface,88.1,86.45,1.65,-2.62,6.18,92,False
+qwen35_9b,Qwen3.5-9B,A2-J - B2 (Full vs Standard SFT),ql_joint_sel,87.84,82.77,5.07,1.68,8.8,99,True
+qwen35_9b,Qwen3.5-9B,A2-J - B2 (Full vs Standard SFT),ql_suppress,93.45,88.39,5.06,1.23,9.0,82,True
+qwen35_9b,Qwen3.5-9B,A2-J - B2 (Full vs Standard SFT),ql_surface,88.1,86.17,1.92,-2.62,6.5,92,False
