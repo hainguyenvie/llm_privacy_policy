@@ -1,0 +1,14 @@
+model_key,model,arch,group,arm,val_js,val_supp,val_surf,test_js,test_js_ci,test_supp,test_surf,test_allcues,test_bal
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 1 (Baseline),B0,41.5,68.55,35.9,49.66,"[43.92, 55.74]",64.18,50.23,23.38,57.31
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 1 (Baseline),B1,42.5,44.03,69.23,52.36,"[46.62, 58.11]",44.28,77.46,9.95,58.97
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 1 (Baseline),B2,85.0,93.71,82.91,83.78,"[79.39, 87.84]",89.55,86.38,62.19,85.94
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 1 (Baseline),B3,89.5,98.11,83.76,84.46,"[80.07, 88.51]",96.52,80.75,74.63,89.29
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 2 (Main),A1,88.0,94.34,87.18,85.14,"[81.08, 89.19]",91.04,86.85,68.16,86.56
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 2 (Main),A2,90.5,98.11,85.47,87.16,"[83.45, 90.88]",95.52,85.92,65.67,86.76
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 2 (Main),A1-J,89.0,95.6,85.47,89.19,"[85.81, 92.57]",94.53,90.14,71.14,90.26
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 2 (Main),A2-J,90.0,99.37,83.76,88.51,"[84.8, 91.89]",96.52,85.92,65.17,89.15
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 3 (Ablation),A2-J-shuf,90.5,98.74,84.62,87.16,"[83.11, 90.88]",97.51,83.57,70.15,89.77
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 3 (Ablation),A2-J-common,88.0,98.11,80.34,87.16,"[83.11, 90.88]",97.51,84.04,73.13,91.19
+llama8b,Llama-3.1-8B-Instruct,Dense Transformer,Group 3 (Ablation),A2-J-diff,90.5,97.48,86.32,88.18,"[84.12, 91.89]",97.01,85.92,68.66,90.23
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B0,37.0,37.11,68.38,47.3,"[41.89, 53.04]",37.31,69.01,13.43,49.27
+qwen35_9b,Qwen3.5-9B,Hybrid DeltaNet + Attention,Group 1 (Baseline),B1,32.0,23.9,82.91,47.97,"[42.23, 53.38]",22.89,89.2,2.99,54.54

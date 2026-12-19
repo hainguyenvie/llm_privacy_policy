@@ -1,0 +1,19 @@
+contrast,metric,mean_a,mean_b,delta,ci_lo,ci_hi,n_clusters,zero_excl
+A2+JEPA - A2-CFPO (+Aux CR-JEPA on strong CFPO),ql_joint_sel,88.51,87.16,1.35,-1.04,3.86,99,False
+A2+JEPA - A2-CFPO (+Aux CR-JEPA on strong CFPO),ql_suppress,96.43,95.24,1.19,-0.65,3.57,82,False
+A2+JEPA - A2-CFPO (+Aux CR-JEPA on strong CFPO),ql_surface,86.17,85.53,0.64,-3.21,4.71,92,False
+A2+JEPA - M3-aux (+Bal-SFT +Dec-CFPO on JEPA),ql_joint_sel,88.51,84.8,3.72,0.0,7.19,99,False
+A2+JEPA - M3-aux (+Bal-SFT +Dec-CFPO on JEPA),ql_suppress,96.43,95.83,0.6,-1.4,2.82,82,False
+A2+JEPA - M3-aux (+Bal-SFT +Dec-CFPO on JEPA),ql_surface,86.17,82.23,3.94,-1.68,9.55,92,False
+Split(M3[1-16]+A2[17-32]) - A2-CFPO,ql_joint_sel,87.16,87.16,0.0,-3.39,3.51,99,False
+Split(M3[1-16]+A2[17-32]) - A2-CFPO,ql_suppress,91.96,95.24,-3.27,-6.45,0.0,82,False
+Split(M3[1-16]+A2[17-32]) - A2-CFPO,ql_surface,90.2,85.53,4.67,1.37,8.33,92,True
+Split(A2[1-16]+M3[17-32]) - A2-CFPO,ql_joint_sel,85.14,87.16,-2.03,-4.03,0.0,99,False
+Split(A2[1-16]+M3[17-32]) - A2-CFPO,ql_suppress,95.24,95.24,0.0,-1.67,1.85,82,False
+Split(A2[1-16]+M3[17-32]) - A2-CFPO,ql_surface,82.51,85.53,-3.02,-5.93,-0.51,92,True
+Split(M3[1-12]+A2[13-32]) - A2-CFPO,ql_joint_sel,86.15,87.16,-1.01,-3.95,2.3,99,False
+Split(M3[1-12]+A2[13-32]) - A2-CFPO,ql_suppress,97.02,95.24,1.79,-0.85,4.6,82,False
+Split(M3[1-12]+A2[13-32]) - A2-CFPO,ql_surface,83.06,85.53,-2.47,-6.58,1.82,92,False
+Merge(0.7*A2+0.3*M3) - A2-CFPO,ql_joint_sel,87.5,87.16,0.34,-1.64,2.36,99,False
+Merge(0.7*A2+0.3*M3) - A2-CFPO,ql_suppress,94.94,95.24,-0.3,-2.03,1.52,82,False
+Merge(0.7*A2+0.3*M3) - A2-CFPO,ql_surface,85.99,85.53,0.46,-2.42,3.28,92,False

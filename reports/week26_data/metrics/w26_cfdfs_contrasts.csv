@@ -1,0 +1,49 @@
+contrast,metric,mean_a,mean_b,delta,ci_lo,ci_hi,n_clusters,zero_excl
+A1-Bal - A0-Uni (+Bal-SFT),peep_atc,43.12,40.62,2.5,-3.12,8.12,160,False
+A1-Bal - A0-Uni (+Bal-SFT),peep_leak,23.12,33.75,-10.62,-15.62,-5.62,160,True
+A1-Bal - A0-Uni (+Bal-SFT),peep_qual,56.25,64.38,-8.12,-15.0,-1.88,160,True
+A1-Bal - A0-Uni (+Bal-SFT),pz_any_leak,20.67,45.67,-25.0,-30.0,-20.0,300,True
+A1-Bal - A0-Uni (+Bal-SFT),pz_drop,94.39,81.75,12.64,9.12,16.79,196,True
+A1-Bal - A0-Uni (+Bal-SFT),pz_keep,82.08,86.07,-3.99,-7.03,-1.12,300,True
+A1-Bal - A0-Uni (+Bal-SFT),ql_joint_sel,85.14,83.78,1.35,-1.82,4.75,99,False
+A1-Bal - A0-Uni (+Bal-SFT),ql_suppress,90.48,89.58,0.89,-2.73,4.55,82,False
+A1-Bal - A0-Uni (+Bal-SFT),ql_surface,87.18,86.26,0.92,-2.87,4.65,92,False
+A1-Bal - A0-Uni (+Bal-SFT),rb_f1_doc,48.72,44.41,4.31,1.9,6.7,464,True
+A1-Bal - A0-Uni (+Bal-SFT),rb_sec_doc,70.41,57.03,13.38,11.1,15.62,514,True
+A1-Bal - A0-Uni (+Bal-SFT),rb_util_doc,51.36,61.91,-10.55,-13.3,-8.0,464,True
+A2-CFPO - A1-Bal (+Dec-CFPO native),peep_atc,43.12,43.12,0.0,0.0,0.0,160,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),peep_leak,23.12,23.12,0.0,0.0,0.0,160,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),peep_qual,56.25,56.25,0.0,0.0,0.0,160,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),pz_any_leak,20.67,20.67,0.0,0.0,0.0,300,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),pz_drop,94.39,94.39,0.0,0.0,0.0,196,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),pz_keep,82.08,82.08,0.0,0.0,0.0,300,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),ql_joint_sel,87.16,85.14,2.03,-1.94,5.65,99,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),ql_suppress,95.24,90.48,4.76,0.82,8.9,82,True
+A2-CFPO - A1-Bal (+Dec-CFPO native),ql_surface,85.53,87.18,-1.65,-6.32,2.89,92,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),rb_f1_doc,48.72,48.72,0.0,0.0,0.0,464,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),rb_sec_doc,70.41,70.41,0.0,0.0,0.0,514,False
+A2-CFPO - A1-Bal (+Dec-CFPO native),rb_util_doc,51.36,51.36,0.0,0.0,0.0,464,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),peep_atc,44.38,43.12,1.25,-5.0,7.5,160,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),peep_leak,19.38,23.12,-3.75,-8.12,0.62,160,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),peep_qual,54.38,56.25,-1.88,-8.75,5.0,160,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),pz_any_leak,21.0,20.67,0.33,-2.67,3.33,300,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),pz_drop,93.56,94.39,-0.83,-2.52,0.65,196,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),pz_keep,82.33,82.08,0.26,-1.8,2.45,300,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),ql_joint_sel,87.16,85.14,2.03,-1.94,5.65,99,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),ql_suppress,95.24,90.48,4.76,0.82,8.9,82,True
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),ql_surface,85.53,87.18,-1.65,-6.32,2.89,92,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),rb_f1_doc,46.91,48.72,-1.81,-4.34,0.76,464,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),rb_sec_doc,69.27,70.41,-1.14,-3.37,1.09,514,False
+A3-Full - A1-Bal (+Dec-CFPO +SynthFlip),rb_util_doc,50.6,51.36,-0.76,-3.69,2.11,464,False
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),peep_atc,44.38,40.62,3.75,-3.12,10.62,160,False
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),peep_leak,19.38,33.75,-14.38,-20.0,-9.38,160,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),peep_qual,54.38,64.38,-10.0,-16.88,-3.12,160,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),pz_any_leak,21.0,45.67,-24.67,-29.67,-20.0,300,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),pz_drop,93.56,81.75,11.81,8.69,15.47,196,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),pz_keep,82.33,86.07,-3.73,-6.67,-1.03,300,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),ql_joint_sel,87.16,83.78,3.38,-0.35,7.12,99,False
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),ql_suppress,95.24,89.58,5.65,1.58,10.16,82,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),ql_surface,85.53,86.26,-0.73,-4.94,3.58,92,False
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),rb_f1_doc,46.91,44.41,2.5,-0.22,5.25,464,False
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),rb_sec_doc,69.27,57.03,12.24,9.5,14.91,514,True
+A3-Full - A0-Uni (Full CF-DFS vs UniSFT),rb_util_doc,50.6,61.91,-11.31,-14.54,-8.17,464,True

@@ -1,0 +1,10 @@
+key,arm,condition,ref_prefix_ce_mean,delta_ref_prefix_ce,mean_kl_correct_to_cond,mean_js_div,mean_max_abs_logit_diff,mean_rms_logit_diff,top1_flip_rate_pct,text_diff_vs_correct_pct,tensor_rms_ratio_vs_rhat,cosine_vs_rhat_mean,hook_inj_to_hq_ratio,hook_clip_frac
+M0_correct,M0,correct,0.00344,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.10052,1.0
+M0_zero,M0,zero,0.00337,-7e-05,5.3e-05,1.6e-05,1.03485,0.11234,0.008,4.0,0.0,0.0,1e-05,0.0
+M0_wrong_policy,M0,wrong_policy,0.00342,-2e-05,3e-06,1e-06,0.16728,0.03056,0.016,3.0,1.0,1.0,0.10052,1.0
+M3_correct,M3,correct,0.00382,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.06286,0.19297
+M3_zero,M3,zero,0.00381,-1e-05,7e-06,2e-06,0.29125,0.04277,0.016,3.25,0.0,0.0,1e-05,0.0
+M3_wrong_policy,M3,wrong_policy,0.0038,-2e-05,3e-06,1e-06,0.17957,0.03181,0.016,3.0,1.0,0.76609,0.06286,0.19219
+M3_wrong_policy_norm_matched,M3,wrong_policy_norm_matched,0.00381,-1e-05,3e-06,1e-06,0.17165,0.03115,0.016,3.25,1.0,0.76609,0.06278,0.19297
+M3_shuffled,M3,shuffled,0.00382,0.0,3e-06,1e-06,0.19094,0.03322,0.008,3.0,1.0,0.55204,0.06286,0.19187
+M3_oracle_val_ref,M3,oracle_val_ref,0.00385,3e-05,4e-06,1e-06,0.24597,0.03892,0.008,3.5,2.1791,0.35364,0.05879,0.50344

@@ -1,0 +1,23 @@
+{
+  "e0_verdict": "PASS",
+  "projection_family": "residual_svd_uncentered",
+  "latent_dim": 256,
+  "scale_mode": "shared_rms_scalar",
+  "global_rms": 0.034112,
+  "explained_energy_ratio": 0.75726,
+  "projector_hash": "b8c09c65b6d672b0",
+  "locked_targets_path": "runs/w25/targets/BB2/w25_locked_targets.pt",
+  "locked_targets_sha256_prefix": "929b18669d42083a",
+  "n_train_views": 1600,
+  "n_val_views": 400,
+  "n_test_targets": 0,
+  "param_counts": {
+    "lora": 13631488,
+    "query_embeds": 65536,
+    "anchor_query_bias": 65536,
+    "predictor": 4418816,
+    "w_up": 1048576,
+    "gain": 1,
+    "total": 19229953
+  }
+}

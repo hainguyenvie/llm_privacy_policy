@@ -1,0 +1,10 @@
+key,arm,condition,ref_prefix_ce_mean,delta_ref_prefix_ce,mean_kl_correct_to_cond,mean_js_div,mean_max_abs_logit_diff,top1_flip_rate_pct,text_diff_vs_correct_pct,tensor_rms_ratio_vs_rhat,cosine_vs_rhat_mean,hook_inj_to_hdoc_ratio,hook_alpha_mean
+M0_v2_correct,M0_v2,correct,0.00313,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.03,0.15
+M0_v2_zero,M0_v2,zero,0.00316,3e-05,1.3e-05,3e-06,0.31279,0.008,5.75,0.0,0.0,1e-05,0.63257
+M0_v2_wrong_policy,M0_v2,wrong_policy,0.00314,1e-05,4e-06,1e-06,0.17464,0.008,3.25,1.0,1.0,0.03,0.15
+M3_v2_correct,M3_v2,correct,0.00337,0.0,0.0,0.0,0.0,0.0,0.0,1.0,1.0,0.17065,0.85325
+M3_v2_zero,M3_v2,zero,0.00291,-0.00046,0.000305,6.4e-05,1.09371,0.023,25.75,0.0,0.0,1e-05,0.75796
+M3_v2_wrong_policy,M3_v2,wrong_policy,0.00338,1e-05,0.000162,3.9e-05,0.97235,0.016,10.0,1.0,0.49848,0.17061,0.85304
+M3_v2_wrong_policy_norm_matched,M3_v2,wrong_policy_norm_matched,0.0034,3e-05,0.000158,3.8e-05,0.97167,0.016,10.5,1.0,0.49848,0.17061,0.85303
+M3_v2_shuffled,M3_v2,shuffled,0.00349,0.00012,0.0002,4.9e-05,1.10829,0.031,15.75,1.0,0.37115,0.17076,0.8538
+M3_v2_oracle_val_ref,M3_v2,oracle_val_ref,0.00281,-0.00056,0.000214,4.6e-05,1.01268,0.023,15.25,1.7171,0.39343,0.12081,0.88166
