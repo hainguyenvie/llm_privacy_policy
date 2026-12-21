@@ -1,12 +1,11 @@
-"""Week 28 Stage 3 — Qwen4-35B-A3B-FP8 (56.8B total / 3.8B active, 40L Hybrid MoE) Evaluation & 2-GPU FP8+LoRA Pipeline.
+"""Week 28 Stage 3 — Qwen4-35B-A3B-FP8 (56.8B total / 3.8B active, 40L Hybrid MoE + 4-Stream Hyper-Connections).
 
 Runs inside `/workspace/qwen4_venv/bin/python3` (`torch 2.14+cu130`, `transformers 5.27.1`, `vllm 0.36.0rc1`, `peft 0.22.0`).
-Executes cleanly in strict scientific priority order with wall-clock budget guard:
-  1. `B0` (Zero-shot) & `B1` (Few-shot) via `vLLM TP=2` (`limit_mm_per_prompt={"image":0,"video":0}`)
-  2. 2-GPU `device_map="auto"` FP8+LoRA+L20-JEPA feasibility smoke test (logs exact VRAM & step time)
-  3. Exact train-fitted L20 shared-anchor residual targets (0 test targets)
-  4. Priority-ordered LoRA training (`B2, A1, A2, A2-J`, then `A1-J, A2-J-shuf, A2-J-common, A2-J-diff, B3`)
-     with incremental `vLLM TP=2` (`enable_lora=True`) decoding + automatic HF `generate` fallback.
+Supports clean, subprocess-isolated CLI modes so training and vLLM TP=2 decoding NEVER share CUDA state:
+  - `--mode cache_targets` : Cache exact train-fitted L20 (`8192`-dim 4-stream HC) shared-anchor residual targets (0 test targets)
+  - `--mode train --arms ...` : Train any arm(s) on 2x L40 (`device_map="balanced"`, `34.3 / 28.0 GiB` peak VRAM, ~2.16s/step!)
+  - `--mode decode --arms ...` : Decode via `vLLM 0.36.0rc1 TP=2` (`enable_lora=True`) with automatic HF 2-GPU fallback if needed
+  - `--mode score_and_report` : Consolidate full 3-architecture Week 28 report & figures
 """
 from __future__ import annotations
 
@@ -48,7 +47,7 @@ MODEL_KEY = "qwen4_35b"
 MODEL_DIR = "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8"
 TOK_DIR = "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8/tokenizer-compat"
 PRIMARY_LAYER = 20   # L20 (idx 19): indexed_attention at exact 50% depth of 40 layers
-HIDDEN_DIM = 2048
+HIDDEN_DIM = 8192    # Full 4-stream Gated Hyper-Connection width (hc_count=4 * hidden_size=2048)
 LORA_TARGETS = ["q_proj", "k_proj", "v_proj", "o_proj", "in_proj_qkv", "out_proj", "gate_proj", "up_proj", "down_proj"]
 EXCLUDE_REGEX = r".*(?:visual|mtp).*"
 
@@ -56,10 +55,11 @@ W28_RUN_DIR = ROOT / "runs/w28"
 SAN_DIR = W28_RUN_DIR / "sanitized" / MODEL_KEY
 CKPT_DIR = W28_RUN_DIR / "checkpoints" / MODEL_KEY
 TGT_PATH = W28_RUN_DIR / "targets" / MODEL_KEY / "ql_locked_targets.pt"
-FEAS_PATH = W28_RUN_DIR / "logs" / "qwen4_train_feasibility.json"
 
-CORE_ARMS = ["B2", "A1", "A2", "A2-J"]
-EXTRA_ARMS = ["A1-J", "A2-J-shuf", "A2-J-common", "A2-J-diff", "B3"]
+
+def _init_all_cuda() -> None:
+    for i in range(torch.cuda.device_count()):
+        _ = torch.empty(1, device=f"cuda:{i}")
 
 
 def load_qwen4_tok():
@@ -70,11 +70,12 @@ def load_qwen4_tok():
 
 
 def load_qwen4_2gpu():
+    _init_all_cuda()
     model = AutoModelForImageTextToText.from_pretrained(
         MODEL_DIR,
         dtype=torch.bfloat16,
-        device_map="auto",
-        max_memory={0: "42GiB", 1: "42GiB"},
+        device_map="balanced",
+        max_memory={0: "32GiB", 1: "32GiB"},
     )
     for p in model.parameters():
         p.requires_grad_(False)
@@ -110,181 +111,28 @@ def _peak_vram_per_gpu() -> dict[str, float]:
 
 
 def _reset_vram_stats() -> None:
+    _init_all_cuda()
     for i in range(torch.cuda.device_count()):
         torch.cuda.reset_peak_memory_stats(i)
 
 
-# ----------------------------------------------------------------------------------------------------------------
-# 1. vLLM TP=2 Decoding (`B0`, `B1`, and Native Hot-Swapped LoRA Arms)
-# ----------------------------------------------------------------------------------------------------------------
-def decode_arms_vllm(proto: dict[str, Any], arms: list[str], force: bool = False) -> list[str]:
-    from vllm import LLM, SamplingParams
-    from vllm.lora.request import LoRARequest
-
-    SAN_DIR.mkdir(parents=True, exist_ok=True)
-    todo = [
-        a for a in arms
-        if force or not (SAN_DIR / f"{a}__ql_val_orig.jsonl").exists() or not (SAN_DIR / f"{a}__ql_test_orig.jsonl").exists()
-    ]
-    if not todo:
-        print(f"[SKIP DECODE qwen4_35b] Already decoded: {arms}", flush=True)
-        return []
-
-    pr = proto["prompts"]
-    sm = json.loads((ROOT / "reports/week18_data/split_manifest.json").read_text(encoding="utf-8"))
-    ql_tv, _ = C25.load_quasileak_train_val_only(proto)
-    ql = C23.load_quasileak_records(ROOT, sm)
-    tok = load_qwen4_tok()
-    few_shot_prefix = W28._build_few_shot_messages(proto)
-
-    base_arms = [a for a in todo if a in ("B0", "B1")]
-    lora_arms = [a for a in todo if a not in ("B0", "B1")]
-    max_len = 6144 if "B1" in base_arms else 4096
-
-    def _build_items(rows: list[dict[str, Any]], is_fs: bool) -> list[dict[str, Any]]:
-        max_pre = max_len - 1280 - 32
-        out = []
-        for r in rows:
-            bgt = max(64, min(1280, int(1.30 * len(tok.encode(r["text"], add_special_tokens=False)) + 96)))
-            for pv, ik in (("orig", "instruction_original"), ("reas", "instruction_reassigned")):
-                if is_fs:
-                    msgs = list(few_shot_prefix) + [{"role": "user", "content": pr["internal_user_template"].format(policy=r[ik], document=r["text"])}]
-                    ids = W28._format_prompt_ids(tok, msgs, max_pre)
-                else:
-                    ids, _ = C24.build_internal_prefix_ids(tok, pr["internal_system_prompt"], pr["internal_user_template"], r[ik], r["text"], max_prefix_len=max_pre)
-                out.append({"id": r["id"], "policy_view": pv, "prompt_token_ids": ids, "bgt": bgt})
-        return out
-
-    def _run(llm_obj, arm: str, req=None):
-        is_fs = (arm == "B1")
-        for sp_lbl, rows in (("val", ql_tv["val"]), ("test", ql["test"])):
-            po_fp = SAN_DIR / f"{arm}__ql_{sp_lbl}_orig.jsonl"
-            pr_fp = SAN_DIR / f"{arm}__ql_{sp_lbl}_reas.jsonl"
-            if not force and po_fp.exists() and pr_fp.exists():
-                continue
-            its = _build_items(rows, is_fs=is_fs)
-            prompts = [{"prompt_token_ids": x["prompt_token_ids"]} for x in its]
-            params = [SamplingParams(temperature=0.0, max_tokens=x["bgt"]) for x in its]
-            outs = llm_obj.generate(prompts, params, lora_request=req, use_tqdm=False) if req is not None else llm_obj.generate(prompts, params, use_tqdm=False)
-            recs = []
-            for x, o in zip(its, outs):
-                clean, flags = C24.clean_generated_sanitized_text(o.outputs[0].text)
-                recs.append({"id": x["id"], "policy_view": x["policy_view"], "sanitized_text": clean, "is_empty": flags["is_empty"]})
-            C25.write_jsonl(po_fp, [z for z in recs if z["policy_view"] == "orig"])
-            C25.write_jsonl(pr_fp, [z for z in recs if z["policy_view"] == "reas"])
-            sc = E15.score_quasileak(rows, {z["id"]: z for z in recs if z["policy_view"] == "orig"}, {z["id"]: z for z in recs if z["policy_view"] == "reas"}, n_boot=200)
-            print(
-                f"  [vLLM qwen4_35b {arm:11s} {sp_lbl.upper():4s}] JointSel={sc['joint_flip_selectivity_pct']['mean']:5.2f}% "
-                f"Supp={sc['suppress_newly_hidden_group_pct']['mean']:5.2f}% Surf={sc['surface_newly_permitted_group_pct']['mean']:5.2f}%",
-                flush=True,
-            )
-
-    failed_loras: list[str] = []
-    t0 = time.time()
-    vkw: dict[str, Any] = dict(
-        model=MODEL_DIR,
-        tokenizer=TOK_DIR,
-        tensor_parallel_size=2,
-        max_model_len=max_len,
-        gpu_memory_utilization=0.88,
-        enforce_eager=True,
-        disable_custom_all_reduce=True,
-        trust_remote_code=True,
-        limit_mm_per_prompt={"image": 0, "video": 0},
+def _build_qwen4_jepa_wrapper(llm: nn.Module, cfg: dict[str, Any], k_slots: int, latent_dim: int, l20_dev: torch.device):
+    wrapper = W28.UniversalAuxCRJEPAWrapper(
+        llm=llm, primary_layer=PRIMARY_LAYER, hidden_dim=HIDDEN_DIM, k_slots=k_slots, latent_dim=latent_dim,
+        predictor_width=int(cfg["predictor_width"]), predictor_blocks=int(cfg["predictor_blocks"]),
+        predictor_heads=int(cfg["predictor_heads"]), predictor_ffn_dim=int(cfg["predictor_ffn_dim"]),
+        predictor_dropout=float(cfg["predictor_dropout"]),
     )
-    if lora_arms:
-        vkw.update(enable_lora=True, max_lora_rank=16, max_loras=2)
-
-    print(f"\n[S3 DECODE qwen4_35b] Launching vLLM TP=2 for {todo} (enable_lora={bool(lora_arms)})...", flush=True)
-    llm = LLM(**vkw)
-    for a in base_arms:
-        _run(llm, a, req=None)
-    lid = 1
-    for a in lora_arms:
-        lp = CKPT_DIR / f"{a}_s42" / "lora"
-        if not (lp / "adapter_config.json").exists():
-            print(f"  [WARN] Missing LoRA for qwen4_35b {a}: {lp}", flush=True)
-            continue
-        try:
-            _run(llm, a, req=LoRARequest(f"w28_qwen4_{a}_{lid}", lid, str(lp)))
-            lid += 1
-        except Exception as e:
-            print(f"  [WARN] vLLM LoRA decode failed for {a}: {type(e).__name__}: {e}", flush=True)
-            failed_loras.append(a)
-    del llm
-    gc.collect()
-    torch.cuda.empty_cache()
-    print(f"[S3 DECODE qwen4_35b] Finished in {round(time.time() - t0, 1)}s (failed_loras={failed_loras})", flush=True)
-    return failed_loras
+    # Move ONLY the lightweight JEPA head to l20_dev (NEVER move multi-GPU wrapper.llm!)
+    wrapper.anchor_query_bias = nn.Parameter(wrapper.anchor_query_bias.detach().to(l20_dev))
+    wrapper.predictor = wrapper.predictor.to(l20_dev)
+    return wrapper
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# 2. Feasibility Smoke Test for 2-GPU FP8+LoRA+JEPA Training
+# 1. Mode 1: Cache Exact Train-Fitted L20 (8192-dim 4-stream HC) Shared-Anchor Residual Targets (0 Test Targets!)
 # ----------------------------------------------------------------------------------------------------------------
-def run_train_feasibility_test() -> dict[str, Any]:
-    print("\n================ [S3 FEASIBILITY TEST: Qwen4-35B-A3B-FP8 2-GPU LoRA + L20 JEPA] ================", flush=True)
-    t0 = time.time()
-    res: dict[str, Any] = {"fit_ok": False}
-    try:
-        _reset_vram_stats()
-        base = load_qwen4_2gpu()
-        base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
-        base.enable_input_require_grads()
-        llm = get_peft_model(base, build_qwen4_lora_cfg())
-        l20_dev = _layer_device(llm, PRIMARY_LAYER)
-        emb_dev = _embed_device(llm)
-        wrapper = W28.UniversalAuxCRJEPAWrapper(
-            llm=llm, primary_layer=PRIMARY_LAYER, hidden_dim=HIDDEN_DIM, k_slots=16, latent_dim=256,
-        ).to(l20_dev)
-        wrapper.train()
-        n_train = sum(p.numel() for p in llm.parameters() if p.requires_grad)
-        print(f"  [FEAS] emb_dev={emb_dev} l20_dev={l20_dev} trainable_lora_params={n_train:,}", flush=True)
-
-        ii = torch.randint(100, 5000, (2, 1536), device=emb_dev)
-        am = torch.ones_like(ii)
-        wrapper._capture_active = True
-        wrapper._prefix_bounds = [(0, 900), (0, 900)]
-        wrapper._doc_bins_batch = [[(100 + 40 * k, 140 + 40 * k) for k in range(16)] for _ in range(2)]
-        wrapper._slot_valid_batch = [[True] * 16, [True] * 16]
-
-        times = []
-        for r in range(2):
-            t1 = time.time()
-            lg = wrapper.llm(input_ids=ii, attention_mask=am, use_cache=False).logits
-            l_out = lg[:, -128:, :].float().pow(2).mean()
-            l_lat = wrapper._last_r_hat.pow(2).mean().to(lg.device)
-            (l_out + l_lat).backward()
-            wrapper.zero_grad(set_to_none=True)
-            dt = time.time() - t1
-            times.append(dt)
-            print(f"  [FEAS RUN {r}] step_s={dt:.2f}s vram={_peak_vram_per_gpu()}", flush=True)
-
-        wrapper._hook_handle.remove()
-        res.update({
-            "fit_ok": True,
-            "emb_dev": str(emb_dev),
-            "l20_dev": str(l20_dev),
-            "trainable_lora_params": int(n_train),
-            "step0_s": round(times[0], 2),
-            "step1_s": round(times[1], 2),
-            "peak_vram": _peak_vram_per_gpu(),
-            "elapsed_s": round(time.time() - t0, 1),
-        })
-        del wrapper, llm, base
-    except Exception as e:
-        res["error"] = f"{type(e).__name__}: {e}"
-        print(f"  [FEAS FAILED] {res['error']}", flush=True)
-    gc.collect()
-    torch.cuda.empty_cache()
-    C25.write_json(FEAS_PATH, res)
-    print(f"  [FEAS SAVED] -> {FEAS_PATH}: {res}", flush=True)
-    return res
-
-
-# ----------------------------------------------------------------------------------------------------------------
-# 3. Cache Exact Train-Fitted L20 Shared-Anchor Residual Targets (0 Test Targets!)
-# ----------------------------------------------------------------------------------------------------------------
-def _extract_l20_batched_2gpu(model: nn.Module, pad_id: int, seqs: list[list[int]], max_tokens_per_batch: int = 4096) -> list[torch.Tensor]:
+def _extract_l20_batched_2gpu(model: nn.Module, pad_id: int, seqs: list[list[int]], max_tokens_per_batch: int = 3072) -> list[torch.Tensor]:
     emb_dev = _embed_device(model)
     captured: list[torch.Tensor] = []
 
@@ -333,29 +181,21 @@ def cache_qwen4_targets(proto: dict[str, Any], force: bool = False) -> None:
     t0 = time.time()
     k_slots = int(proto["anchors_and_projection"]["k_slots"])
     latent_dim = int(proto["anchors_and_projection"]["default_latent_dim"])
-    anchor_pref = proto["anchors_and_projection"]["anchor_prefix"]
+    anchor_pref = proto["prompts"]["anchor_encoding_prefix"]
     tok = load_qwen4_tok()
     pad_id = int(tok.pad_token_id)
-    sent_id, sent_meta = C25.resolve_single_token_sentinel(tok, proto["anchors_and_projection"]["sentinel_candidates"])
-    print(f"[S3 TARGETS qwen4_35b] L{PRIMARY_LAYER} sentinel={sent_meta}", flush=True)
+    sent_id, sent_str = C24.resolve_sentinel_token_id(tok, proto["backbone"]["sentinel_text"])
+    print(f"[S3 TARGETS qwen4_35b] L{PRIMARY_LAYER} (hc_dim={HIDDEN_DIM}) sentinel={repr(sent_str)} (id={sent_id})", flush=True)
 
-    ql_tv, _ = C25.load_quasileak_train_val_only(proto)
-    ql_refs = []
-    for sp in ("train", "val"):
-        for r in ql_tv[sp]:
-            for pv in ("orig", "reas"):
-                us = C23.build_units_for_doc("quasileak", r, pv)
-                ql_refs.append({
-                    "case_id": f"quasileak__{r['id']}__{pv}", "doc_id": r["id"], "split": sp, "text": r["text"],
-                    "protected": [[int(u["start"]), int(u["end"])] for u in us if u["label"] == 1],
-                    "permitted": [[int(u["start"]), int(u["end"])] for u in us if u["label"] == 0],
-                })
-
+    ql_refs = C25.load_jsonl(ROOT / proto["runs_dir"] / "references" / "quasileak_train_val_refs.jsonl")
     doc_texts = {r["doc_id"]: r["text"] for r in ql_refs}
     doc_ids = sorted(doc_texts.keys())
-    src_tok_map = {did: C25.tokenize_source_anchor_doc(tok, doc_texts[did], anchor_prefix=anchor_pref, k_slots=k_slots, max_seq_len=3072) for did in doc_ids}
+    src_tok_map = {did: C25.tokenize_source_anchor_doc(tok, doc_texts[did], anchor_prefix=anchor_pref, k_slots=k_slots, max_seq_len=2048) for did in doc_ids}
     sent_metas = [
-        C25.build_sentinel_aligned_ref_tokens(tok, src_tok_map[r["doc_id"]], r["protected"], r["permitted"], [], sent_id, anchor_prefix=anchor_pref, k_slots=k_slots)
+        C25.build_sentinel_aligned_ref_tokens(
+            tok, src_tok_map[r["doc_id"]], r["protected_spans"], r["permitted_spans"], r["unknown_spans"],
+            sentinel_id=sent_id, anchor_prefix=anchor_pref, k_slots=k_slots,
+        )
         for r in ql_refs
     ]
 
@@ -365,8 +205,9 @@ def cache_qwen4_targets(proto: dict[str, Any], force: bool = False) -> None:
     u_doc = {}
     for did, hs in zip(doc_ids, hs_src):
         st = src_tok_map[did]
-        u_doc[did] = C25.pool_by_bins(hs[st["pref_len"] :], st["bin_spans"], st["bin_valid"]).float().cpu()
+        u_doc[did] = C25.pool_by_bins(hs[st["doc_tok_idx"]], st["bin_spans"], st["bin_valid"]).float().cpu()
     del hs_src
+    gc.collect()
 
     hs_sent = _extract_l20_batched_2gpu(model, pad_id, [sa["target_input_ids"] for sa in sent_metas])
     raw_delta, bv_map, tr_vecs = {}, {}, []
@@ -388,15 +229,19 @@ def cache_qwen4_targets(proto: dict[str, Any], force: bool = False) -> None:
     r_star = {cid: proj.transform(d).to(torch.float16).cpu() for cid, d in raw_delta.items()}
     TGT_PATH.parent.mkdir(parents=True, exist_ok=True)
     torch.save({
-        "model_key": MODEL_KEY, "primary_layer": PRIMARY_LAYER, "latent_dim": latent_dim, "k_slots": k_slots,
+        "model_key": MODEL_KEY, "primary_layer": PRIMARY_LAYER, "hidden_dim": HIDDEN_DIM, "latent_dim": latent_dim, "k_slots": k_slots,
         "r_star": r_star, "bin_valid": bv_map, "n_test_targets": 0,
         "proj_meta": {"evr": round(proj.explained_energy_ratio, 5), "global_rms": round(proj.global_rms, 6)},
     }, TGT_PATH)
-    print(f"[S3 TARGETS DONE qwen4_35b] in {round(time.time() - t0, 1)}s | L{PRIMARY_LAYER} evr={proj.explained_energy_ratio:.4f} rms={proj.global_rms:.5f}", flush=True)
+    print(
+        f"W28_QWEN4_TARGETS_DONE in {round(time.time() - t0, 1)}s | "
+        f"L{PRIMARY_LAYER} (dim={HIDDEN_DIM}) evr={proj.explained_energy_ratio:.4f} rms={proj.global_rms:.5f} -> {TGT_PATH}",
+        flush=True,
+    )
 
 
 # ----------------------------------------------------------------------------------------------------------------
-# 4. 2-GPU FP8+LoRA Training (Exact Same Math & HPs as Llama-8B & Qwen3.5-9B!)
+# 2. Mode 2: 2-GPU Balanced FP8+LoRA Training (Exact Same Math & HPs as Llama-8B & Qwen3.5-9B!)
 # ----------------------------------------------------------------------------------------------------------------
 def train_qwen4_b3_dpo(proto: dict[str, Any], units: list[dict[str, Any]], pad_id: int, force: bool = False) -> None:
     lora_out = CKPT_DIR / "B3_s42" / "lora"
@@ -541,12 +386,7 @@ def train_qwen4_arm(proto: dict[str, Any], arm: str, units: list[dict[str, Any]]
     param_groups = [{"params": lora_params, "lr": float(W26.UNIVERSAL_HP["lora_lr"]), "weight_decay": float(W26.UNIVERSAL_HP["lora_weight_decay"])}]
     head_params: list[nn.Parameter] = []
     if use_jepa:
-        wrapper = W28.UniversalAuxCRJEPAWrapper(
-            llm=llm, primary_layer=PRIMARY_LAYER, hidden_dim=HIDDEN_DIM, k_slots=k_slots, latent_dim=latent_dim,
-            predictor_width=int(cfg["predictor_width"]), predictor_blocks=int(cfg["predictor_blocks"]),
-            predictor_heads=int(cfg["predictor_heads"]), predictor_ffn_dim=int(cfg["predictor_ffn_dim"]),
-            predictor_dropout=float(cfg["predictor_dropout"]),
-        ).to(l20_dev)
+        wrapper = _build_qwen4_jepa_wrapper(llm, cfg, k_slots, latent_dim, l20_dev)
         head_params = [wrapper.anchor_query_bias] + list(wrapper.predictor.parameters())
         param_groups.append({"params": head_params, "lr": 1.0e-3, "weight_decay": 1.0e-4})
 
@@ -678,6 +518,35 @@ def train_qwen4_arm(proto: dict[str, Any], arm: str, units: list[dict[str, Any]]
                         flush=True,
                     )
 
+    # Validation latent skill diagnostic for JEPA arms
+    val_lat = None
+    if use_jepa and wrapper is not None:
+        wrapper.eval()
+        ql_tv, _ = C25.load_quasileak_train_val_only(proto)
+        pr = proto["prompts"]
+        vp_map = {}
+        with torch.no_grad():
+            for r in ql_tv["val"]:
+                pl, bl, sl, cl = [], [], [], []
+                for pv, ik in (("orig", "instruction_original"), ("reas", "instruction_reassigned")):
+                    lp = C25.build_internal_prefix_with_doc_bins(
+                        tok, pr["internal_system_prompt"], pr["internal_user_template"], r[ik], r["text"], k_slots=k_slots, max_prefix_len=2048
+                    )
+                    pl.append(lp["prefix_ids"]); bl.append(lp["doc_bin_spans"]); sl.append(lp["slot_valid"]); cl.append(f"quasileak__{r['id']}__{pv}")
+                ml = max(len(x) for x in pl)
+                ii = torch.full((2, ml), pad_id, dtype=torch.long, device=emb_dev)
+                am = torch.zeros((2, ml), dtype=torch.long, device=emb_dev)
+                for bi, x in enumerate(pl):
+                    ii[bi, : len(x)] = torch.tensor(x, dtype=torch.long, device=emb_dev); am[bi, : len(x)] = 1
+                wrapper._capture_active = True
+                wrapper._prefix_bounds = [(0, len(x)) for x in pl]
+                wrapper._doc_bins_batch = bl; wrapper._slot_valid_batch = sl; wrapper._last_r_hat = None
+                _ = wrapper.llm(input_ids=ii, attention_mask=am, use_cache=False)
+                wrapper._capture_active = False
+                rh = wrapper._last_r_hat.float().cpu()
+                vp_map[cl[0]] = rh[0]; vp_map[cl[1]] = rh[1]
+        val_lat = W28._eval_residual_skill(vp_map, r_star_map, bv_map, [(f"quasileak__{r['id']}__orig", f"quasileak__{r['id']}__reas") for r in ql_tv["val"]])
+
     lora_out.parent.mkdir(parents=True, exist_ok=True)
     llm.save_pretrained(lora_out)
     meta = {
@@ -686,6 +555,7 @@ def train_qwen4_arm(proto: dict[str, Any], arm: str, units: list[dict[str, Any]]
         "final_cfpo_loss": round(float(np.mean(cfpo_h[-32:])), 5) if cfpo_h else None,
         "final_cfpo_margin_nats": round(float(np.mean(marg_h[-32:])), 4) if marg_h else None,
         "final_pc_loss": round(float(np.mean(pc_h[-32:])), 5) if pc_h else None,
+        "val_latent_diag": val_lat,
         "peak_vram": _peak_vram_per_gpu(), "elapsed_s": round(time.time() - t0, 1),
         "inference_extra_params": 0,
     }
@@ -697,64 +567,127 @@ def train_qwen4_arm(proto: dict[str, Any], arm: str, units: list[dict[str, Any]]
     gc.collect(); torch.cuda.empty_cache()
 
 
+# ----------------------------------------------------------------------------------------------------------------
+# 3. Mode 3: Native vLLM TP=2 Hot-Swapped LoRA Decoding
+# ----------------------------------------------------------------------------------------------------------------
+def decode_arms_vllm(proto: dict[str, Any], arms: list[str], force: bool = False) -> None:
+    from vllm import LLM, SamplingParams
+    from vllm.lora.request import LoRARequest
+
+    SAN_DIR.mkdir(parents=True, exist_ok=True)
+    todo = [
+        a for a in arms
+        if force or not (SAN_DIR / f"{a}__ql_val_orig.jsonl").exists() or not (SAN_DIR / f"{a}__ql_test_orig.jsonl").exists()
+    ]
+    if not todo:
+        print(f"[SKIP DECODE qwen4_35b] Already decoded: {arms}", flush=True)
+        return
+
+    pr = proto["prompts"]
+    sm = json.loads((ROOT / "reports/week18_data/split_manifest.json").read_text(encoding="utf-8"))
+    ql_tv, _ = C25.load_quasileak_train_val_only(proto)
+    ql = C23.load_quasileak_records(ROOT, sm)
+    tok = load_qwen4_tok()
+    few_shot_prefix = W28._build_few_shot_messages(proto)
+
+    base_arms = [a for a in todo if a in ("B0", "B1")]
+    lora_arms = [a for a in todo if a not in ("B0", "B1")]
+    max_len = 6144 if "B1" in base_arms else 4096
+
+    def _build_items(rows: list[dict[str, Any]], is_fs: bool) -> list[dict[str, Any]]:
+        max_pre = max_len - 1280 - 32
+        out = []
+        for r in rows:
+            bgt = max(64, min(1280, int(1.30 * len(tok.encode(r["text"], add_special_tokens=False)) + 96)))
+            for pv, ik in (("orig", "instruction_original"), ("reas", "instruction_reassigned")):
+                if is_fs:
+                    msgs = list(few_shot_prefix) + [{"role": "user", "content": pr["internal_user_template"].format(policy=r[ik], document=r["text"])}]
+                    ids = W28._format_prompt_ids(tok, msgs, max_pre)
+                else:
+                    ids, _ = C24.build_internal_prefix_ids(tok, pr["internal_system_prompt"], pr["internal_user_template"], r[ik], r["text"], max_prefix_len=max_pre)
+                out.append({"id": r["id"], "policy_view": pv, "prompt_token_ids": ids, "bgt": bgt})
+        return out
+
+    def _run(llm_obj, arm: str, req=None):
+        is_fs = (arm == "B1")
+        for sp_lbl, rows in (("val", ql_tv["val"]), ("test", ql["test"])):
+            po_fp = SAN_DIR / f"{arm}__ql_{sp_lbl}_orig.jsonl"
+            pr_fp = SAN_DIR / f"{arm}__ql_{sp_lbl}_reas.jsonl"
+            if not force and po_fp.exists() and pr_fp.exists():
+                continue
+            its = _build_items(rows, is_fs=is_fs)
+            prompts = [{"prompt_token_ids": x["prompt_token_ids"]} for x in its]
+            params = [SamplingParams(temperature=0.0, max_tokens=x["bgt"]) for x in its]
+            outs = llm_obj.generate(prompts, params, lora_request=req, use_tqdm=False) if req is not None else llm_obj.generate(prompts, params, use_tqdm=False)
+            recs = []
+            for x, o in zip(its, outs):
+                clean, flags = C24.clean_generated_sanitized_text(o.outputs[0].text)
+                recs.append({"id": x["id"], "policy_view": x["policy_view"], "sanitized_text": clean, "is_empty": flags["is_empty"]})
+            C25.write_jsonl(po_fp, [z for z in recs if z["policy_view"] == "orig"])
+            C25.write_jsonl(pr_fp, [z for z in recs if z["policy_view"] == "reas"])
+            sc = E15.score_quasileak(rows, {z["id"]: z for z in recs if z["policy_view"] == "orig"}, {z["id"]: z for z in recs if z["policy_view"] == "reas"}, n_boot=200)
+            print(
+                f"  [vLLM qwen4_35b {arm:11s} {sp_lbl.upper():4s}] JointSel={sc['joint_flip_selectivity_pct']['mean']:5.2f}% "
+                f"Supp={sc['suppress_newly_hidden_group_pct']['mean']:5.2f}% Surf={sc['surface_newly_permitted_group_pct']['mean']:5.2f}%",
+                flush=True,
+            )
+
+    t0 = time.time()
+    vkw: dict[str, Any] = dict(
+        model=MODEL_DIR,
+        tokenizer=TOK_DIR,
+        tensor_parallel_size=2,
+        max_model_len=max_len,
+        gpu_memory_utilization=0.88,
+        enforce_eager=True,
+        disable_custom_all_reduce=True,
+        trust_remote_code=True,
+        limit_mm_per_prompt={"image": 0, "video": 0},
+    )
+    if lora_arms:
+        vkw.update(enable_lora=True, max_lora_rank=16, max_loras=2)
+
+    print(f"\n[S3 DECODE qwen4_35b] Launching vLLM TP=2 for {todo} (enable_lora={bool(lora_arms)})...", flush=True)
+    llm = LLM(**vkw)
+    for a in base_arms:
+        _run(llm, a, req=None)
+    lid = 1
+    for a in lora_arms:
+        lp = CKPT_DIR / f"{a}_s42" / "lora"
+        assert (lp / "adapter_config.json").exists(), f"Missing LoRA for qwen4_35b {a}: {lp}"
+        _run(llm, a, req=LoRARequest(f"w28_qwen4_{a}_{lid}", lid, str(lp)))
+        lid += 1
+    del llm
+    gc.collect()
+    torch.cuda.empty_cache()
+    print(f"W28_QWEN4_DECODE_DONE ({todo}) in {round(time.time() - t0, 1)}s", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--protocol", default="configs/w25_protocol.yaml")
-    ap.add_argument("--max-hours", type=float, default=5.5, help="Hard wall-clock budget for Stage 3 (leaves buffer for decode & archive)")
+    ap.add_argument("--mode", required=True, choices=["cache_targets", "train", "decode", "score_and_report"])
+    ap.add_argument("--arms", default="B2,A1,A2,A1-J,A2-J,A2-J-shuf,A2-J-common,A2-J-diff,B3")
+    ap.add_argument("--force", action="store_true")
+    ap.add_argument("--gpu-release-note", default="QWEN4_STAGE3_RUNNING")
     args = ap.parse_args()
 
-    t_start = time.time()
-    max_sec = float(args.max_hours) * 3600.0
     proto = C25.load_protocol(args.protocol)
-
-    # 1) B0 + B1 zero-shot / few-shot via vLLM TP=2 (always runs first!)
-    decode_arms_vllm(proto, ["B0", "B1"])
-    W28.run_score_and_report(proto, "STAGE3_QWEN4_B0_B1_DONE_CHECKING_LORA_TRAIN")
-
-    # 2) Feasibility smoke test for 2-GPU FP8+LoRA training
-    feas = run_train_feasibility_test()
-    if not feas.get("fit_ok"):
-        print("[S3 STOP] Qwen4-35B-A3B-FP8 2-GPU training did not fit; B0/B1 scores safely preserved.", flush=True)
-        return
-
-    # Check if we have enough time for at least 1 arm + decode (~45 min buffer)
-    if (time.time() - t_start) > (max_sec - 2700):
-        print("[S3 BUDGET] Not enough time left for training; stopping cleanly after B0/B1 + feasibility.", flush=True)
-        return
-
-    # 3) Cache L20 targets & prepare train units
-    cache_qwen4_targets(proto)
-    sm = json.loads((ROOT / "reports/week18_data/split_manifest.json").read_text(encoding="utf-8"))
-    tok = load_qwen4_tok()
-    pad_id = int(tok.pad_token_id)
-    units = W28._prepare_ql_units_with_bins(tok, proto, sm)
-
-    # 4) Train CORE arms first, then decode immediately, then train EXTRA arms while budget allows!
-    trained_core: list[str] = []
-    for arm in CORE_ARMS:
-        if (time.time() - t_start) > (max_sec - 2400):
-            print(f"[S3 BUDGET] Stopping core training before {arm} to preserve decode buffer.", flush=True)
-            break
-        train_qwen4_arm(proto, arm, units, tok, pad_id)
-        trained_core.append(arm)
-
-    if trained_core:
-        decode_arms_vllm(proto, trained_core)
-        W28.run_score_and_report(proto, "STAGE3_QWEN4_CORE_DONE")
-
-    trained_extra: list[str] = []
-    for arm in EXTRA_ARMS:
-        if (time.time() - t_start) > (max_sec - 2400):
-            print(f"[S3 BUDGET] Stopping extra training before {arm} to preserve decode buffer.", flush=True)
-            break
-        train_qwen4_arm(proto, arm, units, tok, pad_id)
-        trained_extra.append(arm)
-
-    if trained_extra:
-        decode_arms_vllm(proto, trained_extra)
-        W28.run_score_and_report(proto, "STAGE3_QWEN4_ALL_COMPLETED_IN_BUDGET")
-
-    print(f"W28_STAGE3_QWEN4_DONE in {round(time.time() - t_start, 1)}s", flush=True)
+    arms = [a.strip() for a in args.arms.split(",") if a.strip()]
+    if args.mode == "cache_targets":
+        cache_qwen4_targets(proto, force=args.force)
+    elif args.mode == "train":
+        sm = json.loads((ROOT / "reports/week18_data/split_manifest.json").read_text(encoding="utf-8"))
+        tok = load_qwen4_tok()
+        pad_id = int(tok.pad_token_id)
+        units = W28._prepare_ql_units_with_bins(tok, proto, sm)
+        for arm in arms:
+            train_qwen4_arm(proto, arm, units, tok, pad_id, force=args.force)
+        print(f"W28_QWEN4_TRAIN_DONE ({arms})", flush=True)
+    elif args.mode == "decode":
+        decode_arms_vllm(proto, arms, force=args.force)
+    else:
+        W28.run_score_and_report(proto, args.gpu_release_note)
 
 
 if __name__ == "__main__":
