@@ -1,0 +1,121 @@
+# Week 30 Frozen Protocol — Final Mechanism Audit & Gated Small-Scale Pilots
+# Strict budget cap: <= 9 mini 100-update jobs, <= 2 GPUs, <= 16 GPU-hours provisional ceiling.
+# Single backbone: Qwen3.5-9B. No automatic scale-up to Train 800 or Test 500 selection.
+week: 30
+protocol_version: w30_audit_and_pilots_v1
+base_repo_commit: "71ac25b322c32de537fb3b70cbc99dfae63552aa"
+
+paths:
+  runs_dir: runs/week30
+  results_dir: results/week30
+  manifests_dir: results/week30/manifests
+  figures_dir: results/week30/figures
+  report_path: reports/week_30_report.md
+
+budget_caps:
+  max_new_jobs: 9
+  max_updates_per_job: 100
+  max_gpus: 2
+  provisional_gpu_hour_ceiling: 16.0
+  stop_after_val200_confirmation: true
+  full_train_800_authorized: false
+  test_selection_authorized: false
+
+backbone:
+  model_key: qwen35_9b
+  display_name: "Qwen3.5-9B"
+  local_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+  loader: "image_text_to_text"
+  layers: 32
+  primary_layer: 16
+  hidden_dim: 4096
+  lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"]
+  exclude_modules: null
+  targets_path: "runs/w28/targets/qwen35_9b/ql_locked_targets.pt"
+  targets_basis_note: "Train-800 SVD basis reused identically across all mini pilots (zero val/test exposure)."
+  vllm_merge_lora: true
+  frozen_checkpoints:
+    A1:   "runs/w28/checkpoints/qwen35_9b/A1_s42/lora"
+    A2:   "runs/w28/checkpoints/qwen35_9b/A2_s42/lora"
+    A1-J: "runs/w28/checkpoints/qwen35_9b/A1-J_s42/lora"
+    A2-J: "runs/w28/checkpoints/qwen35_9b/A2-J_s42/lora"
+  frozen_sanitized_dir: "runs/week29/sanitized/qwen35_9b"
+
+subsets:
+  split_manifest: "reports/week18_data/split_manifest.json"
+  val_screen_target_n: 100
+  val_screen_seed: 3001
+  val_screen_group_key: "profile_id"
+  pilot_train_n: 200
+  pilot_train_seed: 3002
+
+bootstrap:
+  n_resamples: 2000
+  seed: 30
+  cluster_key: "profile_id"
+
+pilot_hyperparameters:
+  epochs: 2
+  eff_batch_views: 8          # 4 pairs/step -> 200 pairs * 2 epochs / 4 = 100 optimizer steps
+  total_steps: 100
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_lr: 1.0e-4
+  lora_weight_decay: 1.0e-2
+  head_lr: 1.0e-3
+  head_weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_frac: 0.05
+  lr_min_mult: 0.10
+  alpha_edit: 1.5
+  alpha_keep: 1.5
+  lambda_cfpo_full: 0.50
+  cfpo_gamma: 1.0
+  cfpo_margin: 0.50
+  lambda_jepa_full: 0.25
+  jepa_beta: 2.0
+  k_slots: 16
+  latent_dim: 256
+  predictor_width: 256
+  predictor_blocks: 2
+  predictor_heads: 4
+  predictor_ffn_dim: 1024
+  predictor_dropout: 0.10
+  # E5 Latent-to-Decision Consistency
+  e5_alpha: 0.50
+  e5_delta_nats: 0.25
+  e5_lambda_link: 0.10
+  # E-A Reciprocal Annealing (T=100, matched cumulative dose sum_C=25.0, sum_J=12.5)
+  ea_const_lambda_cfpo: 0.25
+  ea_const_lambda_jepa: 0.125
+
+e1_probing:
+  layers: [4, 8, 12, 16, 24, 32]
+  arms: ["A1", "A2", "A1-J", "A2-J"]
+  ridge_alpha: 100.0
+  logreg_C: 0.05
+
+e2_patching:
+  alpha: 0.50
+  frozen_shortlist_max: 12
+  mini_taps: [12, 16]
+
+pilot_advancement_gate:
+  # Pragmatic screen vs matched M2 on val_screen (~100 pairs)
+  min_primary_gain_pp: 2.0        # Strict OR JS improves >= +2.0 pp vs M2
+  max_other_primary_drop_pp: 1.0  # The other (JS or Strict) drops <= 1.0 pp vs M2
+  max_component_drop_pp: 2.0      # Suppress, Surface, UnchKeep each drop <= 2.0 pp vs M2
+  require_beat_sham_or_const: true
+  max_survivors_to_val200: 1
+
+pilot_arms:
+  M1:        {family: "mini_ctrl", seed: 42, use_cfpo: false, use_jepa: true,  mode: "standard"}
+  M2:        {family: "mini_ctrl", seed: 42, use_cfpo: true,  use_jepa: true,  mode: "standard"}
+  M3:        {family: "mini_ctrl", seed: 43, use_cfpo: false, use_jepa: true,  mode: "standard"}
+  M4:        {family: "mini_ctrl", seed: 43, use_cfpo: true,  use_jepa: true,  mode: "standard"}
+  E5-Link:   {family: "e5",        seed: 42, use_cfpo: true,  use_jepa: true,  mode: "e5_link"}
+  E5-Sham:   {family: "e5",        seed: 42, use_cfpo: true,  use_jepa: true,  mode: "e5_sham"}
+  E-A-Const: {family: "ea",        seed: 42, use_cfpo: true,  use_jepa: true,  mode: "ea_const"}
+  E-A-C2J:   {family: "ea",        seed: 42, use_cfpo: true,  use_jepa: true,  mode: "ea_c2j"}
+  E-A-J2C:   {family: "ea",        seed: 42, use_cfpo: true,  use_jepa: true,  mode: "ea_j2c"}

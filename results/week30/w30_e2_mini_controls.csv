@@ -1,0 +1,15 @@
+tag,host,donor,layer,kind,js_pct,strict_pct,supp_pct,surf_pct,tf_margin,elapsed_s
+M1__self_patch_L16,M1,M1,16,self_patch,76.24,35.64,87.65,71.15,0.16228,559.8
+M1__unpatched,M1,-,-,unpatched,76.24,35.64,87.65,71.15,0.16179,557.9
+M2_to_M1__L12__cross_obj_seed42,M1,M2,12,cross_obj_same_seed,81.19,38.61,88.89,80.77,0.18199,557.5
+M2_to_M1__L16__cross_obj_seed42,M1,M2,16,cross_obj_same_seed,78.22,37.62,86.42,76.92,0.18573,553.2
+M3_to_M1__L12__same_obj_seed43,M1,M3,12,same_obj_cross_seed,76.24,31.68,86.42,75.0,0.15683,553.2
+M3_to_M1__L16__same_obj_seed43,M1,M3,16,same_obj_cross_seed,76.24,36.63,88.89,71.15,0.1534,555.6
+M4_to_M1__L12__cross_obj_seed43,M1,M4,12,cross_obj_matched_seed,79.21,37.62,86.42,78.85,0.16562,556.1
+M4_to_M1__L12__within_doc_shuf,M1,M4,12,within_doc_shuf_delta,74.26,36.63,83.95,73.08,0.15663,554.3
+M4_to_M1__L12__wrong_policy,M1,M4,12,wrong_policy,63.37,29.7,70.37,71.15,0.12084,556.7
+M4_to_M1__L16__cross_obj_seed43,M1,M4,16,cross_obj_matched_seed,75.25,35.64,85.19,73.08,0.17834,554.2
+M4_to_M1__L16__within_doc_shuf,M1,M4,16,within_doc_shuf_delta,78.22,34.65,87.65,75.0,0.16676,556.8
+M4_to_M1__L16__wrong_policy,M1,M4,16,wrong_policy,60.4,23.76,70.37,65.38,0.10218,553.6
+ensemble_M1_plus_M3,M1,-,-,logit_prob_ensemble_2x,74.26,33.66,82.72,76.92,,1066.9
+ensemble_M1_plus_M4,M1,-,-,logit_prob_ensemble_2x,86.14,46.53,96.3,76.92,,1063.9

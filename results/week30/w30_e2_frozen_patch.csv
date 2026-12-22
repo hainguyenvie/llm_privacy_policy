@@ -1,0 +1,15 @@
+tag,host,donor,layer,kind,js_pct,strict_pct,supp_pct,surf_pct,unch_keep_pct,tf_margin,elapsed_s
+host_A1-J__unpatched,A1-J,-,-,unpatched,92.08,64.36,96.3,90.38,78.57,0.30711,554.4
+A2-J_to_A1-J__L12__matched,A1-J,A2-J,12,matched,94.06,68.32,98.77,90.38,78.57,0.32083,552.2
+A2-J_to_A1-J__L12__wrong_policy,A1-J,A2-J,12,wrong_policy,91.09,61.39,96.3,88.46,78.57,0.28425,553.9
+A2-J_to_A1-J__L12__within_doc_shuf,A1-J,A2-J,12,within_doc_shuf_delta,93.07,65.35,97.53,90.38,78.57,0.30943,556.3
+A2-J_to_A1-J__L16__matched,A1-J,A2-J,16,matched,93.07,62.38,96.3,92.31,78.57,0.33041,553.9
+A2-J_to_A1-J__L16__wrong_policy,A1-J,A2-J,16,wrong_policy,78.22,43.56,76.54,94.23,92.86,0.14064,553.1
+A2-J_to_A1-J__L16__within_doc_shuf,A1-J,A2-J,16,within_doc_shuf_delta,92.08,65.35,97.53,88.46,78.57,0.31032,556.4
+host_A1__unpatched,A1,-,-,unpatched,92.08,56.44,93.83,94.23,82.14,0.28767,553.9
+A1-J_to_A1__L16__matched,A1,A1-J,16,matched,93.07,64.36,95.06,94.23,82.14,0.30535,556.3
+A1-J_to_A1__L16__wrong_policy,A1,A1-J,16,wrong_policy,57.43,24.75,59.26,80.77,89.29,0.07093,551.8
+A1-J_to_A1__L16__within_doc_shuf,A1,A1-J,16,within_doc_shuf_delta,92.08,55.45,93.83,94.23,78.57,0.28059,553.0
+host_A2__unpatched,A2,-,-,unpatched,92.08,54.46,98.77,86.54,89.29,6.41659,549.0
+A2-J_to_A2__L16__matched,A2,A2-J,16,matched,92.08,54.46,98.77,86.54,89.29,6.65138,581.9
+A2-J_to_A2__L16__wrong_policy,A2,A2-J,16,wrong_policy,90.1,29.7,93.83,86.54,92.86,2.85986,601.8

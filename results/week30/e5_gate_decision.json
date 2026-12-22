@@ -1,0 +1,34 @@
+{
+  "e1_l16_signal_present": true,
+  "e2_l16_policy_specific": true,
+  "e2_l16_any_gain_over_host": true,
+  "l16_checks": [
+    {
+      "pair": "A1-J_to_A1__L16__matched",
+      "d_strict_vs_wp": 39.61,
+      "d_js_vs_wp": 35.64,
+      "d_strict_vs_host": 7.92,
+      "d_js_vs_host": 0.99
+    },
+    {
+      "pair": "A2-J_to_A1-J__L16__matched",
+      "d_strict_vs_wp": 18.82,
+      "d_js_vs_wp": 14.85,
+      "d_strict_vs_host": -1.98,
+      "d_js_vs_host": 0.99
+    },
+    {
+      "pair": "A2-J_to_A2__L16__matched",
+      "d_strict_vs_wp": 24.76,
+      "d_js_vs_wp": 1.98,
+      "d_strict_vs_host": 0.0,
+      "d_js_vs_host": 0.0
+    }
+  ],
+  "e5_gate_go": true,
+  "e5_link_vs_m2_screen": {
+    "d_strict_pp": -0.99,
+    "d_js_pp": 0.99,
+    "run_sham": false
+  }
+}
