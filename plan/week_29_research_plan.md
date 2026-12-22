@@ -1,8 +1,8 @@
-# Week 29 Research Plan — Does Hidden-Space Policy Learning Complement Output-Space CFPO?
+# Week 29 Research Plan — Symmetric Complementarity & Mechanism Diagnosis: Output-Space CFPO vs. Hidden-Space CR-JEPA
 
 **Date:** 21 December 2026  
 **Starting point:** Week 28 cross-architecture matrix; Week 26 balance trade-offs; Week 27 representation interventions  
-**Research mode:** Hypothesis-driven ablation and mechanism diagnosis, not a new leaderboard sweep.
+**Research mode:** Hypothesis-driven symmetric ablation and mechanism diagnosis, not a new leaderboard sweep.
 
 ## 1. Research objective and framing
 
@@ -15,15 +15,20 @@ Two principles motivate the current methods:
 
 Balanced SFT is an existing implementation of the first principle in output supervision. CFPO implements the second principle in output-space contrastive supervision. CR-JEPA implements the second principle in the hidden space through paired policy-conditioned representations. They are not necessarily three indispensable contributions.
 
-The Week 29 question is whether an intermediate representation objective supplies information, generalization, or optimization benefits that an output objective alone does not capture.
+The Week 29 question is symmetric: how do output-space counterfactual supervision (CFPO) and hidden-space counterfactual representation supervision (CR-JEPA) relate—does one act as the primary driver while the other complements it (either JEPA primary + CFPO auxiliary, or CFPO primary + JEPA auxiliary), do both provide mutual two-level complementarity, or do they largely overlap so that a simpler single-objective method (paired with an honest side-by-side analysis) is preferable?
+
+### Primary vs. Secondary Metric Priority
+
+- **Primary decision metrics (balanced privacy–utility):** `JointSel` (Joint Flip Selectivity, JS), `Suppress` and `Surface` evaluated jointly side-by-side, `Balanced Flip Pair` (`bal_pair`), and `Strict Paired Compliance` (Section 5.1, which requires both full forbidden removal and permitted/unchanged retention).
+- **Explicit de-emphasis of `AllCues`:** `AllCues` is a suppression-only diagnostic that rewards over-redaction (e.g., Week 28 `B3` achieves `78.11%` `AllCues` on Qwen3.5 while collapsing `Surface` to `69.95%` and `JS` to `78.04%`) and is ambiguous on utility. Log `AllCues` only as a minor secondary/appendix diagnostic; **never use `AllCues` as a primary RQ2 focus, gate, or arm-selection criterion**.
 
 ### Research questions
 
-- **RQ1 — Necessity of balance:** Can uniform SFT + CFPO match or exceed Balanced SFT + CFPO without a privacy/utility trade-off? Does the answer change when JEPA is added?
-- **RQ2 — Complementarity:** Does CR-JEPA add incremental benefit on top of CFPO, especially on cases that CFPO alone fails, rather than merely recovering the same cases?
-- **RQ3 — Mechanism:** Does JEPA learn policy-dependent hidden changes that causally support output decisions? If uniform CR-JEPA is too diffuse, can focusing its differential objective on verified policy-changing source evidence make the two levels more coherent?
+- **RQ1 — Necessity of balance:** Can uniform SFT + CFPO (and/or CR-JEPA) match or exceed Balanced SFT without a privacy/utility trade-off on `JS`, `Suppress`/`Surface`, and `Strict Paired Compliance`?
+- **RQ2 — Symmetric complementarity:** Comparing `CFPO-only`, `CR-JEPA-only`, and `CFPO + CR-JEPA` on the primary balanced metrics (`JS`, `Suppress`/`Surface`, `Strict Paired Compliance`), do the two objectives rescue different failure cases—testing **both directions** (`+JEPA` on top of `CFPO` AND `+CFPO` on top of `JEPA`, plus direct `CFPO-only` vs `JEPA-only` disagreement)—or do they mostly solve the same cases?
+- **RQ3 — Symmetric causal mechanism:** Which supervision (`CR-JEPA`, `CFPO`, or both) builds policy-dependent hidden states that causally support output decisions, and how do their gradients interact? All outcomes are equally valid: (a) JEPA primary + CFPO complementary, (b) CFPO primary + JEPA complementary, (c) mutual two-level synergy, or (d) substantial overlap/no clear additive benefit (in which case simplify and analyze both honestly).
 
-Do not assume any answer in advance. A well-supported negative finding is a valid Week 29 result.
+Do not assume any answer or directional hierarchy in advance. A well-supported simplification or negative complementarity finding is a valid Week 29 result.
 
 ## 2. Evidence motivating the experiments
 
@@ -47,15 +52,16 @@ Values below are **reported measurements**, not new Week 29 runs. Joint Selectiv
 
 Differences above use rounded displayed values; use raw per-example data for inference. Week 28 paired JS intervals for A1 − B2 and A2-J − A2 include zero across architectures. JEPA without CFPO had positive intervals excluding zero for Llama and Qwen3.5. Qwen4's paired suppression increment with JEPA on top of CFPO was +4.36 pp (95% interval [1.69, 7.60]); this is not a significant JS result.
 
-The all-cue metric is especially informative:
+Note on secondary `AllCues` diagnostic (non-primary, over-redaction-sensitive):
 
 | Arm | Llama AllCues | Qwen3.5 AllCues | Qwen4 AllCues |
 |---|---:|---:|---:|
+| B3 (over-redacting DPO) | 74.63 | 78.11 | 77.61 |
 | A2 | 65.67 | 65.17 | 64.68 |
 | A1-J | 71.14 | 77.11 | 78.11 |
 | A2-J | 65.17 | 67.66 | 71.14 |
 
-A1-J exceeds A2-J on this diagnostic for all three architectures. The separately trained A2-J arms also exhibit lower reported latent differential diagnostic S_d than A1-J (Llama .274 to .215; Qwen3.5 .342 to .294; Qwen4 .168 to .112). This is an observation, not proof of gradient conflict or causal hidden-space utility. An aggregate primary-metric win can coexist with weaker exhaustive cue handling.
+Although `A1-J` exceeds `A2-J` on `AllCues` and on the reported latent differential diagnostic `S_d` (Llama .274 to .215; Qwen3.5 .342 to .294; Qwen4 .168 to .112), `B3` also scores high on `AllCues` despite severe surfacing collapse (`69.95%` on Qwen3.5, `78.40%` on Qwen4). Therefore Week 29 treats `AllCues` purely as an auxiliary check and bases RQ2/RQ3 decisions on balanced/joint privacy–utility metrics (`JS`, `Suppress` + `Surface`, `Strict Paired Compliance`) and causal interventions.
 
 ### 2.2 Earlier results that must not be ignored
 
@@ -66,11 +72,12 @@ A1-J exceeds A2-J on this diagnostic for all three architectures. The separately
 
 | Hypothesis | What should be observed? |
 |---|---|
-| H1: Balance is largely redundant once CFPO is present | Uniform CFPO retains privacy and utility relative to balanced CFPO; balancing does not improve actual decision cases |
-| H2: JEPA transfers complementary policy information | Adding JEPA to matched CFPO rescues failures, improves difficult multi-cue cases, and the matched donor effect is policy-specific |
-| H3: CFPO and JEPA mostly teach overlapping decisions | Large JEPA gain without CFPO, small JEPA gain with CFPO, few net rescued cases, weak matched intervention |
-| H4: Joint training dilutes or conflicts with useful hidden signal | Smaller latent differential signal and/or adverse loss-gradient alignment in shared lower trainable layers, especially on relevant examples |
-| H5: JEPA can be made complementary through source-level decision awareness | A targeted JEPA objective improves CFPO more than uniform or shuffled weighting, without harming retention |
+| H1: Balance is largely redundant once CFPO and/or JEPA is present | Uniform variants retain `JS`, `Suppress`/`Surface`, and `Strict Paired Compliance` relative to balanced variants without privacy/utility regression |
+| H2a: Mutual complementarity (or CFPO primary + JEPA auxiliary) | Adding JEPA to matched CFPO produces positive net rescues on `JS` and `Strict Paired Compliance`, and matched JEPA→CFPO patching improves failed pairs via policy-specific hidden signal |
+| H2b: JEPA primary + CFPO auxiliary | JEPA-only already captures strong `JS`, `Surface`, and hidden policy-shift structure; adding CFPO mainly sharpens output decision margins/suppression or trades surfacing for suppression |
+| H3: CFPO and JEPA mostly overlap (no clear additive winner) | Both work well individually over SFT, pairwise disagreement is small/symmetric, net rescue of combining them is near zero, and matched interventions show weak incremental benefit—supporting selecting the simpler method and analyzing both honestly |
+| H4: Joint training dilutes or conflicts with useful hidden/output signal | Reduced `S_d`, adverse gradient cosine alignment in shared lower trainable layers, or surfacing/suppression trade-off when both losses run jointly |
+| H5: Optional targeted refinement (gated Phase 3 only) | Only if Phase 1–2 shows clear hidden signal diluted by uniform anchor weighting, a decision-aware JEPA loss improves the combined arm over uniform and shuffled controls without harming `Surface` |
 
 H3 and H4 may coexist; gradient disagreement or reduced S_d alone is insufficient to establish either.
 
@@ -127,45 +134,50 @@ Report point estimates and 95% paired profile-cluster bootstrap intervals (at le
 
 ### Selection rule for balance
 
-Use pre-declared **practical screening margins**, not universal scientific thresholds: flag a possible utility loss if surface/AllCues fall by more than 2 pp, and a material JS loss if more than 1 pp; inspect suppression and strict compliance separately. If a uniform variant has no material observed loss and comparable or better strict compliance/retention, retain it as the simpler candidate for confirmation. If intervals allow meaningful harm, label the conclusion uncertain. If there is a measurable trade-off, keep both conditions for the mechanism stage. Do not claim non-inferiority merely because p > .05.
+Use pre-declared **practical screening margins**, not universal scientific thresholds: flag a possible utility loss if `Surface` or `Strict Paired Compliance` falls by more than 2 pp, and a material `JS` loss if more than 1 pp; inspect `Suppress` and `Surface` jointly (do not screen on `AllCues`). If a uniform variant has no material observed loss and comparable or better strict compliance/retention, retain it as the simpler candidate for confirmation. If intervals allow meaningful harm, label the conclusion uncertain. If there is a measurable trade-off, keep both conditions for the mechanism stage. Do not claim non-inferiority merely because p > .05.
 
 Before a cross-dataset claim that balance can be removed, validate the selected uniform/balanced CFPO pair on Privasis-Zero, RedacBench, and PEEP using their existing partition, policy semantics, native metrics, and valid pair construction. No synthetic counterfactual labels where the dataset cannot support them. This extension is a gated confirmation, not part of the six initial jobs.
 
-## 5. Phase 2 — Explain what JEPA actually adds
+## 5. Phase 2 — Symmetric Diagnosis: What Do CFPO and CR-JEPA Each Add?
 
 These analyses are more important than another aggregate score table. Run on validation and use existing or Phase 1 checkpoints; no new training required for the basic diagnostics.
 
-### 5.1 Pair-level rescue/harm analysis
+### 5.1 Symmetric pair-level rescue/harm analysis
 
-For each matched J/non-J pair (both with and without CFPO), compare predictions from the identical source/profile and policy pair.
+Evaluate **all three symmetric comparisons** on identical source/profile and policy pairs using `JS` and `Strict Paired Compliance` (plus `Suppress`/`Surface` breakdown; `AllCues` logged only in appendix):
+1. **Adding JEPA to CFPO** (`A2 → A2-J`, `U-C → U-CJ`) and **adding JEPA to SFT** (`A1 → A1-J`, `B2 → U-J`).
+2. **Adding CFPO to JEPA** (`A1-J → A2-J`, `U-J → U-CJ`) and **adding CFPO to SFT** (`A1 → A2`, `B2 → U-C`).
+3. **Direct head-to-head (`CFPO-only` vs `JEPA-only`):** `A2` vs `A1-J` and `U-C` vs `U-J` — measuring how many pairs *only* CFPO solves vs *only* JEPA solves.
 
-| Base result | +JEPA result | Meaning |
+| Model A (base) | Model B (added / alternate) | Meaning |
 |---|---|---|
-| Fail | Pass | Rescue |
-| Pass | Fail | Harm |
+| Fail | Pass | Rescue by B |
+| Pass | Fail | Harm by B (or solved only by A) |
 | Pass | Pass | Both succeed |
 | Fail | Fail | Remaining headroom |
 
-Report counts, rescue rate among base failures, harm rate among base successes, net rescue on all eligible pairs, and the oracle union of passes as a **diagnostic upper bound**, never as a deployable method. Contrast JS with an explicitly separate strict metric.
+Report counts, rescue rate among base failures, harm rate among base successes, net rescue on all eligible pairs, and the oracle union of passes as a **diagnostic upper bound**, never as a deployable method. Contrast `JS` with `Strict Paired Compliance` and explicit `Suppress` / `Surface` trade-offs.
 
-The strict metric must require both views to satisfy all annotated forbidden cue removals and permitted group retention, including unchanged-policy groups where verifiable labels exist. The original JS can succeed when only part of a forbidden group is removed or only changed groups are checked; preserve its implementation and name. Strict compliance is benchmark-label compliance, not a guarantee against all possible semantic or inferential privacy leakage.
+The strict metric (`Strict Paired Compliance`) must require both views to satisfy all annotated forbidden cue removals **and** permitted/unchanged group retention where verifiable labels exist—preventing over-redaction from inflating scores (unlike `AllCues`). Preserve the original `JS` implementation and name. Strict compliance is benchmark-label compliance, not a guarantee against all possible semantic or inferential privacy leakage.
 
-Inspect cohort results by train-fixed bins of number of affected cues, spread across source anchors, policy flip direction, unchanged contexts, and cue type when supported. Record counts and overlaps; explicitly label unsupported cohorts. Show representative anonymized rescue and harm examples, with exact policy differences and evaluator decisions, not just successful cherry-picked cases.
+Inspect cohort results by train-fixed bins of policy flip direction (`HIDE→KEEP` vs `KEEP→HIDE`), unchanged contexts, number of affected cues, spread across source anchors, and cue type when supported. Record counts and overlaps; explicitly label unsupported cohorts. Show representative anonymized rescue and harm examples for **both** directions (`+JEPA` and `+CFPO`), with exact policy differences and evaluator decisions, not just successful cherry-picked cases.
 
 Use paired profile bootstrap intervals and report actual validation denominators; the previously reported 296 eligible diagnostic test pairs must not be silently used as the validation count. Distinguish per-view marginal metrics from pair-weighted metrics.
 
-### 5.2 Matched representation intervention (diagnostic only)
+### 5.2 Symmetric matched representation intervention (diagnostic only)
 
-The Week 27 donor comparison did not isolate JEPA. Correct that confound:
+The Week 27 donor comparison did not isolate a single objective. Correct that confound **in both directions**:
 
-- On A2 hosts use A2-J donors; on A1 hosts use A1-J donors. If available, on U-C hosts use U-CJ donors. Match architecture, training setup and weighting condition.
+- **JEPA-donor → non-JEPA host (isolates hidden effect of JEPA):** `A2-J → A2`, `A1-J → A1`, and `U-CJ → U-C`.
+- **CFPO-donor → non-CFPO host (isolates hidden effect of CFPO):** `A2-J → A1-J`, `A2 → A1`, and `U-CJ → U-J`.
+- Match architecture, training setup, and SFT weighting condition in every pair.
 - Use native hidden residual stream states from the same policy/source prefix, not JEPA prediction-head outputs. Interpolate host and donor states only at the exact matching source prefix positions; do not patch output tokens, padding, unrelated positions or arbitrary mismatched sequences.
 - Primary alpha=.5. Use L12 and L16, plus L24 as a later comparison if valid in the architecture. Verify layer indexing/native semantics and tensor dimensions. Include unpatched host, self-patch, source- and policy-matched donor, wrong-policy donor from the same source, and shuffled/norm-matched donor controls where mapping is valid. Record mismatches/exclusions.
 - Verify alpha=0 and self-patch reproduce clean decoding. Patch prefill only with ordinary cache handling, then perform the same native greedy generation and frozen evaluation. Choose layers before observing Week 29 results; treat layer-specific comparisons as exploratory.
-- At each layer measure JS, strict compliance, AllCues, suppression, retention and teacher-forced signed policy margins on the same targets. Compare donor benefit on baseline-failed versus successful pairs. Report wrong-policy signed effects and controls, not merely absolute changes.
+- At each layer measure `JS`, `Strict Paired Compliance`, `Suppress`, `Surface`, and teacher-forced signed policy margins on the same targets (log `AllCues` only as appendix). Compare donor benefit on baseline-failed versus successful pairs. Report wrong-policy signed effects and controls, not merely absolute changes.
 - Report memory/runtime overhead for this diagnostic. Never present the patch as an inference-time requirement of the proposed single-model method.
 
-A matched correct-policy donor effect larger than self/shuffled controls, combined with wrong-policy sensitivity, is stronger evidence of mediation than a gain in S_d alone. It is still an intervention on particular representations, not a complete mechanistic proof.
+A matched correct-policy donor effect larger than self/shuffled controls, combined with wrong-policy sensitivity, provides direct causal mediation evidence for whichever objective (JEPA, CFPO, or both) produced those hidden states. Comparing both patch directions reveals symmetrically whether hidden representation gains come primarily from JEPA, from CFPO, from both, or from neither.
 
 ### 5.3 Gradient and representation diagnostics
 
@@ -231,12 +243,13 @@ No Candidate B jobs without review of Candidate A or a clear Phase 2 reason for 
 
 Select on validation under the frozen metric contract; evaluate the selected frozen configurations on the reused diagnostic test at most once for the Week 29 audit if needed. Clearly distinguish that audit from fresh confirmation. Require per-seed results, paired uncertainty, and independently held-out profiles for a strong generalization claim. Document unavailable fresh data or unsupported dataset metrics rather than filling them with imputed values.
 
-### Possible paper narratives (choose after evidence)
+### Possible paper narratives (symmetric — choose strictly after evidence)
 
-1. **Complementary two-level policy learning:** output CFPO optimizes correct disclosure decisions; intermediate CR-JEPA develops policy-conditioned changes that independently improve difficult decisions. This requires replicated incremental and mechanism evidence.
-2. **Unified decision-aware change learning:** an intermediate differential objective concentrated on policy-relevant evidence supports the final decision objective more effectively than uniform JEPA. This requires the targeted vs uniform vs shuffled comparison and replication, not just a favorable point estimate.
-3. **Simpler output-space method:** if CFPO explains nearly all robust gains and hidden supervision adds no reliable value, make CFPO the main method and explain overlap/limitations of JEPA; retain JEPA as a diagnostic or negative finding.
-4. **Balance as a conditional training choice:** if balance is unnecessary for the final CFPO/JEPA configuration, move it to ablation rather than a contribution. If it is necessary for another privacy/utility regime, report its role and trade-offs honestly.
+1. **Mutual two-level complementarity (`CFPO + CR-JEPA`):** output CFPO and intermediate CR-JEPA rescue complementary failure modes on `JS` / `Strict Paired Compliance`, with matched hidden-state intervention verifying policy-specific mediation.
+2. **Hidden-first (`CR-JEPA` primary, `CFPO` secondary/auxiliary):** `CR-JEPA` drives the core generalization and surfacing/suppression balance at ~1× SFT cost, while `CFPO` acts as an optional output-margin sharpener (or is unnecessary once `CR-JEPA` is present).
+3. **Output-first (`CFPO` primary, `CR-JEPA` secondary/diagnostic):** `CFPO` explains most robust output-level gains, while `CR-JEPA` is an auxiliary enhancer (especially on larger MoE models) or retained as a mechanistic diagnostic.
+4. **Overlapping / regime-dependent alternatives (honest comparative analysis):** neither objective adds a clear universal increment over the other across architectures; simplify to the cleanest single-objective method and analyze both mechanisms (compute cost, privacy–utility balance, architecture sensitivity) transparently as a scientific finding.
+5. **Balance as a conditional training choice:** if uniform SFT matches balanced SFT under CFPO/JEPA, move balancing to ablation rather than a core contribution; if balancing protects a specific privacy/utility regime (e.g., Privasis/PEEP), report that trade-off honestly.
 
 Do not claim that the method learns policy semantics from an aggregate benchmark score alone; relate paired changes, retention of unchanged information, controlled interventions and robustness.
 

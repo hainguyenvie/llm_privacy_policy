@@ -1,0 +1,222 @@
+# Week 29 Frozen Research Protocol — Symmetric Complementarity & Mechanism Diagnosis:
+# Output-Space CFPO vs. Hidden-Space CR-JEPA (Phase 0 -> Phase 1 -> Phase 2 -> STOP for Review)
+week: 29
+protocol_version: w29_symmetric_v1
+base_repo_commit: "da5312d"
+reporting_contract: symmetric_factual_separate_verdicts
+
+paths:
+  runs_dir: runs/week29
+  manifests_dir: runs/week29/manifests
+  checkpoints_dir: runs/week29/checkpoints
+  sanitized_dir: runs/week29/sanitized
+  diagnostics_dir: runs/week29/diagnostics
+  report_path: reports/week29_report.md
+  report_data_dir: reports/week29_data
+
+execution_contract:
+  stage_order: [phase0_audit_and_tests, phase1_factorial, phase2_symmetric_diagnostics, report_and_stop]
+  primary_decision_split: val
+  historical_test_label: REUSED_DIAGNOSTIC_TEST
+  tune_against_test: false
+  stop_after_phase2: true
+  phase3_authorized: false
+  qwen4_authorized_in_w29_initial: false
+  extra_seeds_authorized_in_w29_initial: false
+
+seed: 42
+bootstrap:
+  n_resamples: 2000
+  seed: 25
+  cluster_key: profile_id
+
+dataset:
+  name: quasileak
+  split_manifest: reports/week18_data/split_manifest.json
+  expected_split_manifest_sha256_prefix: "5bf5e139f99de046"
+  raw_train_file: data/w15/raw/quasileak/data/qlb/train.jsonl.gz
+  expected_raw_train_sha256_prefix: "773e7386460f639c"
+  reused_test_file: data/w15/prepared/quasileak_shift.jsonl
+  expected_reused_test_sha256_prefix: "40d3df0e9dfa4c29"
+  n_train_pairs: 800
+  n_val_pairs: 200
+  n_val_profiles: 70
+  n_reused_test_pairs: 500
+  n_reused_test_profiles: 100
+  independent_fresh_holdout_available: false
+
+metrics:
+  primary:
+    - joint_sel_pct
+    - suppress_pct
+    - surface_pct
+    - balanced_flip_pct
+    - strict_paired_compliance_pct
+  appendix_only:
+    - allcues_pct
+  allcues_policy: >-
+    De-emphasized because AllCues is a suppression-only diagnostic that rewards over-redaction
+    (e.g., B3 DPO scores high AllCues while collapsing Surface). Log only in secondary/appendix tables;
+    never use as a primary RQ2 criterion, selection gate, or screening threshold.
+  practical_screening_margins:
+    max_surface_or_strict_drop_pp: 2.0
+    max_js_drop_pp: 1.0
+
+hyperparameters:
+  # Exact frozen hyperparameters matched to historical controls (zero tuning in Phase 1)
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_lr: 1.0e-4
+  lora_weight_decay: 1.0e-2
+  head_lr: 1.0e-3
+  head_weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_frac: 0.05
+  lr_min_mult: 0.10
+  epochs: 2
+  eff_batch_views: 8
+  max_train_seq_len: 2816
+  max_new_tokens_cap: 1280
+  source_len_multiplier: 1.30
+  source_len_margin: 96
+  alpha_edit: 1.5
+  alpha_keep: 1.5
+  unknown_copy_weight: 0.25
+  boundary_pad: 1
+  lambda_cfpo: 0.50
+  cfpo_gamma: 1.0
+  cfpo_margin: 0.50
+  lambda_jepa: 0.25
+  jepa_beta: 2.0
+  k_slots: 16
+  latent_dim: 256
+  predictor_width: 256
+  predictor_blocks: 2
+  predictor_heads: 4
+  predictor_ffn_dim: 1024
+  predictor_dropout: 0.10
+  decode_temperature: 0.0
+  inference_extra_params: 0
+
+models:
+  llama8b:
+    display_name: "Llama-3.1-8B-Instruct"
+    repo_id: "meta-llama/Llama-3.1-8B-Instruct"
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    params: "8B"
+    layers: 32
+    arch: "Dense Transformer"
+    loader: "causal_lm"
+    local_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    primary_layer: 16
+    hidden_dim: 4096
+    # Phase 0 Audit Finding: B2, A1, A2 (W26) and A2-J (W27) all trained with 4 attn LoRA modules.
+    # Historical W28 llama8b A1-J accidentally used 7 modules (MLP+Attn).
+    # Week 29 pins 4 modules to match B2/A1/A2/A2-J and adds 1 matched 4-module A1-J control rerun!
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    exclude_modules: null
+    targets_path: "runs/w25/targets/BB2/w25_locked_targets.pt"
+    expected_targets_sha256_prefix: "929b18669d42083a"
+    vllm_tp: 1
+    vllm_merge_lora: false
+    reusable_matched_controls:
+      B2:
+        lora: "runs/w26/checkpoints/BB2/quasileak/A0-Uni_s42_full/lora"
+        sanitized_prefix: "runs/w28/sanitized/llama8b/B2"
+      A1:
+        lora: "runs/w26/checkpoints/BB2/quasileak/A1-Bal_s42_full/lora"
+        sanitized_prefix: "runs/w28/sanitized/llama8b/A1"
+      A2:
+        lora: "runs/w26/checkpoints/BB2/quasileak/A2-CFPO_s42_full/lora"
+        sanitized_prefix: "runs/w28/sanitized/llama8b/A2"
+      A2-J:
+        lora: "runs/w27/checkpoints/BB2/quasileak/A2-CFPO-JEPA_s42_full/lora"
+        sanitized_prefix: "runs/w28/sanitized/llama8b/A2-J"
+    historical_unmatched_audit_only:
+      A1-J_w28_7mod:
+        lora: "runs/w28/checkpoints/llama8b/A1-J_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/llama8b/A1-J"
+        deviation_note: "Trained with 7 LoRA modules (q/k/v/o + gate/up/down) vs 4 modules in B2/A1/A2/A2-J."
+    new_train_arms: ["U-C", "U-J", "U-CJ", "A1-J"]
+
+  qwen35_9b:
+    display_name: "Qwen3.5-9B"
+    repo_id: "Qwen/Qwen3.5-9B"
+    revision: "local_pinned_w28"
+    params: "9.65B"
+    layers: 32
+    arch: "Hybrid DeltaNet + Attention"
+    loader: "image_text_to_text"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    primary_layer: 16
+    hidden_dim: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"]
+    exclude_modules: null
+    targets_path: "runs/w28/targets/qwen35_9b/ql_locked_targets.pt"
+    expected_targets_sha256_prefix: "d7ad1b35a45902e1"
+    vllm_tp: 1
+    vllm_merge_lora: true
+    reusable_matched_controls:
+      B2:
+        lora: "runs/w28/checkpoints/qwen35_9b/B2_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/qwen35_9b/B2"
+      A1:
+        lora: "runs/w28/checkpoints/qwen35_9b/A1_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/qwen35_9b/A1"
+      A2:
+        lora: "runs/w28/checkpoints/qwen35_9b/A2_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/qwen35_9b/A2"
+      A1-J:
+        lora: "runs/w28/checkpoints/qwen35_9b/A1-J_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/qwen35_9b/A1-J"
+      A2-J:
+        lora: "runs/w28/checkpoints/qwen35_9b/A2-J_s42/lora"
+        sanitized_prefix: "runs/w28/sanitized/qwen35_9b/A2-J"
+    historical_unmatched_audit_only: {}
+    new_train_arms: ["U-C", "U-J", "U-CJ"]
+
+factorial_arms:
+  B2:   {use_bal: false, use_cfpo: false, use_jepa: false, label: "Uniform SFT"}
+  U-C:  {use_bal: false, use_cfpo: true,  use_jepa: false, label: "Uniform SFT + CFPO"}
+  U-J:  {use_bal: false, use_cfpo: false, use_jepa: true,  label: "Uniform SFT + CR-JEPA"}
+  U-CJ: {use_bal: false, use_cfpo: true,  use_jepa: true,  label: "Uniform SFT + CFPO + CR-JEPA"}
+  A1:   {use_bal: true,  use_cfpo: false, use_jepa: false, label: "Balanced SFT"}
+  A2:   {use_bal: true,  use_cfpo: true,  use_jepa: false, label: "Balanced SFT + CFPO"}
+  A1-J: {use_bal: true,  use_cfpo: false, use_jepa: true,  label: "Balanced SFT + CR-JEPA"}
+  A2-J: {use_bal: true,  use_cfpo: true,  use_jepa: true,  label: "Balanced SFT + CFPO + CR-JEPA"}
+
+phase2_diagnostics:
+  rescue_harm_pairs:
+    add_jepa:
+      - ["A2", "A2-J"]
+      - ["U-C", "U-CJ"]
+      - ["A1", "A1-J"]
+      - ["B2", "U-J"]
+    add_cfpo:
+      - ["A1-J", "A2-J"]
+      - ["U-J", "U-CJ"]
+      - ["A1", "A2"]
+      - ["B2", "U-C"]
+    head_to_head:
+      - ["A2", "A1-J"]
+      - ["U-C", "U-J"]
+  matched_intervention:
+    alpha: 0.5
+    primary_layers: [12, 16]
+    exploratory_late_layer: 24
+    jepa_donor_pairs:
+      - {donor: "A2-J", host: "A2", flagship: true}
+      - {donor: "A1-J", host: "A1", flagship: false}
+      - {donor: "U-CJ", host: "U-C", flagship: true}
+    cfpo_donor_pairs:
+      - {donor: "A2-J", host: "A1-J", flagship: true}
+      - {donor: "A2",   host: "A1",   flagship: false}
+      - {donor: "U-CJ", host: "U-J",  flagship: true}
+  gradient_diagnostics:
+    n_fixed_train_pairs: 16
+    snapshot_steps: [50, 200, 380]
+    layer_bands:
+      L1_8: [1, 8]
+      L9_12: [9, 12]
+      L13_16: [13, 16]

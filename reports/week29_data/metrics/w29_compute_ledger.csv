@@ -1,0 +1,17 @@
+model_key,arm,source,opt_steps,n_fwd_bwd_passes,total_seq_tokens,n_cfpo_active,n_cfpo_skipped,elapsed_s,peak_vram_gb
+llama8b,B2,reused_matched_control,400,reused_not_logged,reused_not_logged,,,2095.31,19.1
+llama8b,U-C,w29_new_run,400,3200,10581804,3200,0,6082.2,20.18
+llama8b,U-J,w29_new_run,400,1600,5290902,0,0,3421.3,21.33
+llama8b,U-CJ,w29_new_run,400,3200,10581804,3200,0,6468.2,21.25
+llama8b,A1,reused_matched_control,400,reused_not_logged,reused_not_logged,,,2102.21,19.1
+llama8b,A2,reused_matched_control,400,reused_not_logged,reused_not_logged,,,3710.73,19.15
+llama8b,A1-J,w29_new_run,400,1600,5290902,0,0,3411.8,21.33
+llama8b,A2-J,reused_matched_control,400,reused_not_logged,reused_not_logged,,,6174.96,20.22
+qwen35_9b,B2,reused_matched_control,400,reused_not_logged,reused_not_logged,,,4421.5,26.76
+qwen35_9b,U-C,w29_new_run,400,3200,10642920,3200,0,8547.9,26.75
+qwen35_9b,U-J,w29_new_run,400,1600,5321460,0,0,4475.4,28.42
+qwen35_9b,U-CJ,w29_new_run,400,3200,10642920,3200,0,9063.0,28.37
+qwen35_9b,A1,reused_matched_control,400,reused_not_logged,reused_not_logged,,,4412.7,26.76
+qwen35_9b,A2,reused_matched_control,400,reused_not_logged,reused_not_logged,,,8518.0,26.75
+qwen35_9b,A1-J,reused_matched_control,400,reused_not_logged,reused_not_logged,,,4447.3,28.42
+qwen35_9b,A2-J,reused_matched_control,400,reused_not_logged,reused_not_logged,,,8530.2,28.37
