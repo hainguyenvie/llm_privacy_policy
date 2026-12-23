@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="354" viewBox="0 0 1120 354" role="img" aria-labelledby="title desc">
+<title id="title">A single document under two policies</title><desc id="desc">Only the city changes. Occupation and graduation year are kept. The workplace is hidden in both views.</desc>
+<rect x="0" y="0" width="1120" height="354" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="30" y="38" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="26" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">One document, two disclosure policies</text>
+<text x="892" y="36" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" text-anchor="start" fill="#4e6073">ILLUSTRATIVE EXAMPLE</text>
+<rect x="30" y="60" width="1060" height="74" rx="8" fill="#f3f6f8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="49.00,75.00 72.00,75.00 83.00,86.00 83.00,118.00 49.00,118.00 49.00,75.00" fill="#ffffff" stroke="#192d44" stroke-width="2.2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="72.00,75.00 72.00,86.00 83.00,86.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="56.00,93.00 75.00,93.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="56.00,101.00 70.00,101.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="56.00,109.00 73.00,109.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="102" y="104" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="23" font-weight="400" font-style="normal" text-anchor="start" fill="#192d44">John is a doctor. He lives in Hanoi, works at Hospital A, and graduated in 2018.</text>
+<text x="392" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#4e6073">Occupation</text>
+<text x="584" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#4e6073">City</text>
+<text x="786" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#4e6073">Workplace</text>
+<text x="992" y="170" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#4e6073">Graduation</text>
+<rect x="487" y="143" width="194" height="175" rx="9" fill="none" stroke="#2959ae" stroke-width="1.8" stroke-dasharray="5 5"/>
+<text x="32" y="206" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="start" fill="#2959ae">Policy A</text>
+<text x="32" y="229" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="start" fill="#4e6073">Hide city and workplace</text>
+<rect x="305" y="186" width="174" height="54" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="333.00,211.00 338.00,216.00 347.00,205.00" fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">doctor</text>
+<rect x="497" y="186" width="174" height="54" rx="6" fill="#fcece2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="526.00,204.00 538.00,216.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="538.00,204.00 526.00,216.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="594" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#b64922">HIDE</text>
+<rect x="699" y="186" width="174" height="54" rx="6" fill="#fcece2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="728.00,204.00 740.00,216.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="740.00,204.00 728.00,216.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#b64922">HIDE</text>
+<rect x="905" y="186" width="174" height="54" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="933.00,211.00 938.00,216.00 947.00,205.00" fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1003" y="219" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">2018</text>
+<text x="32" y="274" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="start" fill="#2959ae">Policy B</text>
+<text x="32" y="297" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="start" fill="#4e6073">Hide workplace only</text>
+<rect x="305" y="254" width="174" height="54" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="333.00,279.00 338.00,284.00 347.00,273.00" fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="403" y="287" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">doctor</text>
+<rect x="497" y="254" width="174" height="54" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="525.00,279.00 530.00,284.00 539.00,273.00" fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="595" y="287" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">Hanoi</text>
+<rect x="699" y="254" width="174" height="54" rx="6" fill="#fcece2" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="728.00,272.00 740.00,284.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="740.00,272.00 728.00,284.00" fill="none" stroke="#b64922" stroke-width="2.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="796" y="287" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#b64922">HIDE</text>
+<rect x="905" y="254" width="174" height="54" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="933.00,279.00 938.00,284.00 947.00,273.00" fill="none" stroke="#00796c" stroke-width="2.7" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1003" y="287" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">2018</text>
+<text x="584" y="341" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">Only the city changes</text>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="351" viewBox="0 0 1120 351" role="img" aria-labelledby="title desc">
+<title id="title">Counterfactual output supervision</title><desc id="desc">For a policy B target, compare one city span under both policies with identical teacher-forced context. The paired example is illustrative.</desc>
+<rect x="0" y="0" width="1120" height="351" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="28" y="38" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="26" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">CFPO on a policy-sensitive span</text>
+<text x="889" y="36" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="700" font-style="normal" text-anchor="start" fill="#4e6073">ILLUSTRATIVE EXAMPLE</text>
+<text x="32" y="84" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">Target under B</text>
+<rect x="235" y="54" width="853" height="46" rx="5" fill="#f3f6f8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="590" y="54" width="67" height="46" rx="5" fill="#f1eafa" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="581" y="84" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" font-style="normal" text-anchor="end" fill="#4e6073">John is a doctor, lives in</text>
+<text x="623" y="84" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#7745a2">Hanoi</text>
+<text x="655" y="84" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="400" font-style="normal" text-anchor="start" fill="#4e6073">, and graduated in 2018.</text>
+<polyline points="590.00,107.00 590.00,115.00 657.00,115.00 657.00,107.00" fill="none" stroke="#7745a2" stroke-width="2.1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="622" y="140" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="700" font-style="normal" text-anchor="middle" fill="#7745a2">Decision mask D</text>
+<rect x="29" y="166" width="241" height="48" rx="6" fill="#f1eafa" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="149" y="197" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="middle" fill="#7745a2">B   /   City allowed</text>
+<polyline points="272.00,190.00 303.50,190.00" fill="none" stroke="#7745a2" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300.04,185.56 309.00,190.00 300.04,194.44 300.04,185.56" fill="#7745a2" stroke="#7745a2" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="166" width="280" height="48" rx="5" fill="#f3f6f8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="452" y="197" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Same prefix and target</text>
+<polyline points="594.00,190.00 626.50,190.00" fill="none" stroke="#7745a2" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623.04,185.56 632.00,190.00 623.04,194.44 623.04,185.56" fill="#7745a2" stroke="#7745a2" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="733" y="197" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="21" font-weight="400" font-style="italic" text-anchor="middle" fill="#7745a2">log P(“Hanoi” | B, …)</text>
+<polyline points="847.00,190.00 867.00,190.00 867.00,220.00" fill="none" stroke="#4e6073" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="29" y="228" width="241" height="48" rx="6" fill="#e9effc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="149" y="259" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">A   /   City restricted</text>
+<polyline points="272.00,252.00 303.50,252.00" fill="none" stroke="#2959ae" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="300.04,247.56 309.00,252.00 300.04,256.44 300.04,247.56" fill="#2959ae" stroke="#2959ae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="312" y="228" width="280" height="48" rx="5" fill="#f3f6f8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="452" y="259" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Same prefix and target</text>
+<polyline points="594.00,252.00 626.50,252.00" fill="none" stroke="#2959ae" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="623.04,247.56 632.00,252.00 623.04,256.44 623.04,247.56" fill="#2959ae" stroke="#2959ae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="733" y="259" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="21" font-weight="400" font-style="italic" text-anchor="middle" fill="#2959ae">log P(“Hanoi” | A, …)</text>
+<polyline points="847.00,252.00 867.00,252.00 867.00,220.00" fill="none" stroke="#4e6073" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="867.00,220.00 896.50,220.00" fill="none" stroke="#4e6073" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="893.04,215.56 902.00,220.00 893.04,224.44 893.04,215.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="905" y="166" width="183" height="110" rx="8" fill="#e1f4ee" stroke="#00796c" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="996" y="200" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">Increase the</text>
+<text x="996" y="223" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">log-probability</text>
+<text x="996" y="248" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">gap  B − A</text>
+<polyline points="29.00,296.00 1089.00,296.00" fill="none" stroke="#d2dce4" stroke-width="1.5" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="560" y="330" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">One direction shown. The paired loss also scores the target under A with the policies reversed.</text>
+</svg>

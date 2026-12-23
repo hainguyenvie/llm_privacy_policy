@@ -8,6 +8,8 @@
 
 Phạm vi: CR-JEPA, balanced decision supervision và CFPO; tổng hợp thực nghiệm đến Week 30. Tài liệu phục vụ thảo luận hướng paper và thiết kế thí nghiệm trước khi chốt kết luận, không phải bản manuscript đã hoàn tất.
 
+**Xem nhanh** · [Pipeline A1-J](#44-sơ-đồ-phương-pháp) · [Hình học residual](figures/02_residual_geometry.svg) · [Dịch chuyển hidden state](figures/09_displacement.svg) · [Activation patching](figures/10_anchor_patching.svg)
+
 ## Mục lục
 
 1. [Tóm tắt định hướng](#1-tóm-tắt-định-hướng)
@@ -55,6 +57,10 @@ Giả sử một trợ lý phải gửi bản tóm tắt tài liệu tới một
 | Kết quả đúng theo B | John is a doctor, lives in Hanoi, and graduated in 2018. |
 
 Ví dụ chỉ nhằm giải thích cơ chế, không phải mẫu kết quả benchmark. Cùng một thông tin “Hanoi” có thể phải ẩn hoặc được giữ, tùy nhu cầu. Xóa hết có thể giảm nguy cơ leak, nhưng làm utility thấp và có thể vi phạm yêu cầu giữ thông tin. Giữ hết thì utility cao, nhưng có nguy cơ vi phạm privacy. Hệ thống phải phân biệt đúng hai việc.
+
+![Cùng tài liệu, hai chính sách chia sẻ](figures/01_policy_pair.svg)
+
+**Hình 1. Cùng tài liệu, hai chính sách chia sẻ.** Chỉ quyết định về nơi ở thay đổi. Giữ nghề nghiệp và năm tốt nghiệp giúp duy trì giá trị của văn bản. Nơi làm việc phải được ẩn trong cả hai trường hợp. Đây là ví dụ minh họa.
 
 Đặt tài liệu gốc là $x$, quy tắc privacy là $p$, và đầu ra chuẩn là $y_p^*$. Model học phân phối:
 
@@ -111,6 +117,10 @@ $$ r_a^*=m^*-d^*,\qquad r_b^*=m^*+d^*. $$
 
 $m^*$ mô tả phần biến đổi chung giữa hai policy, không phải tất cả thông tin giữ nguyên trong văn bản. $d^*$ mô tả phần residual thay đổi theo điều kiện policy. Ví dụ $r_a^*=(2,4)$ và $r_b^*=(6,2)$ thì $m^*=(4,3)$, $d^*=(2,-1)$; cộng/trừ hai thành phần ta thu lại hai residual gốc.
 
+![Hình học của cặp residual](figures/02_residual_geometry.svg)
+
+**Hình 2. Hình học của cặp residual.** Ở bên trái, mỗi mũi tên đi từ biểu diễn gốc tới biểu diễn tham chiếu sau khi áp dụng policy. Ở bên phải, $m$ là trung điểm của hai đầu mút và $d$ là vector từ trung điểm đến đầu mút B. Hệ tọa độ hai chiều dùng ví dụ số ở trên, không phải phép chiếu PCA hay UMAP từ activation thực.
+
 Auxiliary predictor đọc biểu diễn anchor của prefix chứa tài liệu và policy, dự đoán residual và các thành phần tương ứng. Objective chính của CR-JEPA:
 
 $$ \mathcal L_{\mathrm{CR\text{-}JEPA}}=\mathcal L_m+\beta\mathcal L_d,\qquad \beta=2. $$
@@ -120,6 +130,10 @@ $\mathcal L_m$ và $\mathcal L_d$ là loss regression cho common và differentia
 ### 3.3. Bằng chứng cho lựa chọn residual — Week 25, E0
 
 QuasiLeak validation, Llama 3.1 8B, 200 policy pairs, shared anchor coordinates. So sánh cùng loại predictor; S_r đo skill của residual, S_d đo skill thành phần differential. Skill âm nghĩa là thấp hơn reference control của phép đo; không phải tỷ lệ phần trăm accuracy.
+
+![Residual và absolute target trên cùng hệ tọa độ](figures/03_target_skill.svg)
+
+**Hình 3. Residual và absolute target trên cùng hệ tọa độ.** Mỗi hàng so sánh hai target với cùng predictor. Thanh ngang thể hiện khoảng tin cậy 95% của từng ước lượng $S_d$ qua 2.000 lần bootstrap theo profile. Anchor Transformer dùng $\beta=1$ cho phép so sánh này. [Dữ liệu W25](../reports/week25_data/metrics/e0_target_diagnostics.csv).
 
 | Predictor | Target | S_r ↑ | S_d ↑ | Edited S_d ↑ |
 |:--|:--|--:|--:|--:|
@@ -164,6 +178,10 @@ KEEP cần phân biệt với COPY: giữ đúng một thông tin có chủ đí
 
 Giả sử một mẫu có 90 COPY, 5 EDIT, 5 KEEP. Với uniform supervision, tỷ trọng hệ số danh nghĩa là 90%, 5%, 5%. Khi chuẩn hóa từng nhóm và đặt trọng số 1:1,5:1,5, tổng hệ số danh nghĩa thành 25%, 37,5%, 37,5%. Đây là ví dụ toán học, không phải đo gradient thực tế. Cần audit phân bố token và độ lớn/hướng gradient để chứng minh dilution trong thực nghiệm.
 
+![Tỷ trọng hệ số loss theo nhóm token](figures/04_decision_balance.svg)
+
+**Hình 4. Tỷ trọng hệ số loss theo nhóm token.** Với 100 token trong ví dụ và confidence bằng nhau, mỗi token EDIT hoặc KEEP nhận hệ số 0,375 / 5 = 0,075 thay cho 0,01. Mức tăng 7,5 lần chỉ áp dụng cho ví dụ này. Phần kiểm tra gradient ở mục 10.3 dành cho số đo thực nghiệm.
+
 ### 4.2. Balanced decision supervision
 
 Với $G$ là một nhóm token, lấy mean cross-entropy có trọng số confidence:
@@ -189,35 +207,17 @@ CR-JEPA định hình representation; balanced loss cung cấp đường supervi
 
 ### 4.4. Sơ đồ phương pháp
 
-```text
-                       TRAINING
-Document x + policy p ─────────► LLM (LoRA) ─────────► Output logits
-                                 │                      │
-                                 │      decision labels │
-                                 │       COPY/EDIT/KEEP │
-                                 │                      ▼
-                                 │                 Balanced loss
-                                 ▼
-                           Hidden anchors
-                                 │
-                  auxiliary residual predictor
-                                 │
-                  common m  +  differential d
-                                 │
-                    CR-JEPA latent objective
-                                 ▲
-                frozen teacher + masked references
-                       for paired policies
+![Pipeline huấn luyện và suy luận của A1-J](figures/05_training_pipeline.svg)
 
-Optional: CFPO contrast on policy-changing token mask D.
-
-INFERENCE: (x, p) → trained LLM → sanitized output.
-No auxiliary predictor, target extraction or extra forward pass.
-```
+**Hình 5. Pipeline huấn luyện và suy luận của A1-J.** Nhánh trên học quyết định COPY, EDIT và KEEP. Nhánh giữa dự đoán residual tại các anchor. Nhánh nét đứt tạo mục tiêu từ teacher đóng băng trong huấn luyện. Khi suy luận, chỉ cần đưa tài liệu cùng một policy vào LLM đã fine-tune. CFPO ở mục tiếp theo là phần mở rộng cho A2-J.
 
 ### 4.5. CFPO — Counterfactual preference optimization (mở rộng)
 
 Nếu cùng văn bản và cùng target token được đặt dưới hai policy tương phản, model phải ưu tiên token thực sự phù hợp với policy đúng. Chỉ xét mask $D$ của token có quyết định thay đổi, thay vì so sánh xác suất cả chuỗi:
+
+![CFPO so sánh cùng một đoạn văn dưới hai policy](figures/06_cfpo.svg)
+
+**Hình 6. CFPO so sánh cùng một đoạn văn dưới hai policy.** Trong chiều B → A, chuỗi đích của B chứa “Hanoi”. Giữ cố định tiền tố đầu ra, đổi policy đầu vào và tính chênh lệch log xác suất trung bình trên các token thuộc $D$. Hình rút gọn một span thành một nhãn. Chiều còn lại sử dụng chuỗi đích của A.
 
 $$ M=\frac{1}{|D|}\sum_{t\in D}\log\frac{P_\theta(y_t\mid x,p^+,y_{<t})}{P_\theta(y_t\mid x,p^-,y_{<t})}. $$
 
@@ -324,7 +324,15 @@ Macro validation của đầy đủ tám arms (hai backbone, Week 29):
 
 A1-J dẫn Strict validation macro, A2-J dẫn JS. A1 và A2 hòa ở vị trí thứ hai về Strict. Kết quả này tiếp tục ủng hộ cách định vị A1-J là main method, không mặc định full objective luôn tốt nhất.
 
+![Hai tiêu chí dẫn tới hai lựa chọn khác nhau](figures/07_validation_tradeoff.svg)
+
+**Hình 7. Hai tiêu chí dẫn tới hai lựa chọn khác nhau.** Mỗi điểm là trung bình không trọng số trên Llama 3.1 8B và Qwen3.5 9B, cùng 200 cặp validation. So với A1-J, A2-J tăng 0,25 điểm phần trăm JS và giảm 4,75 điểm phần trăm Strict. Các điểm chỉ thể hiện ước lượng trung bình. [Dữ liệu W29](../reports/week29_data/metrics/w29_factorial_main.csv).
+
 ### 6.4. Layer-wise probing và activation patching (Week 30)
+
+![Tín hiệu policy theo độ sâu của Qwen3.5-9B](figures/08_layer_probes.svg)
+
+**Hình 8. Tín hiệu policy theo độ sâu của Qwen3.5-9B.** Các điểm biểu diễn sáu layer được đo. Đường nối giúp theo dõi từng checkpoint. Cả bốn cấu hình đều tăng mạnh từ L8 đến L12. Tại L16, A1-J đạt $S_d=0{,}355$ và CF SNR bằng 3,019. [Dữ liệu W30 E1](../results/week30/w30_e1_layer_probe.csv).
 
 Qwen3.5, layer 16, cùng thiết kế probing:
 
@@ -337,6 +345,10 @@ Qwen3.5, layer 16, cùng thiết kế probing:
 
 Differential signal hình thành rõ hơn quanh L12–L16, và L16 có CF SNR mạnh trong phân tích. Không nên chọn layer bằng test hay đánh đồng mọi metric với SNR. Probing ủng hộ representation hypothesis, nhưng chưa chứng minh thông tin được sử dụng để tạo câu trả lời.
 
+![Độ dịch chuyển trong không gian biểu diễn tại L16](figures/09_displacement.svg)
+
+**Hình 9. Độ dịch chuyển trong không gian biểu diễn tại L16.** Mỗi điểm là một checkpoint. Trục ngang đo trung bình chuẩn L2 của chênh lệch hidden state trên 163 span giữ nguyên quyết định. Trục dọc đo cùng đại lượng trên 349 span đổi quyết định. A1-J và A2-J cùng nằm gần đường tỷ số 3×, dù A1-J dịch chuyển nhiều hơn trên cả hai nhóm. Đây là hai thống kê đo trực tiếp, không phải tọa độ embedding của từng mẫu. [Dữ liệu W30 E1](../results/week30/w30_e1_layer_probe.csv).
+
 Activation patching trên 101 pairs của val_screen, A1 là host:
 
 | Điều kiện | Strict Compliance ↑ |
@@ -345,6 +357,10 @@ Activation patching trên 101 pairs của val_screen, A1 là host:
 | Patch L16 từ A1-J, matched policy | **64,36%** |
 | Shuffled donor | 55,45% |
 | Wrong-policy donor | 24,75% |
+
+![Can thiệp tại các anchor của layer 16](figures/10_anchor_patching.svg)
+
+**Hình 10. Can thiệp tại các anchor của layer 16.** Sơ đồ bên trái minh họa cách chuyển activation từ A1-J sang A1 tại các vị trí tương ứng. Đường đứt bên phải đánh dấu Strict của A1 trước can thiệp. Đối chứng đảo vị trí dùng delta cùng tài liệu và khớp độ lớn. [Dữ liệu W30 E2](../results/week30/w30_e2_frozen_patch.csv).
 
 Matched-policy patch tăng 7,92 pp so với host, trong khi shuffle không cải thiện và wrong-policy giảm rõ. Corrected prefill được xác nhận exact 202/202. Đây là bằng chứng can thiệp phù hợp với giả thuyết representation có liên quan tới hành vi tại setting này; không đủ để khẳng định đã xác định toàn bộ mạch privacy của LLM. Những mini experiments E5/E-A không có survivor để promote, nên không nên scale-up các biến thể đó lúc này.
 
@@ -976,6 +992,12 @@ Các external/historical row giữ nguyên tên report (không mặc định cù
 ---
 
 ## 12. Nguồn và giới hạn sử dụng
+
+### Tái tạo hình trong bài
+
+Chạy `python3 paper/figures/render_framing.py` từ thư mục gốc của repo với Python 3.9 trở lên. [Mã vẽ hình](figures/render_framing.py) chỉ cần thư viện chuẩn. Các hình 1, 2, 4, 5 và 6 minh họa ví dụ và phương pháp. Hình 3 và 7–10 đọc trực tiếp CSV của các tuần 25, 29 và 30. Khi thay đổi dữ liệu nguồn, cần kiểm tra lại diễn giải, nhãn và giới hạn trục trước khi sử dụng.
+
+### Báo cáo và mã nguồn
 
 Nguồn số liệu nội bộ: repository [hainguyenvie/llm_privacy_policy](https://github.com/hainguyenvie/llm_privacy_policy). Snapshot tham chiếu: commit 841c80a7690fa07e221c986aa62a2e61fa353434. Các giá trị là tổng hợp từ báo cáo thực nghiệm, không phải kết quả chạy mới trong quá trình soạn tài liệu. 
 

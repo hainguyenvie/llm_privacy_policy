@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="582" viewBox="0 0 1120 582" role="img" aria-labelledby="title desc">
+<title id="title">CR-JEPA and decision-balanced supervision</title><desc id="desc">A trainable LoRA student predicts latent residuals and text. A frozen teacher supplies residual targets. Only the student generates at inference.</desc>
+<rect x="0" y="0" width="1120" height="582" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="27" y="39" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="26" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">(a)  Training on paired policies</text>
+<text x="1091" y="37" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="end" fill="#00796c">A1-J</text>
+<rect x="27" y="74" width="202" height="167" rx="10" fill="#f3f6f8" stroke="#d2dce4" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="48.00,91.00 71.00,91.00 82.00,102.00 82.00,134.00 48.00,134.00 48.00,91.00" fill="#ffffff" stroke="#192d44" stroke-width="2.2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="71.00,91.00 71.00,102.00 82.00,102.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="55.00,109.00 74.00,109.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="55.00,117.00 69.00,117.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="55.00,125.00 72.00,125.00" fill="none" stroke="#192d44" stroke-width="2" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="98" y="112" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">Document</text>
+<text x="98" y="134" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" text-anchor="start" fill="#4e6073">Shared input</text>
+<rect x="44" y="150" width="168" height="32" rx="5" fill="#e9effc" stroke="#2959ae" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="128" y="172" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">Policy A</text>
+<rect x="44" y="190" width="168" height="32" rx="5" fill="#f1eafa" stroke="#7745a2" stroke-width="1.2" stroke-dasharray="none"/>
+<text x="128" y="212" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#7745a2">Policy B</text>
+<polyline points="229.00,157.00 263.50,157.00" fill="none" stroke="#4e6073" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="260.04,152.56 269.00,157.00 260.04,161.44 260.04,152.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="272" y="74" width="208" height="167" rx="10" fill="#e9effc" stroke="#2959ae" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="376" y="105" font-family="Arial, Liberation Sans, sans-serif" font-size="22" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">Student LLM</text>
+<rect x="300" y="121" width="152" height="17" rx="3" fill="#ffffff" stroke="#2959ae" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="420" y="121" width="32" height="17" rx="3" fill="#2959ae" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="300" y="144" width="152" height="17" rx="3" fill="#ffffff" stroke="#2959ae" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="420" y="144" width="32" height="17" rx="3" fill="#2959ae" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="300" y="167" width="152" height="17" rx="3" fill="#ffffff" stroke="#2959ae" stroke-width="1.2" stroke-dasharray="none"/>
+<rect x="420" y="167" width="32" height="17" rx="3" fill="#2959ae" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="376" y="217" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#2959ae">LoRA updates</text>
+<polyline points="480.00,114.00 523.50,114.00" fill="none" stroke="#2959ae" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="520.04,109.56 529.00,114.00 520.04,118.44 520.04,109.56" fill="#2959ae" stroke="#2959ae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="74" width="231" height="93" rx="9" fill="#e1f4ee" stroke="#00796c" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="647" y="104" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">Token predictions</text>
+<rect x="566" y="121" width="20" height="23" rx="3" fill="#8397ab" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="590" y="121" width="20" height="23" rx="3" fill="#8397ab" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="614" y="121" width="20" height="23" rx="3" fill="#b64922" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="638" y="121" width="20" height="23" rx="3" fill="#00796c" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="662" y="121" width="20" height="23" rx="3" fill="#8397ab" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="686" y="121" width="20" height="23" rx="3" fill="#00796c" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<rect x="710" y="121" width="20" height="23" rx="3" fill="#8397ab" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<polyline points="763.00,117.00 805.50,117.00" fill="none" stroke="#00796c" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="802.04,112.56 811.00,117.00 802.04,121.44 802.04,112.56" fill="#00796c" stroke="#00796c" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="814" y="74" width="278" height="93" rx="9" fill="#e1f4ee" stroke="#00796c" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="953" y="106" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">Balanced loss</text>
+<text x="953" y="139" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#00796c">COPY  /  EDIT  /  KEEP</text>
+<polyline points="480.00,210.00 507.00,210.00 507.00,250.00 523.50,250.00" fill="none" stroke="#2959ae" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="520.04,245.56 529.00,250.00 520.04,254.44 520.04,245.56" fill="#2959ae" stroke="#2959ae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="203" width="231" height="101" rx="9" fill="#e9effc" stroke="#2959ae" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="647" y="232" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">Anchor predictor</text>
+<text x="647" y="260" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Aligned hidden states</text>
+<text x="647" y="284" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#2959ae">Predicted residuals</text>
+<polyline points="763.00,250.00 805.50,250.00" fill="none" stroke="#2959ae" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="802.04,245.56 811.00,250.00 802.04,254.44 802.04,245.56" fill="#2959ae" stroke="#2959ae" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="814" y="203" width="278" height="152" rx="9" fill="#f1eafa" stroke="#7745a2" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="953" y="236" font-family="Arial, Liberation Sans, sans-serif" font-size="21" font-weight="700" font-style="normal" text-anchor="middle" fill="#7745a2">CR-JEPA loss</text>
+<text x="953" y="274" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="24" font-weight="400" font-style="italic" text-anchor="middle" fill="#7745a2">L(m) + 2 L(d)</text>
+<text x="953" y="317" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#7745a2">Match both components</text>
+<rect x="27" y="329" width="202" height="97" rx="9" fill="#f3f6f8" stroke="#4e6073" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="128" y="357" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="middle" fill="#192d44">References</text>
+<text x="128" y="383" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Original + masked</text>
+<text x="128" y="405" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">views A and B</text>
+<polyline points="128.00,241.00 128.00,320.50" fill="none" stroke="#4e6073" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="132.44,317.04 128.00,326.00 123.56,317.04 132.44,317.04" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="229.00,378.00 263.50,378.00" fill="none" stroke="#4e6073" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="260.04,373.56 269.00,378.00 260.04,382.44 260.04,373.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="272" y="329" width="208" height="97" rx="9" fill="#f3f6f8" stroke="#4e6073" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="376" y="361" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="middle" fill="#192d44">Frozen teacher</text>
+<text x="376" y="389" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Anchor states</text>
+<text x="376" y="411" font-family="Arial, Liberation Sans, sans-serif" font-size="16" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">No gradients</text>
+<polyline points="480.00,378.00 523.50,378.00" fill="none" stroke="#4e6073" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="520.04,373.56 529.00,378.00 520.04,382.44 520.04,373.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="532" y="329" width="231" height="97" rx="9" fill="#f3f6f8" stroke="#4e6073" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="647" y="357" font-family="Arial, Liberation Sans, sans-serif" font-size="19" font-weight="700" font-style="normal" text-anchor="middle" fill="#192d44">Projected residuals</text>
+<text x="647" y="385" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Common target  m*</text>
+<text x="647" y="409" font-family="Arial, Liberation Sans, sans-serif" font-size="17" font-weight="400" font-style="normal" text-anchor="middle" fill="#4e6073">Difference target  d*</text>
+<polyline points="763.00,378.00 786.00,378.00 786.00,329.00 805.50,329.00" fill="none" stroke="#4e6073" stroke-width="2.1" stroke-dasharray="6 4" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="802.04,324.56 811.00,329.00 802.04,333.44 802.04,324.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="953" y="395" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="700" font-style="normal" text-anchor="middle" fill="#192d44">Total loss</text>
+<text x="953" y="421" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="middle" fill="#192d44">Balanced + 0.25 × CR-JEPA</text>
+<polyline points="27.00,454.00 1092.00,454.00" fill="none" stroke="#d2dce4" stroke-width="1.6" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="27" y="493" font-family="Georgia, Liberation Serif, Times New Roman, serif" font-size="26" font-weight="700" font-style="normal" text-anchor="start" fill="#192d44">(b)  Inference</text>
+<text x="1091" y="490" font-family="Arial, Liberation Sans, sans-serif" font-size="18" font-weight="400" font-style="normal" text-anchor="end" fill="#4e6073">One model, standard decoding</text>
+<rect x="28" y="510" width="277" height="51" rx="6" fill="#f3f6f8" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="166.5" y="542" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="middle" fill="#192d44">Document + one policy</text>
+<rect x="413" y="510" width="282" height="51" rx="6" fill="#e9effc" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="554.0" y="542" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="middle" fill="#2959ae">Fine-tuned LLM</text>
+<rect x="800" y="510" width="292" height="51" rx="6" fill="#e1f4ee" stroke="none" stroke-width="1.5" stroke-dasharray="none"/>
+<text x="946.0" y="542" font-family="Arial, Liberation Sans, sans-serif" font-size="20" font-weight="700" font-style="normal" text-anchor="middle" fill="#00796c">Sanitized text</text>
+<polyline points="318.00,535.00 395.50,535.00" fill="none" stroke="#4e6073" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="392.04,530.56 401.00,535.00 392.04,539.44 392.04,530.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="708.00,535.00 782.50,535.00" fill="none" stroke="#4e6073" stroke-width="2.3" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="779.04,530.56 788.00,535.00 779.04,539.44 779.04,530.56" fill="#4e6073" stroke="#4e6073" stroke-width="1" stroke-dasharray="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
