@@ -1,0 +1,306 @@
+{
+  "peep": {
+    "B0_step0": {
+      "p_real_edit": 0.8139,
+      "p_orac_edit": 0.8549,
+      "p_real_keep": 0.7986,
+      "p_orac_keep": 0.8438,
+      "rkl_edit": 0.3951,
+      "rkl_keep": 0.1631,
+      "rkl_copy": 0.1599,
+      "lat_cos_edit_L24": 0.8166,
+      "lat_cos_keep_L24": 0.9416,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.209,
+          "ratio": 0.315
+        },
+        "O2_RevKL": {
+          "cos": 0.4878,
+          "ratio": 0.553
+        },
+        "O3_JS": {
+          "cos": 0.3829,
+          "ratio": 0.057
+        },
+        "O4_LatNI": {
+          "cos": 0.1556,
+          "ratio": 0.063
+        },
+        "O5_Idem": {
+          "cos": 0.7007,
+          "ratio": 1.104
+        },
+        "O6_BaseRKL": {
+          "cos": 0.4909,
+          "ratio": 0.557
+        }
+      }
+    },
+    "A1_trained": {
+      "p_real_edit": 0.9724,
+      "p_orac_edit": 0.996,
+      "p_real_keep": 0.9672,
+      "p_orac_keep": 0.9767,
+      "rkl_edit": 0.2728,
+      "rkl_keep": 0.0051,
+      "rkl_copy": 0.003,
+      "lat_cos_edit_L24": 0.8919,
+      "lat_cos_keep_L24": 0.9802,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.6953,
+          "ratio": 0.667
+        },
+        "O2_RevKL": {
+          "cos": 0.481,
+          "ratio": 2.331
+        },
+        "O3_JS": {
+          "cos": 0.7977,
+          "ratio": 0.139
+        },
+        "O4_LatNI": {
+          "cos": 0.0485,
+          "ratio": 0.327
+        },
+        "O5_Idem": {
+          "cos": 0.4669,
+          "ratio": 0.988
+        },
+        "O6_BaseRKL": {
+          "cos": 0.3229,
+          "ratio": 0.929
+        }
+      }
+    }
+  },
+  "redacbench": {
+    "B0_step0": {
+      "p_real_edit": 0.7195,
+      "p_orac_edit": 0.9202,
+      "p_real_keep": 0.9681,
+      "p_orac_keep": 0.9758,
+      "rkl_edit": 2.3301,
+      "rkl_keep": 0.0317,
+      "rkl_copy": 0.4435,
+      "lat_cos_edit_L24": 0.7763,
+      "lat_cos_keep_L24": 0.971,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.8069,
+          "ratio": 0.961
+        },
+        "O2_RevKL": {
+          "cos": 0.6137,
+          "ratio": 1.803
+        },
+        "O3_JS": {
+          "cos": 0.6727,
+          "ratio": 0.089
+        },
+        "O4_LatNI": {
+          "cos": 0.2626,
+          "ratio": 0.078
+        },
+        "O5_Idem": {
+          "cos": 0.0336,
+          "ratio": 2.901
+        },
+        "O6_BaseRKL": {
+          "cos": 0.6133,
+          "ratio": 1.795
+        }
+      }
+    },
+    "A1_trained": {
+      "p_real_edit": 0.8878,
+      "p_orac_edit": 0.9787,
+      "p_real_keep": 0.9751,
+      "p_orac_keep": 0.9827,
+      "rkl_edit": 0.9833,
+      "rkl_keep": 0.0078,
+      "rkl_copy": 0.2476,
+      "lat_cos_edit_L24": 0.8519,
+      "lat_cos_keep_L24": 0.9814,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.8555,
+          "ratio": 0.887
+        },
+        "O2_RevKL": {
+          "cos": 0.4122,
+          "ratio": 5.797
+        },
+        "O3_JS": {
+          "cos": 0.6558,
+          "ratio": 0.191
+        },
+        "O4_LatNI": {
+          "cos": 0.1685,
+          "ratio": 0.37
+        },
+        "O5_Idem": {
+          "cos": 0.1472,
+          "ratio": 0.851
+        },
+        "O6_BaseRKL": {
+          "cos": 0.7022,
+          "ratio": 3.231
+        }
+      }
+    }
+  },
+  "privasis": {
+    "B0_step0": {
+      "p_real_edit": 0.7707,
+      "p_orac_edit": 0.8909,
+      "p_real_keep": 0.9837,
+      "p_orac_keep": 0.9866,
+      "rkl_edit": 0.3844,
+      "rkl_keep": 0.0061,
+      "rkl_copy": 0.0061,
+      "lat_cos_edit_L24": 0.8583,
+      "lat_cos_keep_L24": 0.9692,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.826,
+          "ratio": 0.552
+        },
+        "O2_RevKL": {
+          "cos": 0.4607,
+          "ratio": 1.278
+        },
+        "O3_JS": {
+          "cos": 0.6353,
+          "ratio": 0.1
+        },
+        "O4_LatNI": {
+          "cos": 0.0411,
+          "ratio": 0.128
+        },
+        "O5_Idem": {
+          "cos": 0.3352,
+          "ratio": 0.871
+        },
+        "O6_BaseRKL": {
+          "cos": 0.462,
+          "ratio": 1.289
+        }
+      }
+    },
+    "A1_trained": {
+      "p_real_edit": 0.9914,
+      "p_orac_edit": 0.9996,
+      "p_real_keep": 0.9988,
+      "p_orac_keep": 0.9991,
+      "rkl_edit": 0.0328,
+      "rkl_keep": 0.0002,
+      "rkl_copy": 0.0007,
+      "lat_cos_edit_L24": 0.8989,
+      "lat_cos_keep_L24": 0.9837,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.9056,
+          "ratio": 0.855
+        },
+        "O2_RevKL": {
+          "cos": 0.8476,
+          "ratio": 4.321
+        },
+        "O3_JS": {
+          "cos": 0.9117,
+          "ratio": 0.283
+        },
+        "O4_LatNI": {
+          "cos": 0.2418,
+          "ratio": 1.595
+        },
+        "O5_Idem": {
+          "cos": 0.3907,
+          "ratio": 0.442
+        },
+        "O6_BaseRKL": {
+          "cos": 0.5773,
+          "ratio": 1.862
+        }
+      }
+    }
+  },
+  "quasileak": {
+    "B0_step0": {
+      "p_real_edit": 0.7832,
+      "p_orac_edit": 0.9599,
+      "p_real_keep": 0.8996,
+      "p_orac_keep": 0.9277,
+      "rkl_edit": 2.5128,
+      "rkl_keep": 0.0532,
+      "rkl_copy": 0.0038,
+      "lat_cos_edit_L24": 0.79,
+      "lat_cos_keep_L24": 0.9856,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.7452,
+          "ratio": 0.971
+        },
+        "O2_RevKL": {
+          "cos": 0.514,
+          "ratio": 3.046
+        },
+        "O3_JS": {
+          "cos": 0.7753,
+          "ratio": 0.12
+        },
+        "O4_LatNI": {
+          "cos": 0.3398,
+          "ratio": 0.124
+        },
+        "O5_Idem": {
+          "cos": 0.2607,
+          "ratio": 0.759
+        },
+        "O6_BaseRKL": {
+          "cos": 0.5119,
+          "ratio": 3.042
+        }
+      }
+    },
+    "A1_trained": {
+      "p_real_edit": 0.9815,
+      "p_orac_edit": 0.9997,
+      "p_real_keep": 0.9925,
+      "p_orac_keep": 0.9924,
+      "rkl_edit": 0.2944,
+      "rkl_keep": 0.002,
+      "rkl_copy": 0.003,
+      "lat_cos_edit_L24": 0.8413,
+      "lat_cos_keep_L24": 0.9951,
+      "grads": {
+        "O1_FwdKL": {
+          "cos": 0.7187,
+          "ratio": 1.097
+        },
+        "O2_RevKL": {
+          "cos": 0.6372,
+          "ratio": 14.353
+        },
+        "O3_JS": {
+          "cos": 0.7554,
+          "ratio": 0.31
+        },
+        "O4_LatNI": {
+          "cos": 0.1721,
+          "ratio": 1.193
+        },
+        "O5_Idem": {
+          "cos": 0.1939,
+          "ratio": 0.791
+        },
+        "O6_BaseRKL": {
+          "cos": 0.7417,
+          "ratio": 9.619
+        }
+      }
+    }
+  }
+}

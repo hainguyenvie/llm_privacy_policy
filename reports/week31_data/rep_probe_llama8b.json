@@ -1,0 +1,773 @@
+{
+  "p1_layer_physics": {},
+  "p2_grad_alignment": {
+    "quasileak": {
+      "8": {
+        "g_sft_norm": 0.8409,
+        "M1_DirProj": {
+          "cos": 0.0621,
+          "norm": 0.4301,
+          "ratio": 0.512
+        },
+        "M2_CosSent": {
+          "cos": 0.0227,
+          "norm": 0.135,
+          "ratio": 0.161
+        },
+        "M3_CircProj": {
+          "cos": 0.0572,
+          "norm": 0.7253,
+          "ratio": 0.863
+        },
+        "M4_L2Sent": {
+          "cos": 0.065,
+          "norm": 0.4339,
+          "ratio": 0.516
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0749,
+          "norm": 0.1586,
+          "ratio": 0.189
+        },
+        "M6_AllSent": {
+          "cos": 0.0254,
+          "norm": 0.1338,
+          "ratio": 0.159
+        },
+        "M7_SupConFU": {
+          "cos": -0.0296,
+          "norm": 0.1836,
+          "ratio": 0.218
+        }
+      },
+      "12": {
+        "g_sft_norm": 1.0034,
+        "M1_DirProj": {
+          "cos": 0.0166,
+          "norm": 0.4824,
+          "ratio": 0.481
+        },
+        "M2_CosSent": {
+          "cos": 0.0241,
+          "norm": 0.1672,
+          "ratio": 0.167
+        },
+        "M3_CircProj": {
+          "cos": 0.003,
+          "norm": 0.8042,
+          "ratio": 0.801
+        },
+        "M4_L2Sent": {
+          "cos": 0.0177,
+          "norm": 0.4864,
+          "ratio": 0.485
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1263,
+          "norm": 0.1886,
+          "ratio": 0.188
+        },
+        "M6_AllSent": {
+          "cos": 0.0367,
+          "norm": 0.1828,
+          "ratio": 0.182
+        },
+        "M7_SupConFU": {
+          "cos": -0.0715,
+          "norm": 0.1883,
+          "ratio": 0.188
+        }
+      },
+      "16": {
+        "g_sft_norm": 1.1129,
+        "M1_DirProj": {
+          "cos": -0.0149,
+          "norm": 0.5292,
+          "ratio": 0.476
+        },
+        "M2_CosSent": {
+          "cos": 0.0354,
+          "norm": 0.1711,
+          "ratio": 0.154
+        },
+        "M3_CircProj": {
+          "cos": -0.0334,
+          "norm": 0.91,
+          "ratio": 0.818
+        },
+        "M4_L2Sent": {
+          "cos": -0.0134,
+          "norm": 0.5312,
+          "ratio": 0.477
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0936,
+          "norm": 0.2111,
+          "ratio": 0.19
+        },
+        "M6_AllSent": {
+          "cos": 0.0562,
+          "norm": 0.1854,
+          "ratio": 0.167
+        },
+        "M7_SupConFU": {
+          "cos": -0.0649,
+          "norm": 0.2149,
+          "ratio": 0.193
+        }
+      },
+      "20": {
+        "g_sft_norm": 1.1316,
+        "M1_DirProj": {
+          "cos": -0.0212,
+          "norm": 0.604,
+          "ratio": 0.534
+        },
+        "M2_CosSent": {
+          "cos": 0.0661,
+          "norm": 0.2659,
+          "ratio": 0.235
+        },
+        "M3_CircProj": {
+          "cos": -0.065,
+          "norm": 1.0126,
+          "ratio": 0.895
+        },
+        "M4_L2Sent": {
+          "cos": -0.0192,
+          "norm": 0.6095,
+          "ratio": 0.539
+        },
+        "M5_ProtoSep": {
+          "cos": -0.097,
+          "norm": 0.2484,
+          "ratio": 0.22
+        },
+        "M6_AllSent": {
+          "cos": 0.0847,
+          "norm": 0.2699,
+          "ratio": 0.238
+        },
+        "M7_SupConFU": {
+          "cos": -0.0438,
+          "norm": 0.2358,
+          "ratio": 0.208
+        }
+      },
+      "24": {
+        "g_sft_norm": 1.1375,
+        "M1_DirProj": {
+          "cos": 0.0084,
+          "norm": 0.8815,
+          "ratio": 0.775
+        },
+        "M2_CosSent": {
+          "cos": 0.079,
+          "norm": 0.3034,
+          "ratio": 0.267
+        },
+        "M3_CircProj": {
+          "cos": -0.046,
+          "norm": 1.1284,
+          "ratio": 0.992
+        },
+        "M4_L2Sent": {
+          "cos": 0.0088,
+          "norm": 0.8823,
+          "ratio": 0.776
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0972,
+          "norm": 0.2425,
+          "ratio": 0.213
+        },
+        "M6_AllSent": {
+          "cos": 0.0937,
+          "norm": 0.3086,
+          "ratio": 0.271
+        },
+        "M7_SupConFU": {
+          "cos": -0.0486,
+          "norm": 0.2212,
+          "ratio": 0.194
+        }
+      }
+    },
+    "privasis": {
+      "8": {
+        "g_sft_norm": 0.9065,
+        "M1_DirProj": {
+          "cos": -0.0842,
+          "norm": 0.3734,
+          "ratio": 0.412
+        },
+        "M2_CosSent": {
+          "cos": 0.0402,
+          "norm": 0.1172,
+          "ratio": 0.129
+        },
+        "M3_CircProj": {
+          "cos": -0.0845,
+          "norm": 0.761,
+          "ratio": 0.84
+        },
+        "M4_L2Sent": {
+          "cos": -0.0857,
+          "norm": 0.3727,
+          "ratio": 0.411
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0892,
+          "norm": 0.1621,
+          "ratio": 0.179
+        },
+        "M6_AllSent": {
+          "cos": 0.0315,
+          "norm": 0.1209,
+          "ratio": 0.133
+        },
+        "M7_SupConFU": {
+          "cos": -0.0969,
+          "norm": 0.2899,
+          "ratio": 0.32
+        }
+      },
+      "12": {
+        "g_sft_norm": 1.0978,
+        "M1_DirProj": {
+          "cos": -0.0788,
+          "norm": 0.5259,
+          "ratio": 0.479
+        },
+        "M2_CosSent": {
+          "cos": 0.0136,
+          "norm": 0.1365,
+          "ratio": 0.124
+        },
+        "M3_CircProj": {
+          "cos": -0.0814,
+          "norm": 0.9709,
+          "ratio": 0.884
+        },
+        "M4_L2Sent": {
+          "cos": -0.0774,
+          "norm": 0.5234,
+          "ratio": 0.477
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1244,
+          "norm": 0.2154,
+          "ratio": 0.196
+        },
+        "M6_AllSent": {
+          "cos": 0.0189,
+          "norm": 0.141,
+          "ratio": 0.128
+        },
+        "M7_SupConFU": {
+          "cos": -0.1018,
+          "norm": 0.4049,
+          "ratio": 0.369
+        }
+      },
+      "16": {
+        "g_sft_norm": 1.2739,
+        "M1_DirProj": {
+          "cos": -0.1264,
+          "norm": 0.5807,
+          "ratio": 0.456
+        },
+        "M2_CosSent": {
+          "cos": 0.011,
+          "norm": 0.1814,
+          "ratio": 0.142
+        },
+        "M3_CircProj": {
+          "cos": -0.1396,
+          "norm": 0.9869,
+          "ratio": 0.775
+        },
+        "M4_L2Sent": {
+          "cos": -0.1186,
+          "norm": 0.575,
+          "ratio": 0.451
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1365,
+          "norm": 0.2959,
+          "ratio": 0.232
+        },
+        "M6_AllSent": {
+          "cos": 0.0249,
+          "norm": 0.1876,
+          "ratio": 0.147
+        },
+        "M7_SupConFU": {
+          "cos": -0.0932,
+          "norm": 0.5122,
+          "ratio": 0.402
+        }
+      },
+      "20": {
+        "g_sft_norm": 1.3149,
+        "M1_DirProj": {
+          "cos": -0.113,
+          "norm": 0.6429,
+          "ratio": 0.489
+        },
+        "M2_CosSent": {
+          "cos": 0.0761,
+          "norm": 0.2351,
+          "ratio": 0.179
+        },
+        "M3_CircProj": {
+          "cos": -0.1853,
+          "norm": 1.0105,
+          "ratio": 0.769
+        },
+        "M4_L2Sent": {
+          "cos": -0.1161,
+          "norm": 0.6391,
+          "ratio": 0.486
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1436,
+          "norm": 0.2573,
+          "ratio": 0.196
+        },
+        "M6_AllSent": {
+          "cos": 0.0808,
+          "norm": 0.2416,
+          "ratio": 0.184
+        },
+        "M7_SupConFU": {
+          "cos": -0.0769,
+          "norm": 0.4128,
+          "ratio": 0.314
+        }
+      },
+      "24": {
+        "g_sft_norm": 1.3264,
+        "M1_DirProj": {
+          "cos": -0.0592,
+          "norm": 0.7443,
+          "ratio": 0.561
+        },
+        "M2_CosSent": {
+          "cos": 0.0752,
+          "norm": 0.3355,
+          "ratio": 0.253
+        },
+        "M3_CircProj": {
+          "cos": -0.1472,
+          "norm": 1.0575,
+          "ratio": 0.797
+        },
+        "M4_L2Sent": {
+          "cos": -0.0587,
+          "norm": 0.7389,
+          "ratio": 0.557
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1272,
+          "norm": 0.2602,
+          "ratio": 0.196
+        },
+        "M6_AllSent": {
+          "cos": 0.0738,
+          "norm": 0.3448,
+          "ratio": 0.26
+        },
+        "M7_SupConFU": {
+          "cos": -0.0633,
+          "norm": 0.5146,
+          "ratio": 0.388
+        }
+      }
+    },
+    "redacbench": {
+      "8": {
+        "g_sft_norm": 0.7365,
+        "M1_DirProj": {
+          "cos": 0.0177,
+          "norm": 0.3372,
+          "ratio": 0.458
+        },
+        "M2_CosSent": {
+          "cos": 0.0216,
+          "norm": 0.1081,
+          "ratio": 0.147
+        },
+        "M3_CircProj": {
+          "cos": 0.009,
+          "norm": 0.6691,
+          "ratio": 0.908
+        },
+        "M4_L2Sent": {
+          "cos": 0.0187,
+          "norm": 0.3363,
+          "ratio": 0.457
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0379,
+          "norm": 0.0945,
+          "ratio": 0.128
+        },
+        "M6_AllSent": {
+          "cos": 0.0634,
+          "norm": 0.1503,
+          "ratio": 0.204
+        },
+        "M7_SupConFU": {
+          "cos": 0.0314,
+          "norm": 0.1326,
+          "ratio": 0.18
+        }
+      },
+      "12": {
+        "g_sft_norm": 0.9931,
+        "M1_DirProj": {
+          "cos": -0.0133,
+          "norm": 0.3823,
+          "ratio": 0.385
+        },
+        "M2_CosSent": {
+          "cos": 0.0664,
+          "norm": 0.1066,
+          "ratio": 0.107
+        },
+        "M3_CircProj": {
+          "cos": -0.0373,
+          "norm": 0.7159,
+          "ratio": 0.721
+        },
+        "M4_L2Sent": {
+          "cos": -0.0111,
+          "norm": 0.3847,
+          "ratio": 0.387
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0995,
+          "norm": 0.1324,
+          "ratio": 0.133
+        },
+        "M6_AllSent": {
+          "cos": 0.1038,
+          "norm": 0.1677,
+          "ratio": 0.169
+        },
+        "M7_SupConFU": {
+          "cos": -0.0434,
+          "norm": 0.1392,
+          "ratio": 0.14
+        }
+      },
+      "16": {
+        "g_sft_norm": 1.1737,
+        "M1_DirProj": {
+          "cos": -0.0827,
+          "norm": 0.4178,
+          "ratio": 0.356
+        },
+        "M2_CosSent": {
+          "cos": 0.0641,
+          "norm": 0.1289,
+          "ratio": 0.11
+        },
+        "M3_CircProj": {
+          "cos": -0.111,
+          "norm": 0.7466,
+          "ratio": 0.636
+        },
+        "M4_L2Sent": {
+          "cos": -0.0841,
+          "norm": 0.4185,
+          "ratio": 0.357
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0879,
+          "norm": 0.1877,
+          "ratio": 0.16
+        },
+        "M6_AllSent": {
+          "cos": 0.0973,
+          "norm": 0.1752,
+          "ratio": 0.149
+        },
+        "M7_SupConFU": {
+          "cos": -0.0114,
+          "norm": 0.1489,
+          "ratio": 0.127
+        }
+      },
+      "20": {
+        "g_sft_norm": 1.2054,
+        "M1_DirProj": {
+          "cos": -0.1453,
+          "norm": 0.503,
+          "ratio": 0.417
+        },
+        "M2_CosSent": {
+          "cos": 0.0655,
+          "norm": 0.1622,
+          "ratio": 0.135
+        },
+        "M3_CircProj": {
+          "cos": -0.1745,
+          "norm": 0.9264,
+          "ratio": 0.769
+        },
+        "M4_L2Sent": {
+          "cos": -0.1447,
+          "norm": 0.5053,
+          "ratio": 0.419
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0854,
+          "norm": 0.1939,
+          "ratio": 0.161
+        },
+        "M6_AllSent": {
+          "cos": 0.0911,
+          "norm": 0.2146,
+          "ratio": 0.178
+        },
+        "M7_SupConFU": {
+          "cos": -0.0094,
+          "norm": 0.16,
+          "ratio": 0.133
+        }
+      },
+      "24": {
+        "g_sft_norm": 1.2144,
+        "M1_DirProj": {
+          "cos": -0.1346,
+          "norm": 0.6846,
+          "ratio": 0.564
+        },
+        "M2_CosSent": {
+          "cos": 0.076,
+          "norm": 0.1773,
+          "ratio": 0.146
+        },
+        "M3_CircProj": {
+          "cos": -0.1787,
+          "norm": 1.0863,
+          "ratio": 0.895
+        },
+        "M4_L2Sent": {
+          "cos": -0.1342,
+          "norm": 0.6797,
+          "ratio": 0.56
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0909,
+          "norm": 0.1859,
+          "ratio": 0.153
+        },
+        "M6_AllSent": {
+          "cos": 0.0983,
+          "norm": 0.223,
+          "ratio": 0.184
+        },
+        "M7_SupConFU": {
+          "cos": 0.016,
+          "norm": 0.1662,
+          "ratio": 0.137
+        }
+      }
+    },
+    "peep": {
+      "8": {
+        "g_sft_norm": 1.7096,
+        "M1_DirProj": {
+          "cos": 0.0492,
+          "norm": 0.415,
+          "ratio": 0.243
+        },
+        "M2_CosSent": {
+          "cos": 0.0755,
+          "norm": 0.1297,
+          "ratio": 0.076
+        },
+        "M3_CircProj": {
+          "cos": 0.0083,
+          "norm": 0.7627,
+          "ratio": 0.446
+        },
+        "M4_L2Sent": {
+          "cos": 0.0472,
+          "norm": 0.4091,
+          "ratio": 0.239
+        },
+        "M5_ProtoSep": {
+          "cos": -0.1251,
+          "norm": 0.1632,
+          "ratio": 0.095
+        },
+        "M6_AllSent": {
+          "cos": 0.1515,
+          "norm": 0.1543,
+          "ratio": 0.09
+        },
+        "M7_SupConFU": {
+          "cos": -0.1677,
+          "norm": 0.3225,
+          "ratio": 0.189
+        }
+      },
+      "12": {
+        "g_sft_norm": 2.1291,
+        "M1_DirProj": {
+          "cos": 0.0543,
+          "norm": 0.5153,
+          "ratio": 0.242
+        },
+        "M2_CosSent": {
+          "cos": 0.1997,
+          "norm": 0.1679,
+          "ratio": 0.079
+        },
+        "M3_CircProj": {
+          "cos": -0.0479,
+          "norm": 0.8461,
+          "ratio": 0.397
+        },
+        "M4_L2Sent": {
+          "cos": 0.0502,
+          "norm": 0.5148,
+          "ratio": 0.242
+        },
+        "M5_ProtoSep": {
+          "cos": -0.2126,
+          "norm": 0.1825,
+          "ratio": 0.086
+        },
+        "M6_AllSent": {
+          "cos": 0.279,
+          "norm": 0.2182,
+          "ratio": 0.102
+        },
+        "M7_SupConFU": {
+          "cos": -0.2229,
+          "norm": 0.3952,
+          "ratio": 0.186
+        }
+      },
+      "16": {
+        "g_sft_norm": 2.349,
+        "M1_DirProj": {
+          "cos": -0.0121,
+          "norm": 0.5325,
+          "ratio": 0.227
+        },
+        "M2_CosSent": {
+          "cos": 0.0553,
+          "norm": 0.203,
+          "ratio": 0.086
+        },
+        "M3_CircProj": {
+          "cos": -0.0463,
+          "norm": 0.9317,
+          "ratio": 0.397
+        },
+        "M4_L2Sent": {
+          "cos": -0.0106,
+          "norm": 0.5335,
+          "ratio": 0.227
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0631,
+          "norm": 0.2744,
+          "ratio": 0.117
+        },
+        "M6_AllSent": {
+          "cos": 0.172,
+          "norm": 0.2324,
+          "ratio": 0.099
+        },
+        "M7_SupConFU": {
+          "cos": -0.115,
+          "norm": 0.4521,
+          "ratio": 0.192
+        }
+      },
+      "20": {
+        "g_sft_norm": 2.3817,
+        "M1_DirProj": {
+          "cos": 0.0009,
+          "norm": 0.6277,
+          "ratio": 0.264
+        },
+        "M2_CosSent": {
+          "cos": 0.1104,
+          "norm": 0.2197,
+          "ratio": 0.092
+        },
+        "M3_CircProj": {
+          "cos": -0.0609,
+          "norm": 1.1821,
+          "ratio": 0.496
+        },
+        "M4_L2Sent": {
+          "cos": 0.0022,
+          "norm": 0.6268,
+          "ratio": 0.263
+        },
+        "M5_ProtoSep": {
+          "cos": -0.0565,
+          "norm": 0.3042,
+          "ratio": 0.128
+        },
+        "M6_AllSent": {
+          "cos": 0.1852,
+          "norm": 0.2608,
+          "ratio": 0.11
+        },
+        "M7_SupConFU": {
+          "cos": -0.0734,
+          "norm": 0.4819,
+          "ratio": 0.202
+        }
+      },
+      "24": {
+        "g_sft_norm": 2.3898,
+        "M1_DirProj": {
+          "cos": -0.0127,
+          "norm": 0.7255,
+          "ratio": 0.304
+        },
+        "M2_CosSent": {
+          "cos": 0.1252,
+          "norm": 0.2349,
+          "ratio": 0.098
+        },
+        "M3_CircProj": {
+          "cos": -0.0905,
+          "norm": 1.1988,
+          "ratio": 0.502
+        },
+        "M4_L2Sent": {
+          "cos": -0.0104,
+          "norm": 0.7262,
+          "ratio": 0.304
+        },
+        "M5_ProtoSep": {
+          "cos": -0.083,
+          "norm": 0.279,
+          "ratio": 0.117
+        },
+        "M6_AllSent": {
+          "cos": 0.1846,
+          "norm": 0.2762,
+          "ratio": 0.116
+        },
+        "M7_SupConFU": {
+          "cos": -0.1061,
+          "norm": 0.4468,
+          "ratio": 0.187
+        }
+      }
+    }
+  }
+}

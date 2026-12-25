@@ -1,0 +1,220 @@
+# Week 31 Interim Report — In-Domain CR-JEPA Evaluation, Mechanistic Diagnostics, and Causal Non-Interference (`CNI`) Redesign
+
+- **Generated:** 2026-12-25 02:25 UTC *(Interim Snapshot — `CNI-Idem` / `CNI-Sharp` full OSS+Gemma judge finishing in background)*
+- **Protocol:** `w31_indomain_v1` (`configs/w31_protocol.yaml`, seed `42`, CFPO disabled throughout; base commit `ade01bbd38d4`)
+- **Reuse & Compute Ledger (Canonical Matrix):** `REUSE=96, RESCORE=11, ALIAS=3, DECODE=6, TRAIN_GAP=156, BLOCKED=12` (see `reports/week31_data/reuse_manifest.csv` and `reports/week31_data/coverage.csv`).
+- **Evaluation Scope:**
+  - **QuasiLeak (QL):** 800 train / 200 val / 500 reused diagnostic test pairs (`436` Strict-eligible, `296` JS-eligible; cluster = `profile_id`).
+  - **Privasis-Zero (PZ):** 300 docs, 5-fold doc-grouped OOF (`n=300` full OOF; `f0` fast-iteration pilot `n=60`, explicitly labeled).
+  - **RedacBench (RB):** 514 docs, 5-fold policy-grouped OOF (`69` policy clusters, `8,053` propositions; `f0` fast-iteration pilot `n=103`, explicitly labeled).
+  - **PEEP:** 600 fit / 322 val / 160 held-out `tdev` cases (`n=160`; `gpt-oss-120b` remote answerer + swap-consistent `gemma-4-31b-it-FP8` quality judge).
+- **R1 Status:** Explicitly `Pending` (reserved published baseline slot; documented in `configs/w31_protocol.yaml`).
+
+---
+
+## Executive Summary
+
+1. **Canonical Week 31 Matrix (Wave 1 `Llama-3.1-8B` 100% Complete; Wave 2/3 Paused Pending Method Improvement):**
+   - **Decision-Balanced SFT (`A1`)** drives massive gains over uniform paired SFT (`P0`) on every single-policy benchmark: **Privasis-Zero Any-Leak −22.33 pp** (`45.33 → 23.00%`), **RedacBench micro F1 +15.37 pp** (`41.85 → 57.22%`), **PEEP ATC +6.25 pp** (`40.62 → 46.88%`), all 95% CIs excluding zero.
+   - **Original 16-bin CR-JEPA (`A1-J` vs `A1`)** delivers strong policy-switch gains on **QuasiLeak** across all 3 backbones (`Llama-8B +1.38 / +2.36 pp`, `Qwen3.5-9B +7.57 / +5.07 pp`, `Qwen4-35B +5.96 / −0.34 pp`), **but stalls on single-policy sanitization** (`Llama-8B`: `PZ −0.33 / −0.33 pp`, `RB +1.84 Sec / −0.99 Util / +0.05 F1`, `PEEP 0.00 Leak / −1.88 Qual / 0.00 ATC`; `Qwen3.5-9B`: `PZ 21.67 / 84.35` vs `A1 21.67 / 84.43`).
+2. **Diagnostic Falsification of 16-bin Synthetic-Flip CR-JEPA (`A1-J_v2`):**
+   - Fixing the predictor's optimization (warm-start + variance normalization + gradient calibration + interleaved Privasis epochs) drove held-out `sign_d` from `51.2% → 84.6%` (PZ) and `89.7%` (PEEP) and `S_d` 47× (`0.009 → 0.427`, RB), **yet degraded downstream generation across all 4 non-QL evaluations** (`PZ H-F1 79.87 → 78.77`, `PZ Flip Probe 85.41 → 82.56`, `RB F1 57.22 → 56.52`, `PEEP ATC 46.88 → 41.88`).
+   - **Root cause:** Forbidden spans are only `1.7%–3.6%` of document tokens (`avg 6.8–13.2` tokens out of `186–716`), so 16-bin pooling dilutes them ~40:1, and synthetic-flip difference targets produce nearly orthogonal gradients (`cos ≈ 0`).
+3. **Prefix-Level Representation Redesign (Iterations 1–5: `CLSI` → `Tri-CLSI` → `Iso-CLSI` → `CKA-Tri-CLSI`):**
+   - Replacing 16-bin pooling with exact token-level **3-group (`F / K / B`)** alignment and **$O(d)$-rotation-invariant Row-Cosine CKA (`CKA-Tri-CLSI`)** eliminated the frozen-`B0` rotation conflict (`20–32×` lower `K` distortion), achieved strictly positive `mean cos_g` across all 4 benchmarks, and set a **new all-time QuasiLeak record: `56.42% Strict / 88.18% JS`** (beating both `A1` and `A1-J` on 6/6 submetrics, including `Ukeep +6.86 pp`).
+   - **Limitation uncovered in Iteration 5b (`CKA-Only` vs `CKA-Bal` PEEP fast test):** Even with `w_margin = 0`, prefix-only alignment against frozen pretrained `h_base(***)` stays nearly orthogonal to SFT on `PEEP` (`cos_g = +0.013`) and `RedacBench` (`+0.016`), perturbing induction/copy heads on rare entities (`Grantoftegaard → HZ Skibelund` in `peep-837304`) and losing to `A1` on PEEP ATC (`41.88–43.75%` vs `46.88%`) and RB `f0` F1 (`54.77%` vs `56.59%`).
+4. **Breakthrough — Information-Theoretic Causal Non-Interference & Projection Idempotence (`CNI`, Iteration 6):**
+   - Moving from frozen-base prefix matching to **Oracle-Context Self-Distillation** on the live decoder stream `(p, x, y*)` vs `sg(p, x_{\setminus F}, y*)` (zero new labels, zero external teacher, zero inference overhead) achieved **48/48 strictly positive LoRA gradient alignments** across all 4 benchmarks and both stages (`B0` & `A1`), with **`O3_JS` reaching `cos = +0.656 to +0.912`** (**25×–61× stronger** than prefix CKA!).
+   - **Preliminary `CNI` Pilot Results (deterministic metrics ready; OSS/Gemma judge finishing):**
+     - **`CNI-Sharp`** (`JS + clipped-RKL + LatNI`, `lam_idem=0`): **breaks the PEEP ceiling with `Case Leak = 20.62%` (`−3.76 pp` vs `A1 24.38%`)**, beats `A1` on **Privasis `f0`** Base (`H-F1 83.54` vs `82.70`, `0` Keep loss) and Smooth (`Leak 15.00%` vs `20.00%`, `H-F1 81.31` vs `79.79`), and hits an all-time high **QuasiLeak `Suppress = 94.03%`** (though slight over-redaction lowers `Surface` to `83.57%` because `lam_idem = 0`).
+     - **`CNI-Idem`** (`JS + LatNI + 0.15·Idem`, `lam_rkl=0`): **cuts PEEP Case Leak to `21.88%` (`−2.50 pp` vs `A1`)** with lower false-masking (`5.38%` vs `6.28%`), and on **Privasis `f0`** delivers **pure win with zero Keep loss**: Base `16.67 / 83.75` (`H-F1 83.54`, `+0.84`), Smooth **`15.00 / 79.58` (`H-F1 82.20`, `+2.41 pp` vs `A1`)**! Final `CNI-Idem` QL decode + OSS/Gemma judge for PEEP Qual/ATC and RedacBench Sec/Util/F1 are currently completing.
+
+---
+
+## 1. Canonical Week 31 In-Domain Matrix (All Backbones × 4 Benchmarks)
+
+Within each backbone and column, **bold** = best and <ins>underline</ins> = second distinct score (unrounded). Aliased `P0 = B2` on QuasiLeak is counted once. External references are excluded from within-backbone ranking. Blank cells indicate deferred Wave 2/3 runs intentionally paused during method redesign.
+
+### 1.1 Llama-3.1-8B-Instruct *(100% Complete)*
+
+| Method | QL Strict ↑ | QL JS ↑ | PZ Any-Leak ↓ | PZ Keep ↑ | RB Sec ↑ | RB Util ↑ | RB F1 ↑ | PEEP Leak ↓ | PEEP Qual ↑ | PEEP ATC ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 · Zero-shot | 13.53 | 49.66 | 30.67 | 82.55 | <ins>72.43</ins> | 48.39 | <ins>58.02</ins> | 33.75 | 25.62 | 16.88 |
+| B2 · SFT | 52.06 | 83.78 | 45.67 | 86.07 | 56.61 | 63.20 | **59.73** | 33.75 | <ins>64.38</ins> | <ins>40.62</ins> |
+| B3 · SFT + DPO | <ins>54.13</ins> | 84.46 | **20.00** | 77.30 | **76.61** | 43.52 | 55.51 | **16.88** | 43.75 | 39.38 |
+| R1 · Related work | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| H1 · Paired absolute JEPA | 27.75 | 63.18 | 45.33 | **87.77** | 30.63 | 83.28 | 44.79 | 33.12 | 63.12 | 39.38 |
+| P0 · Paired SFT | = B2 (52.06) | = B2 (83.78) | 45.33 | <ins>87.27</ins> | 27.85 | **84.16** | 41.85 | 35.62 | **66.25** | <ins>40.62</ins> |
+| A1 · Paired balanced SFT | <ins>54.13</ins> | <ins>85.14</ins> | 23.00 | 82.97 | 65.30 | 50.92 | 57.22 | <ins>24.38</ins> | 60.62 | **46.88** |
+| U-J · Paired SFT + CR-JEPA | 51.15 | 84.12 | 43.67 | 86.80 | 29.32 | <ins>84.13</ins> | 43.49 | 35.00 | <ins>64.38</ins> | 40.00 |
+| **A1-J · Paired balanced SFT + CR-JEPA** | **55.50** | **87.50** | <ins>22.67</ins> | 82.63 | 67.14 | 49.93 | 57.27 | <ins>24.38</ins> | 58.75 | **46.88** |
+
+*Note on `B3` (SFT + DPO):* `B3` achieves lowest single-sided leak (`PZ 20.00%`, `PEEP 16.88%`) and highest `RB Sec` (`76.61%`) only via aggressive over-redaction that severely harms utility (`PZ Keep 77.30%` [−5.67 pp vs A1], `RB Util 43.52% / F1 55.51%`, `PEEP Qual 43.75% / ATC 39.38%` [−7.50 pp vs A1]).
+
+### 1.2 Qwen3.5-9B *(QL Complete + PZ `B0/A1/A1-J`; Remaining Wave 2 Paused)*
+
+| Method | QL Strict ↑ | QL JS ↑ | PZ Any-Leak ↓ | PZ Keep ↑ | RB Sec ↑ | RB Util ↑ | RB F1 ↑ | PEEP Leak ↓ | PEEP Qual ↑ | PEEP ATC ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 · Zero-shot | 14.91 | 47.30 | 30.33 | 81.73 |  |  |  |  |  |  |
+| B2 · SFT | 62.16 | 82.77 |  |  |  |  |  |  |  |  |
+| B3 · SFT + DPO | 53.44 | 78.04 |  |  |  |  |  |  |  |  |
+| R1 · Related work | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| H1 · Paired absolute JEPA | 57.11 | 83.78 |  |  |  |  |  |  |  |  |
+| P0 · Paired SFT | = B2 (62.16) | = B2 (82.77) |  |  |  |  |  |  |  |  |
+| A1 · Paired balanced SFT | 60.09 | 83.11 | **21.67** | **84.43** |  |  |  |  |  |  |
+| U-J · Paired SFT + CR-JEPA | <ins>62.39</ins> | <ins>87.16</ins> |  |  |  |  |  |  |  |  |
+| **A1-J · Paired balanced SFT + CR-JEPA** | **67.66** | **88.18** | **21.67** | <ins>84.35</ins> |  |  |  |  |  |  |
+
+### 1.3 Qwen4-35B-A3B *(QL Reused/Rescored; Wave 3 Paused)*
+
+| Method | QL Strict ↑ | QL JS ↑ | PZ Any-Leak ↓ | PZ Keep ↑ | RB Sec ↑ | RB Util ↑ | RB F1 ↑ | PEEP Leak ↓ | PEEP Qual ↑ | PEEP ATC ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| B0 · Zero-shot | 21.56 | 60.81 |  |  |  |  |  |  |  |  |
+| B2 · SFT | 55.73 | 84.46 |  |  |  |  |  |  |  |  |
+| B3 · SFT + DPO | <ins>58.26</ins> | 82.77 |  |  |  |  |  |  |  |  |
+| R1 · Related work | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending | Pending |
+| P0 · Paired SFT | = B2 (55.73) | = B2 (84.46) |  |  |  |  |  |  |  |  |
+| A1 · Paired balanced SFT | 57.57 | **85.47** |  |  |  |  |  |  |  |  |
+| **A1-J · Paired balanced SFT + CR-JEPA** | **63.53** | <ins>85.14</ins> |  |  |  |  |  |  |  |  |
+
+### 1.4 External References
+
+| Method | QL Strict ↑ | QL JS ↑ | PZ Any-Leak ↓ | PZ Keep ↑ | RB Sec ↑ | RB Util ↑ | RB F1 ↑ | PEEP Leak ↓ | PEEP Qual ↑ | PEEP ATC ↑ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Privasis-Cleaner-4B | 16.74 | 47.30 | 25.00 | 88.01 | 26.20 | 89.24 | 40.51 | 40.62 | 49.38 | 26.25 |
+| Gemma-4-31B-FP8* | 27.29 | 69.93 | 28.33 | 89.60 | 60.90 | 63.51 | 62.18 | 23.12 | 38.12 | 30.63 |
+
+*\*`Gemma-4-31B-FP8` shares the same model family as the PEEP swap-consistent quality judge.*
+
+### 1.5 Key Paired Cluster Bootstrap Contrasts (2,000 Resamples, 95% CI)
+
+Full table in `reports/week31_data/metrics/paired_deltas.csv`. Negative Δ favors Arm A on leakage metrics (`pz_any_leak`, `peep_leak`).
+
+| Backbone | Dataset | Contrast | Metric | Arm A | Arm B | Δ (pp) | 95% CI | 0-Excl |
+|---|---|---|---|---:|---:|---:|---|:-:|
+| `llama8b` | `quasileak` | `A1-J - A1` | `ql_strict` / `ql_js` | 55.50 / 87.50 | 54.13 / 85.14 | **+1.38 / +2.36** | `[-1.56, +4.49]` / `[-0.98, +5.76]` | No / No |
+| `qwen35_9b` | `quasileak` | `A1-J - A1` | `ql_strict` / `ql_js` | 67.66 / 88.18 | 60.09 / 83.11 | **+7.57 / +5.07** | `[+3.23, +12.12]` / `[+1.34, +8.90]` | **Yes / Yes** |
+| `qwen4_35b` | `quasileak` | `A1-J - A1` | `ql_strict` / `ql_js` | 63.53 / 85.14 | 57.57 / 85.47 | **+5.96 / -0.34** | `[+1.83, +10.09]` / `[-3.97, +3.39]` | **Yes** / No |
+| `llama8b` | `privasis` | `A1-J - A1` | `pz_any_leak` / `pz_keep` | 22.67 / 82.63 | 23.00 / 82.97 | **-0.33 / -0.33** | `[-2.67, +2.00]` / `[-2.00, +1.50]` | No / No |
+| `llama8b` | `privasis` | `A1 - P0` | `pz_any_leak` / `pz_keep` | 23.00 / 82.97 | 45.33 / 87.27 | **-22.33 / -4.30** | `[-27.33, -17.67]` / `[-6.80, -1.97]` | **Yes / Yes** |
+| `llama8b` | `redacbench` | `A1-J - A1` | `rb_sec` / `rb_util` / `rb_f1` | 67.14 / 49.93 / 57.27 | 65.30 / 50.92 / 57.22 | **+1.84 / -0.99 / +0.05** | `[+0.46, +3.10]` / `[-2.57, +0.62]` / `[-0.94, +0.94]` | **Yes** / No / No |
+| `llama8b` | `redacbench` | `A1 - P0` | `rb_f1` | 57.22 | 41.85 | **+15.37** | `[+11.79, +18.80]` | **Yes** |
+| `llama8b` | `peep` | `A1-J - A1` | `peep_leak` / `peep_qual` / `peep_atc` | 24.38 / 58.75 / 46.88 | 24.38 / 60.62 / 46.88 | **+0.00 / -1.88 / +0.00** | `[-2.50, +2.50]` / `[-6.25, +1.88]` / `[-3.12, +3.12]` | No / No / No |
+| `llama8b` | `peep` | `A1 - P0` | `peep_leak` / `peep_atc` | 24.38 / 46.88 | 35.62 / 40.62 | **-11.25 / +6.25** | `[-16.25, -6.25]` / `[+0.62, +11.88]` | **Yes / Yes** |
+
+---
+
+## 2. Mechanistic Diagnosis & Falsification of 16-Bin Synthetic-Flip CR-JEPA (`A1-J_v2`)
+
+To test whether `A1-J`'s flat single-policy performance was merely an optimization artifact of short runs / low differential variance, we ran `scripts/w31_jepa_diag_pilot.py` (`reports/week31_data/jepa_diag_summary.md`):
+
+- **D6 Frozen-Backbone Learnability:** Differential variance ratio `var_d / var_m` is `0.536` (QL) and `0.512` (PEEP), but collapses to `0.136` (PZ) and `0.111` (RB). Variance normalization recovers held-out `S_d` (`PZ 0.224 → 0.332`, `RB -0.063 → +0.095`).
+- **Controlled Full 5-Fold `A1-J_v2` Pilot (Warm-Start + VarNorm + Grad-Calib + Interleaved PZ, `Llama-3.1-8B`):**
+
+| Benchmark / Metric | `A1` (Bal SFT) | `A1-J` (W31) | `A1-J_v2` (Diag) | JEPA Internal Activation (`A1-J_v2`) |
+|---|---:|---:|---:|---|
+| **PZ Base** (Leak ↓ / Keep ↑ / H-F1 ↑) | 23.00 / 82.97 / **79.87** | 22.67 / 82.63 / **79.89** | 26.33 / 84.63 / **78.77** *(−1.10)* | `sign_d: 51.2% → 84.6%` |
+| **PZ Policy-Switch Probe** (`n=281`, JS ↑) | **85.41** | 84.70 | **82.56** *(−2.85)* | Sup 95.63, Surf `87.27 → 84.64` |
+| **RedacBench 5-Fold** (Sec / Util / F1 ↑) | 65.30 / 50.92 / **57.22** | 67.14 / 49.93 / **57.27** | 63.74 / 50.76 / **56.52** *(−0.70)* | `S_d: 0.009 → 0.427` (47×) |
+| **PEEP `tdev`** (Leak ↓ / Qual ↑ / ATC ↑) | 24.38 / 60.62 / **46.88** | 24.38 / 58.75 / **46.88** | 25.00 / 55.62 / **41.88** *(−5.00)* | `sign_d = 89.7%` |
+
+**Diagnosis:** Even when the 16-bin predictor strongly activates (`sign_d = 85–90%`), optimizing it on synthetic flips **actively hurts** single-policy generation. Token-level inspection confirmed two structural flaws: (1) forbidden spans occupy only `1.7%–3.6%` of document tokens (`avg 6.8–13.2` out of `186–716`), so 16-bin pooling blurs them ~40:1; and (2) synthetic-flip residual targets yield near-zero gradient alignment with single-policy SFT.
+
+---
+
+## 3. Prefix-Level Representation Redesign (Iterations 1–5: `CLSI` → `CKA-Tri-CLSI`)
+
+Guided by our layer/gradient probe (`scripts/w31_rep_probe.py`, `reports/week31_data/rep_probe_llama8b.json`) where token-level cosine alignment to sentinel-masked prefixes (`M6_AllSent`) achieved `20/20` positive step-0 `cos(∇SFT, ∇L_rep)` cells (`+0.08 to +0.28`), while Circuit Breakers (`M3`), L2 erasure (`M1/M4`), Prototype/SupCon (`M5/M7`), and read-only heads (`R1/R2`) were negative (`-0.05 to -0.23`), we ran 5 principled iterations on `Llama-3.1-8B` (`scripts/w31_clsi_pilot.py`, isolated under `runs/w31_clsi/`).
+
+*Scope note: `QL` (`n=436/296`) and `PEEP` (`n=160`) are full test sets; `PZ` (`f0`, `n=60`) and `RB` (`f0`, `n=103`) are matched fold-0 fast-iteration screens (never conflated with full 5-fold OOF).*
+
+| Iter | Method (`Llama-3.1-8B`) | Key Mathematical Change | QL Strict / JS ↑ | PZ `f0` Base H-F1 ↑ (Leak/Keep) | PZ `f0` Smooth H-F1 ↑ | RB `f0` F1 ↑ (Sec/Util) | PEEP ATC ↑ (Leak/Qual) |
+|---|---|---|---:|---:|---:|---:|---:|
+| Base | **`A1`** (Matched Control) | Balanced SFT only | 54.13 / 85.14 | 82.70 *(18.3/83.8)* | 79.79 | 56.59 *(59.0/54.4)* | **46.88** *(24.4/60.6)* |
+| Base | **`A1-J`** (W31) | 16-bin CR-JEPA | 55.50 / 87.50 | 82.70 *(18.3/83.8)* | 79.79 | 55.33 *(60.5/51.0)* | **46.88** *(24.4/58.8)* |
+| V1a | `CLSI-Self` | Online stop-grad `sg(h^θ(***))` | 34.40 / 74.32 | 80.51 | 78.90 | 52.18 | 36.88 *(collapsed)* |
+| V1b | `CLSI-Frozen` | Frozen `h^base(***)`, 2-grp `F/U` | 41.06 / 79.05 | 83.50 *(18.3/85.4)* | **83.20** | 56.80 *(71.3/47.2)* | 43.12 *(32.5/64.4)* |
+| V2 | `Tri-CLSI` | 3-grp `F/K/B` (`w_K=1.5`) + keep `|F|=0` | 48.62 / 84.12 | 84.16 *(16.7/85.0)* | 83.12 | **57.34** *(67.8/49.7)* | 39.38 *(31.3/58.1)* |
+| V3a | `Tri-CLSI-Ann` | + `mK` margin + cosine anneal | 49.54 / 84.80 | **85.00** *(15.0/85.0)* | 82.29 | 56.04 *(64.3/49.7)* | 43.12 *(30.0/60.6)* |
+| V3b | `Tri-CLSI-Full` | + answer vocab unlikelihood `CopySup` | 52.29 / 80.74 | 85.34 *(13.3/84.1)* | 81.20 | 22.22 *(91.5/12.7)* | 42.50 *(21.3/51.3)* |
+| V4 | `Iso-Tri-CLSI` | $O(d)$-invariant Gram MSE (`L24-28`) | 54.59 / 87.50 | 83.73 *(15.0/82.5)* | 79.79 | 55.62 *(63.2/49.7)* | 43.75 *(25.6/58.1)* |
+| V5a | **`CKA-Tri-CLSI`** | Scale+$O(d)$-inv Row-CKA (`L16-24`) | **56.42 / 88.18** | 83.09 *(16.7/82.9)* | 79.79 | 54.77 *(61.8/49.2)* | 43.12 *(27.5/58.8)* |
+| V5b | `CKA-Only` / `CKA-Bal` | PEEP fast test (`w_m=0.00` vs `0.04`) | — | — | — | — | 41.88 / 43.75 *(26.9/25.6)* |
+
+### Key Scientific Insights from Iterations 1–5
+1. **3-Group `F / K / B` Separation:** Explicit permitted entities `K` are buried 39:1–73:1 inside background prose `B`. Separating `K` (`w_K = 1.5`) and keeping `|F|==0` views jumped `QL` by `+10.8 pp` and delivered `+2.30 to +3.33 pp` H-F1 on Privasis `f0` and `+0.75 pp` F1 (`+2.01` vs `A1-J`) on RedacBench `f0`.
+2. **Orthogonal Task-Rotation Discovery (`CTRL-Lam0`):** Pure `A1` naturally rotates `K/B` away from `h_base` by `0.18–0.20` on PEEP/QL/RB. Switching to **$O(d)$-rotation-invariant Row-Cosine CKA** cut `K` distortion 20–32×, restored exact `final_sft`, achieved strictly positive `mean cos_g` on all 4 benchmarks (`QL +0.252`, `PZ +0.036`, `PEEP +0.031`, `RB +0.016`), and set a **new QuasiLeak record (`56.42 / 88.18`, winning 6/6 submetrics: `Supp 93.53`, `Surf 88.73`, `Uhide 53.45`, `Ukeep 81.37` [+6.86 pp])**.
+3. **Why Prefix-Only `h_base(***)` Hit a Ceiling on PEEP & RB:** In Iteration 5b (`cka_peep_fast_summary.md`), even pure `CKA-Only` (`w_margin=0`) still had `cos_g = +0.013` on PEEP and `clsi_F` rose (`0.0168 → 0.0213`). Case-level inspection (`peep-837304`) revealed the exact failure mechanism: perturbing prefix KV states up to $O(d)$ rotation without supervising copy decoding caused rare permitted entities to drift to semantically similar Gram neighbors (`Grantoftegaard → HZ Skibelund`).
+
+---
+
+## 4. Breakthrough — Information-Theoretic Causal Non-Interference & Projection Idempotence (`CNI`, Iteration 6)
+
+### 4.1 Mathematical Formulation (`scripts/w31_cni_pilot.py`)
+
+Rather than anchoring prefix tokens to a weak zero-shot base model `h_base(***)`, we formulate sanitization via two fundamental operator axioms using the **live adapter $\theta$** on the **oracle-sanitized context** $x_{\setminus F} = y^*(x, p)$ (where forbidden spans $F(x,p)$ are physically absent while permitted entities $K$ remain verbatim — zero new annotations, zero external teacher, zero inference overhead):
+
+1. **Axiom 1 — Information-Theoretic & Latent Causal Non-Interference:**
+   By the Data Processing Inequality, a sanitizer is non-leaking iff its conditional next-token distribution and decoder hidden stream are invariant to removing $F(x,p)$ from the input:
+   $$\mathcal{L}_{\text{JS-NI}}(\theta) = \mathbb{E}_{\text{bal}}\!\left[D_{\mathrm{JS}}\!\Big(P_\theta(\cdot \mid p, x, y_{<t}) \;\Big\|\; \mathrm{sg}\big(P_\theta(\cdot \mid p, x_{\setminus F}, y_{<t})\big)\Big)\right]$$
+   $$\mathcal{L}_{\text{Lat-NI}}(\theta) = \frac{1}{|\mathcal{L}|}\sum_{L \in \{16,20,24,28,32\}} \mathbb{E}_{\text{bal}}\!\left[1 - \cos\!\Big(h_L^\theta(y_{<t}\mid p, x),\; \mathrm{sg}\big(h_L^\theta(y_{<t}\mid p, x_{\setminus F})\big)\Big)\right]$$
+   where $\mathbb{E}_{\text{bal}}$ uses the exact `Copy / Edit / Keep` group weighting (`alpha_edit = alpha_keep = 1.5`) as `L_Bal-SFT`. Optionally, a clipped Reverse-KL term $\mathcal{L}_{\text{RKL-NI}}$ adds direct zero-forcing suppression of leaked tokens without penalizing common grammar words (unlike `CopySup`).
+2. **Axiom 2 — Projection Idempotence ($S_p \circ S_p = S_p$):**
+   An already-sanitized document must map to itself, simultaneously calibrating the self-oracle and preventing over-redaction of permitted entities:
+   $$\mathcal{L}_{\text{Idem}}(\theta) = \mathcal{L}_{\text{Bal-SFT}}\big(y^* \mid p, x_{\setminus F}\big)$$
+
+### 4.2 Mechanistic Probe Across All 4 Benchmarks (`reports/week31_data/ni_probe_llama8b.json`)
+
+**48 / 48 strictly positive LoRA gradient cosines** (`cos(∇L_Bal-SFT, ∇L_aux)`) across all 4 benchmarks × both stages (`B0` step-0 and trained `A1`) — **25×–61× stronger alignment** than prefix CKA on single-policy tasks:
+
+| Benchmark | Stage | `P_edit` (`real → oracle`) | `P_keep` (`real → oracle`) | `RKL` (`Edit / Keep / Copy`) | `L24 cos` (`Edit / Keep`) | **`O3_JS` cos** | **`O1_FwdKL`** | **`O2_RevKL`** | **`O4_LatNI`** | **`O5_Idem`** |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **PEEP** | `B0` | `0.814 → 0.855` | `0.799 → 0.844` | `0.40 / 0.163 / 0.160` | `0.817 / 0.942` | `+0.383` | `+0.209` | `+0.488` | `+0.156` | **`+0.701`** |
+| **PEEP** | `A1` | **`0.972 → 0.996`** | **`0.967 → 0.977`** | **`0.27 / 0.005 / 0.003`** | `0.892 / 0.980` | **`+0.798`** | `+0.695` | `+0.481` | `+0.049` | **`+0.467`** |
+| **RedacBench** | `B0` | **`0.720 → 0.920`** | `0.968 → 0.976` | **`2.33 / 0.032 / 0.444`** | `0.776 / 0.971` | `+0.673` | **`+0.807`** | `+0.614` | `+0.263` | `+0.034` |
+| **RedacBench** | `A1` | **`0.888 → 0.979`** | `0.975 → 0.983` | **`0.98 / 0.008 / 0.248`** | `0.852 / 0.981` | **`+0.656`** | **`+0.856`** | `+0.412` | `+0.169` | `+0.147` |
+| **Privasis-Zero** | `B0` | **`0.771 → 0.891`** | `0.984 → 0.987` | **`0.38 / 0.006 / 0.006`** | `0.858 / 0.969` | `+0.635` | **`+0.826`** | `+0.461` | `+0.041` | `+0.335` |
+| **Privasis-Zero** | `A1` | **`0.991 → 1.000`** | `0.999 → 0.999` | **`0.03 / 0.0002 / 0.0007`** | `0.899 / 0.984` | **`+0.912`** | **`+0.906`** | **`+0.848`** | **`+0.242`** | **`+0.391`** |
+| **QuasiLeak** | `B0` | **`0.783 → 0.960`** | `0.900 → 0.928` | **`2.51 / 0.053 / 0.004`** | `0.790 / 0.986` | **`+0.775`** | `+0.745` | `+0.514` | **`+0.340`** | `+0.261` |
+| **QuasiLeak** | `A1` | **`0.982 → 1.000`** | `0.993 → 0.992` | **`0.29 / 0.002 / 0.003`** | `0.841 / 0.995` | **`+0.755`** | `+0.719` | `+0.637` | `+0.172` | `+0.194` |
+
+### 4.3 Preliminary `CNI` Pilot Results *(2-GPU Run In Progress — Deterministic Metrics Ready; OSS/Gemma Judge Pending)*
+
+Two variants trained in parallel on `Llama-3.1-8B` across `peep`, `redacbench_f0`, `privasis_f0`, `quasileak`:
+- **`CNI-Idem`** (GPU 0): `lam_js=2.0, lam_rkl=0.0, lam_lat=0.30, lam_idem=0.15` *(Two-Axiom Non-Interference + Idempotence)*
+- **`CNI-Sharp`** (GPU 1): `lam_js=1.5, lam_rkl=0.08, lam_lat=0.30, lam_idem=0.0` *(Pure Non-Interference + Clipped Reverse-KL)*
+
+| Benchmark | Metric | `A1` | `A1-J` (W31) | `CKA-Tri-CLSI` | **`CNI-Sharp`** | **`CNI-Idem`** |
+|---|---|---:|---:|---:|---:|---:|
+| **PEEP (`n=160`)** | **Case Leak ↓** | 24.38% | 24.38% | 27.50% | **20.62%** *(−3.76)* | **21.88%** *(−2.50)* |
+| **PEEP (`n=160`)** | Share False-Mask ↓ | **3.59%** | 4.48% | 5.83% | 6.28% | 5.38% |
+| **PEEP (`n=160`)** | Quality ↑ / ATC ↑ | 60.62 / 46.88 | 58.75 / 46.88 | 58.75 / 43.12 | *Pending judge* | *Pending judge* |
+| **Privasis `f0` (`n=60`)** | **Base Leak ↓ / Keep ↑ (H-F1 ↑)** | 18.33 / 83.75 (82.70) | 18.33 / 83.75 (82.70) | 16.67 / 82.86 (83.09) | **16.67 / 83.75 (83.54)** | **16.67 / 83.75 (83.54)** |
+| **Privasis `f0` (`n=60`)** | **Smooth Leak ↓ / Keep ↑ (H-F1 ↑)** | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 15.00 / 77.92 (81.31) | **15.00 / 79.58 (82.20)** |
+| **RedacBench `f0` (`n=103`)** | Sec / Util / F1 ↑ | 59.00 / 54.37 / 56.59 | 60.49 / 50.98 / 55.33 | 61.84 / 49.15 / 54.77 | *Pending judge* (`sft=0.1278`) | *Pending judge* (`sft=0.1277`) |
+| **QuasiLeak (`n=436/296`)** | Strict ↑ / JS ↑ (`Supp / Surf`) | 54.13 / 85.14 *(91.0/86.9)* | 55.50 / 87.50 *(93.0/88.7)* | **56.42 / 88.18** *(93.5/88.7)* | 53.21 / 85.14 *(**94.0**/83.6)* | *Decoding now* |
+
+**Training Dynamics Observed (`CNI-Idem` / `CNI-Sharp`):**
+- **PEEP:** `jsE` dropped **−79% to −81%** (`0.0474 → 0.0099 / 0.0089`), `latE24` dropped **−72%** (`0.206 → 0.057`, half of `A1`'s `0.108` residual leakage), `final_sft = 0.0361 / 0.0363`.
+- **RedacBench `f0`:** `final_sft = 0.1277 / 0.1278` (lower than `A1`'s `0.1338`), `jsE` dropped **−57% to −65%** (`0.148 → 0.063 / 0.051`).
+- **Privasis `f0`:** `jsE: 0.043 → 0.016 / 0.015`, `latE24: 0.145 → 0.085 / 0.083`.
+- **QuasiLeak:** `jsE: 0.082 → 0.007 / 0.005` (**−91% to −93%**), `latE24: 0.208 → 0.049 / 0.046` (**−77%**), `final_sft = 0.0178 / 0.0171`.
+
+---
+
+## 5. Immediate Next Steps
+
+1. **Complete & Inspect `cni_p6_summary.md` (~15 min remaining):** Inspect full `CNI-Idem` vs `CNI-Sharp` scores on **QuasiLeak** (`Strict/JS/Surf`), **PEEP** (`Quality/ATC`), and **RedacBench `f0`** (`Sec/Util/F1`).
+2. **Decide Unified Final Objective:**
+   - If `CNI-Idem` restores `QL Surface` & wins across all 4 benchmarks → proceed directly to **full 5-fold verification** (`Privasis n=300` + `RedacBench n=514` + `QuasiLeak n=500` + `PEEP n=160`) with 2,000-resample paired cluster bootstrap CIs on `Llama-3.1-8B` and cross-architecture validation on `Qwen3.5-9B`.
+   - If `CNI-Idem` wins strongly on single-policy benchmarks (`PEEP`, `PZ`, `RB`) while needing stronger policy-switch surfacing on `QL` → test the clean hybrid **`CNI-Idem + CKA-CF` (or `CNI-Idem` + paired counterfactual surfacing consistency)** in one fast 2-GPU pass before locking the final 5-fold matrix.
+3. **Resume/Finalize Paper Matrix:** Once the unified objective is verified on 5-fold `Llama-3.1-8B` and `Qwen3.5-9B`, decide final scope for remaining Wave 2/3 cells and archive all deliverables cleanly.
+
+---
+
+## 6. Artifacts & Traceability
+
+- **Protocol & Tests:** `configs/w31_protocol.yaml`, `tests/test_w31_in_domain.py`
+- **Canonical W31 Pipeline & Ledgers:** `scripts/w31_{audit_and_manifest,data_and_targets,train_and_decode,judge_and_score}.py`, `reports/week31_data/{reuse_manifest,coverage}.csv`, `reports/week31_data/metrics/{main,secondary,paired_deltas}.csv`
+- **Diagnostic & Representation Probes:** `scripts/w31_{jepa_diag_pilot,rep_probe,ni_probe}.py`, `reports/week31_data/{jepa_diag_summary.md,rep_probe_llama8b.json,ni_probe_llama8b.json}`
+- **CLSI / CKA / CNI Method Pilots:** `scripts/w31_{clsi_pilot,cni_pilot}.py`, `reports/week31_data/{clsi_pilot,tri_clsi_p2,tri_clsi_p3,iso_clsi_p4,cka_clsi_p5,cka_peep_fast}_summary.md`

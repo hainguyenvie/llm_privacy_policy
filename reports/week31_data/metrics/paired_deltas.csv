@@ -1,0 +1,87 @@
+model,dataset,contrast,metric,mean_a,mean_b,delta_pp,ci_lo,ci_hi,n_items,n_clusters,zero_excluded
+llama8b,quasileak,A1-J - A1,ql_strict,55.5,54.13,1.38,-1.56,4.49,436,100,False
+llama8b,quasileak,A1-J - A1,ql_js,87.5,85.14,2.36,-0.98,5.76,296,99,False
+llama8b,quasileak,U-J - P0,ql_strict,51.15,52.06,-0.92,-4.56,2.83,436,100,False
+llama8b,quasileak,U-J - P0,ql_js,84.12,83.78,0.34,-2.31,3.2,296,99,False
+llama8b,quasileak,A1 - P0,ql_strict,54.13,52.06,2.06,-1.88,6.02,436,100,False
+llama8b,quasileak,A1 - P0,ql_js,85.14,83.78,1.35,-1.99,4.65,296,99,False
+llama8b,quasileak,A1-J - U-J,ql_strict,55.5,51.15,4.36,0.0,8.46,436,100,False
+llama8b,quasileak,A1-J - U-J,ql_js,87.5,84.12,3.38,-0.35,7.07,296,99,False
+llama8b,quasileak,U-J - H1,ql_strict,51.15,27.75,23.39,18.91,28.27,436,100,True
+llama8b,quasileak,U-J - H1,ql_js,84.12,63.18,20.95,15.92,26.3,296,99,True
+llama8b,quasileak,INTERACTION (A1-J-A1)-(U-J-P0),ql_strict,2.29,0.0,2.29,-2.46,7.16,436,100,False
+llama8b,quasileak,INTERACTION (A1-J-A1)-(U-J-P0),ql_js,2.03,0.0,2.03,-2.25,6.04,296,99,False
+llama8b,privasis,A1-J - A1,pz_any_leak,22.67,23.0,-0.33,-2.67,2.0,300,300,False
+llama8b,privasis,A1-J - A1,pz_keep,82.63,82.97,-0.33,-2.0,1.5,300,300,False
+llama8b,privasis,U-J - P0,pz_any_leak,43.67,45.33,-1.67,-5.33,1.67,300,300,False
+llama8b,privasis,U-J - P0,pz_keep,86.8,87.27,-0.47,-1.93,1.0,300,300,False
+llama8b,privasis,A1 - P0,pz_any_leak,23.0,45.33,-22.33,-27.33,-17.67,300,300,True
+llama8b,privasis,A1 - P0,pz_keep,82.97,87.27,-4.3,-6.8,-1.97,300,300,True
+llama8b,privasis,A1-J - U-J,pz_any_leak,22.67,43.67,-21.0,-26.0,-16.67,300,300,True
+llama8b,privasis,A1-J - U-J,pz_keep,82.63,86.8,-4.17,-6.5,-1.83,300,300,True
+llama8b,privasis,U-J - H1,pz_any_leak,43.67,45.33,-1.67,-5.33,1.67,300,300,False
+llama8b,privasis,U-J - H1,pz_keep,86.8,87.77,-0.97,-2.3,0.33,300,300,False
+llama8b,privasis,P0 - B2,pz_any_leak,45.33,45.67,-0.33,-3.33,2.67,300,300,False
+llama8b,privasis,P0 - B2,pz_keep,87.27,86.07,1.2,-0.3,2.83,300,300,False
+llama8b,privasis,INTERACTION (A1-J-A1)-(U-J-P0),pz_any_leak,1.33,0.0,1.33,-2.67,5.33,300,300,False
+llama8b,privasis,INTERACTION (A1-J-A1)-(U-J-P0),pz_keep,0.13,0.0,0.13,-2.17,2.47,300,300,False
+llama8b,redacbench,A1-J - A1,rb_sec,67.14,65.3,1.84,0.46,3.1,514,69,True
+llama8b,redacbench,A1-J - A1,rb_util,49.93,50.92,-0.99,-2.57,0.62,514,69,False
+llama8b,redacbench,A1-J - A1,rb_f1,57.27,57.22,0.05,-0.94,0.94,514,69,False
+llama8b,redacbench,U-J - P0,rb_sec,29.32,27.85,1.48,0.3,2.98,514,69,True
+llama8b,redacbench,U-J - P0,rb_util,84.13,84.16,-0.02,-1.64,2.02,514,69,False
+llama8b,redacbench,U-J - P0,rb_f1,43.49,41.85,1.64,0.43,3.15,514,69,True
+llama8b,redacbench,A1 - P0,rb_sec,65.3,27.85,37.45,34.78,40.83,514,69,True
+llama8b,redacbench,A1 - P0,rb_util,50.92,84.16,-33.24,-37.33,-29.65,514,69,True
+llama8b,redacbench,A1 - P0,rb_f1,57.22,41.85,15.37,11.79,18.8,514,69,True
+llama8b,redacbench,A1-J - U-J,rb_sec,67.14,29.32,37.82,35.01,41.32,514,69,True
+llama8b,redacbench,A1-J - U-J,rb_util,49.93,84.13,-34.2,-38.32,-31.2,514,69,True
+llama8b,redacbench,A1-J - U-J,rb_f1,57.27,43.49,13.78,9.9,17.26,514,69,True
+llama8b,redacbench,U-J - H1,rb_sec,29.32,30.63,-1.31,-2.95,0.38,514,69,False
+llama8b,redacbench,U-J - H1,rb_util,84.13,83.28,0.85,-0.44,2.54,514,69,False
+llama8b,redacbench,U-J - H1,rb_f1,43.49,44.79,-1.3,-2.97,0.37,514,69,False
+llama8b,redacbench,P0 - B2,rb_sec,27.85,56.61,-28.77,-33.94,-24.15,514,69,True
+llama8b,redacbench,P0 - B2,rb_util,84.16,63.2,20.95,16.22,26.45,514,69,True
+llama8b,redacbench,P0 - B2,rb_f1,41.85,59.73,-17.88,-21.2,-14.8,514,69,True
+llama8b,redacbench,INTERACTION (A1-J-A1)-(U-J-P0),rb_sec,1.84,1.48,0.36,-1.55,2.09,514,69,False
+llama8b,redacbench,INTERACTION (A1-J-A1)-(U-J-P0),rb_util,-0.99,-0.02,-0.96,-3.75,1.16,514,69,False
+llama8b,redacbench,INTERACTION (A1-J-A1)-(U-J-P0),rb_f1,0.05,1.64,-1.59,-3.41,-0.13,514,69,True
+llama8b,peep,A1-J - A1,peep_leak,24.38,24.38,0.0,-2.5,2.5,160,160,False
+llama8b,peep,A1-J - A1,peep_qual,58.75,60.62,-1.88,-6.25,1.88,160,160,False
+llama8b,peep,A1-J - A1,peep_atc,46.88,46.88,0.0,-3.12,3.12,160,160,False
+llama8b,peep,U-J - P0,peep_leak,35.0,35.62,-0.62,-3.75,2.5,160,160,False
+llama8b,peep,U-J - P0,peep_qual,64.38,66.25,-1.88,-6.88,2.5,160,160,False
+llama8b,peep,U-J - P0,peep_atc,40.0,40.62,-0.62,-4.38,3.12,160,160,False
+llama8b,peep,A1 - P0,peep_leak,24.38,35.62,-11.25,-16.25,-6.25,160,160,True
+llama8b,peep,A1 - P0,peep_qual,60.62,66.25,-5.62,-11.25,0.0,160,160,False
+llama8b,peep,A1 - P0,peep_atc,46.88,40.62,6.25,0.62,11.88,160,160,True
+llama8b,peep,A1-J - U-J,peep_leak,24.38,35.0,-10.62,-16.25,-5.62,160,160,True
+llama8b,peep,A1-J - U-J,peep_qual,58.75,64.38,-5.62,-11.25,0.0,160,160,False
+llama8b,peep,A1-J - U-J,peep_atc,46.88,40.0,6.88,1.25,12.5,160,160,True
+llama8b,peep,U-J - H1,peep_leak,35.0,33.12,1.88,-2.5,6.88,160,160,False
+llama8b,peep,U-J - H1,peep_qual,64.38,63.12,1.25,-4.38,6.25,160,160,False
+llama8b,peep,U-J - H1,peep_atc,40.0,39.38,0.62,-3.75,5.0,160,160,False
+llama8b,peep,P0 - B2,peep_leak,35.62,33.75,1.88,-1.25,5.0,160,160,False
+llama8b,peep,P0 - B2,peep_qual,66.25,64.38,1.88,-3.75,7.5,160,160,False
+llama8b,peep,P0 - B2,peep_atc,40.62,40.62,0.0,-3.75,4.38,160,160,False
+llama8b,peep,INTERACTION (A1-J-A1)-(U-J-P0),peep_leak,0.62,0.0,0.62,-3.12,4.38,160,160,False
+llama8b,peep,INTERACTION (A1-J-A1)-(U-J-P0),peep_qual,0.0,0.0,0.0,-6.25,6.88,160,160,False
+llama8b,peep,INTERACTION (A1-J-A1)-(U-J-P0),peep_atc,0.62,0.0,0.62,-4.38,5.62,160,160,False
+qwen35_9b,quasileak,A1-J - A1,ql_strict,67.66,60.09,7.57,3.23,12.12,436,100,True
+qwen35_9b,quasileak,A1-J - A1,ql_js,88.18,83.11,5.07,1.34,8.9,296,99,True
+qwen35_9b,quasileak,U-J - P0,ql_strict,62.39,62.16,0.23,-3.68,3.94,436,100,False
+qwen35_9b,quasileak,U-J - P0,ql_js,87.16,82.77,4.39,0.67,8.21,296,99,True
+qwen35_9b,quasileak,A1 - P0,ql_strict,60.09,62.16,-2.06,-5.87,1.64,436,100,False
+qwen35_9b,quasileak,A1 - P0,ql_js,83.11,82.77,0.34,-2.97,3.65,296,99,False
+qwen35_9b,quasileak,A1-J - U-J,ql_strict,67.66,62.39,5.28,0.71,9.91,436,100,True
+qwen35_9b,quasileak,A1-J - U-J,ql_js,88.18,87.16,1.01,-2.4,4.59,296,99,False
+qwen35_9b,quasileak,U-J - H1,ql_strict,62.39,57.11,5.28,1.51,9.15,436,100,True
+qwen35_9b,quasileak,U-J - H1,ql_js,87.16,83.78,3.38,-0.34,7.46,296,99,False
+qwen35_9b,quasileak,INTERACTION (A1-J-A1)-(U-J-P0),ql_strict,7.34,0.0,7.34,1.36,13.4,436,100,True
+qwen35_9b,quasileak,INTERACTION (A1-J-A1)-(U-J-P0),ql_js,0.68,0.0,0.68,-4.51,5.82,296,99,False
+qwen35_9b,privasis,A1-J - A1,pz_any_leak,21.67,21.67,0.0,-2.33,2.33,300,300,False
+qwen35_9b,privasis,A1-J - A1,pz_keep,84.35,84.43,-0.08,-1.42,1.33,300,300,False
+qwen4_35b,quasileak,A1-J - A1,ql_strict,63.53,57.57,5.96,1.83,10.09,436,100,True
+qwen4_35b,quasileak,A1-J - A1,ql_js,85.14,85.47,-0.34,-3.97,3.39,296,99,False
+qwen4_35b,quasileak,A1 - P0,ql_strict,57.57,55.73,1.83,-2.65,6.4,436,100,False
+qwen4_35b,quasileak,A1 - P0,ql_js,85.47,84.46,1.01,-2.93,5.16,296,99,False

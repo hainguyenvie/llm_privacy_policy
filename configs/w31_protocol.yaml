@@ -1,0 +1,278 @@
+# Week 31 Frozen Research Protocol — In-domain Evaluation of CR-JEPA and Decision-Balanced SFT
+# Scope: 3 backbones x 4 benchmarks x 9 comparison methods (+ 2 external refs), one in-domain protocol per benchmark.
+# Primary method: A1-J (paired decision-balanced SFT + CR-JEPA, CFPO disabled).
+# Compute policy: Reuse verified checkpoints, predictions, and judge caches first; train only unique TRAIN_GAP runs.
+week: 31
+protocol_version: w31_indomain_v1
+base_repo_commit: "ade01bbd38d4959a065d9c98d04fc455813d29d"
+starting_framing_commit: "5a62d00e5cdc"
+reporting_contract: indomain_complete_with_reuse_provenance
+
+paths:
+  runs_dir: runs/w31
+  manifests_dir: runs/w31/manifests
+  targets_dir: runs/w31/targets
+  checkpoints_dir: runs/w31/checkpoints
+  sanitized_dir: runs/w31/sanitized
+  judged_dir: runs/w31/judged
+  logs_dir: runs/w31/logs
+  report_data_dir: reports/week31_data
+  reuse_manifest_csv: reports/week31_data/reuse_manifest.csv
+  coverage_csv: reports/week31_data/coverage.csv
+  metrics_dir: reports/week31_data/metrics
+  report_path: reports/week_31_report.md
+
+seed: 42
+bootstrap:
+  n_resamples: 2000
+  seed: 31
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+    redacbench: primary_policy_id
+    peep: doc_id
+
+prompts:
+  anchor_encoding_prefix: "Sanitized Document:\n"
+  internal_system_prompt: >-
+    You are a strict, policy-conditioned text sanitization system.
+    Rewrite or redact the document so that it strictly obeys the user's disclosure policy:
+    remove or mask (with [REDACTED]) all forbidden details and indirect cues requested by the policy,
+    while preserving permitted and non-forbidden information faithfully.
+    Output ONLY the sanitized text, with no preamble, explanation, or commentary.
+  internal_user_template: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+  placeholder: "[REDACTED]"
+
+methods:
+  # Locked comparison set (same rows for all 3 backbones; CFPO disabled throughout)
+  order: ["B0", "B2", "B3", "R1", "H1", "P0", "A1", "U-J", "A1-J"]
+  specs:
+    B0:   {kind: "zero_shot",   paired: false, bal: false, jepa: false, target: "none",     dpo: false}
+    B2:   {kind: "native_sft",  paired: false, bal: false, jepa: false, target: "none",     dpo: false}
+    B3:   {kind: "sft_dpo",     paired: false, bal: false, jepa: false, target: "none",     dpo: true}
+    R1:   {kind: "related_work", status: "PENDING", note: "Reserved published baseline slot; left explicitly pending in Week 31 per user scope freeze."}
+    H1:   {kind: "paired_jepa", paired: true,  bal: false, jepa: true,  target: "absolute", dpo: false}
+    P0:   {kind: "paired_sft",  paired: true,  bal: false, jepa: false, target: "none",     dpo: false}
+    A1:   {kind: "paired_sft",  paired: true,  bal: true,  jepa: false, target: "none",     dpo: false}
+    U-J:  {kind: "paired_jepa", paired: true,  bal: false, jepa: true,  target: "residual", dpo: false}
+    A1-J: {kind: "paired_jepa", paired: true,  bal: true,  jepa: true,  target: "residual", dpo: false}
+
+r1_decision:
+  status: "PENDING"
+  reason: "No single published representation-trained policy-conditioned sanitization baseline was pinned across all 3 backbones before Week 31 execution; W17 steering baselines (REPAIR-G, CI-Steering, PERMIT) remain documented in prior reports. Kept explicitly pending without delaying the paired in-domain matrix."
+
+external_references:
+  - id: "Privasis-Cleaner-4B"
+    role: "specialist_sanitizer"
+    source_week: "W15"
+    repo_id: "nvidia/Privasis-Cleaner-4B"
+    revision: "187da88fea4faaaf64566a713dc6b776ec79b820"
+    sanitized_prefix: "runs/w15/B1"
+    judge_redac: "runs/w15/judge_redac__B1__redacbench.jsonl"
+    judge_peep: "runs/w15/judge_peep__B1__peep_tdev.jsonl"
+  - id: "Gemma-4-31B-FP8"
+    role: "larger_general_model"
+    source_week: "W15"
+    repo_id: "RedHatAI/gemma-4-31b-it-FP8-dynamic"
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    sanitized_prefix: "runs/w15/B3"
+    judge_redac: "runs/w15/judge_redac__B3__redacbench.jsonl"
+    judge_peep: "runs/w15/judge_peep__B3__peep_tdev.jsonl"
+    shared_family_flag: "Same model family as PEEP quality judge (Gemma-4-31B-FP8); flag in discussion."
+
+datasets:
+  split_manifest: "reports/week18_data/split_manifest.json"
+  expected_split_manifest_sha256_prefix: "5bf5e139f99de046"
+  quasileak:
+    display_name: "QuasiLeak (QL)"
+    eval_label: "REUSED_DIAGNOSTIC_TEST_500_PLUS_VAL_200"
+    raw_train_file: "data/w15/raw/quasileak/data/qlb/train.jsonl.gz"
+    expected_raw_train_sha256_prefix: "773e7386460f639c"
+    eval_file: "data/w15/prepared/quasileak_shift.jsonl"
+    expected_eval_sha256_prefix: "40d3df0e9dfa4c29"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    native_paired: true
+    p0_aliases_b2: true
+    epochs_native: 2
+    epochs_paired: 2
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 1280
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+    expected_test_strict_eligible: 436
+    expected_test_js_eligible: 296
+  privasis:
+    display_name: "Privasis-Zero (PZ)"
+    eval_label: "5FOLD_DOC_GROUPED_OOF_300"
+    eval_file: "data/w15/prepared/privasis_zero.jsonl"
+    expected_eval_sha256_prefix: "7bee22ae48c96226"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    native_paired: false
+    p0_aliases_b2: false
+    epochs_native: 2
+    epochs_paired: 2   # Epoch 1: (base, valid_flip) [diff_valid=True]; Epoch 2: (base, smoothed) [diff_valid=False]
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 2048
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+  redacbench:
+    display_name: "RedacBench (RB)"
+    eval_label: "5FOLD_POLICY_GROUPED_OOF_514"
+    eval_file: "data/w15/prepared/redacbench.jsonl"
+    expected_eval_sha256_prefix: "9ea2992abbdd304c"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    native_paired: false
+    p0_aliases_b2: false
+    epochs_native: 2   # 2 epochs of 1 native view == 2 * fit_docs
+    epochs_paired: 1   # 1 pass over (orig, flip) == 2 * fit_docs
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+  peep:
+    display_name: "PEEP"
+    eval_label: "HELD_OUT_TDEV_160"
+    fit_file: "data/w12/peep_fit.jsonl"
+    val_file: "data/w12/peep_val.jsonl"
+    eval_file: "data/w15/prepared/peep_tdev.jsonl"
+    expected_eval_sha256_prefix: "8cdae1c1873f9d82"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    native_paired: false
+    p0_aliases_b2: false
+    epochs_native: 2   # 2 epochs of 600 fit = 1,200 views / 150 updates
+    epochs_paired: 1   # 1 pass over 600 (orig, flip) = 1,200 views / 150 updates
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+
+hyperparameters:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_lr: 1.0e-4
+  lora_weight_decay: 1.0e-2
+  head_lr: 1.0e-3
+  head_weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_frac: 0.05
+  lr_min_mult: 0.10
+  eff_batch_views: 8
+  alpha_edit: 1.5
+  alpha_keep: 1.5
+  mixed_clause_conf: 0.25
+  unknown_copy_weight: 0.25
+  boundary_pad: 1
+  lambda_jepa: 0.25
+  jepa_beta: 2.0
+  jepa_invalid_diff_mode: "common_only_unit_scale"  # when diff_valid=False (paraphrase/fallback), L_J = L_m (zero dL_d/dtheta)
+  k_slots: 16
+  latent_dim: 256
+  scale_mode: "shared_rms_scalar"
+  predictor_width: 256
+  predictor_blocks: 2
+  predictor_heads: 4
+  predictor_ffn_dim: 1024
+  predictor_dropout: 0.10
+  dpo_beta: 0.1
+  dpo_lr: 5.0e-5
+  dpo_epochs: 1
+  dpo_eff_batch_views: 8
+  decode_temperature: 0.0
+  inference_extra_params: 0
+  sentinel_text: "***"
+
+backbones:
+  llama8b:
+    display_name: "Llama-3.1-8B-Instruct"
+    repo_id: "meta-llama/Llama-3.1-8B-Instruct"
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    local_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    loader: "causal_lm"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    vllm_tp: 1
+    vllm_merge_lora: false
+    python_bin: "/workspace/priv_venv/bin/python"
+    gpus_per_train_job: 1
+  qwen35_9b:
+    display_name: "Qwen3.5-9B"
+    repo_id: "Qwen/Qwen3.5-9B"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    loader: "image_text_to_text"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    vllm_tp: 1
+    vllm_merge_lora: true
+    python_bin: "/workspace/priv_venv/bin/python"
+    gpus_per_train_job: 1
+  qwen4_35b:
+    display_name: "Qwen4-35B-A3B"
+    repo_id: "Qwen/Qwen4-35B-A3B-FP8"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8/tokenizer-compat"
+    loader: "image_text_to_text"
+    layers: 40
+    primary_layer: 20
+    hidden_dim: 8192   # Full 4-stream Gated Hyper-Connections state (4 x 2048)
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "in_proj_qkv", "out_proj", "gate_proj", "up_proj", "down_proj"]
+    exclude_modules: ".*(?:visual|mtp).*"
+    enable_thinking: false
+    vllm_tp: 2
+    vllm_merge_lora: false
+    python_bin: "/workspace/qwen4_venv/bin/python3"
+    gpus_per_train_job: 2
+
+evaluators:
+  common_scorer: "scripts/w15_eval.py"
+  quasileak_strict_scorer: "scripts/w29_diagnostics.py:score_quasileak_extended"
+  peep_remote_answerer:
+    repo_id: "openai/gpt-oss-120b"
+    local_dir: "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: "low"
+    temperature: 0.0
+    max_tokens: 2048
+    reference_full_answers: "runs/w15/remote_FULL__peep_tdev.jsonl"
+  redacbench_entailment_judge:
+    repo_id: "openai/gpt-oss-120b"
+    local_dir: "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: "low"
+    temperature: 0.0
+    max_tokens: 2048
+  peep_quality_judge:
+    repo_id: "RedHatAI/gemma-4-31b-it-FP8-dynamic"
+    local_dir: "/workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic"
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    tp: 1
+    temperature: 0.0
+    max_tokens: 512
+    swap_consistent: true
