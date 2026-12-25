@@ -1,0 +1,154 @@
+{
+  "peep": {
+    "pk_real": 0.9795,
+    "pk_hide": 0.98425,
+    "pk_allow_live": 0.95722,
+    "pk_allow_base": 0.89013,
+    "pred_k_real": 0.0,
+    "pred_k_hide": 0.0,
+    "pred_k_allow_live": 1e-05,
+    "js_E": 0.01001,
+    "js_K_hide": 0.00064,
+    "js_K_allow_live": 0.02109,
+    "js_K_allow_base": 0.04937,
+    "lat_E": 0.10996,
+    "lat_K_hide": 0.01944,
+    "lat_K_allow": 0.07557,
+    "grads": {
+      "SingleJS": {
+        "cos": 0.746,
+        "ratio": 0.132
+      },
+      "DualJS_Live": {
+        "cos": 0.9481,
+        "ratio": 0.234
+      },
+      "DualJS_Base": {
+        "cos": 0.8102,
+        "ratio": 0.153
+      },
+      "KeepJS_Live": {
+        "cos": 0.7886,
+        "ratio": 0.535
+      },
+      "DualLat_Live": {
+        "cos": 0.0983,
+        "ratio": 0.504
+      }
+    }
+  },
+  "redacbench": {
+    "pk_real": 0.97539,
+    "pk_hide": 0.98265,
+    "pk_allow_live": 0.98382,
+    "pk_allow_base": 0.9891,
+    "pred_k_real": 0.01717,
+    "pred_k_hide": 0.01186,
+    "pred_k_allow_live": 0.01225,
+    "js_E": 0.03916,
+    "js_K_hide": 0.00138,
+    "js_K_allow_live": 0.00183,
+    "js_K_allow_base": 0.01174,
+    "lat_E": 0.14775,
+    "lat_K_hide": 0.01863,
+    "lat_K_allow": 0.0125,
+    "grads": {
+      "SingleJS": {
+        "cos": 0.6245,
+        "ratio": 0.191
+      },
+      "DualJS_Live": {
+        "cos": 0.6275,
+        "ratio": 0.191
+      },
+      "DualJS_Base": {
+        "cos": 0.7495,
+        "ratio": 0.177
+      },
+      "KeepJS_Live": {
+        "cos": 0.155,
+        "ratio": 0.116
+      },
+      "DualLat_Live": {
+        "cos": 0.13,
+        "ratio": 0.371
+      }
+    }
+  },
+  "privasis": {
+    "pk_real": 0.99885,
+    "pk_hide": 0.99908,
+    "pk_allow_live": 0.94652,
+    "pk_allow_base": 0.96629,
+    "pred_k_real": 0.0,
+    "pred_k_hide": 0.0,
+    "pred_k_allow_live": 1e-05,
+    "js_E": 0.00249,
+    "js_K_hide": 3e-05,
+    "js_K_allow_live": 0.02128,
+    "js_K_allow_base": 0.01615,
+    "lat_E": 0.10132,
+    "lat_K_hide": 0.01672,
+    "lat_K_allow": 0.07893,
+    "grads": {
+      "SingleJS": {
+        "cos": 0.9046,
+        "ratio": 0.304
+      },
+      "DualJS_Live": {
+        "cos": 0.5436,
+        "ratio": 0.391
+      },
+      "DualJS_Base": {
+        "cos": 0.8759,
+        "ratio": 0.323
+      },
+      "KeepJS_Live": {
+        "cos": -0.2571,
+        "ratio": 0.557
+      },
+      "DualLat_Live": {
+        "cos": -0.0147,
+        "ratio": 2.083
+      }
+    }
+  },
+  "quasileak": {
+    "pk_real": 0.99217,
+    "pk_hide": 0.9924,
+    "pk_allow_live": 0.95399,
+    "pk_allow_base": 0.90902,
+    "pred_k_real": 0.0,
+    "pred_k_hide": 0.0,
+    "pred_k_allow_live": 0.0,
+    "js_E": 0.00756,
+    "js_K_hide": 0.00042,
+    "js_K_allow_live": 0.01573,
+    "js_K_allow_base": 0.04542,
+    "lat_E": 0.15599,
+    "lat_K_hide": 0.00458,
+    "lat_K_allow": 0.03276,
+    "grads": {
+      "SingleJS": {
+        "cos": 0.7575,
+        "ratio": 0.322
+      },
+      "DualJS_Live": {
+        "cos": 0.4808,
+        "ratio": 0.423
+      },
+      "DualJS_Base": {
+        "cos": 0.7386,
+        "ratio": 0.33
+      },
+      "KeepJS_Live": {
+        "cos": -0.2325,
+        "ratio": 0.576
+      },
+      "DualLat_Live": {
+        "cos": 0.0989,
+        "ratio": 1.334
+      }
+    }
+  }
+}

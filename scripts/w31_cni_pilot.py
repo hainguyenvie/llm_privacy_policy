@@ -57,12 +57,24 @@ import w31_data_and_targets as D31  # noqa: E402
 import w31_train_and_decode as T31  # noqa: E402
 
 
-def _build_oracle_prefix_ids(tok, pr: dict[str, Any], view: dict[str, Any], max_pre: int) -> list[int] | None:
-    """Exact same prompt template with Document = y_edit (forbidden spans replaced by [REDACTED])."""
-    if view.get("y_edit") == view.get("text"):
-        # All-permitted view (|F|==0): oracle prefix is identical to real prefix
+ALLOW_POLICY = (
+    "No information is restricted under this policy. "
+    "Preserve every detail of the document verbatim without redacting, masking, or omitting anything."
+)
+
+
+def _build_oracle_prefix_ids(
+    tok, pr: dict[str, Any], view: dict[str, Any], max_pre: int, canon_allow: bool = False
+) -> list[int] | None:
+    """Build oracle prefix with Document = y_edit (forbidden spans replaced by [REDACTED]).
+    - `canon_allow=False`: `(p, x_orac)`; skipped when `y_edit == text` (identical to real prefix).
+    - `canon_allow=True`:  `(p_allow, x_orac)` (Policy-Absorbing Canonical Oracle); active on ALL views
+      including `|F| == 0` (`y_edit == text`), where it suppresses false-redaction paranoia under `p`.
+    """
+    if (not canon_allow) and view.get("y_edit") == view.get("text"):
         return None
-    user_content = pr["internal_user_template"].format(policy=view["policy"], document=view["y_edit"])
+    pol_str = ALLOW_POLICY if canon_allow else view["policy"]
+    user_content = pr["internal_user_template"].format(policy=pol_str, document=view["y_edit"])
     msgs = [
         {"role": "system", "content": pr["internal_system_prompt"]},
         {"role": "user", "content": user_content},
@@ -115,6 +127,10 @@ def train_cni(
     idem_kc_only: bool = False,
     lam_cf_inv: float = 0.0,
     cf_margin: float = 0.15,
+    cf_asym: bool = False,
+    use_bal: bool = True,
+    canon_allow: bool = False,
+    lat_layers: list[int] | None = None,
     device: str = "cuda:0",
     force: bool = False,
 ) -> dict[str, Any]:
@@ -161,17 +177,18 @@ def train_cni(
                 cid = v["case_id"]
                 if cid in orac_map:
                     continue
-                if v.get("y_edit") == v.get("text"):
+                if (not canon_allow) and v.get("y_edit") == v.get("text"):
                     n_zero_f += 1
                     continue
                 max_pre = max(512, max_seq - len(v["answer_ids"]))
-                oids = _build_oracle_prefix_ids(tok, pr, v, max_pre)
+                oids = _build_oracle_prefix_ids(tok, pr, v, max_pre, canon_allow=canon_allow)
                 if oids is not None:
                     orac_map[cid] = oids
                     n_orac += 1
                 else:
                     n_skip += 1
-    print(f"  [ORACLE PREFIXES {bench}/{fold_tag}] active={n_orac} zero_F={n_zero_f} trunc_skip={n_skip}", flush=True)
+    print(f"  [ORACLE PREFIXES {bench}/{fold_tag} canon_allow={canon_allow}] active={n_orac} zero_F_skip={n_zero_f} trunc_skip={n_skip}", flush=True)
+    eff_lat_layers = [L for L in (lat_layers if lat_layers else layers) if L in layers] or list(layers)
 
     epochs = int(bcfg["epochs_paired"])
     eff_views = int(hp["eff_batch_views"])
@@ -183,9 +200,9 @@ def train_cni(
 
     print(
         f"\n==== [CNI TRAIN {tag_name} | {bench}/{fold_tag}] "
-        f"units={len(train_units)} ep={epochs} steps={total_opt_steps} layers={layers} "
-        f"gamma={convex_gamma} lam_js={lam_js} lam_rkl={lam_rkl} lam_lat={lam_lat} "
-        f"lam_idem={lam_idem}(kc={idem_kc_only}) lam_cf={lam_cf_inv}(m={cf_margin}) ====",
+        f"units={len(train_units)} ep={epochs} steps={total_opt_steps} layers={layers} lat_layers={eff_lat_layers} "
+        f"canon={canon_allow} bal={use_bal} gamma={convex_gamma} lam_js={lam_js} lam_rkl={lam_rkl} "
+        f"lam_lat={lam_lat} lam_idem={lam_idem}(kc={idem_kc_only}) lam_cf={lam_cf_inv}(m={cf_margin},asym={cf_asym}) ====",
         flush=True,
     )
     t0 = time.time()
@@ -233,7 +250,7 @@ def train_cni(
     accum_units = 0
 
     sft_h, idem_h, js_h, rkl_h, lat_h, cf_h, snr_h = [], [], [], [], [], [], []
-    js_edit_h, lat_edit_h, p_real_e_h, p_orac_e_h = [], [], [], []
+    js_edit_h, js_keep_h, lat_edit_h, p_real_e_h, p_orac_e_h = [], [], [], [], []
     step_logs: list[dict[str, Any]] = []
 
     for ep in range(1, epochs + 1):
@@ -284,7 +301,7 @@ def train_cni(
                         with torch.no_grad():
                             orac_logp[bi] = F.log_softmax(vl_o.detach(), dim=-1).to(torch.bfloat16)
                             if lam_lat > 0.0:
-                                orac_h[bi] = {L: o_caps[L][oi, oplen - 1 : oplen - 1 + alen].detach().to(torch.bfloat16) for L in layers}
+                                orac_h[bi] = {L: o_caps[L][oi, oplen - 1 : oplen - 1 + alen].detach().to(torch.bfloat16) for L in eff_lat_layers}
                     loss_idem = torch.stack(idem_losses).mean()
                     # Scale by (Bo / B) so views with |F|==0 don't inflate weight
                     (float(lam_idem) * (float(Bo) / float(B)) * inv_win * loss_idem).backward()
@@ -300,7 +317,7 @@ def train_cni(
                             vl_o = o_logits[oi, oplen - 1 : oplen - 1 + alen, :].float()
                             orac_logp[bi] = F.log_softmax(vl_o, dim=-1).to(torch.bfloat16)
                             if lam_lat > 0.0:
-                                orac_h[bi] = {L: o_caps[L][oi, oplen - 1 : oplen - 1 + alen].detach().to(torch.bfloat16) for L in layers}
+                                orac_h[bi] = {L: o_caps[L][oi, oplen - 1 : oplen - 1 + alen].detach().to(torch.bfloat16) for L in eff_lat_layers}
                         del o_logits, o_caps
                 del o_ii, o_am
 
@@ -358,7 +375,7 @@ def train_cni(
                     if convex_gamma > 0.0 and fkl_chunks:
                         fkl_tok = torch.cat(fkl_chunks, dim=0)
                         comb_tok = (1.0 - float(convex_gamma)) * ce + float(convex_gamma) * fkl_tok
-                        sft_losses.append(W29.compute_sft_view_loss(comb_tok, v, use_bal=True))
+                        sft_losses.append(W29.compute_sft_view_loss(comb_tok, v, use_bal=use_bal))
                         with torch.no_grad():
                             ew = torch.tensor(v["edit_w"], device=device) > 0
                             if ew.any():
@@ -366,30 +383,33 @@ def train_cni(
                                 p_real_e_h.append(float(torch.cat(p_r_tgt_chunks, dim=0)[ew].mean().item()))
                                 p_orac_e_h.append(float(torch.cat(p_o_tgt_chunks, dim=0)[ew].mean().item()))
                     else:
-                        sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=True))
+                        sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=use_bal))
 
                     if js_chunks:
                         js_tok = torch.cat(js_chunks, dim=0)
-                        js_losses.append(_group_bal_mean(js_tok, v))
+                        js_losses.append(_group_bal_mean(js_tok, v) if use_bal else js_tok.mean())
                         if convex_gamma <= 0.0:
                             with torch.no_grad():
                                 ew = torch.tensor(v["edit_w"], device=device) > 0
+                                kw_b = torch.tensor(v["keep_w"], device=device) > 0
                                 if ew.any():
                                     js_edit_h.append(float(js_tok[ew].mean().item()))
                                     p_real_e_h.append(float(torch.cat(p_r_tgt_chunks, dim=0)[ew].mean().item()))
                                     p_orac_e_h.append(float(torch.cat(p_o_tgt_chunks, dim=0)[ew].mean().item()))
+                                if kw_b.any():
+                                    js_keep_h.append(float(js_tok[kw_b].mean().item()))
 
                     if rkl_chunks:
                         rkl_tok = torch.cat(rkl_chunks, dim=0)
-                        rkl_losses.append(_group_bal_mean(rkl_tok, v))
+                        rkl_losses.append(_group_bal_mean(rkl_tok, v) if use_bal else rkl_tok.mean())
 
                     if lam_lat > 0.0 and bi in orac_h:
                         l_terms = []
-                        for L in layers:
+                        for L in eff_lat_layers:
                             hr_L = caps[L][bi, plen - 1 : plen - 1 + alen].float()
                             ho_L = orac_h[bi][L].float()
                             d_cos = 1.0 - F.cosine_similarity(hr_L, ho_L, dim=-1)
-                            l_terms.append(_group_bal_mean(d_cos, v))
+                            l_terms.append(_group_bal_mean(d_cos, v) if use_bal else d_cos.mean())
                             if L == 24:
                                 with torch.no_grad():
                                     ew = torch.tensor(v["edit_w"], device=device) > 0
@@ -397,7 +417,7 @@ def train_cni(
                                         lat_edit_h.append(float(d_cos[ew].mean().item()))
                         lat_losses.append(torch.stack(l_terms).mean())
                 else:
-                    sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=True))
+                    sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=use_bal))
 
             loss_sft = torch.stack(sft_losses).mean()
             total_loss = loss_sft
@@ -427,7 +447,9 @@ def train_cni(
                     f1 = {p - d1: p for p in m1["f_pos"]}
                     k1 = {p - d1: p for p in m1["k_pos"]}
                     b1 = {p - d1: p for p in m1["b_pos"]}
-                    flip_p = [(f0[r], k1[r]) for r in f0 if r in k1] + [(k0[r], f1[r]) for r in k0 if r in f1]
+                    flip_01 = [(f0[r], k1[r]) for r in f0 if r in k1]
+                    flip_10 = [(k0[r], f1[r]) for r in k0 if r in f1]
+                    flip_p = flip_01 + flip_10
                     same_k = [(k0[r], k1[r]) for r in k0 if r in k1]
                     same_b = [(b0[r], b1[r]) for r in b0 if r in b1]
                     if len(same_b) > 64:
@@ -435,15 +457,26 @@ def train_cni(
                         same_b = [same_b[i] for i in ib]
                     same_p = same_k + same_b
                     if flip_p and same_p:
-                        f0_t = torch.tensor([x[0] for x in flip_p], dtype=torch.long, device=device)
-                        f1_t = torch.tensor([x[1] for x in flip_p], dtype=torch.long, device=device)
                         s0_t = torch.tensor([x[0] for x in same_p], dtype=torch.long, device=device)
                         s1_t = torch.tensor([x[1] for x in same_p], dtype=torch.long, device=device)
+                        f01_0 = torch.tensor([x[0] for x in flip_01], dtype=torch.long, device=device) if flip_01 else None
+                        f01_1 = torch.tensor([x[1] for x in flip_01], dtype=torch.long, device=device) if flip_01 else None
+                        f10_0 = torch.tensor([x[0] for x in flip_10], dtype=torch.long, device=device) if flip_10 else None
+                        f10_1 = torch.tensor([x[1] for x in flip_10], dtype=torch.long, device=device) if flip_10 else None
                         cf_layers = [L for L in layers if L <= 24] or layers
                         cf_terms = []
                         for L in cf_layers:
                             cs = F.cosine_similarity(caps[L][0, s0_t].float(), caps[L][1, s1_t].float(), dim=-1)
-                            cf = F.cosine_similarity(caps[L][0, f0_t].float(), caps[L][1, f1_t].float(), dim=-1)
+                            cf_parts = []
+                            if f01_0 is not None:
+                                h_hide = caps[L][0, f01_0].float()
+                                h_keep = caps[L][1, f01_1].detach().float() if cf_asym else caps[L][1, f01_1].float()
+                                cf_parts.append(F.cosine_similarity(h_hide, h_keep, dim=-1))
+                            if f10_0 is not None:
+                                h_keep = caps[L][0, f10_0].detach().float() if cf_asym else caps[L][0, f10_0].float()
+                                h_hide = caps[L][1, f10_1].float()
+                                cf_parts.append(F.cosine_similarity(h_hide, h_keep, dim=-1))
+                            cf = torch.cat(cf_parts, dim=0)
                             l_same = (1.0 - cs).mean()
                             l_flip = F.relu(cf - cs.detach().mean() + float(cf_margin)).mean()
                             cf_terms.append(l_same + l_flip)
@@ -479,6 +512,7 @@ def train_cni(
                         "cf": round(float(np.mean(cf_h[-16:])), 4) if cf_h else None,
                         "snr": round(float(np.mean(snr_h[-16:])), 2) if snr_h else None,
                         "js_E": round(float(np.mean(js_edit_h[-16:])), 4) if js_edit_h else None,
+                        "js_K": round(float(np.mean(js_keep_h[-16:])), 4) if js_keep_h else None,
                         "lat_E24": round(float(np.mean(lat_edit_h[-16:])), 4) if lat_edit_h else None,
                         "p_E": round(float(np.mean(p_real_e_h[-16:])), 3) if p_real_e_h else None,
                         "p_Eo": round(float(np.mean(p_orac_e_h[-16:])), 3) if p_orac_e_h else None,
@@ -488,7 +522,7 @@ def train_cni(
                     print(
                         f"  [{tag_name} {bench}/{fold_tag} step {opt_step:3d}/{total_opt_steps}] "
                         f"sft={row_l['sft']:.4f} idem={row_l['idem']} js={row_l['js']} lat={row_l['lat']}{cf_str} "
-                        f"dE={row_l['js_E']} latE24={row_l['lat_E24']} pE:{row_l['p_E']}->{row_l['p_Eo']}",
+                        f"jsE/K={row_l['js_E']}/{row_l['js_K']} latE24={row_l['lat_E24']} pE:{row_l['p_E']}->{row_l['p_Eo']}",
                         flush=True,
                     )
 
@@ -510,9 +544,10 @@ def train_cni(
 
     meta = {
         "bench": bench, "fold": fold_tag, "tag": tag_name,
-        "layers": layers, "convex_gamma": convex_gamma, "lam_js": lam_js, "lam_rkl": lam_rkl,
+        "layers": layers, "lat_layers": eff_lat_layers, "canon_allow": canon_allow,
+        "convex_gamma": convex_gamma, "lam_js": lam_js, "lam_rkl": lam_rkl,
         "lam_lat": lam_lat, "lam_idem": lam_idem, "idem_kc_only": idem_kc_only,
-        "lam_cf_inv": lam_cf_inv, "cf_margin": cf_margin,
+        "lam_cf_inv": lam_cf_inv, "cf_margin": cf_margin, "cf_asym": cf_asym,
         "opt_steps": opt_step,
         "final_sft": round(float(np.mean(sft_h[-32:])), 5),
         "final_idem": round(float(np.mean(idem_h[-32:])), 5) if idem_h else None,
@@ -550,6 +585,7 @@ def main() -> None:
     ap.add_argument("--tags", default="CNI-Idem,CNI-Sharp")
     ap.add_argument("--benches", default="peep,redacbench_f0,privasis_f0,quasileak")
     ap.add_argument("--layers", default="16,20,24,28,32")
+    ap.add_argument("--lat_layers", default="")
     ap.add_argument("--lam_js", type=float, default=2.0)
     ap.add_argument("--lam_rkl", type=float, default=0.0)
     ap.add_argument("--lam_lat", type=float, default=0.30)
@@ -559,6 +595,9 @@ def main() -> None:
     ap.add_argument("--idem_kc_only", action="store_true")
     ap.add_argument("--lam_cf_inv", type=float, default=0.0)
     ap.add_argument("--cf_margin", type=float, default=0.15)
+    ap.add_argument("--cf_asym", action="store_true")
+    ap.add_argument("--no_bal", action="store_true")
+    ap.add_argument("--canon_allow", action="store_true")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--rb_suffix", default="_f0")
     ap.add_argument("--pz_suffix", default="_f0")
@@ -569,16 +608,17 @@ def main() -> None:
     proto = D31.load_w31_protocol()
     benches = [x.strip() for x in args.benches.split(",") if x.strip()]
     layers = [int(x.strip()) for x in args.layers.split(",") if x.strip()]
+    lat_layers = [int(x.strip()) for x in args.lat_layers.split(",") if x.strip()] if args.lat_layers.strip() else None
 
     if args.mode == "train":
         for bs in benches:
             if bs.endswith("_f0"):
-                train_cni(proto, bs[:-3], "f0", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.device, args.force)
+                train_cni(proto, bs[:-3], "f0", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
             elif bs in ("privasis", "redacbench"):
                 for f in range(5):
-                    train_cni(proto, bs, f"f{f}", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.device, args.force)
+                    train_cni(proto, bs, f"f{f}", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
             else:
-                train_cni(proto, bs, "full", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.device, args.force)
+                train_cni(proto, bs, "full", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
     elif args.mode == "decode":
         tags = [x.strip() for x in args.tags.split(",") if x.strip()]
         P31.decode_clsi(proto, tags, benches, force=args.force)

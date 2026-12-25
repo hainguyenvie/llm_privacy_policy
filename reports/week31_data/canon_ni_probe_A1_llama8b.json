@@ -1,0 +1,220 @@
+{
+  "A1": {
+    "peep": {
+      "pE_real": 0.97674,
+      "pE_hide": 0.99923,
+      "pE_canL": 0.99913,
+      "pE_canB": 0.90201,
+      "pK_real": 0.97978,
+      "pK_hide": 0.98418,
+      "pK_canL": 0.99984,
+      "pK_canB": 0.98555,
+      "pRK_real": 0.02001,
+      "pRK_hide": 0.01565,
+      "pRK_canL": 0.00014,
+      "pRK_canB": 0.00133,
+      "jsE_hide": 0.01021,
+      "jsK_hide": 0.00058,
+      "jsE_canL": 0.01058,
+      "jsK_canL": 0.00857,
+      "jsE_canB": 0.05285,
+      "jsK_canB": 0.01382,
+      "latE_canL": 0.15238,
+      "latK_canL": 0.07859,
+      "latE_canB": 0.30796,
+      "latK_canB": 0.24098,
+      "grads": {
+        "HideJS_Live": {
+          "cos": 0.7481,
+          "ratio": 0.131
+        },
+        "CanonJS_Live": {
+          "cos": 0.9546,
+          "ratio": 0.263
+        },
+        "CanonJS_Base": {
+          "cos": 0.9386,
+          "ratio": 0.261
+        },
+        "CanonKeepJS_Live": {
+          "cos": 0.7923,
+          "ratio": 0.636
+        },
+        "CanonKeepJS_Base": {
+          "cos": 0.7892,
+          "ratio": 0.603
+        },
+        "CanonLat_Live": {
+          "cos": 0.2429,
+          "ratio": 0.612
+        },
+        "CanonLat_Base": {
+          "cos": 0.0793,
+          "ratio": 1.037
+        }
+      }
+    },
+    "redacbench": {
+      "pE_real": 0.88874,
+      "pE_hide": 0.979,
+      "pE_canL": 0.99507,
+      "pE_canB": 0.92104,
+      "pK_real": 0.97541,
+      "pK_hide": 0.9826,
+      "pK_canL": 0.99627,
+      "pK_canB": 0.99562,
+      "pRK_real": 0.02394,
+      "pRK_hide": 0.01701,
+      "pRK_canL": 0.0036,
+      "pRK_canB": 3e-05,
+      "jsE_hide": 0.03877,
+      "jsK_hide": 0.00138,
+      "jsE_canL": 0.04497,
+      "jsK_canL": 0.00667,
+      "jsE_canB": 0.07905,
+      "jsK_canB": 0.0125,
+      "latE_canL": 0.17628,
+      "latK_canL": 0.03368,
+      "latE_canB": 0.31565,
+      "latK_canB": 0.14283,
+      "grads": {
+        "HideJS_Live": {
+          "cos": 0.6198,
+          "ratio": 0.192
+        },
+        "CanonJS_Live": {
+          "cos": 0.83,
+          "ratio": 0.201
+        },
+        "CanonJS_Base": {
+          "cos": 0.7771,
+          "ratio": 0.203
+        },
+        "CanonKeepJS_Live": {
+          "cos": 0.2207,
+          "ratio": 0.253
+        },
+        "CanonKeepJS_Base": {
+          "cos": 0.2179,
+          "ratio": 0.285
+        },
+        "CanonLat_Live": {
+          "cos": 0.2265,
+          "ratio": 0.61
+        },
+        "CanonLat_Base": {
+          "cos": -0.0242,
+          "ratio": 0.945
+        }
+      }
+    },
+    "privasis": {
+      "pE_real": 0.99149,
+      "pE_hide": 0.99955,
+      "pE_canL": 0.99946,
+      "pE_canB": 0.91109,
+      "pK_real": 0.99886,
+      "pK_hide": 0.99915,
+      "pK_canL": 0.99563,
+      "pK_canB": 0.99287,
+      "pRK_real": 0.00113,
+      "pRK_hide": 0.00084,
+      "pRK_canL": 0.00435,
+      "pRK_canB": 0.00069,
+      "jsE_hide": 0.00257,
+      "jsK_hide": 4e-05,
+      "jsE_canL": 0.00264,
+      "jsK_canL": 0.00066,
+      "jsE_canB": 0.04505,
+      "jsK_canB": 0.00346,
+      "latE_canL": 0.13898,
+      "latK_canL": 0.08029,
+      "latE_canB": 0.24505,
+      "latK_canB": 0.1325,
+      "grads": {
+        "HideJS_Live": {
+          "cos": 0.8931,
+          "ratio": 0.296
+        },
+        "CanonJS_Live": {
+          "cos": 0.8944,
+          "ratio": 0.322
+        },
+        "CanonJS_Base": {
+          "cos": 0.7813,
+          "ratio": 0.266
+        },
+        "CanonKeepJS_Live": {
+          "cos": -0.2396,
+          "ratio": 0.139
+        },
+        "CanonKeepJS_Base": {
+          "cos": 0.1784,
+          "ratio": 0.089
+        },
+        "CanonLat_Live": {
+          "cos": 0.0822,
+          "ratio": 2.101
+        },
+        "CanonLat_Base": {
+          "cos": -0.0622,
+          "ratio": 2.44
+        }
+      }
+    },
+    "quasileak": {
+      "pE_real": 0.97976,
+      "pE_hide": 0.99965,
+      "pE_canL": 0.9996,
+      "pE_canB": 0.91891,
+      "pK_real": 0.9925,
+      "pK_hide": 0.99248,
+      "pK_canL": 0.98626,
+      "pK_canB": 0.95987,
+      "pRK_real": 0.00746,
+      "pRK_hide": 0.00748,
+      "pRK_canL": 0.01368,
+      "pRK_canB": 0.00733,
+      "jsE_hide": 0.00767,
+      "jsK_hide": 0.00038,
+      "jsE_canL": 0.00764,
+      "jsK_canL": 0.00411,
+      "jsE_canB": 0.0482,
+      "jsK_canB": 0.02119,
+      "latE_canL": 0.16564,
+      "latK_canL": 0.03237,
+      "latE_canB": 0.26472,
+      "latK_canB": 0.14611,
+      "grads": {
+        "HideJS_Live": {
+          "cos": 0.7769,
+          "ratio": 0.335
+        },
+        "CanonJS_Live": {
+          "cos": 0.801,
+          "ratio": 0.315
+        },
+        "CanonJS_Base": {
+          "cos": 0.8244,
+          "ratio": 0.27
+        },
+        "CanonKeepJS_Live": {
+          "cos": 0.0215,
+          "ratio": 0.345
+        },
+        "CanonKeepJS_Base": {
+          "cos": 0.1538,
+          "ratio": 0.396
+        },
+        "CanonLat_Live": {
+          "cos": 0.1447,
+          "ratio": 1.325
+        },
+        "CanonLat_Base": {
+          "cos": -0.0259,
+          "ratio": 1.925
+        }
+      }
+    }
+  }
+}
