@@ -89,8 +89,14 @@ def _build_oracle_prefix_ids(
     return ids
 
 
-def _group_bal_mean(per_tok: torch.Tensor, v: dict[str, Any], include_edit: bool = True) -> torch.Tensor:
-    """Exact same Copy/Edit/Keep group weighting as L_Bal-SFT (alpha_edit=1.5, alpha_keep=1.5)."""
+def _group_bal_mean(
+    per_tok: torch.Tensor, v: dict[str, Any], include_edit: bool = True, conf_aware: bool = False
+) -> torch.Tensor:
+    """Decision-Stratified Measure mu_{p,x} over Copy / Edit / Keep regimes (alpha_edit=alpha_keep=1.5).
+    When `conf_aware=True`, scales the Edit regime weight by its mean label certainty
+    `c_bar_E = mean_{t in E}(edit_w[t]) in (0, 1]` (identically 1.0 on unambiguous spans;
+    automatically down-weights ambiguous mixed spans instead of cancelling out `conf` via `/ ew.sum()`).
+    """
     dev = per_tok.device
     cw = torch.tensor(v["copy_w"], dtype=torch.float32, device=dev)
     ew = torch.tensor(v["edit_w"], dtype=torch.float32, device=dev)
@@ -104,10 +110,48 @@ def _group_bal_mean(per_tok: torch.Tensor, v: dict[str, Any], include_edit: bool
         num = num + (per_tok * cw).sum() / cw.sum().clamp(min=1e-6)
         den += 1.0
     if es > 0.0:
-        num = num + 1.5 * (per_tok * ew).sum() / ew.sum().clamp(min=1e-6)
-        den += 1.5
+        c_bar = float(ew[ew > 0.0].mean().clamp(0.0, 1.0).item()) if conf_aware else 1.0
+        ae_eff = 1.5 * c_bar
+        num = num + ae_eff * ((per_tok * ew).sum() / ew.sum().clamp(min=1e-6))
+        den += ae_eff
     if ks > 0.0:
         num = num + 1.5 * (per_tok * kw).sum() / kw.sum().clamp(min=1e-6)
+        den += 1.5
+    return num / max(1e-6, den)
+
+
+def _dual_bal_mean(
+    per_tok_edit_copy: torch.Tensor,
+    per_tok_keep: torch.Tensor,
+    v: dict[str, Any],
+    conf_aware: bool = False,
+    zero_f_use_keep_for_copy: bool = False,
+) -> torch.Tensor:
+    """Dual-Anchor stratified expectation:
+      - Edit regime E: evaluated against Privacy Oracle `sg(P_theta(. | p, x_\\F))`
+      - Keep regime K: evaluated against Frozen-Base Utility Anchor `P_{theta_0}(. | p_allow, x_\\F)`
+      - Copy regime C: Privacy Oracle when |F|>0 (preserves fine-tuned formatting), Utility Anchor when |F|==0.
+    """
+    dev = per_tok_edit_copy.device
+    cw = torch.tensor(v["copy_w"], dtype=torch.float32, device=dev)
+    ew = torch.tensor(v["edit_w"], dtype=torch.float32, device=dev)
+    kw = torch.tensor(v["keep_w"], dtype=torch.float32, device=dev)
+    num = per_tok_edit_copy.new_zeros(())
+    den = 0.0
+    cs = float(cw.sum().item())
+    es = float(ew.sum().item())
+    ks = float(kw.sum().item())
+    if cs > 0.0:
+        c_src = per_tok_keep if (zero_f_use_keep_for_copy and es <= 0.0) else per_tok_edit_copy
+        num = num + (c_src * cw).sum() / cw.sum().clamp(min=1e-6)
+        den += 1.0
+    if es > 0.0:
+        c_bar = float(ew[ew > 0.0].mean().clamp(0.0, 1.0).item()) if conf_aware else 1.0
+        ae_eff = 1.5 * c_bar
+        num = num + ae_eff * ((per_tok_edit_copy * ew).sum() / ew.sum().clamp(min=1e-6))
+        den += ae_eff
+    if ks > 0.0:
+        num = num + 1.5 * (per_tok_keep * kw).sum() / kw.sum().clamp(min=1e-6)
         den += 1.5
     return num / max(1e-6, den)
 
@@ -130,6 +174,8 @@ def train_cni(
     cf_asym: bool = False,
     use_bal: bool = True,
     canon_allow: bool = False,
+    dual_anchor: bool = False,
+    conf_aware: bool = False,
     lat_layers: list[int] | None = None,
     device: str = "cuda:0",
     force: bool = False,
@@ -169,25 +215,31 @@ def train_cni(
 
     # Precompute oracle prefixes (strictly train-only y_edit!)
     orac_map: dict[str, list[int]] = {}
-    n_orac = n_zero_f = n_skip = 0
+    allow_map: dict[str, list[int]] = {}
+    n_orac = n_allow = n_zero_f = n_skip = 0
     for u in train_units:
         vlists = u["views_by_epoch"] if "views_by_epoch" in u else [u["views"]]
         for vl in vlists:
             for v in vl:
                 cid = v["case_id"]
+                max_pre = max(512, max_seq - len(v["answer_ids"]))
+                if dual_anchor and cid not in allow_map:
+                    aids = _build_oracle_prefix_ids(tok, pr, v, max_pre, canon_allow=True)
+                    if aids is not None:
+                        allow_map[cid] = aids
+                        n_allow += 1
                 if cid in orac_map:
                     continue
                 if (not canon_allow) and v.get("y_edit") == v.get("text"):
                     n_zero_f += 1
                     continue
-                max_pre = max(512, max_seq - len(v["answer_ids"]))
                 oids = _build_oracle_prefix_ids(tok, pr, v, max_pre, canon_allow=canon_allow)
                 if oids is not None:
                     orac_map[cid] = oids
                     n_orac += 1
                 else:
                     n_skip += 1
-    print(f"  [ORACLE PREFIXES {bench}/{fold_tag} canon_allow={canon_allow}] active={n_orac} zero_F_skip={n_zero_f} trunc_skip={n_skip}", flush=True)
+    print(f"  [ORACLE PREFIXES {bench}/{fold_tag} canon={canon_allow} dual={dual_anchor} conf={conf_aware}] hide={n_orac} allow={n_allow} zero_F_skip={n_zero_f} trunc_skip={n_skip}", flush=True)
     eff_lat_layers = [L for L in (lat_layers if lat_layers else layers) if L in layers] or list(layers)
 
     epochs = int(bcfg["epochs_paired"])
@@ -201,8 +253,8 @@ def train_cni(
     print(
         f"\n==== [CNI TRAIN {tag_name} | {bench}/{fold_tag}] "
         f"units={len(train_units)} ep={epochs} steps={total_opt_steps} layers={layers} lat_layers={eff_lat_layers} "
-        f"canon={canon_allow} bal={use_bal} gamma={convex_gamma} lam_js={lam_js} lam_rkl={lam_rkl} "
-        f"lam_lat={lam_lat} lam_idem={lam_idem}(kc={idem_kc_only}) lam_cf={lam_cf_inv}(m={cf_margin},asym={cf_asym}) ====",
+        f"canon={canon_allow} dual={dual_anchor} conf={conf_aware} bal={use_bal} gamma={convex_gamma} "
+        f"lam_js={lam_js} lam_rkl={lam_rkl} lam_lat={lam_lat} lam_idem={lam_idem}(kc={idem_kc_only}) lam_cf={lam_cf_inv}(m={cf_margin},asym={cf_asym}) ====",
         flush=True,
     )
     t0 = time.time()
@@ -270,11 +322,12 @@ def train_cni(
             win_units = units_per_step if (ep < epochs or rem_in_ep >= units_per_step) else max(1, rem_in_ep)
             inv_win = 1.0 / float(win_units)
 
-            # --- Step A: Oracle-Context Forward on (p, x_orac, y*) ---
+            # --- Step A: Privacy Oracle Forward on (p, x_orac, y*) ---
             orac_idx = [bi for bi, v in enumerate(u_views) if v["case_id"] in orac_map]
             orac_logp: dict[int, torch.Tensor] = {}
             orac_h: dict[int, dict[int, torch.Tensor]] = {}
-            if orac_idx:
+            need_orac_fwd = bool(orac_idx) and (lam_idem > 0.0 or lam_js > 0.0 or lam_rkl > 0.0 or lam_lat > 0.0 or convex_gamma > 0.0)
+            if need_orac_fwd:
                 Bo = len(orac_idx)
                 oseqs = [orac_map[u_views[bi]["case_id"]] + u_views[bi]["answer_ids"] for bi in orac_idx]
                 oml = max(len(s) for s in oseqs)
@@ -295,11 +348,14 @@ def train_cni(
                         tgt = torch.tensor(v["answer_ids"], dtype=torch.long, device=device)
                         ce_o = F.cross_entropy(vl_o, tgt, reduction="none")
                         if idem_kc_only:
-                            idem_losses.append(_group_bal_mean(ce_o, v, include_edit=False))
+                            idem_losses.append(_group_bal_mean(ce_o, v, include_edit=False, conf_aware=conf_aware))
+                        elif conf_aware:
+                            idem_losses.append(_group_bal_mean(ce_o, v, include_edit=True, conf_aware=True))
                         else:
                             idem_losses.append(W29.compute_sft_view_loss(ce_o, v, use_bal=True))
                         with torch.no_grad():
-                            orac_logp[bi] = F.log_softmax(vl_o.detach(), dim=-1).to(torch.bfloat16)
+                            if lam_js > 0.0 or lam_rkl > 0.0 or convex_gamma > 0.0:
+                                orac_logp[bi] = F.log_softmax(vl_o.detach(), dim=-1).to(torch.bfloat16)
                             if lam_lat > 0.0:
                                 orac_h[bi] = {L: o_caps[L][oi, oplen - 1 : oplen - 1 + alen].detach().to(torch.bfloat16) for L in eff_lat_layers}
                     loss_idem = torch.stack(idem_losses).mean()
@@ -321,6 +377,30 @@ def train_cni(
                         del o_logits, o_caps
                 del o_ii, o_am
 
+            # --- Step A2 (Dual-Anchor): Frozen-Base Utility Oracle on (p_allow, x_orac, y*) [no_grad, disable_adapter] ---
+            allow_logp: dict[int, torch.Tensor] = {}
+            if dual_anchor and lam_js > 0.0:
+                allow_idx = [bi for bi, v in enumerate(u_views) if v["case_id"] in allow_map]
+                if allow_idx:
+                    Ba = len(allow_idx)
+                    aseqs = [allow_map[u_views[bi]["case_id"]] + u_views[bi]["answer_ids"] for bi in allow_idx]
+                    aml = max(len(s) for s in aseqs)
+                    a_ii = torch.full((Ba, aml), pad_id, dtype=torch.long, device=device)
+                    a_am = torch.zeros((Ba, aml), dtype=torch.long, device=device)
+                    for ai, s in enumerate(aseqs):
+                        a_ii[ai, : len(s)] = torch.tensor(s, dtype=torch.long, device=device)
+                        a_am[ai, : len(s)] = 1
+                    with torch.no_grad(), llm.disable_adapter():
+                        a_logits = llm(input_ids=a_ii, attention_mask=a_am, use_cache=False).logits
+                        for ai, bi in enumerate(allow_idx):
+                            v = u_views[bi]
+                            aplen = len(allow_map[v["case_id"]])
+                            alen = len(v["answer_ids"])
+                            vl_a = a_logits[ai, aplen - 1 : aplen - 1 + alen, :].float()
+                            allow_logp[bi] = F.log_softmax(vl_a, dim=-1).to(torch.bfloat16)
+                        del a_logits
+                    del a_ii, a_am
+
             # --- Step B: Live Forward on (p, x, y*) -> Bal-SFT (or Convex Oracle Distill) + JS/RKL + Lat-NI + CF-Inv ---
             seqs = [v["prefix_ids"] + v["answer_ids"] for v in u_views]
             ml = max(len(s) for s in seqs)
@@ -340,42 +420,56 @@ def train_cni(
                 with torch.no_grad():
                     raw_sft_vals.append(float(W29.compute_sft_view_loss(ce.detach(), v, use_bal=True).item()))
 
-                if bi in orac_logp:
+                def _sft_from_tok(tok_loss: torch.Tensor) -> torch.Tensor:
+                    if use_bal and conf_aware:
+                        return _group_bal_mean(tok_loss, v, include_edit=True, conf_aware=True)
+                    return W29.compute_sft_view_loss(tok_loss, v, use_bal=use_bal)
+
+                if bi in orac_logp or bi in allow_logp:
                     # Chunked along token dim (256 toks) so peak VRAM stays < 1 GB even for 2048-tok Privasis docs!
-                    fkl_chunks, js_chunks, rkl_chunks = [], [], []
+                    fkl_chunks, js_chunks, js_al_chunks, rkl_chunks = [], [], [], []
                     p_r_tgt_chunks, p_o_tgt_chunks = [], []
+                    has_h = bi in orac_logp
+                    has_a = bi in allow_logp
                     for s0 in range(0, alen, 256):
                         s1 = min(alen, s0 + 256)
                         vl_c = vl[s0:s1]
-                        lp_o_c = orac_logp[bi][s0:s1].float()
-                        p_o_c = lp_o_c.exp()
                         lp_r_c = F.log_softmax(vl_c, dim=-1)
                         p_r_c = lp_r_c.exp()
-                        if convex_gamma > 0.0:
-                            fkl_c = (p_o_c * (lp_o_c - lp_r_c)).sum(dim=-1).clamp(min=0.0)
-                            fkl_chunks.append(fkl_c)
-                            with torch.no_grad():
-                                ar_c = torch.arange(s1 - s0, device=device)
-                                p_r_tgt_chunks.append(p_r_c[ar_c, tgt[s0:s1]])
-                                p_o_tgt_chunks.append(p_o_c[ar_c, tgt[s0:s1]])
-                        if lam_js > 0.0:
-                            log_m_c = torch.logaddexp(lp_r_c, lp_o_c) - math.log(2.0)
-                            js_c = 0.5 * (p_r_c * (lp_r_c - log_m_c)).sum(dim=-1) + 0.5 * (p_o_c * (lp_o_c - log_m_c)).sum(dim=-1)
-                            js_chunks.append(js_c)
-                            if convex_gamma <= 0.0:
+                        if has_h:
+                            lp_o_c = orac_logp[bi][s0:s1].float()
+                            p_o_c = lp_o_c.exp()
+                            if convex_gamma > 0.0:
+                                fkl_c = (p_o_c * (lp_o_c - lp_r_c)).sum(dim=-1).clamp(min=0.0)
+                                fkl_chunks.append(fkl_c)
                                 with torch.no_grad():
                                     ar_c = torch.arange(s1 - s0, device=device)
                                     p_r_tgt_chunks.append(p_r_c[ar_c, tgt[s0:s1]])
                                     p_o_tgt_chunks.append(p_o_c[ar_c, tgt[s0:s1]])
-                        if lam_rkl > 0.0:
-                            log_rat_c = (lp_r_c - lp_o_c).clamp(-float(rkl_clip), float(rkl_clip))
-                            rkl_c = (p_r_c * log_rat_c).sum(dim=-1).clamp(min=0.0)
-                            rkl_chunks.append(rkl_c)
+                            if lam_js > 0.0:
+                                log_m_c = torch.logaddexp(lp_r_c, lp_o_c) - math.log(2.0)
+                                js_c = 0.5 * (p_r_c * (lp_r_c - log_m_c)).sum(dim=-1) + 0.5 * (p_o_c * (lp_o_c - log_m_c)).sum(dim=-1)
+                                js_chunks.append(js_c)
+                                if convex_gamma <= 0.0:
+                                    with torch.no_grad():
+                                        ar_c = torch.arange(s1 - s0, device=device)
+                                        p_r_tgt_chunks.append(p_r_c[ar_c, tgt[s0:s1]])
+                                        p_o_tgt_chunks.append(p_o_c[ar_c, tgt[s0:s1]])
+                            if lam_rkl > 0.0:
+                                log_rat_c = (lp_r_c - lp_o_c).clamp(-float(rkl_clip), float(rkl_clip))
+                                rkl_c = (p_r_c * log_rat_c).sum(dim=-1).clamp(min=0.0)
+                                rkl_chunks.append(rkl_c)
+                        if has_a and lam_js > 0.0:
+                            lp_a_c = allow_logp[bi][s0:s1].float()
+                            p_a_c = lp_a_c.exp()
+                            log_ma_c = torch.logaddexp(lp_r_c, lp_a_c) - math.log(2.0)
+                            js_a_c = 0.5 * (p_r_c * (lp_r_c - log_ma_c)).sum(dim=-1) + 0.5 * (p_a_c * (lp_a_c - log_ma_c)).sum(dim=-1)
+                            js_al_chunks.append(js_a_c)
 
                     if convex_gamma > 0.0 and fkl_chunks:
                         fkl_tok = torch.cat(fkl_chunks, dim=0)
                         comb_tok = (1.0 - float(convex_gamma)) * ce + float(convex_gamma) * fkl_tok
-                        sft_losses.append(W29.compute_sft_view_loss(comb_tok, v, use_bal=use_bal))
+                        sft_losses.append(_sft_from_tok(comb_tok))
                         with torch.no_grad():
                             ew = torch.tensor(v["edit_w"], device=device) > 0
                             if ew.any():
@@ -383,11 +477,24 @@ def train_cni(
                                 p_real_e_h.append(float(torch.cat(p_r_tgt_chunks, dim=0)[ew].mean().item()))
                                 p_orac_e_h.append(float(torch.cat(p_o_tgt_chunks, dim=0)[ew].mean().item()))
                     else:
-                        sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=use_bal))
+                        sft_losses.append(_sft_from_tok(ce))
 
-                    if js_chunks:
+                    if dual_anchor and lam_js > 0.0 and (js_chunks or js_al_chunks):
+                        js_ec = torch.cat(js_chunks, dim=0) if js_chunks else torch.cat(js_al_chunks, dim=0)
+                        js_k = torch.cat(js_al_chunks, dim=0) if js_al_chunks else js_ec
+                        js_losses.append(_dual_bal_mean(js_ec, js_k, v, conf_aware=conf_aware, zero_f_use_keep_for_copy=True))
+                        with torch.no_grad():
+                            ew = torch.tensor(v["edit_w"], device=device) > 0
+                            kw_b = torch.tensor(v["keep_w"], device=device) > 0
+                            if ew.any() and js_chunks:
+                                js_edit_h.append(float(js_ec[ew].mean().item()))
+                                p_real_e_h.append(float(torch.cat(p_r_tgt_chunks, dim=0)[ew].mean().item()))
+                                p_orac_e_h.append(float(torch.cat(p_o_tgt_chunks, dim=0)[ew].mean().item()))
+                            if kw_b.any():
+                                js_keep_h.append(float(js_k[kw_b].mean().item()))
+                    elif js_chunks:
                         js_tok = torch.cat(js_chunks, dim=0)
-                        js_losses.append(_group_bal_mean(js_tok, v) if use_bal else js_tok.mean())
+                        js_losses.append(_group_bal_mean(js_tok, v, conf_aware=conf_aware) if use_bal else js_tok.mean())
                         if convex_gamma <= 0.0:
                             with torch.no_grad():
                                 ew = torch.tensor(v["edit_w"], device=device) > 0
@@ -401,7 +508,7 @@ def train_cni(
 
                     if rkl_chunks:
                         rkl_tok = torch.cat(rkl_chunks, dim=0)
-                        rkl_losses.append(_group_bal_mean(rkl_tok, v) if use_bal else rkl_tok.mean())
+                        rkl_losses.append(_group_bal_mean(rkl_tok, v, conf_aware=conf_aware) if use_bal else rkl_tok.mean())
 
                     if lam_lat > 0.0 and bi in orac_h:
                         l_terms = []
@@ -409,7 +516,7 @@ def train_cni(
                             hr_L = caps[L][bi, plen - 1 : plen - 1 + alen].float()
                             ho_L = orac_h[bi][L].float()
                             d_cos = 1.0 - F.cosine_similarity(hr_L, ho_L, dim=-1)
-                            l_terms.append(_group_bal_mean(d_cos, v) if use_bal else d_cos.mean())
+                            l_terms.append(_group_bal_mean(d_cos, v, conf_aware=conf_aware) if use_bal else d_cos.mean())
                             if L == 24:
                                 with torch.no_grad():
                                     ew = torch.tensor(v["edit_w"], device=device) > 0
@@ -417,7 +524,7 @@ def train_cni(
                                         lat_edit_h.append(float(d_cos[ew].mean().item()))
                         lat_losses.append(torch.stack(l_terms).mean())
                 else:
-                    sft_losses.append(W29.compute_sft_view_loss(ce, v, use_bal=use_bal))
+                    sft_losses.append(_sft_from_tok(ce))
 
             loss_sft = torch.stack(sft_losses).mean()
             total_loss = loss_sft
@@ -490,7 +597,7 @@ def train_cni(
                         cf_h.append(float(loss_cf.item()))
 
             (inv_win * total_loss).backward()
-            del logits, caps, sft_losses, js_losses, rkl_losses, lat_losses, loss_sft, total_loss, ii, am, orac_logp, orac_h
+            del logits, caps, sft_losses, js_losses, rkl_losses, lat_losses, loss_sft, total_loss, ii, am, orac_logp, orac_h, allow_logp
 
             accum_units += 1
             if accum_units >= units_per_step or (ep == epochs and is_last_in_ep):
@@ -545,6 +652,7 @@ def train_cni(
     meta = {
         "bench": bench, "fold": fold_tag, "tag": tag_name,
         "layers": layers, "lat_layers": eff_lat_layers, "canon_allow": canon_allow,
+        "dual_anchor": dual_anchor, "conf_aware": conf_aware,
         "convex_gamma": convex_gamma, "lam_js": lam_js, "lam_rkl": lam_rkl,
         "lam_lat": lam_lat, "lam_idem": lam_idem, "idem_kc_only": idem_kc_only,
         "lam_cf_inv": lam_cf_inv, "cf_margin": cf_margin, "cf_asym": cf_asym,
@@ -598,6 +706,8 @@ def main() -> None:
     ap.add_argument("--cf_asym", action="store_true")
     ap.add_argument("--no_bal", action="store_true")
     ap.add_argument("--canon_allow", action="store_true")
+    ap.add_argument("--dual_anchor", action="store_true")
+    ap.add_argument("--conf_aware", action="store_true")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--rb_suffix", default="_f0")
     ap.add_argument("--pz_suffix", default="_f0")
@@ -613,12 +723,12 @@ def main() -> None:
     if args.mode == "train":
         for bs in benches:
             if bs.endswith("_f0"):
-                train_cni(proto, bs[:-3], "f0", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
+                train_cni(proto, bs[:-3], "f0", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, args.dual_anchor, args.conf_aware, lat_layers, args.device, args.force)
             elif bs in ("privasis", "redacbench"):
                 for f in range(5):
-                    train_cni(proto, bs, f"f{f}", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
+                    train_cni(proto, bs, f"f{f}", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, args.dual_anchor, args.conf_aware, lat_layers, args.device, args.force)
             else:
-                train_cni(proto, bs, "full", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, lat_layers, args.device, args.force)
+                train_cni(proto, bs, "full", args.tag, layers, args.lam_js, args.lam_rkl, args.lam_lat, args.lam_idem, args.rkl_clip, args.convex_gamma, args.idem_kc_only, args.lam_cf_inv, args.cf_margin, args.cf_asym, not args.no_bal, args.canon_allow, args.dual_anchor, args.conf_aware, lat_layers, args.device, args.force)
     elif args.mode == "decode":
         tags = [x.strip() for x in args.tags.split(",") if x.strip()]
         P31.decode_clsi(proto, tags, benches, force=args.force)
