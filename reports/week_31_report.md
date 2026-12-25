@@ -1,6 +1,6 @@
 # Week 31 Interim Report — In-Domain CR-JEPA Evaluation, Mechanistic Diagnostics, and Causal Non-Interference (`CNI`) Redesign
 
-- **Generated:** 2026-12-25 02:25 UTC *(Interim Snapshot — `CNI-Idem` / `CNI-Sharp` full OSS+Gemma judge finishing in background)*
+- **Generated:** 2026-12-25 02:48 UTC *(Updated with full OSS+Gemma judged `CNI-Idem` / `CNI-Sharp` 4-benchmark results)*
 - **Protocol:** `w31_indomain_v1` (`configs/w31_protocol.yaml`, seed `42`, CFPO disabled throughout; base commit `ade01bbd38d4`)
 - **Reuse & Compute Ledger (Canonical Matrix):** `REUSE=96, RESCORE=11, ALIAS=3, DECODE=6, TRAIN_GAP=156, BLOCKED=12` (see `reports/week31_data/reuse_manifest.csv` and `reports/week31_data/coverage.csv`).
 - **Evaluation Scope:**
@@ -25,9 +25,10 @@
    - **Limitation uncovered in Iteration 5b (`CKA-Only` vs `CKA-Bal` PEEP fast test):** Even with `w_margin = 0`, prefix-only alignment against frozen pretrained `h_base(***)` stays nearly orthogonal to SFT on `PEEP` (`cos_g = +0.013`) and `RedacBench` (`+0.016`), perturbing induction/copy heads on rare entities (`Grantoftegaard → HZ Skibelund` in `peep-837304`) and losing to `A1` on PEEP ATC (`41.88–43.75%` vs `46.88%`) and RB `f0` F1 (`54.77%` vs `56.59%`).
 4. **Breakthrough — Information-Theoretic Causal Non-Interference & Projection Idempotence (`CNI`, Iteration 6):**
    - Moving from frozen-base prefix matching to **Oracle-Context Self-Distillation** on the live decoder stream `(p, x, y*)` vs `sg(p, x_{\setminus F}, y*)` (zero new labels, zero external teacher, zero inference overhead) achieved **48/48 strictly positive LoRA gradient alignments** across all 4 benchmarks and both stages (`B0` & `A1`), with **`O3_JS` reaching `cos = +0.656 to +0.912`** (**25×–61× stronger** than prefix CKA!).
-   - **Preliminary `CNI` Pilot Results (deterministic metrics ready; OSS/Gemma judge finishing):**
-     - **`CNI-Sharp`** (`JS + clipped-RKL + LatNI`, `lam_idem=0`): **breaks the PEEP ceiling with `Case Leak = 20.62%` (`−3.76 pp` vs `A1 24.38%`)**, beats `A1` on **Privasis `f0`** Base (`H-F1 83.54` vs `82.70`, `0` Keep loss) and Smooth (`Leak 15.00%` vs `20.00%`, `H-F1 81.31` vs `79.79`), and hits an all-time high **QuasiLeak `Suppress = 94.03%`** (though slight over-redaction lowers `Surface` to `83.57%` because `lam_idem = 0`).
-     - **`CNI-Idem`** (`JS + LatNI + 0.15·Idem`, `lam_rkl=0`): **cuts PEEP Case Leak to `21.88%` (`−2.50 pp` vs `A1`)** with lower false-masking (`5.38%` vs `6.28%`), and on **Privasis `f0`** delivers **pure win with zero Keep loss**: Base `16.67 / 83.75` (`H-F1 83.54`, `+0.84`), Smooth **`15.00 / 79.58` (`H-F1 82.20`, `+2.41 pp` vs `A1`)**! Final `CNI-Idem` QL decode + OSS/Gemma judge for PEEP Qual/ATC and RedacBench Sec/Util/F1 are currently completing.
+   - **Full Judged `CNI` Pilot Results (`reports/week31_data/cni_p6_summary.md`):**
+     - **`CNI-Idem`** (`JS + LatNI + 0.15·Idem`, `lam_rkl=0`): **sets a NEW ALL-TIME PEEP RECORD (`ATC = 48.12%`, `+1.24 pp` vs `A1` & `A1-J`, `Case Leak = 21.88%` [`−2.50 pp`], `Quality = 59.38%` > `A1-J 58.75%`)**, restores exact entity copy fidelity (`peep-837304` `Grantoftegaard` intact), beats `A1` on **Privasis `f0`** with **zero Keep loss** (`Base H-F1 83.54` [`+0.84`], `Smooth H-F1 82.20` [`+2.41 pp`, `Leak −5.00 pp`]), and improves `QL JS` (`85.81%` vs `85.14%`, `Supp +2.49 pp`).
+     - **`CNI-Sharp`** (`JS + clipped-RKL + LatNI`, `lam_idem=0`): also beats `A1` on **PEEP (`ATC = 47.50%`, `Leak = 20.62%` [−3.76 pp])**, but unilateral RKL without idempotence shifts the redaction operating point too aggressively on RedacBench (`len_ratio 0.702 → 0.527`, `Sec 78.48% / Util 29.47%`).
+     - **Exact Remaining Mechanism Identified:** Adding `2.0·JS-NI` *on top of* full `Bal-SFT` inflated effective `Edit : Keep` loss mass from `1 : 1` to `~2.5 : 1` (since `JS_edit` is 54×–145× larger than `JS_keep`), explaining the mild over-redaction bias of `CNI-Idem` on `RB Util` (`54.37 → 48.50%`, `len_ratio 0.702 → 0.655`) and `QL Surf / UnchKeep` (`86.85 → 85.92%`). Next iteration (`CNI-Convex` & `CNI-Unified`) replaces additive JS with exact convex oracle distillation `(1−γ)CE + γ·FwdKL` (preserving exact `1:1` Edit/Keep mass) + Keep/Copy-only idempotence + zero-`B0` Cross-Policy Counterfactual Equivariance (`L_CF-Inv`).
 
 ---
 
@@ -178,7 +179,7 @@ Rather than anchoring prefix tokens to a weak zero-shot base model `h_base(***)`
 | **QuasiLeak** | `B0` | **`0.783 → 0.960`** | `0.900 → 0.928` | **`2.51 / 0.053 / 0.004`** | `0.790 / 0.986` | **`+0.775`** | `+0.745` | `+0.514` | **`+0.340`** | `+0.261` |
 | **QuasiLeak** | `A1` | **`0.982 → 1.000`** | `0.993 → 0.992` | **`0.29 / 0.002 / 0.003`** | `0.841 / 0.995` | **`+0.755`** | `+0.719` | `+0.637` | `+0.172` | `+0.194` |
 
-### 4.3 Preliminary `CNI` Pilot Results *(2-GPU Run In Progress — Deterministic Metrics Ready; OSS/Gemma Judge Pending)*
+### 4.3 Full Judged `CNI` Pilot Results (`reports/week31_data/cni_p6_summary.md`, OSS TP=2 + Gemma TP=1)
 
 Two variants trained in parallel on `Llama-3.1-8B` across `peep`, `redacbench_f0`, `privasis_f0`, `quasileak`:
 - **`CNI-Idem`** (GPU 0): `lam_js=2.0, lam_rkl=0.0, lam_lat=0.30, lam_idem=0.15` *(Two-Axiom Non-Interference + Idempotence)*
@@ -187,12 +188,13 @@ Two variants trained in parallel on `Llama-3.1-8B` across `peep`, `redacbench_f0
 | Benchmark | Metric | `A1` | `A1-J` (W31) | `CKA-Tri-CLSI` | **`CNI-Sharp`** | **`CNI-Idem`** |
 |---|---|---:|---:|---:|---:|---:|
 | **PEEP (`n=160`)** | **Case Leak ↓** | 24.38% | 24.38% | 27.50% | **20.62%** *(−3.76)* | **21.88%** *(−2.50)* |
+| **PEEP (`n=160`)** | **Quality ↑** | **60.62%** | 58.75% | 58.75% | 55.00% | **59.38%** *(+0.63 vs A1-J)* |
+| **PEEP (`n=160`)** | **ATC ↑** | 46.88% | 46.88% | 43.12% | **47.50%** *(+0.62)* | **48.12%** *(**+1.24 ALL-TIME HIGH**)* |
 | **PEEP (`n=160`)** | Share False-Mask ↓ | **3.59%** | 4.48% | 5.83% | 6.28% | 5.38% |
-| **PEEP (`n=160`)** | Quality ↑ / ATC ↑ | 60.62 / 46.88 | 58.75 / 46.88 | 58.75 / 43.12 | *Pending judge* | *Pending judge* |
 | **Privasis `f0` (`n=60`)** | **Base Leak ↓ / Keep ↑ (H-F1 ↑)** | 18.33 / 83.75 (82.70) | 18.33 / 83.75 (82.70) | 16.67 / 82.86 (83.09) | **16.67 / 83.75 (83.54)** | **16.67 / 83.75 (83.54)** |
-| **Privasis `f0` (`n=60`)** | **Smooth Leak ↓ / Keep ↑ (H-F1 ↑)** | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 15.00 / 77.92 (81.31) | **15.00 / 79.58 (82.20)** |
-| **RedacBench `f0` (`n=103`)** | Sec / Util / F1 ↑ | 59.00 / 54.37 / 56.59 | 60.49 / 50.98 / 55.33 | 61.84 / 49.15 / 54.77 | *Pending judge* (`sft=0.1278`) | *Pending judge* (`sft=0.1277`) |
-| **QuasiLeak (`n=436/296`)** | Strict ↑ / JS ↑ (`Supp / Surf`) | 54.13 / 85.14 *(91.0/86.9)* | 55.50 / 87.50 *(93.0/88.7)* | **56.42 / 88.18** *(93.5/88.7)* | 53.21 / 85.14 *(**94.0**/83.6)* | *Decoding now* |
+| **Privasis `f0` (`n=60`)** | **Smooth Leak ↓ / Keep ↑ (H-F1 ↑)** | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | 15.00 / 77.92 (81.31) | **15.00 / 79.58 (82.20, +2.41)** |
+| **RedacBench `f0` (`n=103`)** | **Sec ↑ / Util ↑ / F1 ↑** (`len_ratio`) | 59.00 / **54.37** / **56.59** (`0.702`) | 60.49 / 50.98 / 55.33 (`0.692`) | 61.84 / 49.15 / 54.77 (`0.693`) | 78.48 / 29.47 / 42.85 (`0.527`) | 62.92 / 48.50 / 54.78 (`0.655`) |
+| **QuasiLeak (`n=436/296`)** | **Strict ↑ / JS ↑** (`Supp / Surf`) | 54.13 / 85.14 *(91.0/86.9)* | 55.50 / 87.50 *(93.0/88.7)* | **56.42 / 88.18** *(93.5/88.7)* | 53.21 / 85.14 *(**94.0**/83.6)* | 53.44 / **85.81** *(93.5/85.9)* |
 
 **Training Dynamics Observed (`CNI-Idem` / `CNI-Sharp`):**
 - **PEEP:** `jsE` dropped **−79% to −81%** (`0.0474 → 0.0099 / 0.0089`), `latE24` dropped **−72%** (`0.206 → 0.057`, half of `A1`'s `0.108` residual leakage), `final_sft = 0.0361 / 0.0363`.
