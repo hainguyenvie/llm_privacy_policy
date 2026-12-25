@@ -1,6 +1,6 @@
-# Week 31 Interim Report — In-Domain CR-JEPA Evaluation, Mechanistic Diagnostics, and Causal Non-Interference (`CNI`) Redesign
+   `z# Week 31 Interim Report — In-Domain CR-JEPA Evaluation, Mechanistic Diagnostics, and Causal Non-Interference (`CNI`) Redesign
 
-- **Generated:** 2026-12-25 07:10 UTC *(Updated through Iterations 7–8 `CNI-Convex/Unified` & `SC-JEPA-Bal/Uni`, 4-Benchmark Oracle Ceiling & Metric Bias Audit, and `Canon-CNI` Mechanistic Probe + Round 9 launch)*
+- **Generated:** 2026-12-25 09:11 UTC *(Updated with Round 9 `Canon-CNI` / `Canon-CNI-CF` exact deterministic QuasiLeak & Privasis `f0` results, PEEP Leak/`share_fm`, and matched `B3` DPO comparison; OSS/Gemma judge for PEEP Qual/ATC & RB `f0` F1 finalizing)*
 - **Protocol:** `w31_indomain_v1` (`configs/w31_protocol.yaml`, seed `42`, CFPO disabled throughout; base commit `ade01bbd38d4`)
 - **Reuse & Compute Ledger (Canonical Matrix):** `REUSE=96, RESCORE=11, ALIAS=3, DECODE=6, TRAIN_GAP=156, BLOCKED=12` (see `reports/week31_data/reuse_manifest.csv` and `reports/week31_data/coverage.csv`).
 - **Evaluation Scope:**
@@ -271,6 +271,26 @@ Evaluated on trained `Llama-3.1-8B A1`, `Canon-CNI` (`CanonJS_Live`) **strictly 
 
 *\*On unseen `p_allow` at `A1` checkpoint before `L_Idem` calibration; during live Round 9 training with `lam_idem = 0.25`, `idem` loss drops to `< 0.01` within 10 steps (`0.0067` on PEEP, `0.0009` on RB, `0.0093` on PZ).*
 
+### 5.3 Round 9 (`Canon-CNI` & `Canon-CNI-CF`) Exact Deterministic Results & Matched `B3` (`SFT + DPO`) Comparison (`reports/week31_data/canon_p9_partial.json`)
+
+Training is 100% complete on all 4 benchmarks; below are all finalized exact deterministic metrics (`QuasiLeak` full test, `Privasis f0`, `PEEP` Leak & `share_fm`) compared against `B3` (`SFT + DPO`), `A1`, `A1-J`, and `CNI-Idem` on matched slices (`PEEP Qual/ATC`, `RB f0 Sec/Util/F1`, and `Canon-CNI-CF QL` are finalizing in OSS/Gemma judge):
+
+| Benchmark | Metric | `B3` (`SFT+DPO`) | `A1` | `A1-J` | `CNI-Idem` (V6) | **`Canon-CNI` (V9, pure)** | `Canon-CNI-CF` (V9) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| **QuasiLeak** *(full)* | **Strict ↑ / JS ↑** | 54.13 / 84.46 | 54.13 / 85.14 | 55.50 / **87.50** | 53.44 / 85.81 | **55.73** / 86.82 | *decoding* |
+| **QuasiLeak** *(full)* | `Supp / Surf` | **96.52** / 80.75 | 91.04 / 86.85 | 93.03 / **88.73** | 93.53 / 85.92 | 94.03 / 86.38 | *decoding* |
+| **QuasiLeak** *(full)* | `Uhide / Ukeep` | **61.21** / 58.82 | 52.59 / **74.51** | 55.17 / **74.51** | 55.17 / 70.59 | 57.76 / **74.51** | *decoding* |
+| **Privasis `f0`** *(`n=60`)* | **Base Leak ↓ / Keep ↑ (H-F1 ↑)** | 18.33 / **85.42** (83.50) | 18.33 / 83.75 (82.70) | 18.33 / 83.75 (82.70) | **16.67** / 83.75 (**83.54**) | **16.67** / 83.75 (**83.54**) | 18.33 / 82.80 (82.23) |
+| **Privasis `f0`** *(`n=60`)* | **Smooth Leak ↓ / Keep ↑ (H-F1 ↑)** | 31.67 / **83.99** (75.35) | 20.00 / 79.58 (79.79) | 20.00 / 79.58 (79.79) | **15.00** / 79.58 (82.20) | 16.67 / 81.25 (**82.28**) | **15.00** / 78.75 (81.76) |
+| **PEEP `tdev`** *(`n=160`)* | **Case Leak ↓ / `share_fm` ↓** | **16.88%** / 10.31% | 24.38% / **3.59%** | 24.38% / 4.48% | 21.88% / 5.38% | 25.00% / **4.04%** | 24.38% / 5.38% |
+| **PEEP `tdev`** *(`n=160`)* | **Quality ↑ / ATC ↑** | 43.75% / 39.38% | **60.62%** / 46.88% | 58.75% / 46.88% | 59.38% / **48.12%** | *judge pending* | *judge pending* |
+| **RedacBench `f0`** *(`n=103`)* | **Sec / Util / F1 ↑** | **75.51** / 35.46 / 48.26 | 59.00 / **54.37 / 56.59** | 60.49 / 50.98 / 55.33 | 62.92 / 48.50 / 54.78 | *judge pending* | *judge pending* |
+
+**Key Early Takeaways from Round 9:**
+1. **Pure `Canon-CNI` (zero extra prefix/CF terms) validates the Canonical Fixed-Point theory:** Switching `(p, x_orac) → (p_allow, x_orac)` jumped **QuasiLeak Strict `+2.29 pp` (`53.44 → 55.73`, beating BOTH `A1` and `A1-J` without any explicit flip loss!)**, restored `Ukeep` `70.59 → 74.51%`, set a new **Privasis Smooth H-F1 record (`82.28`, `+2.49 pp` vs `A1/A1-J`, `Keep +1.67 pp`)**, and cut PEEP `share_fm` from `5.38% → 4.04%`.
+2. **Decisive balanced advantage over `B3` (`SFT + DPO`):** `B3` wins single-sided hiding only via heavy over-redaction (`QL Ukeep 58.82%` [−15.69 pp vs `Canon-CNI`], `PZ Smooth Leak 31.67% / H-F1 75.35` [−6.93 pp], `RB f0 Util 35.46% / F1 48.26`, `PEEP Qual 43.75% / ATC 39.38%` [−8.74 pp vs `CNI-Idem`]).
+3. **`Canon-CNI` (pure) beats `Canon-CNI-CF` on Privasis (`83.54/82.28` vs `82.23/81.76`) and PEEP `share_fm` (`4.04%` vs `5.38%`)**, supporting keeping the final method strictly single-principle.
+
 ---
 
 ## 6. Immediate Next Steps
@@ -291,4 +311,4 @@ Evaluated on trained `Llama-3.1-8B A1`, `Canon-CNI` (`CanonJS_Live`) **strictly 
 - **Protocol & Tests:** `configs/w31_protocol.yaml`, `tests/test_w31_in_domain.py`
 - **Canonical W31 Pipeline & Ledgers:** `scripts/w31_{audit_and_manifest,data_and_targets,train_and_decode,judge_and_score}.py`, `reports/week31_data/{reuse_manifest,coverage}.csv`, `reports/week31_data/metrics/{main,secondary,paired_deltas}.csv`
 - **Diagnostic & Mechanistic Probes:** `scripts/w31_{jepa_diag_pilot,rep_probe,ni_probe,dual_ni_probe,canon_ni_probe}.py`, `reports/week31_data/{jepa_diag_summary.md,rep_probe_llama8b.json,ni_probe_llama8b.json,dual_ni_probe_llama8b.json,canon_ni_probe_A1_llama8b.json}`
-- **CLSI / CKA / CNI / SC-JEPA / Canon-CNI Pilots:** `scripts/w31_{clsi_pilot,cni_pilot}.py`, `reports/week31_data/{clsi_pilot,tri_clsi_p2,tri_clsi_p3,iso_clsi_p4,cka_clsi_p5,cka_peep_fast,cni_p6,cni_p7,scjepa_p8}_summary.{md,json}`
+- **CLSI / CKA / CNI / SC-JEPA / Canon-CNI Pilots:** `scripts/w31_{clsi_pilot,cni_pilot}.py`, `reports/week31_data/{clsi_pilot,tri_clsi_p2,tri_clsi_p3,iso_clsi_p4,cka_clsi_p5,cka_peep_fast,cni_p6,cni_p7,scjepa_p8}_summary.{md,json}`, `reports/week31_data/canon_p9_partial.json`
