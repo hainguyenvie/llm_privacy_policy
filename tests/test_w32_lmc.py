@@ -205,3 +205,35 @@ def test_lmc_full_train_forward_and_oracle_gradients():
     assert lm.model.layers[0].proj.weight.grad is not None and float(lm.model.layers[0].proj.weight.grad.norm().item()) > 0.0
     assert lm.model.layers[3].proj.weight.grad is not None and float(lm.model.layers[3].proj.weight.grad.norm().item()) > 0.0
     wrapper.remove_hooks()
+
+
+def test_lmc_margin_mode_and_empirical_prior_init():
+    torch.manual_seed(7)
+    head = LMC.LMCSourceHead(hidden_dim=16, src_proj_dim=8, src_heads=2, src_ffn_dim=16, mask_mode="margin")
+    # Empirical RB-like prior (68% KEEP, 23% HIDE, 9% OTHER) -> exact softmax prior & exact zero erasure at init!
+    priors = head.set_prior_bias((680, 230, 90))
+    assert abs(priors[0] - 0.68) < 0.01 and abs(priors[1] - 0.23) < 0.01
+    with torch.no_grad():
+        head.e_hide.fill_(2.0)
+        head.delta_keep.fill_(0.5)
+    h = torch.ones(4, 16)
+    # Row 0: confident HIDE (a_H=0.90, a_K=0.05) -> m_h = 0.90*0.85 = 0.765, m_k = 0
+    # Row 1: mixed clause (a_H=0.45, a_K=0.48)   -> m_h = 0.0 (EXACT zero erasure!), m_k = 0.48*0.03 = 0.0144
+    # Row 2: confident KEEP (a_K=0.90, a_H=0.05) -> m_h = 0.0, m_k = 0.90*0.85 = 0.765
+    # Row 3: OTHER (a_O=0.92, a_H=0.05, a_K=0.03)-> m_h = 0.05*0.02 = 0.001, m_k = 0
+    a_probs = torch.tensor([
+        [0.05, 0.90, 0.05],
+        [0.48, 0.45, 0.07],
+        [0.90, 0.05, 0.05],
+        [0.03, 0.05, 0.92],
+    ], dtype=torch.float32, requires_grad=True)
+    out = head.apply_latent_mask(h, a_probs)
+    assert torch.allclose(out[0], torch.full((16,), 1.0 - 0.765 + 0.765 * 2.0), atol=1e-5)
+    assert torch.allclose(out[1], torch.full((16,), 1.0 + 0.48 * 0.03 * 0.5), atol=1e-5)
+    assert torch.allclose(out[2], torch.full((16,), 1.0 + 0.765 * 0.5), atol=1e-5)
+    assert torch.allclose(out[3], torch.full((16,), 1.0 + 0.001 * (2.0 - 1.0)), atol=1e-5)
+    out.sum().backward()
+    assert float(head.e_hide.grad.abs().sum().item()) > 0.0
+    assert float(head.delta_keep.grad.abs().sum().item()) > 0.0
+    assert float(a_probs.grad[0, 1].abs().item()) > 0.0
+

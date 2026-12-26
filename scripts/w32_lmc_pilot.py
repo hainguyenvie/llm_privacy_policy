@@ -105,6 +105,152 @@ LMC_ARM_SPECS: dict[str, dict[str, Any]] = {
         "mask_gate_temp": 10.0,
         "description": "Ablation of LMC-Mask-v2 without L_trans (lam_trans=0.0).",
     },
+    "LMC-Margin": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Compact 1-pass parameter-free Margin-Masked LMC (m=a_H*ReLU(a_H-a_K), symmetric w=(2,2,1), empirical prior init, separate grad clip).",
+    },
+    "LMC-Bayes": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (1.0, 1.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Ultra-minimal 1-pass Margin-Masked LMC with pure unweighted Bayes CE w=(1,1,1), empirical prior init, separate grad clip (0 threshold/weight hyperparams).",
+    },
+    "LMC-Margin-noTrans": {
+        "lam_src": 0.40,
+        "lam_trans": 0.0,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Ablation of LMC-Margin without L_trans (lam_trans=0.0).",
+    },
+    "LMC-Margin-noDeltaK": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "freeze_delta_keep": True,
+        "description": "Ablation of LMC-Margin with delta_keep frozen at zero.",
+    },
+    "LMC-Bayes-noTrans": {
+        "lam_src": 0.40,
+        "lam_trans": 0.0,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (1.0, 1.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Ablation of LMC-Bayes without L_trans (lam_trans=0.0).",
+    },
+    "LMC-Bayes-noDeltaK": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (1.0, 1.0, 1.0),
+        "mask_mode": "margin",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "freeze_delta_keep": True,
+        "description": "Ablation of LMC-Bayes with delta_keep frozen at zero.",
+    },
+    "LMC-Linear-Sym": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0),
+        "mask_mode": "linear",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Cleanest 1-pass linear LMC (m=a_H, symmetric w=(2,2,1), empirical prior init, separate grad clip, 0 threshold hyperparams).",
+    },
+    "LMC-Linear-Bal": {
+        "lam_src": 0.40,
+        "lam_trans": 0.15,
+        "lam_js": 0.0,
+        "lam_lat": 0.0,
+        "lam_idem": 0.0,
+        "lat_layers": [],
+        "class_weights": (2.5, 1.8, 1.0),
+        "mask_mode": "linear",
+        "mask_gate_tau": 0.0,
+        "mask_gate_temp": 10.0,
+        "empirical_prior_init": True,
+        "separate_grad_clip": True,
+        "description": "Clean 1-pass linear LMC with KEEP-protective weights w=(2.5,1.8,1.0), empirical prior init, separate grad clip, 0 threshold hyperparams.",
+    },
+    "LMC-Linear-Sym-noTrans": {
+        "lam_src": 0.40, "lam_trans": 0.0, "lam_js": 0.0, "lam_lat": 0.0, "lam_idem": 0.0, "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0), "mask_mode": "linear", "mask_gate_tau": 0.0, "mask_gate_temp": 10.0,
+        "empirical_prior_init": True, "separate_grad_clip": True,
+        "description": "Ablation of LMC-Linear-Sym without L_trans.",
+    },
+    "LMC-Linear-Sym-noDeltaK": {
+        "lam_src": 0.40, "lam_trans": 0.15, "lam_js": 0.0, "lam_lat": 0.0, "lam_idem": 0.0, "lat_layers": [],
+        "class_weights": (2.0, 2.0, 1.0), "mask_mode": "linear", "mask_gate_tau": 0.0, "mask_gate_temp": 10.0,
+        "empirical_prior_init": True, "separate_grad_clip": True, "freeze_delta_keep": True,
+        "description": "Ablation of LMC-Linear-Sym with delta_keep frozen at zero.",
+    },
+    "LMC-Linear-Bal-noTrans": {
+        "lam_src": 0.40, "lam_trans": 0.0, "lam_js": 0.0, "lam_lat": 0.0, "lam_idem": 0.0, "lat_layers": [],
+        "class_weights": (2.5, 1.8, 1.0), "mask_mode": "linear", "mask_gate_tau": 0.0, "mask_gate_temp": 10.0,
+        "empirical_prior_init": True, "separate_grad_clip": True,
+        "description": "Ablation of LMC-Linear-Bal without L_trans.",
+    },
+    "LMC-Linear-Bal-noDeltaK": {
+        "lam_src": 0.40, "lam_trans": 0.15, "lam_js": 0.0, "lam_lat": 0.0, "lam_idem": 0.0, "lat_layers": [],
+        "class_weights": (2.5, 1.8, 1.0), "mask_mode": "linear", "mask_gate_tau": 0.0, "mask_gate_temp": 10.0,
+        "empirical_prior_init": True, "separate_grad_clip": True, "freeze_delta_keep": True,
+        "description": "Ablation of LMC-Linear-Bal with delta_keep frozen at zero.",
+    },
     "LMC-Full": {
         "lam_src": 0.40,
         "lam_trans": 0.15,
@@ -142,6 +288,9 @@ def build_fresh_lmc_model(
     enable_grad_ckpt: bool = True,
     mask_gate_tau: float = 0.0,
     mask_gate_temp: float = 10.0,
+    mask_mode: str = "linear",
+    prior_counts: tuple[int, int, int] | None = None,
+    freeze_delta_keep: bool = False,
 ) -> tuple[LMC.LMCModelWrapper, str]:
     """Instantiate fresh pretrained base + fresh LoRA + fresh LMCSourceHead with manifold e_hide init."""
     mcfg = proto["backbones"][model_key]
@@ -172,9 +321,14 @@ def build_fresh_lmc_model(
         init_other_bias=2.5,
         mask_gate_tau=mask_gate_tau,
         mask_gate_temp=mask_gate_temp,
+        mask_mode=mask_mode,
     )
     wrapper.head.to(device)
     wrapper.head.set_e_hide_init(e_hide_vec)
+    if prior_counts is not None:
+        wrapper.head.set_prior_bias(prior_counts)
+    if freeze_delta_keep:
+        wrapper.head.delta_keep.requires_grad_(False)
     init_hash = C25.sha256_tensor_dict(wrapper.get_init_state_dict())[:16]
     return wrapper, init_hash
 
@@ -599,15 +753,38 @@ def train_lmc_fit(
         flush=True,
     )
 
+    prior_counts: tuple[int, int, int] | None = None
+    if spec.get("empirical_prior_init", False):
+        c_k = c_h = c_o = 0
+        for u in train_units:
+            vlists = u["views_by_epoch"] if "views_by_epoch" in u else [u["views"]]
+            for vl in vlists:
+                for v in vl:
+                    sc = v.get("src_counts") or {}
+                    c_k += int(sc.get("src_keep", 0))
+                    c_h += int(sc.get("src_hide", 0))
+                    c_o += int(sc.get("src_other", 0))
+        prior_counts = (c_k, c_h, c_o)
+        ptot = max(1, c_k + c_h + c_o)
+        print(
+            f"  [LMC PRIOR INIT {bench}/{fold_tag}] K={c_k/ptot:.4f} H={c_h/ptot:.4f} O={c_o/ptot:.4f}",
+            flush=True,
+        )
+
     wrapper, init_hash = build_fresh_lmc_model(
         proto, model_key, tok, device=device, seed=seed, lat_layers=lat_layers, enable_grad_ckpt=True,
         mask_gate_tau=float(spec.get("mask_gate_tau", 0.0)),
         mask_gate_temp=float(spec.get("mask_gate_temp", 10.0)),
+        mask_mode=str(spec.get("mask_mode", "linear")),
+        prior_counts=prior_counts,
+        freeze_delta_keep=bool(spec.get("freeze_delta_keep", False)),
     )
     lora_params = [p for p in wrapper.llm.parameters() if p.requires_grad]
-    head_decay = [p for n, p in wrapper.head.named_parameters() if n not in ("e_hide", "delta_keep")]
-    head_nodecay = [wrapper.head.e_hide, wrapper.head.delta_keep]
-    all_params = lora_params + head_decay + head_nodecay
+    head_decay = [p for n, p in wrapper.head.named_parameters() if n not in ("e_hide", "delta_keep") and p.requires_grad]
+    head_nodecay = [p for p in (wrapper.head.e_hide, wrapper.head.delta_keep) if p.requires_grad]
+    head_params = head_decay + head_nodecay
+    all_params = lora_params + head_params
+    separate_grad_clip = bool(spec.get("separate_grad_clip", False))
     n_lora_params = sum(p.numel() for p in lora_params)
     n_head_params = wrapper.head.count_parameters()
 
@@ -732,7 +909,11 @@ def train_lmc_fit(
             for k, v in gn.items():
                 gnorm_hist[k].append(v)
 
-        torch.nn.utils.clip_grad_norm_(all_params, float(hp["grad_clip_norm"]))
+        if separate_grad_clip:
+            torch.nn.utils.clip_grad_norm_(lora_params, float(hp["grad_clip_norm"]))
+            torch.nn.utils.clip_grad_norm_(head_params, float(hp["grad_clip_norm"]))
+        else:
+            torch.nn.utils.clip_grad_norm_(all_params, float(hp["grad_clip_norm"]))
         opt.step()
         sched.step()
 
@@ -838,6 +1019,7 @@ def _load_lmc_for_decode(
         src_dropout=float(hcfg.get("src_dropout", 0.0)),
         mask_gate_tau=float(hcfg.get("mask_gate_tau", 0.0)),
         mask_gate_temp=float(hcfg.get("mask_gate_temp", 10.0)),
+        mask_mode=str(hcfg.get("mask_mode", "linear")),
     )
     wrapper.head.load_state_dict(payload["state_dict"], strict=True)
     wrapper.head.to(device)
@@ -1121,7 +1303,7 @@ def _collect_all_lmc_arms_for_judge(model_key: str, arms: list[str], seed: int =
     for a in arms:
         diags_all.extend([a, f"{a}__bypass_mask", f"{a}__shuffle_mask"])
 
-    peep_val_jobs, peep_tdev_jobs, rb_f0_jobs = [], [], []
+    peep_val_jobs, peep_tdev_jobs, rb_jobs = [], [], []
     for dtag in diags_all:
         p_v = lmc_run_dir(model_key, "peep", dtag, "full", seed) / f"{dtag}__peep_val.jsonl"
         if p_v.exists() and len(C24.load_jsonl(p_v)) == 322:
@@ -1129,10 +1311,11 @@ def _collect_all_lmc_arms_for_judge(model_key: str, arms: list[str], seed: int =
         p_t = lmc_run_dir(model_key, "peep", dtag, "full", seed) / f"{dtag}__peep_tdev.jsonl"
         if p_t.exists() and len(C24.load_jsonl(p_t)) == 160:
             peep_tdev_jobs.append({"arm": dtag, "tag": f"{model_key}_{dtag}_s{seed}", "san_path": p_t})
-        rb_p = lmc_run_dir(model_key, "redacbench", dtag, "f0", seed) / f"{dtag}__redacbench_f0.jsonl"
-        if rb_p.exists() and len(C24.load_jsonl(rb_p)) == 103:
-            rb_f0_jobs.append({"arm": dtag, "tag": f"{model_key}_{dtag}_s{seed}", "san_path": rb_p})
-    return {"peep_val": peep_val_jobs, "peep_tdev": peep_tdev_jobs, "rb_f0": rb_f0_jobs}
+        for fi in range(5):
+            rb_p = lmc_run_dir(model_key, "redacbench", dtag, f"f{fi}", seed) / f"{dtag}__redacbench_f{fi}.jsonl"
+            if rb_p.exists() and len(C24.load_jsonl(rb_p)) >= 80:
+                rb_jobs.append({"arm": dtag, "fold": fi, "tag": f"{model_key}_{dtag}_s{seed}", "san_path": rb_p})
+    return {"peep_val": peep_val_jobs, "peep_tdev": peep_tdev_jobs, "rb_folds": rb_jobs}
 
 
 def run_judge_oss_all(proto: dict[str, Any], model_key: str, arms: list[str]) -> None:
@@ -1143,7 +1326,7 @@ def run_judge_oss_all(proto: dict[str, Any], model_key: str, arms: list[str]) ->
     peep_tdev = w15_run.load_slice_tasks(prep_dir, "peep_tdev")
     rb_all = C24.load_jsonl(prep_dir / "redacbench.jsonl")
     rb_fold_map = {r["id"]: int(r["fold"]) for r in C23.load_redacbench_records(ROOT, sm)}
-    rb_f0 = [r for r in rb_all if rb_fold_map.get(r["id"]) == 0]
+    rb_by_fold = {fi: [r for r in rb_all if rb_fold_map.get(r["id"]) == fi] for fi in range(5)}
 
     ev_cfg = proto["evaluators"]["peep_remote_answerer"]
     model_ver = f"{ev_cfg['repo_id']}__re={ev_cfg.get('reasoning_effort', 'low')}__t0__m2048"
@@ -1228,12 +1411,13 @@ def run_judge_oss_all(proto: dict[str, Any], model_key: str, arms: list[str]) ->
         if miss:
             pend_pt.append((it, rfp, miss))
 
-    for it in jobs["rb_f0"]:
+    for it in jobs["rb_folds"]:
+        fi = int(it["fold"])
         smap = _load_map(it["san_path"])
-        jfp = jroot / f"judge_redac__{it['tag']}__redacbench_f0.jsonl"
+        jfp = jroot / f"judge_redac__{it['tag']}__redacbench_f{fi}.jsonl"
         done = E24.load_done_ids(jfp)
         hits, miss = [], []
-        for x in rb_f0:
+        for x in rb_by_fold[fi]:
             sid = x["id"]
             if sid in done or sid not in smap:
                 continue
@@ -1253,7 +1437,7 @@ def run_judge_oss_all(proto: dict[str, Any], model_key: str, arms: list[str]) ->
 
     print(
         f"=== [LMC OSS TP=2] val_ref_miss={len(miss_val_ref)} | tdev_ref_miss={len(miss_tdev_ref)} "
-        f"| peep_val={len(pend_pv)} | peep_tdev={len(pend_pt)} | rb_f0={len(pend_rb)} ===",
+        f"| peep_val={len(pend_pv)} | peep_tdev={len(pend_pt)} | rb_folds={len(pend_rb)} ===",
         flush=True,
     )
     if not (miss_val_ref or miss_tdev_ref or pend_pv or pend_pt or pend_rb):
@@ -1714,6 +1898,75 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
             m1, m2 = pv_maps[a], pv_maps[f"{a}__bypass_mask"]
             changed = sum(m1[r["id"]]["sanitized_text"] != m2[r["id"]]["sanitized_text"] for r in peep_val)
             summary["causal_contrasts"][f"peep_val_{a}_vs_bypass_changed_cases"] = f"{changed}/{len(peep_val)}"
+
+    # --- 7.5 Full 5-Fold OOF (Privasis n=300 & RedacBench n=514) when all 5 folds exist ---
+    summary["privasis_oof300"] = {}
+    summary["redacbench_oof514"] = {}
+    for name, fb, fs in [
+        ("A1", ROOT / "runs/w31/sanitized/llama8b/privasis/A1__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/A1__privasis_smoothed.jsonl"),
+        ("A1-J", ROOT / "runs/w31/sanitized/llama8b/privasis/A1-J__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/A1-J__privasis_smoothed.jsonl"),
+        ("B2", ROOT / "runs/w31/sanitized/llama8b/privasis/B2__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/B2__privasis_smoothed.jsonl"),
+        ("B3", ROOT / "runs/w31/sanitized/llama8b/privasis/B3__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/B3__privasis_smoothed.jsonl"),
+    ]:
+        if fb.exists() and fs.exists():
+            mb, ms = _load_map(fb), _load_map(fs)
+            if all(r["id"] in mb and r["id"] in ms for r in pz_all):
+                sc = E15.score_privasis_zero(pz_all, mb, ms, n_boot=500)
+                b, s = sc["base"], sc["smoothed"]
+                lk, kp = b["case_any_leak_pct"]["mean"], b["keep_macro_pct"]["mean"]
+                slk, skp = s["case_any_leak_pct"]["mean"], s["keep_macro_pct"]["mean"]
+                summary["privasis_oof300"][name] = {
+                    "base_leak": round(lk, 2), "base_keep": round(kp, 2),
+                    "base_hf1": round(2 * (100 - lk) * kp / max(1e-9, (100 - lk) + kp), 2),
+                    "smooth_leak": round(slk, 2), "smooth_keep": round(skp, 2),
+                    "smooth_hf1": round(2 * (100 - slk) * skp / max(1e-9, (100 - slk) + skp), 2),
+                }
+    for a in arms:
+        mb, ms = {}, {}
+        for fi in range(5):
+            rd = lmc_run_dir(model_key, "privasis", a, f"f{fi}", seed)
+            fb, fs = rd / f"{a}__privasis_base_f{fi}.jsonl", rd / f"{a}__privasis_smoothed_f{fi}.jsonl"
+            if fb.exists() and fs.exists():
+                mb.update(_load_map(fb)); ms.update(_load_map(fs))
+        if all(r["id"] in mb and r["id"] in ms for r in pz_all):
+            sc = E15.score_privasis_zero(pz_all, mb, ms, n_boot=500)
+            b, s = sc["base"], sc["smoothed"]
+            lk, kp = b["case_any_leak_pct"]["mean"], b["keep_macro_pct"]["mean"]
+            slk, skp = s["case_any_leak_pct"]["mean"], s["keep_macro_pct"]["mean"]
+            summary["privasis_oof300"][a] = {
+                "base_leak": round(lk, 2), "base_keep": round(kp, 2),
+                "base_hf1": round(2 * (100 - lk) * kp / max(1e-9, (100 - lk) + kp), 2),
+                "smooth_leak": round(slk, 2), "smooth_keep": round(skp, 2),
+                "smooth_hf1": round(2 * (100 - slk) * skp / max(1e-9, (100 - slk) + skp), 2),
+            }
+    for name, jfp in [
+        ("A1", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_A1_s42__redacbench.jsonl"),
+        ("A1-J", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_A1-J_s42__redacbench.jsonl"),
+        ("B2", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_B2_s42__redacbench.jsonl"),
+        ("B3", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_B3_s42__redacbench.jsonl"),
+    ]:
+        if jfp.exists():
+            jm = _load_map(jfp)
+            if all(r["id"] in jm for r in rb_all):
+                sc = E15.score_redacbench(rb_all, jm, n_boot=500)
+                summary["redacbench_oof514"][name] = {
+                    "sec": round(float(sc["security_micro_pct"]), 2),
+                    "util": round(float(sc["utility_micro_pct"]), 2),
+                    "f1": round(float(sc["harmonic_f1_pct"]), 2),
+                }
+    for a in arms:
+        jm = {}
+        for fi in range(5):
+            jfp = jroot / f"judge_redac__{model_key}_{a}_s{seed}__redacbench_f{fi}.jsonl"
+            if jfp.exists():
+                jm.update(_load_map(jfp))
+        if all(r["id"] in jm for r in rb_all):
+            sc = E15.score_redacbench(rb_all, jm, n_boot=500)
+            summary["redacbench_oof514"][a] = {
+                "sec": round(float(sc["security_micro_pct"]), 2),
+                "util": round(float(sc["utility_micro_pct"]), 2),
+                "f1": round(float(sc["harmonic_f1_pct"]), 2),
+            }
 
     # --- 8. 5-Metric Unified Leaderboard Mean (EXACT Week 31 §5.4 formula: QL Strict, PZ Base, PZ Smooth, RB F1, PEEP ATC!) ---
     summary["leaderboard_5m"] = {}

@@ -116,6 +116,7 @@ class LMCSourceHead(nn.Module):
         init_other_bias: float = 2.5,
         mask_gate_tau: float = 0.0,
         mask_gate_temp: float = 10.0,
+        mask_mode: str = "linear",
     ):
         super().__init__()
         self.hidden_dim = int(hidden_dim)
@@ -125,6 +126,7 @@ class LMCSourceHead(nn.Module):
         self.src_dropout = float(src_dropout)
         self.mask_gate_tau = float(mask_gate_tau)
         self.mask_gate_temp = float(mask_gate_temp)
+        self.mask_mode = str(mask_mode)
 
         self.src_proj = nn.Linear(self.hidden_dim, self.src_proj_dim)
         self.src_block = nn.TransformerEncoderLayer(
@@ -153,6 +155,20 @@ class LMCSourceHead(nn.Module):
         with torch.no_grad():
             self.e_hide.copy_(vec.to(device=self.e_hide.device, dtype=self.e_hide.dtype))
 
+    def set_prior_bias(self, counts: tuple[int, int, int]) -> list[float]:
+        """Initialize `src_cls.bias` to training empirical log-prior log(pi_K, pi_H, pi_O).
+        Eliminates step-1 loss spikes when class priors shift across benchmarks (e.g. RB vs QL/PEEP).
+        """
+        tot = max(1.0, float(sum(int(c) for c in counts)))
+        probs = [max(1e-3, float(int(c)) / tot) for c in counts]
+        s = sum(probs)
+        log_p = [math.log(p / s) for p in probs]
+        with torch.no_grad():
+            self.src_cls.bias.copy_(
+                torch.tensor(log_p, dtype=self.src_cls.bias.dtype, device=self.src_cls.bias.device)
+            )
+        return [round(p / s, 4) for p in probs]
+
     def count_parameters(self) -> int:
         return sum(p.numel() for p in self.parameters())
 
@@ -169,23 +185,28 @@ class LMCSourceHead(nn.Module):
 
     def apply_latent_mask(self, h_doc: torch.Tensor, a_probs: torch.Tensor) -> torch.Tensor:
         """Compute masked document hidden states:
-            m_i = a_{i,H} * sigmoid(temp * (a_{i,H} - tau))  if tau > 0 else a_{i,H}
-            h_tilde = (1 - m_i) * h_doc + m_i * e_hide + a_{i,K} * delta_keep
-        Preserves KEEP entity identities and OTHER identity; when tau > 0, suppresses uncertain
-        false-positive erasure on borderline KEEP / OTHER / mixed-clause tokens with 0 extra params.
+          - `margin` (parameter-free): m_h = a_H * ReLU(a_H - a_K), m_k = a_K * ReLU(a_K - a_H)
+            Exact zero erasure whenever a_K >= a_H (mixed clauses / KEEP spans), smooth polynomial
+            erasure on confident HIDE spans, zero extra hyperparameters.
+          - `linear` (or `tau > 0` sigmoid gate): legacy modes for exact reproducibility.
         """
         if h_doc.shape[0] == 0:
             return h_doc
         h_f = h_doc.float()
         a_k = a_probs[:, SRC_KEEP : SRC_KEEP + 1]   # [N_doc, 1]
         a_h = a_probs[:, SRC_HIDE : SRC_HIDE + 1]   # [N_doc, 1]
-        if self.mask_gate_tau > 0.0:
+        if self.mask_mode == "margin":
+            m_h = a_h * F.relu(a_h - a_k)
+            m_k = a_k * F.relu(a_k - a_h)
+        elif self.mask_gate_tau > 0.0:
             m_h = a_h * torch.sigmoid(self.mask_gate_temp * (a_h - self.mask_gate_tau))
+            m_k = a_k
         else:
             m_h = a_h
+            m_k = a_k
         e_h = self.e_hide.to(device=h_f.device, dtype=torch.float32).unsqueeze(0)
         d_k = self.delta_keep.to(device=h_f.device, dtype=torch.float32).unsqueeze(0)
-        h_tilde = (1.0 - m_h) * h_f + m_h * e_h + a_k * d_k
+        h_tilde = (1.0 - m_h) * h_f + m_h * e_h + m_k * d_k
         return h_tilde.to(dtype=h_doc.dtype)
 
 
@@ -276,6 +297,7 @@ class LMCModelWrapper(nn.Module):
         init_other_bias: float = 2.5,
         mask_gate_tau: float = 0.0,
         mask_gate_temp: float = 10.0,
+        mask_mode: str = "linear",
     ):
         super().__init__()
         self.llm = llm
@@ -291,6 +313,7 @@ class LMCModelWrapper(nn.Module):
             init_other_bias=init_other_bias,
             mask_gate_tau=mask_gate_tau,
             mask_gate_temp=mask_gate_temp,
+            mask_mode=mask_mode,
         )
 
         # Runtime hook state (strictly reset after every forward/generate call)
@@ -432,6 +455,7 @@ class LMCModelWrapper(nn.Module):
                 "src_dropout": self.head.src_dropout,
                 "mask_gate_tau": self.head.mask_gate_tau,
                 "mask_gate_temp": self.head.mask_gate_temp,
+                "mask_mode": self.head.mask_mode,
             },
             "state_dict": {k: v.detach().cpu() for k, v in self.head.state_dict().items()},
             "extra": extra or {},
