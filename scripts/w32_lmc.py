@@ -195,7 +195,13 @@ class LMCSourceHead(nn.Module):
         h_f = h_doc.float()
         a_k = a_probs[:, SRC_KEEP : SRC_KEEP + 1]   # [N_doc, 1]
         a_h = a_probs[:, SRC_HIDE : SRC_HIDE + 1]   # [N_doc, 1]
-        if self.mask_mode == "margin":
+        if self.mask_mode == "signed":
+            # Signed policy margin delta = a_H - a_K in [-1, +1]:
+            #   erasure = ReLU(a_H - a_K)   (full linear erasure on HIDE, exact 0 whenever a_K >= a_H)
+            #   keep    = ReLU(a_K - a_H)   (mutually exclusive KEEP permission tag)
+            m_h = F.relu(a_h - a_k)
+            m_k = F.relu(a_k - a_h)
+        elif self.mask_mode == "margin":
             m_h = a_h * F.relu(a_h - a_k)
             m_k = a_k * F.relu(a_k - a_h)
         elif self.mask_gate_tau > 0.0:

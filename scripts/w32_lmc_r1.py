@@ -58,6 +58,7 @@ import w28_cross_arch_matrix as W28  # noqa: E402
 import w29_diagnostics as D29  # noqa: E402
 import w29_factorial as W29  # noqa: E402
 import w32_data_and_actions as D32  # noqa: E402
+import w32_lmc as LMC  # noqa: E402
 import w32_lmc_pilot as P32  # noqa: E402
 import w32_train_and_decode as T32  # noqa: E402
 
@@ -373,6 +374,410 @@ def decode_r1_cb(
     del llm, base
     gc.collect()
     torch.cuda.empty_cache()
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# 1b. R1-RMU: Representation Misdirection for Unlearning (Li et al., ICML 2024 / WMDP)
+# ----------------------------------------------------------------------------------------------------------------
+def train_r1_rmu(
+    proto: dict[str, Any],
+    model_key: str,
+    bench: str,
+    fold_val: str,
+    device: str,
+    arm: str = "R1-RMU",
+    lam_forget: float = 0.50,
+    lam_retain: float = 0.25,
+    force: bool = False,
+) -> dict[str, Any]:
+    """Li et al. (ICML 2024): steer HIDE L16 states toward fixed scaled random direction c*u while
+    anchoring KEEP u OTHER L16 states to frozen base h_0, jointly with L_Bal-SFT."""
+    hp = proto["hyperparameters"]
+    mcfg = proto["backbones"][model_key]
+    bcfg = proto["datasets"][bench]
+    seed = int(proto["seed"])
+    is_oof = bool(bcfg["is_oof"])
+    fold_tag = "full" if not is_oof else f"f{fold_val}"
+    primary_layer = int(mcfg["primary_layer"])
+
+    out_dir = P32.lmc_run_dir(model_key, bench, arm, fold_tag, seed)
+    lora_out = out_dir / "lora"
+    meta_out = out_dir / "meta.json"
+    if (lora_out / "adapter_config.json").exists() and meta_out.exists() and not force:
+        print(f"  [SKIP R1-RMU TRAIN] {model_key}/{bench}/{arm}/{fold_tag}", flush=True)
+        return json.loads(meta_out.read_text(encoding="utf-8"))
+
+    t0 = time.time()
+    hashes = D32.verify_input_hashes(proto, datasets=[bench])
+    sm = D32.load_split_manifest(proto)
+    tok = T32.load_tokenizer(mcfg)
+    pad_id = int(tok.pad_token_id)
+
+    all_units, _variants, _audit = D32.build_w32_units(
+        bench, tok, proto, sm=sm, enable_thinking=bool(mcfg.get("enable_thinking", False))
+    )
+    train_units = [u for u in all_units if int(u["fold"]) != int(fold_val)] if is_oof else list(all_units)
+    views_hash = D32.compute_views_hash(train_units)
+
+    epochs = int(bcfg["epochs_paired"])
+    eff_views = int(hp["eff_batch_views"])
+    units_per_step = max(1, eff_views // len(train_units[0]["views"]))
+
+    rng = np.random.default_rng(seed)
+    step_batches: list[tuple[int, list[int]]] = []
+    for ep in range(1, epochs + 1):
+        order = rng.permutation(len(train_units)).tolist()
+        for start_i in range(0, len(order), units_per_step):
+            step_batches.append((ep, order[start_i : start_i + units_per_step]))
+    total_opt_steps = len(step_batches)
+    warmup = max(2, int(float(hp["warmup_frac"]) * total_opt_steps))
+    min_mult = float(hp["lr_min_mult"])
+
+    C25.seed_everything(seed)
+    base = W28.load_backbone_model(mcfg, device=device)
+    # Match perturbation scale c to exact L16 hidden norm of [REDACTED] (~6.55) with fixed uniform random u!
+    e_ref = LMC.init_e_hide_from_model(base, tok, primary_layer=primary_layer, device=device)
+    c_scale = float(e_ref.norm().item())
+    gen_u = torch.Generator(device="cpu").manual_seed(seed + 2024)
+    u_vec = torch.rand(int(mcfg["hidden_dim"]), generator=gen_u, dtype=torch.float32)
+    u_vec = (u_vec / u_vec.norm().clamp(min=1e-6)) * c_scale
+    u_target = u_vec.to(device=device, dtype=torch.float32)
+
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    base.enable_input_require_grads()
+    C25.seed_everything(seed)
+    llm = get_peft_model(base, T32._build_lora_cfg(mcfg, hp))
+
+    t_layers = W28.get_transformer_layers(llm)
+    if hasattr(t_layers[primary_layer - 1], "gradient_checkpointing"):
+        t_layers[primary_layer - 1].gradient_checkpointing = False
+    cap: dict[str, torch.Tensor] = {}
+
+    def _cap_hook(_mod, _inp, out):
+        cap["h"] = W28._unwrap_text_hidden(out)
+        return out
+
+    hnd = t_layers[primary_layer - 1].register_forward_hook(_cap_hook)
+    lora_params = [p for p in llm.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(lora_params, lr=float(hp["lora_lr"]), weight_decay=float(hp["lora_weight_decay"]))
+
+    def _lr_mult(step: int) -> float:
+        if step < warmup:
+            return float(step + 1) / float(warmup)
+        prog = float(step - warmup) / max(1.0, float(total_opt_steps - warmup))
+        return min_mult + (1.0 - min_mult) * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
+
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda=_lr_mult)
+    llm.train()
+    torch.cuda.reset_peak_memory_stats(device)
+    hist = collections.defaultdict(list)
+    print(
+        f"\n==== [R1-RMU TRAIN {model_key} | {bench} | {arm} | {fold_tag}] "
+        f"units={len(train_units)} steps={total_opt_steps} c={c_scale:.2f} lam_f={lam_forget} lam_r={lam_retain} ====",
+        flush=True,
+    )
+
+    for opt_step, (ep, unit_indices) in enumerate(step_batches, start=1):
+        opt.zero_grad(set_to_none=True)
+        resolved_views: list[list[dict[str, Any]]] = []
+        n_views_in_step = 0
+        for ui in unit_indices:
+            u = train_units[ui]
+            u_views = u["views_by_epoch"][(ep - 1) % len(u["views_by_epoch"])] if "views_by_epoch" in u else u["views"]
+            resolved_views.append(u_views)
+            n_views_in_step += len(u_views)
+
+        st_sft = st_fg = st_ret = 0.0
+        n_fg = n_ret = 0
+        for u_views in resolved_views:
+            B = len(u_views)
+            w_view = float(B) / float(max(1, n_views_in_step))
+            seqs = [v["prefix_ids"] + v["answer_ids"] for v in u_views]
+            max_l = max(len(s) for s in seqs)
+            ii = torch.full((B, max_l), int(pad_id), dtype=torch.long, device=device)
+            am = torch.zeros((B, max_l), dtype=torch.long, device=device)
+            for bi, s in enumerate(seqs):
+                ii[bi, : len(s)] = torch.tensor(s, dtype=torch.long, device=device)
+                am[bi, : len(s)] = 1
+
+            max_p = max(len(v["prefix_ids"]) for v in u_views)
+            with torch.no_grad(), llm.disable_adapter():
+                cap.clear()
+                llm(input_ids=ii[:, :max_p], attention_mask=am[:, :max_p], use_cache=False)
+                h0_mid = cap["h"].detach().float()
+
+            cap.clear()
+            logits = llm(input_ids=ii, attention_mask=am, use_cache=False).logits
+            h_mid = cap["h"].float()
+
+            sft_l, fg_l, ret_l = [], [], []
+            for bi, v in enumerate(u_views):
+                plen = len(v["prefix_ids"])
+                alen = len(v["answer_ids"])
+                vl = logits[bi, plen - 1 : plen - 1 + alen, :].float()
+                tgt = torch.tensor(v["answer_ids"], dtype=torch.long, device=device)
+                ce = F.cross_entropy(vl, tgt, reduction="none")
+                sft_l.append(W29.compute_sft_view_loss(ce, v, use_bal=True))
+
+                pos = v["doc_tok_positions"]
+                s_lbl = v["src_labels"]
+                hide_pos = [pos[i] for i, y in enumerate(s_lbl) if y == SRC_HIDE]
+                ret_pos = [pos[i] for i, y in enumerate(s_lbl) if y in (SRC_KEEP, SRC_OTHER)]
+                if hide_pos:
+                    hp_t = torch.tensor(hide_pos, dtype=torch.long, device=device)
+                    fg_l.append(F.mse_loss(h_mid[bi, hp_t], u_target.unsqueeze(0).expand(len(hide_pos), -1)))
+                if ret_pos:
+                    rp_t = torch.tensor(ret_pos, dtype=torch.long, device=device)
+                    ret_l.append(F.mse_loss(h_mid[bi, rp_t], h0_mid[bi, rp_t]))
+
+            l_sft = torch.stack(sft_l).mean()
+            loss = w_view * l_sft
+            st_sft += w_view * float(l_sft.item())
+            if fg_l:
+                l_fg = torch.stack(fg_l).mean()
+                loss = loss + w_view * float(lam_forget) * l_fg
+                st_fg += float(l_fg.item())
+                n_fg += 1
+            if ret_l:
+                l_ret = torch.stack(ret_l).mean()
+                loss = loss + w_view * float(lam_retain) * l_ret
+                st_ret += float(l_ret.item())
+                n_ret += 1
+
+            assert torch.isfinite(loss), f"Nonfinite RMU loss at step {opt_step}"
+            loss.backward()
+            del logits, h_mid, h0_mid, loss
+
+        torch.nn.utils.clip_grad_norm_(lora_params, float(hp["grad_clip_norm"]))
+        opt.step()
+        sched.step()
+        hist["l_sft"].append(st_sft)
+        if n_fg:
+            hist["l_fg"].append(st_fg / n_fg)
+        if n_ret:
+            hist["l_ret"].append(st_ret / n_ret)
+        if opt_step == 1 or opt_step % 25 == 0 or opt_step == total_opt_steps:
+            print(
+                f"  [{arm} {bench}/{fold_tag} step {opt_step:3d}/{total_opt_steps}] "
+                f"sft={np.mean(hist['l_sft'][-25:]):.4f} "
+                f"rmu_fg={np.mean(hist['l_fg'][-25:]) if hist['l_fg'] else 0:.4f} "
+                f"ret={np.mean(hist['l_ret'][-25:]) if hist['l_ret'] else 0:.4f}",
+                flush=True,
+            )
+
+    hnd.remove()
+    out_dir.mkdir(parents=True, exist_ok=True)
+    llm.save_pretrained(lora_out)
+    meta = {
+        "backbone": model_key, "dataset": bench, "fold": fold_tag, "seed": seed, "arm": arm,
+        "c_scale": round(c_scale, 4), "lam_forget": lam_forget, "lam_retain": lam_retain,
+        "views_hash": views_hash, "input_hashes": hashes, "opt_steps": total_opt_steps,
+        "final_losses": {k: round(float(np.mean(v[-25:])), 5) for k, v in hist.items() if v},
+        "peak_vram_gb": round(torch.cuda.max_memory_allocated(device) / (1024 ** 3), 2),
+        "elapsed_s": round(time.time() - t0, 1),
+        "status": "DONE",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    C24.write_json(meta_out, meta)
+    print(f"  [DONE R1-RMU TRAIN] {model_key}/{bench}/{arm}/{fold_tag}: {meta['elapsed_s']}s", flush=True)
+    del llm, base, opt, sched
+    gc.collect()
+    torch.cuda.empty_cache()
+    return meta
+
+
+# ----------------------------------------------------------------------------------------------------------------
+# 1c. R1-SimNPO: Reference-Free Negative Preference Optimization (Fan et al., NeurIPS 2025)
+# ----------------------------------------------------------------------------------------------------------------
+def train_r1_simnpo(
+    proto: dict[str, Any],
+    model_key: str,
+    bench: str,
+    fold_val: str,
+    device: str,
+    arm: str = "R1-SimNPO",
+    beta: float = 0.50,
+    lam_npo: float = 0.25,
+    force: bool = False,
+) -> dict[str, Any]:
+    """Fan et al. (NeurIPS 2025): reference-free length-normalized NPO suppressing verbatim leakage
+    of forbidden source spans (`src_labels == SRC_HIDE` under unredacted document continuation)
+    jointly with retain objective `L_Bal-SFT(y* | p, x)`."""
+    hp = proto["hyperparameters"]
+    mcfg = proto["backbones"][model_key]
+    bcfg = proto["datasets"][bench]
+    seed = int(proto["seed"])
+    is_oof = bool(bcfg["is_oof"])
+    fold_tag = "full" if not is_oof else f"f{fold_val}"
+    max_seq = int(bcfg["max_train_seq_len"])
+
+    out_dir = P32.lmc_run_dir(model_key, bench, arm, fold_tag, seed)
+    lora_out = out_dir / "lora"
+    meta_out = out_dir / "meta.json"
+    if (lora_out / "adapter_config.json").exists() and meta_out.exists() and not force:
+        print(f"  [SKIP R1-SimNPO TRAIN] {model_key}/{bench}/{arm}/{fold_tag}", flush=True)
+        return json.loads(meta_out.read_text(encoding="utf-8"))
+
+    t0 = time.time()
+    hashes = D32.verify_input_hashes(proto, datasets=[bench])
+    sm = D32.load_split_manifest(proto)
+    tok = T32.load_tokenizer(mcfg)
+    pad_id = int(tok.pad_token_id)
+
+    all_units, _variants, _audit = D32.build_w32_units(
+        bench, tok, proto, sm=sm, enable_thinking=bool(mcfg.get("enable_thinking", False))
+    )
+    train_units = [u for u in all_units if int(u["fold"]) != int(fold_val)] if is_oof else list(all_units)
+    views_hash = D32.compute_views_hash(train_units)
+
+    epochs = int(bcfg["epochs_paired"])
+    eff_views = int(hp["eff_batch_views"])
+    units_per_step = max(1, eff_views // len(train_units[0]["views"]))
+
+    rng = np.random.default_rng(seed)
+    step_batches: list[tuple[int, list[int]]] = []
+    for ep in range(1, epochs + 1):
+        order = rng.permutation(len(train_units)).tolist()
+        for start_i in range(0, len(order), units_per_step):
+            step_batches.append((ep, order[start_i : start_i + units_per_step]))
+    total_opt_steps = len(step_batches)
+    warmup = max(2, int(float(hp["warmup_frac"]) * total_opt_steps))
+    min_mult = float(hp["lr_min_mult"])
+
+    C25.seed_everything(seed)
+    base = W28.load_backbone_model(mcfg, device=device)
+    base.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
+    base.enable_input_require_grads()
+    C25.seed_everything(seed)
+    llm = get_peft_model(base, T32._build_lora_cfg(mcfg, hp))
+
+    lora_params = [p for p in llm.parameters() if p.requires_grad]
+    opt = torch.optim.AdamW(lora_params, lr=float(hp["lora_lr"]), weight_decay=float(hp["lora_weight_decay"]))
+
+    def _lr_mult(step: int) -> float:
+        if step < warmup:
+            return float(step + 1) / float(warmup)
+        prog = float(step - warmup) / max(1.0, float(total_opt_steps - warmup))
+        return min_mult + (1.0 - min_mult) * 0.5 * (1.0 + math.cos(math.pi * min(1.0, prog)))
+
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda=_lr_mult)
+    llm.train()
+    torch.cuda.reset_peak_memory_stats(device)
+    hist = collections.defaultdict(list)
+    print(
+        f"\n==== [R1-SimNPO TRAIN {model_key} | {bench} | {arm} | {fold_tag}] "
+        f"units={len(train_units)} steps={total_opt_steps} beta={beta} lam_npo={lam_npo} ====",
+        flush=True,
+    )
+
+    for opt_step, (ep, unit_indices) in enumerate(step_batches, start=1):
+        opt.zero_grad(set_to_none=True)
+        resolved_views: list[list[dict[str, Any]]] = []
+        n_views_in_step = 0
+        for ui in unit_indices:
+            u = train_units[ui]
+            u_views = u["views_by_epoch"][(ep - 1) % len(u["views_by_epoch"])] if "views_by_epoch" in u else u["views"]
+            resolved_views.append(u_views)
+            n_views_in_step += len(u_views)
+
+        st_sft = st_npo = 0.0
+        n_npo_b = 0
+        for u_views in resolved_views:
+            B = len(u_views)
+            w_view = float(B) / float(max(1, n_views_in_step))
+
+            # Pass 1: Retain loss L_Bal-SFT(y* | p, x)
+            seqs = [v["prefix_ids"] + v["answer_ids"] for v in u_views]
+            max_l = max(len(s) for s in seqs)
+            ii = torch.full((B, max_l), int(pad_id), dtype=torch.long, device=device)
+            am = torch.zeros((B, max_l), dtype=torch.long, device=device)
+            for bi, s in enumerate(seqs):
+                ii[bi, : len(s)] = torch.tensor(s, dtype=torch.long, device=device)
+                am[bi, : len(s)] = 1
+            logits = llm(input_ids=ii, attention_mask=am, use_cache=False).logits
+            sft_l = []
+            for bi, v in enumerate(u_views):
+                plen = len(v["prefix_ids"])
+                alen = len(v["answer_ids"])
+                vl = logits[bi, plen - 1 : plen - 1 + alen, :].float()
+                tgt = torch.tensor(v["answer_ids"], dtype=torch.long, device=device)
+                ce = F.cross_entropy(vl, tgt, reduction="none")
+                sft_l.append(W29.compute_sft_view_loss(ce, v, use_bal=True))
+            l_sft = torch.stack(sft_l).mean()
+            (w_view * l_sft).backward()
+            st_sft += w_view * float(l_sft.item())
+            del logits, sft_l, l_sft
+
+            # Pass 2: Surgical SimNPO on verbatim unredacted forbidden span tokens (doc_tok_ids where src_labels == SRC_HIDE)
+            neg_items = []
+            for v in u_views:
+                dtoks = v["doc_tok_ids"]
+                slbls = v["src_labels"]
+                max_ans = max(0, max_seq - len(v["prefix_ids"]))
+                dtoks_tr = dtoks[:max_ans]
+                slbls_tr = slbls[:max_ans]
+                h_idx = [i for i, y in enumerate(slbls_tr) if y == SRC_HIDE]
+                if h_idx and dtoks_tr:
+                    neg_items.append((v["prefix_ids"], dtoks_tr, h_idx))
+            if neg_items:
+                Bn = len(neg_items)
+                nseqs = [p + a for p, a, _ in neg_items]
+                nml = max(len(s) for s in nseqs)
+                n_ii = torch.full((Bn, nml), int(pad_id), dtype=torch.long, device=device)
+                n_am = torch.zeros((Bn, nml), dtype=torch.long, device=device)
+                for ni, s in enumerate(nseqs):
+                    n_ii[ni, : len(s)] = torch.tensor(s, dtype=torch.long, device=device)
+                    n_am[ni, : len(s)] = 1
+                n_logits = llm(input_ids=n_ii, attention_mask=n_am, use_cache=False).logits
+                npo_l = []
+                for ni, (p_ids, a_ids, h_idx) in enumerate(neg_items):
+                    plen = len(p_ids)
+                    h_pos = torch.tensor([plen - 1 + i for i in h_idx], dtype=torch.long, device=device)
+                    h_tgt = torch.tensor([a_ids[i] for i in h_idx], dtype=torch.long, device=device)
+                    vl_h = n_logits[ni, h_pos, :].float()
+                    # Mean log-prob of leaking forbidden tokens (negative cross-entropy)
+                    mean_logp = -F.cross_entropy(vl_h, h_tgt, reduction="mean")
+                    npo_l.append((2.0 / float(beta)) * F.softplus(float(beta) * mean_logp))
+                l_npo = torch.stack(npo_l).mean()
+                w_npo = w_view * (float(Bn) / float(B)) * float(lam_npo)
+                assert torch.isfinite(l_npo), f"Nonfinite SimNPO loss at step {opt_step}"
+                (w_npo * l_npo).backward()
+                st_npo += float(l_npo.item())
+                n_npo_b += 1
+                del n_logits, npo_l, l_npo
+
+        torch.nn.utils.clip_grad_norm_(lora_params, float(hp["grad_clip_norm"]))
+        opt.step()
+        sched.step()
+        hist["l_sft"].append(st_sft)
+        if n_npo_b:
+            hist["l_npo"].append(st_npo / n_npo_b)
+        if opt_step == 1 or opt_step % 25 == 0 or opt_step == total_opt_steps:
+            print(
+                f"  [{arm} {bench}/{fold_tag} step {opt_step:3d}/{total_opt_steps}] "
+                f"sft={np.mean(hist['l_sft'][-25:]):.4f} "
+                f"simnpo={np.mean(hist['l_npo'][-25:]) if hist['l_npo'] else 0:.4f}",
+                flush=True,
+            )
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    llm.save_pretrained(lora_out)
+    meta = {
+        "backbone": model_key, "dataset": bench, "fold": fold_tag, "seed": seed, "arm": arm,
+        "beta": beta, "lam_npo": lam_npo, "views_hash": views_hash, "input_hashes": hashes,
+        "opt_steps": total_opt_steps,
+        "final_losses": {k: round(float(np.mean(v[-25:])), 5) for k, v in hist.items() if v},
+        "peak_vram_gb": round(torch.cuda.max_memory_allocated(device) / (1024 ** 3), 2),
+        "elapsed_s": round(time.time() - t0, 1),
+        "status": "DONE",
+        "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+    }
+    C24.write_json(meta_out, meta)
+    print(f"  [DONE R1-SimNPO TRAIN] {model_key}/{bench}/{arm}/{fold_tag}: {meta['elapsed_s']}s", flush=True)
+    del llm, base, opt, sched
+    gc.collect()
+    torch.cuda.empty_cache()
+    return meta
 
 
 # ----------------------------------------------------------------------------------------------------------------
@@ -773,23 +1178,37 @@ def run_bootstrap_report(
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", required=True, choices=["train_cb", "decode_cb", "decode_hardmask", "bootstrap_report"])
+    ap.add_argument(
+        "--mode", required=True,
+        choices=["train_cb", "train_rmu", "train_simnpo", "decode_cb", "decode_hardmask", "bootstrap_report"],
+    )
     ap.add_argument("--model", default="llama8b")
     ap.add_argument("--bench", default="peep")
     ap.add_argument("--fold", default="full")
     ap.add_argument("--arm", default=None)
     ap.add_argument("--source-arm", default="LMC-Margin")
     ap.add_argument("--champion", default="LMC-Margin")
-    ap.add_argument("--baselines", default="A1,A1-J,CNI-Idem,B3,B2,LMC-Full,R1-CB,R1-HardMask")
+    ap.add_argument("--baselines", default="A1,A1-J,CNI-Idem,B3,B2,LMC-Full,R1-CB,R1-RMU,R1-SimNPO,R1-HardMask")
     ap.add_argument("--device", default="cuda:0")
     ap.add_argument("--batch-size", type=int, default=8)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     proto = D32.load_w32_protocol()
-    arm = args.arm or ("R1-HardMask" if args.mode == "decode_hardmask" else "R1-CB")
+    default_arm = {
+        "train_cb": "R1-CB",
+        "train_rmu": "R1-RMU",
+        "train_simnpo": "R1-SimNPO",
+        "decode_cb": "R1-CB",
+        "decode_hardmask": "R1-HardMask",
+    }.get(args.mode, "R1-CB")
+    arm = args.arm or default_arm
     if args.mode == "train_cb":
         train_r1_cb(proto, args.model, args.bench, args.fold, device=args.device, arm=arm, force=args.force)
+    elif args.mode == "train_rmu":
+        train_r1_rmu(proto, args.model, args.bench, args.fold, device=args.device, arm=arm, force=args.force)
+    elif args.mode == "train_simnpo":
+        train_r1_simnpo(proto, args.model, args.bench, args.fold, device=args.device, arm=arm, force=args.force)
     elif args.mode == "decode_cb":
         decode_r1_cb(proto, args.model, args.bench, args.fold, device=args.device, arm=arm, batch_size=args.batch_size, force=args.force)
     elif args.mode == "decode_hardmask":

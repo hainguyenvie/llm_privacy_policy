@@ -237,3 +237,19 @@ def test_lmc_margin_mode_and_empirical_prior_init():
     assert float(head.delta_keep.grad.abs().sum().item()) > 0.0
     assert float(a_probs.grad[0, 1].abs().item()) > 0.0
 
+    # Verify `signed` mode: m_h = ReLU(a_H - a_K), m_k = ReLU(a_K - a_H) (no quadratic damping!)
+    head_s = LMC.LMCSourceHead(hidden_dim=16, src_proj_dim=8, src_heads=2, src_ffn_dim=16, mask_mode="signed")
+    with torch.no_grad():
+        head_s.e_hide.fill_(2.0)
+        head_s.delta_keep.fill_(0.5)
+    a2 = a_probs.detach().clone().requires_grad_(True)
+    out_s = head_s.apply_latent_mask(h, a2)
+    assert torch.allclose(out_s[0], torch.full((16,), 1.0 + 0.85 * (2.0 - 1.0)), atol=1e-5)  # 0.90 - 0.05 = 0.85
+    assert torch.allclose(out_s[1], torch.full((16,), 1.0 + 0.03 * 0.5), atol=1e-5)          # 0.48 - 0.45 = 0.03
+    assert torch.allclose(out_s[2], torch.full((16,), 1.0 + 0.85 * 0.5), atol=1e-5)
+    assert torch.allclose(out_s[3], torch.full((16,), 1.0 + 0.02 * (2.0 - 1.0)), atol=1e-5)
+    out_s.sum().backward()
+    assert float(head_s.e_hide.grad.abs().sum().item()) > 0.0
+    assert float(head_s.delta_keep.grad.abs().sum().item()) > 0.0
+
+
