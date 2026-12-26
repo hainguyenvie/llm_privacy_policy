@@ -1,0 +1,17 @@
+dataset,split,backbone,arm,fold,seed,parent_checkpoint,backend,status,source
+quasileak,val,llama8b,A1,full,42,runs/w26/checkpoints/BB2/quasileak/A1-Bal_s42_full/lora,transformers_merged_batched_bs8,COMPLETE,REDECODE_VAL_REF
+quasileak,val,llama8b,A1-J,full,42,runs/week29/checkpoints/llama8b/A1-J_s42/lora,transformers_merged_batched_bs8,COMPLETE,REDECODE_VAL_REF
+quasileak,val,llama8b,w32_M0,full,42,,,PENDING,NEW_W32
+quasileak,val,llama8b,w32_M1,full,42,runs/w32/llama8b/quasileak/w32_M1/full/42,transformers_merged_kv_greedy_single,COMPLETE,NEW_W32
+quasileak,val,llama8b,w32_M2,full,42,runs/w32/llama8b/quasileak/w32_M2/full/42,transformers_merged_kv_greedy_single,COMPLETE,NEW_W32
+quasileak,val,llama8b,w32_M1__bypass_gate,full,42,,,PENDING,NEW_W32
+quasileak,val,llama8b,w32_M2__bypass_gate,full,42,runs/w32/llama8b/quasileak/w32_M2/full/42,transformers_merged_batched_bs8,COMPLETE,NEW_W32
+quasileak,val,llama8b,w32_M1__shuffle_actions,full,42,,,PENDING,NEW_W32
+quasileak,val,llama8b,w32_M2__shuffle_actions,full,42,runs/w32/llama8b/quasileak/w32_M2/full/42,transformers_merged_kv_greedy_single,COMPLETE,NEW_W32
+peep,val,llama8b,A1,full,42,runs/w31/checkpoints/llama8b/peep/A1_s42_full/lora,transformers_merged_batched_bs8,DECODED_PENDING_JUDGE,REDECODE_VAL_REF
+peep,val,llama8b,A1-J,full,42,runs/w31/checkpoints/llama8b/peep/A1-J_s42_full/lora,transformers_merged_batched_bs8,DECODED_PENDING_JUDGE,REDECODE_VAL_REF
+peep,val,llama8b,w32_M0,full,42,,,PENDING,NEW_W32
+peep,val,llama8b,w32_M1,full,42,runs/w32/llama8b/peep/w32_M1/full/42,transformers_merged_kv_greedy_single,DECODED_PENDING_JUDGE,NEW_W32
+peep,val,llama8b,w32_M2,full,42,runs/w32/llama8b/peep/w32_M2/full/42,transformers_kv_greedy_single,DECODED_PENDING_JUDGE,NEW_W32
+peep,val,llama8b,w32_M1__bypass_gate,full,42,,,PENDING,NEW_W32
+peep,val,llama8b,w32_M2__bypass_gate,full,42,runs/w32/llama8b/peep/w32_M2/full/42,transformers_merged_batched_bs8,DECODED_PENDING_JUDGE,NEW_W32

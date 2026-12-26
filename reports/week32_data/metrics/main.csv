@@ -1,0 +1,12 @@
+dataset,split,backbone,arm,fold,seed,sample_count,scorer_version,strict,js,suppress,surface,unch_keep,unch_hide,n_strict,n_js,n_unch_keep,case_leak,span_leak,share_false_mask,quality,atc,n_judged,missing_judges
+quasileak,val,llama8b,A1,full,42,200,w15_eval+w29_score_quasileak_extended,59.0,88.0,94.34,87.18,78.72,48.15,200,200,47,,,,,,,
+quasileak,val,llama8b,A1-J,full,42,200,w15_eval+w29_score_quasileak_extended,59.5,91.0,98.11,87.18,74.47,51.85,200,200,47,,,,,,,
+quasileak,val,llama8b,w32_M1,full,42,200,w15_eval+w29_score_quasileak_extended,48.5,74.0,98.11,58.12,44.68,70.37,200,200,47,,,,,,,
+quasileak,val,llama8b,w32_M2,full,42,200,w15_eval+w29_score_quasileak_extended,44.5,76.0,99.37,59.83,40.43,66.67,200,200,47,,,,,,,
+quasileak,val,llama8b,w32_M2__bypass_gate,full,42,200,w15_eval+w29_score_quasileak_extended,36.0,77.0,77.99,89.74,97.87,25.93,200,200,47,,,,,,,
+quasileak,val,llama8b,w32_M2__shuffle_actions,full,42,200,w15_eval+w29_score_quasileak_extended,44.0,76.0,99.37,59.83,38.3,66.67,200,200,47,,,,,,,
+peep,val,llama8b,A1,full,42,322,w15_eval+gemma4_31b_swap_val322,,,,,,,,,,16.77,24.73,2.15,,,0,322
+peep,val,llama8b,A1-J,full,42,322,w15_eval+gemma4_31b_swap_val322,,,,,,,,,,16.77,24.73,1.91,,,0,322
+peep,val,llama8b,w32_M1,full,42,322,w15_eval+gemma4_31b_swap_val322,,,,,,,,,,11.49,16.67,13.4,,,0,322
+peep,val,llama8b,w32_M2,full,42,322,w15_eval+gemma4_31b_swap_val322,,,,,,,,,,9.32,15.32,13.16,,,0,322
+peep,val,llama8b,w32_M2__bypass_gate,full,42,322,w15_eval+gemma4_31b_swap_val322,,,,,,,,,,15.22,25.27,2.15,,,0,322

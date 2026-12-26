@@ -1,0 +1,17 @@
+dataset,split,backbone,arm,fold,seed,expected,decoded_matched,judged,missing_judges,n_empty,n_truncated,tok_per_sec,status
+quasileak,val,llama8b,A1,full,42,200,200,200,0,0,0,159.45,COMPLETE
+quasileak,val,llama8b,A1-J,full,42,200,200,200,0,0,0,159.98,COMPLETE
+quasileak,val,llama8b,w32_M0,full,42,200,0,0,0,,,,PENDING
+quasileak,val,llama8b,w32_M1,full,42,200,200,200,0,0,1,75.04,COMPLETE
+quasileak,val,llama8b,w32_M2,full,42,200,200,200,0,0,2,74.0,COMPLETE
+quasileak,val,llama8b,w32_M1__bypass_gate,full,42,200,0,0,0,,,,PENDING
+quasileak,val,llama8b,w32_M2__bypass_gate,full,42,200,200,200,0,0,0,160.31,COMPLETE
+quasileak,val,llama8b,w32_M1__shuffle_actions,full,42,200,0,0,0,,,,PENDING
+quasileak,val,llama8b,w32_M2__shuffle_actions,full,42,200,200,200,0,0,2,73.83,COMPLETE
+peep,val,llama8b,A1,full,42,322,322,0,322,0,0,163.77,DECODED_PENDING_JUDGE
+peep,val,llama8b,A1-J,full,42,322,322,0,322,0,0,162.27,DECODED_PENDING_JUDGE
+peep,val,llama8b,w32_M0,full,42,322,0,0,0,,,,PENDING
+peep,val,llama8b,w32_M1,full,42,322,322,0,322,0,5,76.61,DECODED_PENDING_JUDGE
+peep,val,llama8b,w32_M2,full,42,322,322,0,322,0,3,22.46,DECODED_PENDING_JUDGE
+peep,val,llama8b,w32_M1__bypass_gate,full,42,322,0,0,0,,,,PENDING
+peep,val,llama8b,w32_M2__bypass_gate,full,42,322,322,0,322,0,0,164.12,DECODED_PENDING_JUDGE

@@ -1,0 +1,12 @@
+dataset,split,backbone,arm,fold,seed,sample_count,scorer_version,n_empty,n_truncated,n_total_markers,n_macro_markers,n_lm_spelled_markers,n_repeated_markers,n_malformed_markers,n_budget_masked,n_fallback_no_src,mean_g_copy,mean_g_redact,mean_g_generate,n_copy_dom,n_gen_dom
+quasileak,val,llama8b,A1,full,42,200,w32_trace_audit,0,0,1515,0,1515,0,0,0,0,,,,0,0
+quasileak,val,llama8b,A1-J,full,42,200,w32_trace_audit,0,0,1394,0,1394,0,0,0,0,,,,0,0
+quasileak,val,llama8b,w32_M1,full,42,200,w32_trace_audit,0,1,2658,2455,203,1,0,5,0,0.0224,0.01,0.9676,5208,275867
+quasileak,val,llama8b,w32_M2,full,42,200,w32_trace_audit,0,2,2791,2596,195,0,0,10,0,0.0222,0.0106,0.9671,5150,275713
+quasileak,val,llama8b,w32_M2__bypass_gate,full,42,200,w32_trace_audit,0,0,864,0,864,0,0,0,0,,,,0,0
+quasileak,val,llama8b,w32_M2__shuffle_actions,full,42,200,w32_trace_audit,0,2,2828,2634,194,0,0,10,0,0.0217,0.0107,0.9675,5029,275768
+peep,val,llama8b,A1,full,42,322,w32_trace_audit,0,0,548,0,548,2,0,0,0,,,,0,0
+peep,val,llama8b,A1-J,full,42,322,w32_trace_audit,0,0,551,0,551,1,0,0,0,,,,0,0
+peep,val,llama8b,w32_M1,full,42,322,w32_trace_audit,0,5,1102,791,311,136,0,25,0,0.0341,0.0212,0.9447,845,45696
+peep,val,llama8b,w32_M2,full,42,322,w32_trace_audit,0,3,1021,786,235,77,0,15,0,0.0324,0.0206,0.947,845,45372
+peep,val,llama8b,w32_M2__bypass_gate,full,42,322,w32_trace_audit,0,0,538,0,538,0,0,0,0,,,,0,0

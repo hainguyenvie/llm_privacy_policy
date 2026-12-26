@@ -1,0 +1,5 @@
+dataset,split,backbone,arm,fold,seed,sample_count,scorer_version,src_kh_bal_acc_pct,src_keep_recall_pct,src_hide_recall_pct,src_other_recall_pct,flip_both_view_acc_pct,flip_n_spans,stable_span_err_pct,stable_n_spans,ptr_top1_pct,ptr_n_events,variant_acc_pct,route_confusion_CRG
+quasileak,val,llama8b,w32_M1,full,42,200,w32_tf_mechanism,84.93,83.84,86.01,95.06,81.06,528,18.81,218,97.89,3743,100.0,"[[2624, 110, 206], [18, 772, 13], [4359, 1092, 277774]]"
+quasileak,val,llama8b,w32_M2,full,42,200,w32_tf_mechanism,87.49,86.87,88.11,93.29,84.09,528,16.97,218,97.65,3743,100.0,"[[2616, 117, 207], [12, 782, 9], [4423, 1164, 277638]]"
+peep,val,llama8b,w32_M1,full,42,322,w32_tf_mechanism,84.44,88.01,80.87,95.64,,0,,0,68.1,1605,100.0,"[[754, 25, 528], [8, 248, 42], [198, 296, 44267]]"
+peep,val,llama8b,w32_M2,full,42,322,w32_tf_mechanism,88.82,90.53,87.12,91.95,,0,,0,67.1,1605,100.0,"[[750, 23, 534], [7, 239, 52], [163, 284, 44314]]"

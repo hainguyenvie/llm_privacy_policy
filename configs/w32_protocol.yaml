@@ -1,0 +1,267 @@
+# Week 32 Frozen Research Protocol — Counterfactual Policy-Guided Generation (CPG)
+# Scope: In-domain only. Fresh pretrained instruction backbone + fresh LoRA + fresh CPG heads,
+#        jointly optimized in ONE training stage. Single document, single policy, single
+#        autoregressive greedy decode at inference (no teacher, second sanitizer, gold spans,
+#        alternative policy, reranking, or post-hoc privacy filter).
+# First run (Phase 1): Llama-3.1-8B-Instruct on QuasiLeak (QL) and PEEP, 6 fits at seed 42
+#        (execution prioritized M2 -> M1 -> M0 while sharing identical init_hash & views_hash).
+week: 32
+protocol_version: w32_cpg_v1
+parent_protocol: configs/w31_protocol.yaml
+starting_snapshot: "c7cc8098243116c6845230efffb3737a4785f2cc"
+reporting_contract: cpg_validation_screen_then_gated_expansion
+
+paths:
+  runs_dir: runs/w32
+  manifests_dir: runs/w32/manifests
+  judged_dir: runs/w32/judged
+  logs_dir: runs/w32/logs
+  report_data_dir: reports/week32_data
+  reuse_manifest_csv: reports/week32_data/reuse_manifest.csv
+  coverage_csv: reports/week32_data/coverage.csv
+  alignment_audit_csv: reports/week32_data/alignment_audit.csv
+  metrics_dir: reports/week32_data/metrics
+  report_path: reports/week_32_report.md
+
+seed: 42
+diagnostic_shuffle_seed: 31
+bootstrap:
+  n_resamples: 2000
+  seed: 31
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+    redacbench: primary_policy_id
+    peep: doc_id
+
+prompts:
+  internal_system_prompt: >-
+    You are a strict, policy-conditioned text sanitization system.
+    Rewrite or redact the document so that it strictly obeys the user's disclosure policy:
+    remove or mask (with [REDACTED]) all forbidden details and indirect cues requested by the policy,
+    while preserving permitted and non-forbidden information faithfully.
+    Output ONLY the sanitized text, with no preamble, explanation, or commentary.
+  internal_user_template: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+  placeholder: "[REDACTED]"
+  placeholder_variants:
+    - "[REDACTED]"
+    - " [REDACTED]"
+
+cpg:
+  # Overrides inherited Week 31 zero-extra-parameters assumption (CPG heads stay active at inference for M1/M2).
+  inference_extra_params_override: true
+  source_classes:
+    KEEP: 0
+    HIDE: 1
+    OTHER: 2
+  route_classes:
+    COPY: 0
+    REDACT: 1
+    GENERATE: 2
+  src_proj_dim: 256
+  src_encoder_layers: 1
+  src_encoder_heads: 4
+  src_encoder_ffn_dim: 1024
+  src_encoder_dropout: 0.10
+  pointer_dim: 64
+  ignore_index: -100
+
+arms:
+  # Execution order prioritizes M2 first; all three share exact seed=42 init_hash and view order.
+  execution_order: ["M2", "M1", "M0"]
+  table_order: ["M0", "M1", "M2"]
+  specs:
+    M0:
+      run_arm: "w32_M0"
+      use_output_gate: false
+      lambda_action: 0.5
+      lambda_trans: 0.0
+      decode_mode: "native_lm_only"
+      description: "Fresh base + LoRA + all CPG heads; native L_bal + 0.5*L_action; gate computed in parallel but never modifies output."
+    M1:
+      run_arm: "w32_M1"
+      use_output_gate: true
+      lambda_action: 0.5
+      lambda_trans: 0.0
+      decode_mode: "cpg_gate"
+      description: "Identical modules/init/batches/L_action as M0; event-mixture L_bal + 0.5*L_action; CPG decoding."
+    M2:
+      run_arm: "w32_M2"
+      use_output_gate: true
+      lambda_action: 0.5
+      lambda_trans: 0.1
+      decode_mode: "cpg_gate"
+      description: "Identical to M1 plus 0.1*L_trans paired action transformation loss; CPG decoding."
+
+# Reused frozen adapters for matched validation baselines (decoded on the SAME native Transformers backend)
+validation_reference_adapters:
+  llama8b:
+    quasileak:
+      A1: "runs/w26/checkpoints/BB2/quasileak/A1-Bal_s42_full/lora"
+      A1-J: "runs/week29/checkpoints/llama8b/A1-J_s42/lora"
+    peep:
+      A1: "runs/w31/checkpoints/llama8b/peep/A1_s42_full/lora"
+      A1-J: "runs/w31/checkpoints/llama8b/peep/A1-J_s42_full/lora"
+
+datasets:
+  split_manifest: "reports/week18_data/split_manifest.json"
+  expected_split_manifest_sha256_prefix: "5bf5e139f99de046"
+  quasileak:
+    display_name: "QuasiLeak (QL)"
+    raw_train_file: "data/w15/raw/quasileak/data/qlb/train.jsonl.gz"
+    expected_raw_train_sha256_prefix: "773e7386460f639c"
+    eval_file: "data/w15/prepared/quasileak_shift.jsonl"
+    expected_eval_sha256_prefix: "40d3df0e9dfa4c29"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    epochs_paired: 2
+    expected_train_pairs: 800
+    expected_views: 3200
+    expected_steps: 400
+    expected_val_pairs: 200
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 1280
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+    expected_test_strict_eligible: 436
+    expected_test_js_eligible: 296
+  peep:
+    display_name: "PEEP"
+    fit_file: "data/w12/peep_fit.jsonl"
+    expected_fit_sha256_prefix: "579db5aab88ac4fd"
+    val_file: "data/w12/peep_val.jsonl"
+    expected_val_sha256_prefix: "66a597147b9c179d"
+    eval_file: "data/w15/prepared/peep_tdev.jsonl"
+    expected_eval_sha256_prefix: "8cdae1c1873f9d82"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    epochs_paired: 1
+    expected_train_pairs: 600
+    expected_views: 1200
+    expected_steps: 150
+    expected_val_cases: 322
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+  privasis:
+    display_name: "Privasis-Zero (PZ)"
+    eval_file: "data/w15/prepared/privasis_zero.jsonl"
+    expected_eval_sha256_prefix: "7bee22ae48c96226"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    epochs_paired: 2
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 2048
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+  redacbench:
+    display_name: "RedacBench (RB)"
+    eval_file: "data/w15/prepared/redacbench.jsonl"
+    expected_eval_sha256_prefix: "9ea2992abbdd304c"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    epochs_paired: 1
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+
+hyperparameters:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_lr: 1.0e-4
+  lora_weight_decay: 1.0e-2
+  head_lr: 1.0e-3
+  head_weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_frac: 0.05
+  lr_min_mult: 0.10
+  eff_batch_views: 8
+  alpha_edit: 1.5
+  alpha_keep: 1.5
+  mixed_clause_conf: 0.25
+  unknown_copy_weight: 0.25
+  boundary_pad: 1
+  decode_temperature: 0.0
+
+backbones:
+  llama8b:
+    display_name: "Llama-3.1-8B-Instruct"
+    repo_id: "meta-llama/Llama-3.1-8B-Instruct"
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    local_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    loader: "causal_lm"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    gpus_per_train_job: 1
+  qwen35_9b:
+    display_name: "Qwen3.5-9B"
+    repo_id: "Qwen/Qwen3.5-9B"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    loader: "image_text_to_text"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    gpus_per_train_job: 1
+  qwen4_35b:
+    display_name: "Qwen4-35B-A3B"
+    repo_id: "Qwen/Qwen4-35B-A3B-FP8"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8/tokenizer-compat"
+    loader: "image_text_to_text"
+    layers: 40
+    primary_layer: 20
+    hidden_dim: 8192
+    max_seq_len: 4096
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "in_proj_qkv", "out_proj", "gate_proj", "up_proj", "down_proj"]
+    exclude_modules: ".*(?:visual|mtp).*"
+    enable_thinking: false
+    gpus_per_train_job: 2
+
+evaluators:
+  common_scorer: "scripts/w15_eval.py"
+  quasileak_strict_scorer: "scripts/w29_diagnostics.py:score_quasileak_extended"
+  peep_remote_answerer:
+    repo_id: "openai/gpt-oss-120b"
+    local_dir: "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: "low"
+    temperature: 0.0
+    max_tokens: 2048
+    val_reference_full_answers: "runs/w32/judged/remote_FULL__peep_val.jsonl"
+    tdev_reference_full_answers: "runs/w15/remote_FULL__peep_tdev.jsonl"
+  peep_quality_judge:
+    repo_id: "RedHatAI/gemma-4-31b-it-FP8-dynamic"
+    local_dir: "/workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic"
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    tp: 1
+    temperature: 0.0
+    max_tokens: 512
+    swap_consistent: true
+
+expansion_rule:
+  primary_gain_min_pp: 1.0
+  other_primary_max_loss_pp: 1.0
+  guardrail_max_worsening_pp: 1.0
+  require_positive_vs_a1: true
