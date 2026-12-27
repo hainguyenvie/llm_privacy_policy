@@ -1163,9 +1163,11 @@ def run_bootstrap_report(
 
     out_dir = P32.LMC_REPORT_DATA
     out_dir.mkdir(parents=True, exist_ok=True)
-    C25.write_csv(out_dir / "paired_deltas.csv", rows_out)
-    C24.write_json(out_dir / "paired_deltas.json", rows_out)
-    print(f"=== BOOTSTRAP REPORT WRITTEN ({len(rows_out)} contrasts) -> {out_dir / 'paired_deltas.csv'} ===", flush=True)
+    csv_fp = out_dir / ("paired_deltas.csv" if model_key == "llama8b" else f"paired_deltas_{model_key}.csv")
+    json_fp = out_dir / ("paired_deltas.json" if model_key == "llama8b" else f"paired_deltas_{model_key}.json")
+    C25.write_csv(csv_fp, rows_out)
+    C24.write_json(json_fp, rows_out)
+    print(f"=== BOOTSTRAP REPORT WRITTEN ({len(rows_out)} contrasts) -> {csv_fp} ===", flush=True)
     for r in rows_out:
         flag = " [0-EXCL]" if r["zero_excluded"] else ""
         print(

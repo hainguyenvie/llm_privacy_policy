@@ -17,7 +17,7 @@ mkdir -p "$LOGDIR"
 MASTER_LOG="$LOGDIR/w32_lmc_wave7_master.log"
 GPU0_LOG="$LOGDIR/lmc_wave7_gpu0.log"
 GPU1_LOG="$LOGDIR/lmc_wave7_gpu1.log"
-CHAMPION="${CHAMPION:-LMC-Signed}"
+CHAMPION="${CHAMPION:-LMC-Signed-noDeltaK}"
 ALL_ARMS="LMC-Full,LMC-Mask,LMC-Mask-v2,LMC-Margin,LMC-Bayes,LMC-Linear-Sym,LMC-Linear-Bal,LMC-Signed,LMC-Signed-noTrans,LMC-Signed-noDeltaK,R1-CB,R1-RMU,R1-SimNPO,R1-HardMask"
 
 cd "$REPO"

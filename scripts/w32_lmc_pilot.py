@@ -1778,9 +1778,10 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
 
     # --- 2. QL Test (436/296) ---
     ql_test_sources: list[tuple[str, Path, Path]] = [
-        ("A1", ROOT / "runs/week29/sanitized/llama8b/A1__ql_test_orig.jsonl", ROOT / "runs/week29/sanitized/llama8b/A1__ql_test_reas.jsonl"),
-        ("A1-J", ROOT / "runs/week29/sanitized/llama8b/A1-J__ql_test_orig.jsonl", ROOT / "runs/week29/sanitized/llama8b/A1-J__ql_test_reas.jsonl"),
-        ("CNI-Idem", ROOT / "runs/w31_clsi/sanitized/llama8b/quasileak/CNI-Idem__ql_test_orig.jsonl", ROOT / "runs/w31_clsi/sanitized/llama8b/quasileak/CNI-Idem__ql_test_reas.jsonl"),
+        ("B2", ROOT / f"runs/week29/sanitized/{model_key}/B2__ql_test_orig.jsonl", ROOT / f"runs/week29/sanitized/{model_key}/B2__ql_test_reas.jsonl"),
+        ("A1", ROOT / f"runs/week29/sanitized/{model_key}/A1__ql_test_orig.jsonl", ROOT / f"runs/week29/sanitized/{model_key}/A1__ql_test_reas.jsonl"),
+        ("A1-J", ROOT / f"runs/week29/sanitized/{model_key}/A1-J__ql_test_orig.jsonl", ROOT / f"runs/week29/sanitized/{model_key}/A1-J__ql_test_reas.jsonl"),
+        ("CNI-Idem", ROOT / f"runs/w31_clsi/sanitized/{model_key}/quasileak/CNI-Idem__ql_test_orig.jsonl", ROOT / f"runs/w31_clsi/sanitized/{model_key}/quasileak/CNI-Idem__ql_test_reas.jsonl"),
     ]
     for a in arms:
         rd = lmc_run_dir(model_key, "quasileak", a, "full", seed)
@@ -1832,9 +1833,9 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
 
     # --- 4. PEEP tdev (160) ---
     pt_sources: list[tuple[str, Path, Path]] = [
-        ("A1", ROOT / "runs/w31/sanitized/llama8b/peep/A1__peep_tdev.jsonl", ROOT / "runs/w31/judged/llama8b/judge_peep__llama8b_A1_s42__peep_tdev.jsonl"),
-        ("A1-J", ROOT / "runs/w31/sanitized/llama8b/peep/A1-J__peep_tdev.jsonl", ROOT / "runs/w31/judged/llama8b/judge_peep__llama8b_A1-J_s42__peep_tdev.jsonl"),
-        ("CNI-Idem", ROOT / "runs/w31_clsi/sanitized/llama8b/peep/CNI-Idem__peep_tdev.jsonl", ROOT / "runs/w31_clsi/judged/llama8b/judge_peep__llama8b_CNI-Idem__peep_tdev.jsonl"),
+        ("A1", ROOT / f"runs/w31/sanitized/{model_key}/peep/A1__peep_tdev.jsonl", ROOT / f"runs/w31/judged/{model_key}/judge_peep__{model_key}_A1_s{seed}__peep_tdev.jsonl"),
+        ("A1-J", ROOT / f"runs/w31/sanitized/{model_key}/peep/A1-J__peep_tdev.jsonl", ROOT / f"runs/w31/judged/{model_key}/judge_peep__{model_key}_A1-J_s{seed}__peep_tdev.jsonl"),
+        ("CNI-Idem", ROOT / f"runs/w31_clsi/sanitized/{model_key}/peep/CNI-Idem__peep_tdev.jsonl", ROOT / f"runs/w31_clsi/judged/{model_key}/judge_peep__{model_key}_CNI-Idem__peep_tdev.jsonl"),
     ]
     for t in arm_tags_all:
         rd = lmc_run_dir(model_key, "peep", t, "full", seed)
@@ -1855,9 +1856,9 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
 
     # --- 5. Privasis-Zero f0 (60) ---
     pz_sources: list[tuple[str, Path, Path]] = [
-        ("A1", ROOT / "runs/w31/sanitized/llama8b/privasis/A1__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/A1__privasis_smoothed.jsonl"),
-        ("A1-J", ROOT / "runs/w31/sanitized/llama8b/privasis/A1-J__privasis_base.jsonl", ROOT / "runs/w31/sanitized/llama8b/privasis/A1-J__privasis_smoothed.jsonl"),
-        ("CNI-Idem", ROOT / "runs/w31_clsi/sanitized/llama8b/privasis/CNI-Idem__privasis_base_f0.jsonl", ROOT / "runs/w31_clsi/sanitized/llama8b/privasis/CNI-Idem__privasis_smoothed_f0.jsonl"),
+        ("A1", ROOT / f"runs/w31/sanitized/{model_key}/privasis/A1__privasis_base.jsonl", ROOT / f"runs/w31/sanitized/{model_key}/privasis/A1__privasis_smoothed.jsonl"),
+        ("A1-J", ROOT / f"runs/w31/sanitized/{model_key}/privasis/A1-J__privasis_base.jsonl", ROOT / f"runs/w31/sanitized/{model_key}/privasis/A1-J__privasis_smoothed.jsonl"),
+        ("CNI-Idem", ROOT / f"runs/w31_clsi/sanitized/{model_key}/privasis/CNI-Idem__privasis_base_f0.jsonl", ROOT / f"runs/w31_clsi/sanitized/{model_key}/privasis/CNI-Idem__privasis_smoothed_f0.jsonl"),
     ]
     for a in arms:
         rd = lmc_run_dir(model_key, "privasis", a, "f0", seed)
@@ -1879,9 +1880,9 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
 
     # --- 6. RedacBench f0 (103) ---
     rb_sources: list[tuple[str, Path]] = [
-        ("A1", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_A1_s42__redacbench.jsonl"),
-        ("A1-J", ROOT / "runs/w31/judged/llama8b/judge_redac__llama8b_A1-J_s42__redacbench.jsonl"),
-        ("CNI-Idem", ROOT / "runs/w31_clsi/judged/llama8b/judge_redac__llama8b_CNI-Idem__redacbench_f0.jsonl"),
+        ("A1", ROOT / f"runs/w31/judged/{model_key}/judge_redac__{model_key}_A1_s{seed}__redacbench.jsonl"),
+        ("A1-J", ROOT / f"runs/w31/judged/{model_key}/judge_redac__{model_key}_A1-J_s{seed}__redacbench.jsonl"),
+        ("CNI-Idem", ROOT / f"runs/w31_clsi/judged/{model_key}/judge_redac__{model_key}_CNI-Idem__redacbench_f0.jsonl"),
     ]
     for a in arms:
         rb_sources.append((a, jroot / f"judge_redac__{model_key}_{a}_s{seed}__redacbench_f0.jsonl"))
@@ -2018,7 +2019,9 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
             }
 
     LMC_REPORT_DATA.mkdir(parents=True, exist_ok=True)
-    C24.write_json(LMC_REPORT_DATA / "summary.json", summary)
+    sum_fp = LMC_REPORT_DATA / ("summary.json" if model_key == "llama8b" else f"summary_{model_key}.json")
+    rep_fp = LMC_REPORT_PATH if model_key == "llama8b" else (ROOT / f"reports/week32_lmc_{model_key}_report.md")
+    C24.write_json(sum_fp, summary)
 
     # Render concise Markdown report
     lines = [
@@ -2027,7 +2030,7 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
     ]
     if summary["leaderboard_5m"]:
         lines += [
-            "## 1. Unified 4-Benchmark Matched Leaderboard (Llama-3.1-8B)",
+            f"## 1. Unified 4-Benchmark Matched Leaderboard ({model_key})",
             "| Method | QL Test Strict | QL Test JS | PZ f0 Base hF1 | PZ f0 Smooth hF1 | RB f0 hF1 | PEEP tdev ATC (Leak/Qual) | **5-Metric Mean** |",
             "|---|---:|---:|---:|---:|---:|---:|---:|",
         ]
@@ -2036,6 +2039,22 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
                 f"| `{k}` | {v['ql_strict']:.2f}% | {v['ql_js']:.2f}% | {v['pz_base']:.2f}% | "
                 f"{v['pz_smooth']:.2f}% | {v['rb_f1']:.2f}% | {v['peep_atc']:.2f}% ({v['peep_leak']:.1f}/{v['peep_qual']:.1f}) | **{v['mean_5m']:.2f}%** |"
             )
+        lines.append("")
+
+    if summary["privasis_oof300"] or summary["redacbench_oof514"]:
+        lines += [
+            "## 1.5 Full 5-Fold OOF Completion (`Privasis-Zero n=300` & `RedacBench n=514`)",
+            "| Method | PZ OOF-300 Base hF1 (Leak/Keep) | PZ OOF-300 Smooth hF1 (Leak/Keep) | RB OOF-514 F1 (Sec/Util) |",
+            "|---|---:|---:|---:|",
+        ]
+        oof_keys = sorted(set(summary["privasis_oof300"].keys()) | set(summary["redacbench_oof514"].keys()))
+        for k in oof_keys:
+            pz = summary["privasis_oof300"].get(k)
+            rb = summary["redacbench_oof514"].get(k)
+            pzb = f"{pz['base_hf1']:.2f}% ({pz['base_leak']:.1f}/{pz['base_keep']:.1f})" if pz else "—"
+            pzs = f"{pz['smooth_hf1']:.2f}% ({pz['smooth_leak']:.1f}/{pz['smooth_keep']:.1f})" if pz else "—"
+            rbs = f"{rb['f1']:.2f}% ({rb['sec']:.1f}/{rb['util']:.1f})" if rb else "—"
+            lines.append(f"| `{k}` | {pzb} | {pzs} | {rbs} |")
         lines.append("")
 
     if summary["peep_val"]:
@@ -2063,13 +2082,13 @@ def score_and_report_lmc(proto: dict[str, Any], model_key: str, arms: list[str])
             )
         lines.append("")
 
-    if summary["peep_tdev"] or summary["privasis_f0"] or summary["redacbench_f0"]:
+    if summary["peep_tdev"] or summary["privasis_f0"] or summary["redacbench_f0"] or summary["ql_test"]:
         lines += ["## 4. Per-Benchmark Breakdown (Raw JSON)", "```json", json.dumps({
-            k: summary[k] for k in ("peep_tdev", "ql_test", "privasis_f0", "redacbench_f0", "causal_contrasts", "tf_source_audit")
+            k: summary[k] for k in ("peep_tdev", "ql_test", "privasis_f0", "redacbench_f0", "privasis_oof300", "redacbench_oof514", "causal_contrasts", "tf_source_audit")
         }, indent=2), "```", ""]
 
-    LMC_REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
-    print(f"=== LMC REPORT WRITTEN -> {LMC_REPORT_PATH} ===", flush=True)
+    rep_fp.write_text("\n".join(lines), encoding="utf-8")
+    print(f"=== LMC REPORT WRITTEN -> {rep_fp} ===", flush=True)
     print("\n".join(lines[:45]), flush=True)
     return summary
 

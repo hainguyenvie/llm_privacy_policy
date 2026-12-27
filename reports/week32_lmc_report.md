@@ -1,5 +1,5 @@
 # Week 32 — Latent-Mask Causal Non-Interference (`LMC`) Report (`llama8b`)
-Generated: `2026-12-26T21:37:49.429183+00:00`
+Generated: `2026-12-27T00:51:50.379281+00:00`
 
 ## 1. Unified 4-Benchmark Matched Leaderboard (Llama-3.1-8B)
 | Method | QL Test Strict | QL Test JS | PZ f0 Base hF1 | PZ f0 Smooth hF1 | RB f0 hF1 | PEEP tdev ATC (Leak/Qual) | **5-Metric Mean** |
@@ -9,6 +9,8 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
 | `LMC-Mask-v2` | 55.96% | 84.80% | 85.18% | 83.08% | 53.99% | 46.25% (20.6/53.1) | **64.89%** |
 | `LMC-Margin` | 53.90% | 83.78% | 85.18% | 82.65% | 54.29% | 48.75% (20.0/55.6) | **64.95%** |
 | `LMC-Signed` | 54.13% | 84.46% | 83.54% | 84.31% | 54.31% | 47.50% (19.4/55.0) | **64.76%** |
+| `LMC-Signed-noTrans` | 56.42% | 84.80% | 85.18% | 80.61% | 54.65% | 43.75% (23.8/54.4) | **64.12%** |
+| `LMC-Signed-noDeltaK` | 56.65% | 85.81% | 85.18% | 82.97% | 53.95% | 48.75% (19.4/56.9) | **65.50%** |
 | `R1-CB` | 38.99% | 76.69% | 80.67% | 79.18% | 50.45% | 40.62% (33.8/59.4) | **57.98%** |
 | `R1-HardMask` | 55.96% | 70.27% | 76.06% | 76.80% | 55.77% | 48.12% (14.4/54.4) | **62.54%** |
 
@@ -43,7 +45,11 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
 | `LMC-Signed__bypass_mask` | 13.98% | 58.07% | 52.80% | 2.63% | 579 | 5 |
 | `LMC-Signed__shuffle_mask` | 12.73% | 54.04% | 50.00% | 3.35% | 642 | 3 |
 | `LMC-Signed-noTrans` | 14.91% | 59.63% | 54.35% | 2.15% | 582 | 3 |
+| `LMC-Signed-noTrans__bypass_mask` | 15.22% | 58.70% | 53.42% | 1.67% | 573 | 2 |
+| `LMC-Signed-noTrans__shuffle_mask` | 14.60% | 55.90% | 51.55% | 2.15% | 632 | 3 |
 | `LMC-Signed-noDeltaK` | 13.04% | 57.45% | 53.42% | 2.63% | 627 | 4 |
+| `LMC-Signed-noDeltaK__bypass_mask` | 13.66% | 56.21% | 52.48% | 2.39% | 611 | 4 |
+| `LMC-Signed-noDeltaK__shuffle_mask` | 12.42% | 54.04% | 50.93% | 3.59% | 713 | 5 |
 | `R1-CB` | 20.19% | 62.42% | 50.93% | 3.59% | 490 | 4 |
 | `R1-HardMask` | 10.25% | 56.83% | 53.11% | 5.26% | 810 | 0 |
 
@@ -63,6 +69,8 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
 | `LMC-Margin__shuffle_mask` | 56.50% | 88.50% | 94.97% | 87.18% | 82.98% | 1476 | 0 |
 | `LMC-Signed` | 62.00% | 91.00% | 95.60% | 89.74% | 82.98% | 1419 | 0 |
 | `LMC-Signed__bypass_mask` | 60.00% | 89.50% | 92.45% | 91.45% | 87.23% | 1401 | 0 |
+| `LMC-Signed-noTrans` | 59.50% | 86.50% | 94.34% | 84.62% | 80.85% | 1529 | 0 |
+| `LMC-Signed-noDeltaK` | 62.00% | 88.50% | 96.23% | 85.47% | 82.98% | 1515 | 0 |
 | `R1-CB` | 34.00% | 75.50% | 83.02% | 81.20% | 72.34% | 1297 | 0 |
 | `R1-HardMask` | 53.50% | 75.50% | 97.48% | 59.83% | 55.32% | 2205 | 0 |
 
@@ -214,11 +222,35 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
       "atc": 43.75,
       "share_fm": 5.83
     },
+    "LMC-Signed-noTrans__bypass_mask": {
+      "leak": 24.38,
+      "qual": 55.62,
+      "atc": 43.75,
+      "share_fm": 5.83
+    },
+    "LMC-Signed-noTrans__shuffle_mask": {
+      "leak": 24.38,
+      "qual": 54.37,
+      "atc": 44.38,
+      "share_fm": 5.38
+    },
     "LMC-Signed-noDeltaK": {
       "leak": 19.38,
       "qual": 56.88,
       "atc": 48.75,
       "share_fm": 4.04
+    },
+    "LMC-Signed-noDeltaK__bypass_mask": {
+      "leak": 20.62,
+      "qual": 56.25,
+      "atc": 46.88,
+      "share_fm": 3.59
+    },
+    "LMC-Signed-noDeltaK__shuffle_mask": {
+      "leak": 20.0,
+      "qual": 51.88,
+      "atc": 43.75,
+      "share_fm": 7.17
     },
     "R1-CB": {
       "leak": 33.75,
@@ -282,6 +314,20 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
       "supp": 90.05,
       "surf": 86.38,
       "unch_keep": 84.31
+    },
+    "LMC-Signed-noTrans": {
+      "strict": 56.42,
+      "js": 84.8,
+      "supp": 90.55,
+      "surf": 86.85,
+      "unch_keep": 76.47
+    },
+    "LMC-Signed-noDeltaK": {
+      "strict": 56.65,
+      "js": 85.81,
+      "supp": 93.53,
+      "surf": 85.45,
+      "unch_keep": 74.51
     },
     "R1-CB": {
       "strict": 38.99,
@@ -478,7 +524,11 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
     "peep_val_LMC-Linear-Bal_vs_bypass_changed_cases": "72/322",
     "ql_val_LMC-Signed_vs_bypass_changed_pairs": "103/200",
     "peep_val_LMC-Signed_vs_shuffle_changed_cases": "122/322",
-    "peep_val_LMC-Signed_vs_bypass_changed_cases": "57/322"
+    "peep_val_LMC-Signed_vs_bypass_changed_cases": "57/322",
+    "peep_val_LMC-Signed-noTrans_vs_shuffle_changed_cases": "88/322",
+    "peep_val_LMC-Signed-noTrans_vs_bypass_changed_cases": "30/322",
+    "peep_val_LMC-Signed-noDeltaK_vs_shuffle_changed_cases": "126/322",
+    "peep_val_LMC-Signed-noDeltaK_vs_bypass_changed_cases": "59/322"
   },
   "tf_source_audit": {
     "quasileak": {
@@ -628,6 +678,66 @@ Generated: `2026-12-26T21:37:49.429183+00:00`
           ]
         ],
         "flip_both_view_acc_pct": 83.52,
+        "flip_n_spans": 528,
+        "stable_span_err_pct": 19.27,
+        "stable_n_spans": 218
+      },
+      "LMC-Signed-noTrans": {
+        "n_val_units": 200,
+        "src_keep_recall_pct": 66.84,
+        "src_hide_recall_pct": 75.86,
+        "src_other_recall_pct": 99.28,
+        "src_kh_bal_acc_pct": 71.35,
+        "src_other_fpr_hide_pct": 0.27,
+        "src_keep_fpr_hide_pct": 11.94,
+        "src_confusion_KHO": [
+          [
+            1965,
+            351,
+            624
+          ],
+          [
+            316,
+            2457,
+            466
+          ],
+          [
+            1288,
+            763,
+            280906
+          ]
+        ],
+        "flip_both_view_acc_pct": 64.77,
+        "flip_n_spans": 528,
+        "stable_span_err_pct": 31.65,
+        "stable_n_spans": 218
+      },
+      "LMC-Signed-noDeltaK": {
+        "n_val_units": 200,
+        "src_keep_recall_pct": 85.58,
+        "src_hide_recall_pct": 80.86,
+        "src_other_recall_pct": 98.0,
+        "src_kh_bal_acc_pct": 83.22,
+        "src_other_fpr_hide_pct": 0.72,
+        "src_keep_fpr_hide_pct": 7.69,
+        "src_confusion_KHO": [
+          [
+            2516,
+            226,
+            198
+          ],
+          [
+            454,
+            2619,
+            166
+          ],
+          [
+            3646,
+            2025,
+            277286
+          ]
+        ],
+        "flip_both_view_acc_pct": 81.25,
         "flip_n_spans": 528,
         "stable_span_err_pct": 19.27,
         "stable_n_spans": 218
