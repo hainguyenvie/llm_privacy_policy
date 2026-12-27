@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-27T00:51:50.379281+00:00",
+  "generated_utc": "2026-12-27T02:42:13.475667+00:00",
   "model_key": "llama8b",
   "ql_val": {
     "A1": {
@@ -157,6 +157,13 @@
     }
   },
   "ql_test": {
+    "B2": {
+      "strict": 52.06,
+      "js": 83.78,
+      "supp": 89.55,
+      "surf": 86.38,
+      "unch_keep": 72.55
+    },
     "A1": {
       "strict": 54.13,
       "js": 85.14,
@@ -1407,8 +1414,23 @@
     "peep_val_LMC-Signed-noDeltaK_vs_shuffle_changed_cases": "126/322",
     "peep_val_LMC-Signed-noDeltaK_vs_bypass_changed_cases": "59/322"
   },
-  "privasis_oof300": {},
-  "redacbench_oof514": {},
+  "privasis_oof300": {
+    "LMC-Signed-noDeltaK": {
+      "base_leak": 21.0,
+      "base_keep": 83.47,
+      "base_hf1": 81.17,
+      "smooth_leak": 24.0,
+      "smooth_keep": 82.1,
+      "smooth_hf1": 78.93
+    }
+  },
+  "redacbench_oof514": {
+    "LMC-Signed-noDeltaK": {
+      "sec": 65.44,
+      "util": 51.84,
+      "f1": 57.85
+    }
+  },
   "leaderboard_5m": {
     "LMC-Full": {
       "ql_strict": 53.67,

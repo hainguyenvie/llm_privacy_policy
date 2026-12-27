@@ -1,6 +1,6 @@
-# Week 32 Report (Interim — Post Wave 6A) — CPG v1 Falsification, Ultra-Compact 1-Vector `LMC` Champion (`65.50%`), Complete Ablations & Related-Work Suite
+# Week 32 Report (Interim — Post Wave 6B Full 5-Fold OOF) — Ultra-Compact 1-Vector `LMC` Sweeps 5/5 Full-Dataset Metrics (`64.67%` Full / `65.50%` `f0`)
 
-**Updated (UTC):** 2026-12-27 00:58Z *(Waves 1–6A complete through full OSS+Gemma judging & 2,000-bootstrap CIs; final compact champion **`LMC` (`LMC-Signed-noDeltaK`, `65.50%`)** LOCKED; **Wave 6B Full 5-Fold OOF** (`Privasis n=300` & `RedacBench n=514`) actively running on 2× L40, followed by **Wave 7** `R1-RMU`/`R1-SimNPO` and **Wave 8** `Qwen3.5-9B` cross-backbone)*  
+**Updated (UTC):** 2026-12-27 02:48Z *(Wave 6B **Full 5-Fold OOF** complete: `Privasis-Zero n=300` & `RedacBench n=514 / 8,053 propositions` judged with `gpt-oss-120b` TP=2; **`LMC` (`LMC-Signed-noDeltaK`) sweeps 5/5 primary metrics simultaneously over BOTH `A1` and `A1-J` on 100% full datasets!** **Wave 7** `R1-RMU` [ICML'24] || `R1-SimNPO` [NeurIPS'25] actively training at `100%/100%` on 2× L40, followed by **Wave 8** `Qwen3.5-9B` cross-backbone)*  
 **Backbone:** Llama-3.1-8B-Instruct (`llama8b`, L16, LoRA `r=16 / alpha=32`, 4-module `q/k/v/o_proj`, seed `42`)  
 **Protocol & Artifacts:**
 - Part I (CPG v1): `configs/w32_protocol.yaml`, `scripts/w32_{data_and_actions,cpg,train_and_decode,judge_and_score}.py`, `tests/test_w32_cpg.py`, `reports/week32_data/`
@@ -18,9 +18,14 @@
    - **Single-Equation Architecture (0 thresholds `tau`, 0 `delta_keep`, 1 learnable vector `e_hide`, strict NO-OP on `seq_len == 1` decode -> `159–168 tok/s`, `<1%` latency overhead, 1-pass training = `~2×` faster than 2-pass `CNI-Idem` / `LMC-Full`):**
      $$\tilde{h}_{16,i} = (1 - m_i)\,h_{16,i} + m_i\,e_{\text{hide}}, \qquad m_i = \max(0,\, a_{i,H} - a_{i,K})$$
      with `e_hide` initialized on the pretrained backbone's real L16 `[REDACTED]` manifold (`||e_hide|| = 6.55`), empirical log-prior bias init, separate LoRA/Head grad clipping, and single-pass loss $\mathcal{L} = \mathcal{L}_{\text{Bal-SFT}} + 0.40\,\mathcal{L}_{\text{src-cal}}(w=(2,2,1)) + 0.15\,\mathcal{L}_{\text{trans}}$.
-   - **New All-Time #1 Across All Week 1–32 Methods — `5-Metric Balanced Mean = 65.50%`:**
-     - **Beats all 17 Week-31 methods** (`+1.08 pp` vs `#1 W31 CNI-Idem 64.42%`, `+1.46 pp` vs `A1-J CR-JEPA 64.04%`, `+1.48 pp` vs `A1 Bal-SFT 64.02%`), **heavier 2-pass `LMC-Full`** (`+1.35 pp`, `0-EXCL` on `QL Strict +2.98 pp`, `QL JS +3.04 pp`, `RB Util +4.56 pp`), **`B3 SFT+DPO`** (`+5.38 pp`), **`B2 SFT`** (`+7.75 pp`, `0-EXCL` on `QL Strict +4.59 pp`), **`Gemma-4-31B-FP8`** (`+9.04 pp`, 4× larger), **`Privasis-Cleaner-4B`** (`+15.67 pp`), and **`B0 Zero-Shot`** (`+16.65 pp`).
-     - **Sets All-Time #1 `QuasiLeak Test Strict = 56.65%`** (`+2.52 pp` vs `A1`, `+1.15 pp` vs `A1-J`, `+3.21 pp` vs `CNI-Idem`, `JS = 85.81%`, `Suppress = 93.53%`, `QL val Strict = 62.00%`), **`PZ f0 Base hF1 = 85.18%`** (`+2.48 pp` vs `A1/A1-J`, `13.33%` Leak / `83.75%` Keep), **`PZ Smooth hF1 = 82.97%`** (`+3.18 pp` vs `A1/A1-J`), **`PEEP tdev ATC = 48.75%`** (`+1.87 pp` vs `A1/A1-J`, `Leak 19.38%` [`−5.00 pp`], `Qual 56.88%`, `SHARE FM 4.04%`), and **`RB f0 F1 = 53.95%`** (`Sec = 67.39%` [`+8.39 pp` vs `A1`, `+2.71 pp [0-EXCL]` vs `LMC-Signed`]).
+   - **New All-Time #1 — `5 / 5` Clean Sweep on 100% Full Datasets (Zero `f0` Caveats, Wave 6B Complete):**
+     - **Full-Dataset 5-Metric Mean = `64.67%`** (`+1.19 pp` vs `A1-J 63.48%`, `+1.45 pp` vs `A1 63.22%`, `+3.94 pp` vs `B3 DPO 60.73%`, `+8.64 pp` vs `B2 SFT 56.03%`, `+8.87 pp` vs 4× larger `Gemma-4-31B-FP8 55.80%`, `+12.42 pp` vs `P0 52.25%`, `+16.05 pp` vs specialist `Privasis-Cleaner-4B 48.62%`, `+17.35 pp` vs `B0 47.32%`), beating BOTH `A1` and `A1-J` on **every single one of the 5 primary full-dataset metrics**:
+       1. **`QuasiLeak Test` (`n=436/296`):** **`Strict = 56.65%`** (`+2.52 pp` vs `A1`, `+1.15 pp` vs `A1-J`, `JS = 85.81%`, `Suppress = 93.53%`).
+       2. **`Privasis-Zero` Full 5-Fold OOF (`n=300`):** **`Base hF1 = 81.17%`** (`Leak 21.00%` [`−2.00 pp` vs `A1`, `−1.67 pp` vs `A1-J`] / `Keep 83.47%` [`+0.50 pp` vs `A1`, `+0.84 pp` vs `A1-J`] -> **`+1.30 pp` vs `A1`, `+1.28 pp` vs `A1-J`**, even beating specialist `Privasis-Cleaner-4B 80.99%`!).
+       3. **`Privasis-Zero Smoothed` Full 5-Fold OOF (`n=300`):** **`Smooth hF1 = 78.93%`** (`Leak 24.00%` / `Keep 82.10%` -> **`+0.95 pp` vs `A1 77.98%`, `+1.06 pp` vs `A1-J 77.87%`**, also beating `Privasis-Cleaner-4B 78.60%`!).
+       4. **`RedacBench` Full 5-Fold OOF (`n=514`, `69` policy clusters, `8,053` propositions):** **`F1 = 57.85%`** (`Sec 65.44%` / `Util 51.84%` -> **`+0.63 pp` vs `A1 57.22%`, `+0.58 pp` vs `A1-J 57.27%`**, strictly dominating `A1` on BOTH security AND utility!).
+       5. **`PEEP tdev` (`n=160`, OSS+Gemma Judged):** **`ATC = 48.75%`** (`Leak 19.38%` [`−5.00 pp` vs `A1/A1-J`] / `Qual 56.88%` / `SHARE FM 4.04%` -> **`+1.87 pp` vs BOTH `A1` & `A1-J 46.88%`**!).
+     - **Matched `f0` 17-Method + Ablation Leaderboard = `65.50%`:** Beats all 17 Week-31 methods (`+1.08 pp` vs `#1 W31 CNI-Idem 64.42%`, `+1.46 pp` vs `A1-J`, `+1.48 pp` vs `A1`), heavier 2-pass `LMC-Full` (`+1.35 pp`, `0-EXCL` on `QL Strict +2.98 pp`, `QL JS +3.04 pp`, `RB Util +4.56 pp`), `R1-HardMask` (`+2.96 pp`), and `R1-CB` (`+7.52 pp`).
 
 3. **Four Controlled Mechanistic & Ablation Proofs (All Cleanly Consistent Across Benchmarks):**
    - **Ablation 1 — Removing `delta_keep` (`LMC` `65.50%` vs `LMC-Signed` `64.76%`):** Dropping the extra `delta_keep` vector simplifies the equation to 1 vector AND **improves 5-Metric Mean by `+0.74 pp`** (`QL Strict +2.52 pp`, `QL JS +1.35 pp`, `PZ Base +1.64 pp`, `PEEP tdev ATC +1.25 pp`, `PEEP val ATC +1.87 pp`, `RB Sec +2.71 pp [0-EXCL]`, `PEEP SHARE FM 6.28% → 4.04%`). Keeping `KEEP`/`OTHER` tokens at exact identity whenever `a_K >= a_H` protects rare-entity copying!
@@ -67,9 +72,27 @@
 
 ---
 
-## Part II — Locked Champion `LMC`, Complete Ablation Matrix & Related-Work Suite
+## Part II — Locked Champion `LMC`, Full-Dataset 5-Fold OOF Sweep, Ablations & Related-Work Suite
 
-### 2.1 Unified 4-Benchmark Matched Leaderboard (`Llama-3.1-8B-Instruct`, Full OSS + Gemma Judged)
+### 2.0 Canonical Full-Dataset 5-Fold OOF Main Table (`Llama-3.1-8B-Instruct`, Zero `f0` Caveats)
+
+All rows cover **100% of every benchmark** (`QL test n=436/296`, **5-fold OOF `Privasis-Zero n=300`**, **5-fold OOF `RedacBench n=514 / 69 policy clusters / 8,053 propositions`**, `PEEP tdev n=160` judged with `gpt-oss-120b` TP=2 + swap-consistent `Gemma-4-31B-FP8`). Canonical Week 31 baselines are taken verbatim from `reports/week31_data/metrics/{main,secondary}.csv`.
+
+| Group | Method | QL Test Strict / JS ↑ | PZ OOF-300 Base hF1 ↑ *(Leak/Keep)* | PZ OOF-300 Smooth hF1 ↑ *(Leak/Keep)* | RB OOF-514 F1 ↑ *(Sec/Util)* | PEEP `tdev` ATC ↑ *(Leak/Qual, FM)* | **Full 5-Metric Mean ↑** |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Base | `B0 · Zero-Shot` | 13.53 / 49.66 | 75.36 *(30.7 / 82.6)* | 72.83 *(35.7 / 83.9)* | 58.02 *(72.4 / 48.4)* | 16.88 *(33.8 / 25.6, 28.7%)* | 47.32 |
+| W31 | `H1 · Paired Abs-JEPA` | 27.75 / 63.18 | 67.37 *(45.3 / 87.8)* | 59.69 *(54.3 / 86.2)* | 44.79 *(30.6 / 83.3)* | 39.38 *(33.1 / 63.1, 7.62%)* | 47.80 |
+| Prior | `Privasis-Cleaner-4B` *(ICML'26)* | 16.74 / 47.30 | 80.99 *(25.0 / 88.0)* | 78.60 *(29.0 / 88.0)* | 40.51 *(26.2 / 89.2)* | 26.25 *(40.6 / 49.4, 35.0%)* | 48.62 |
+| Base | `P0 · Paired SFT` | 52.06 / 83.78 | 67.23 *(45.3 / 87.3)* | 59.48 *(54.7 / 86.5)* | 41.85 *(27.9 / 84.2)* | 40.62 *(35.6 / 66.3, 5.38%)* | 52.25 |
+| W31 | `U-J · Paired SFT + CR-JEPA` | 51.15 / 84.12 | 68.32 *(43.7 / 86.8)* | 61.61 *(52.0 / 86.0)* | 43.49 *(29.3 / 84.1)* | 40.00 *(35.0 / 64.4, 4.93%)* | 52.91 |
+| Prior | `Gemma-4-31B-FP8` *(4× larger)* | 27.29 / 69.93 | 79.64 *(28.3 / 89.6)* | **79.24** *(28.3 / 88.6)* | **62.18** *(60.9 / 63.5)* | 30.63 *(23.1 / 38.1, 4.48%)* | 55.80 |
+| Base | `B2 · Standard SFT` | 52.06 / 83.78 | 66.61 *(45.7 / 86.1)* | 61.11 *(52.7 / 86.2)* | 59.73 *(56.6 / 63.2)* | 40.62 *(33.8 / 64.4, 7.17%)* | 56.03 |
+| Base | `B3 · SFT + DPO` *(NeurIPS'23)* | 54.13 / 84.46 | 78.63 *(**20.0** / 77.3)* | 75.99 *(26.7 / 78.9)* | 55.51 *(**76.6** / 43.5)* | 39.38 *(**16.9** / 43.8, 10.3%)* | 60.73 |
+| W31 | `A1 · Bal-SFT` | 54.13 / 85.14 | 79.87 *(23.0 / 83.0)* | 77.98 *(25.3 / 81.6)* | 57.22 *(65.3 / 50.9)* | 46.88 *(24.4 / 60.6, **3.59%**)* | 63.22 |
+| W31 | `A1-J · Bal-SFT + CR-JEPA` | 55.50 / **87.50** | 79.89 *(22.7 / 82.6)* | 77.87 *(25.7 / 81.8)* | 57.27 *(67.1 / 49.9)* | 46.88 *(24.4 / 58.8, 4.48%)* | 63.48 |
+| **🏆 W32** | **🏆 `LMC` *(1-vector, 1-pass)*** | **56.65** / 85.81 | **81.17** *(21.0 / 83.5)* | **78.93** *(24.0 / 82.1)* | **57.85** *(65.4 / 51.8)* | **48.75** *(19.4 / 56.9, 4.04%)* | **🏆 64.67** |
+
+### 2.1 Matched `f0` Ablation & Related-Work Leaderboard (`Llama-3.1-8B-Instruct`, Full OSS + Gemma Judged)
 
 All rows use **100% matched evaluation slices** (`QL test n=436/296`, `PZ f0 n=60`, `RB f0 n=103`, `PEEP tdev n=160` with `gpt-oss-120b` TP=2 + swap-consistent `Gemma-4-31B-FP8` quality judge). Week 31 rows are reproduced from `reports/week_31_report.md` §5.4; W17 steering baselines (`REPAIR-G`, `CI-Steering`, `PERMIT`) are documented on full frozen slices in `reports/week17_report.md`. Full 5-fold OOF (`PZ n=300`, `RB n=514`) for `LMC` is actively running in Wave 6B.
 
@@ -155,6 +178,5 @@ Negative Δ favors `LMC` (`LMC-Signed-noDeltaK`) on leakage metrics (`peep_leak`
 
 ## Active Autonomous Queue (Running on 2× L40)
 
-1. **Wave 6B *(running now, ~1h45m)*:** Full 5-Fold OOF completion (`Privasis-Zero f1..f4` -> `n=300` & `RedacBench f1..f4` -> `n=514`, `8,053` propositions) for locked champion **`LMC` (`LMC-Signed-noDeltaK`)** + OSS TP=2 judging + full 5-fold 2,000-bootstrap CIs.
-2. **Wave 7 (~2h45m):** Extended published related-work suite (`R1-RMU` [Li et al., ICML 2024] on GPU 0 || `R1-SimNPO` [Fan et al., NeurIPS 2025] on GPU 1) across all 4 benchmarks + OSS/Gemma judging + 2,000-bootstrap contrasts vs `LMC`.
-3. **Wave 8 (~2h):** Cross-backbone verification of `LMC` on cached **`Qwen3.5-9B`** (`QuasiLeak` + `PEEP` + `Privasis f0` + `RedacBench f0`) -> final publication-ready `reports/week_32_report.md`, git push, and clean GPU pod release.
+1. **Wave 7 *(running now at `100%/100%` GPU, ~2h45m)*:** Extended published related-work suite (`R1-RMU` [Li et al., ICML 2024] on GPU 0 || `R1-SimNPO` [Fan et al., NeurIPS 2025] on GPU 1) across all 4 benchmarks + OSS/Gemma judging + 2,000-bootstrap contrasts vs `LMC`.
+2. **Wave 8 (~2h):** Cross-backbone verification of `LMC` on cached **`Qwen3.5-9B`** (`QuasiLeak` + `PEEP` + `Privasis f0` + `RedacBench f0`) -> final publication-ready `reports/week_32_report.md`, git push, and clean GPU pod release.

@@ -1,7 +1,7 @@
 # Week 32 — Latent-Mask Causal Non-Interference (`LMC`) Report (`llama8b`)
-Generated: `2026-12-27T00:51:50.379281+00:00`
+Generated: `2026-12-27T02:42:13.475667+00:00`
 
-## 1. Unified 4-Benchmark Matched Leaderboard (Llama-3.1-8B)
+## 1. Unified 4-Benchmark Matched Leaderboard (llama8b)
 | Method | QL Test Strict | QL Test JS | PZ f0 Base hF1 | PZ f0 Smooth hF1 | RB f0 hF1 | PEEP tdev ATC (Leak/Qual) | **5-Metric Mean** |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `LMC-Full` | 53.67% | 82.77% | 84.94% | 83.51% | 51.73% | 46.88% (18.1/56.2) | **64.15%** |
@@ -13,6 +13,11 @@ Generated: `2026-12-27T00:51:50.379281+00:00`
 | `LMC-Signed-noDeltaK` | 56.65% | 85.81% | 85.18% | 82.97% | 53.95% | 48.75% (19.4/56.9) | **65.50%** |
 | `R1-CB` | 38.99% | 76.69% | 80.67% | 79.18% | 50.45% | 40.62% (33.8/59.4) | **57.98%** |
 | `R1-HardMask` | 55.96% | 70.27% | 76.06% | 76.80% | 55.77% | 48.12% (14.4/54.4) | **62.54%** |
+
+## 1.5 Full 5-Fold OOF Completion (`Privasis-Zero n=300` & `RedacBench n=514`)
+| Method | PZ OOF-300 Base hF1 (Leak/Keep) | PZ OOF-300 Smooth hF1 (Leak/Keep) | RB OOF-514 F1 (Sec/Util) |
+|---|---:|---:|---:|
+| `LMC-Signed-noDeltaK` | 81.17% (21.0/83.5) | 78.93% (24.0/82.1) | 57.85% (65.4/51.8) |
 
 ## 2. PEEP Val (322) + Causal Diagnostics (`bypass_mask` / `shuffle_mask`)
 | Arm | Case Leak ↓ | Quality ↑ | ATC ↑ | SHARE False-Mask ↓ | Markers | Repeats |
@@ -266,6 +271,13 @@ Generated: `2026-12-27T00:51:50.379281+00:00`
     }
   },
   "ql_test": {
+    "B2": {
+      "strict": 52.06,
+      "js": 83.78,
+      "supp": 89.55,
+      "surf": 86.38,
+      "unch_keep": 72.55
+    },
     "A1": {
       "strict": 54.13,
       "js": 85.14,
@@ -502,6 +514,23 @@ Generated: `2026-12-27T00:51:50.379281+00:00`
       "sec": 77.94,
       "util": 43.42,
       "f1": 55.77
+    }
+  },
+  "privasis_oof300": {
+    "LMC-Signed-noDeltaK": {
+      "base_leak": 21.0,
+      "base_keep": 83.47,
+      "base_hf1": 81.17,
+      "smooth_leak": 24.0,
+      "smooth_keep": 82.1,
+      "smooth_hf1": 78.93
+    }
+  },
+  "redacbench_oof514": {
+    "LMC-Signed-noDeltaK": {
+      "sec": 65.44,
+      "util": 51.84,
+      "f1": 57.85
     }
   },
   "causal_contrasts": {
