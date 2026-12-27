@@ -33,7 +33,7 @@ log "======================================================================"
 (
   echo "[GPU0 $(date -u +%FT%TZ)] Starting Qwen3.5-9B $CHAMPION QuasiLeak..."
   CUDA_VISIBLE_DEVICES=0 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode train --bench quasileak --arm "$CHAMPION" --fold full --device cuda:0
-  CUDA_VISIBLE_DEVICES=0 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench quasileak --arm "$CHAMPION" --fold full --diags main --device cuda:0 --batch-size 4
+  CUDA_VISIBLE_DEVICES=0 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench quasileak --arm "$CHAMPION" --fold full --diags main --device cuda:0 --batch-size 8
   echo "[GPU0 $(date -u +%FT%TZ)] GPU0 WAVE 8 QWEN QL DONE!"
 ) >> "$GPU0_LOG" 2>&1 &
 P0=$!
@@ -41,13 +41,13 @@ P0=$!
 (
   echo "[GPU1 $(date -u +%FT%TZ)] Starting Qwen3.5-9B $CHAMPION PEEP + RB f0 + PZ f0..."
   CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode train --bench peep --arm "$CHAMPION" --fold full --device cuda:0
-  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench peep --arm "$CHAMPION" --fold full --diags main,bypass_mask,shuffle_mask --device cuda:0 --batch-size 4
+  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench peep --arm "$CHAMPION" --fold full --diags main,bypass_mask,shuffle_mask --device cuda:0 --batch-size 8
 
   CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode train --bench redacbench --arm "$CHAMPION" --fold 0 --device cuda:0
-  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench redacbench --arm "$CHAMPION" --fold 0 --diags main --device cuda:0 --batch-size 4
+  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench redacbench --arm "$CHAMPION" --fold 0 --diags main --device cuda:0 --batch-size 8
 
   CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode train --bench privasis --arm "$CHAMPION" --fold 0 --device cuda:0
-  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench privasis --arm "$CHAMPION" --fold 0 --diags main --device cuda:0 --batch-size 4
+  CUDA_VISIBLE_DEVICES=1 $PY scripts/w32_lmc_pilot.py --model qwen35_9b --mode decode --bench privasis --arm "$CHAMPION" --fold 0 --diags main --device cuda:0 --batch-size 8
   echo "[GPU1 $(date -u +%FT%TZ)] GPU1 WAVE 8 QWEN PEEP+RB+PZ DONE!"
 ) >> "$GPU1_LOG" 2>&1 &
 P1=$!

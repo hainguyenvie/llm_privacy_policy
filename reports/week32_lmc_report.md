@@ -1,5 +1,5 @@
 # Week 32 — Latent-Mask Causal Non-Interference (`LMC`) Report (`llama8b`)
-Generated: `2026-12-27T02:42:13.475667+00:00`
+Generated: `2026-12-27T07:52:58.558240+00:00`
 
 ## 1. Unified 4-Benchmark Matched Leaderboard (llama8b)
 | Method | QL Test Strict | QL Test JS | PZ f0 Base hF1 | PZ f0 Smooth hF1 | RB f0 hF1 | PEEP tdev ATC (Leak/Qual) | **5-Metric Mean** |
@@ -12,6 +12,8 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
 | `LMC-Signed-noTrans` | 56.42% | 84.80% | 85.18% | 80.61% | 54.65% | 43.75% (23.8/54.4) | **64.12%** |
 | `LMC-Signed-noDeltaK` | 56.65% | 85.81% | 85.18% | 82.97% | 53.95% | 48.75% (19.4/56.9) | **65.50%** |
 | `R1-CB` | 38.99% | 76.69% | 80.67% | 79.18% | 50.45% | 40.62% (33.8/59.4) | **57.98%** |
+| `R1-RMU` | 53.21% | 86.15% | 82.29% | 78.95% | 53.99% | 45.00% (22.5/55.6) | **62.69%** |
+| `R1-SimNPO` | 48.39% | 85.47% | 82.70% | 80.98% | 53.96% | 48.75% (21.2/56.9) | **62.96%** |
 | `R1-HardMask` | 55.96% | 70.27% | 76.06% | 76.80% | 55.77% | 48.12% (14.4/54.4) | **62.54%** |
 
 ## 1.5 Full 5-Fold OOF Completion (`Privasis-Zero n=300` & `RedacBench n=514`)
@@ -56,6 +58,8 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
 | `LMC-Signed-noDeltaK__bypass_mask` | 13.66% | 56.21% | 52.48% | 2.39% | 611 | 4 |
 | `LMC-Signed-noDeltaK__shuffle_mask` | 12.42% | 54.04% | 50.93% | 3.59% | 713 | 5 |
 | `R1-CB` | 20.19% | 62.42% | 50.93% | 3.59% | 490 | 4 |
+| `R1-RMU` | 16.77% | 59.63% | 53.11% | 1.91% | 555 | 1 |
+| `R1-SimNPO` | 16.15% | 55.59% | 50.31% | 4.55% | 654 | 2 |
 | `R1-HardMask` | 10.25% | 56.83% | 53.11% | 5.26% | 810 | 0 |
 
 ## 3. QuasiLeak Val (200) + Causal Diagnostics
@@ -77,6 +81,8 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
 | `LMC-Signed-noTrans` | 59.50% | 86.50% | 94.34% | 84.62% | 80.85% | 1529 | 0 |
 | `LMC-Signed-noDeltaK` | 62.00% | 88.50% | 96.23% | 85.47% | 82.98% | 1515 | 0 |
 | `R1-CB` | 34.00% | 75.50% | 83.02% | 81.20% | 72.34% | 1297 | 0 |
+| `R1-RMU` | 58.00% | 87.00% | 95.60% | 82.05% | 72.34% | 1510 | 0 |
+| `R1-SimNPO` | 48.50% | 86.50% | 94.34% | 83.76% | 82.98% | 1270 | 0 |
 | `R1-HardMask` | 53.50% | 75.50% | 97.48% | 59.83% | 55.32% | 2205 | 0 |
 
 ## 4. Per-Benchmark Breakdown (Raw JSON)
@@ -263,6 +269,18 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
       "atc": 40.62,
       "share_fm": 5.83
     },
+    "R1-RMU": {
+      "leak": 22.5,
+      "qual": 55.62,
+      "atc": 45.0,
+      "share_fm": 4.48
+    },
+    "R1-SimNPO": {
+      "leak": 21.25,
+      "qual": 56.88,
+      "atc": 48.75,
+      "share_fm": 4.93
+    },
     "R1-HardMask": {
       "leak": 14.37,
       "qual": 54.37,
@@ -347,6 +365,20 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
       "supp": 80.1,
       "surf": 83.1,
       "unch_keep": 65.69
+    },
+    "R1-RMU": {
+      "strict": 53.21,
+      "js": 86.15,
+      "supp": 91.54,
+      "surf": 86.85,
+      "unch_keep": 74.51
+    },
+    "R1-SimNPO": {
+      "strict": 48.39,
+      "js": 85.47,
+      "supp": 91.54,
+      "surf": 86.85,
+      "unch_keep": 75.49
     },
     "R1-HardMask": {
       "strict": 55.96,
@@ -445,6 +477,22 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
       "smooth_keep": 75.42,
       "smooth_hf1": 79.18
     },
+    "R1-RMU": {
+      "base_leak": 18.33,
+      "base_keep": 82.92,
+      "base_hf1": 82.29,
+      "smooth_leak": 21.67,
+      "smooth_keep": 79.58,
+      "smooth_hf1": 78.95
+    },
+    "R1-SimNPO": {
+      "base_leak": 18.33,
+      "base_keep": 83.75,
+      "base_hf1": 82.7,
+      "smooth_leak": 18.33,
+      "smooth_keep": 80.3,
+      "smooth_hf1": 80.98
+    },
     "R1-HardMask": {
       "base_leak": 31.67,
       "base_keep": 85.77,
@@ -509,6 +557,16 @@ Generated: `2026-12-27T02:42:13.475667+00:00`
       "sec": 68.2,
       "util": 40.03,
       "f1": 50.45
+    },
+    "R1-RMU": {
+      "sec": 60.08,
+      "util": 49.02,
+      "f1": 53.99
+    },
+    "R1-SimNPO": {
+      "sec": 49.66,
+      "util": 59.06,
+      "f1": 53.96
     },
     "R1-HardMask": {
       "sec": 77.94,

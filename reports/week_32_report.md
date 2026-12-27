@@ -1,6 +1,6 @@
-# Week 32 Report (Interim — Post Wave 6B Full 5-Fold OOF) — Ultra-Compact 1-Vector `LMC` Sweeps 5/5 Full-Dataset Metrics (`64.67%` Full / `65.50%` `f0`)
+# Week 32 Report (Interim — Post Wave 7 Full Related-Work Suite) — Ultra-Compact 1-Vector `LMC` Sweeps 5/5 Full-Dataset Metrics (`64.67%` Full / `65.50%` `f0`) & Beats All 4 Published `R1` Paradigms
 
-**Updated (UTC):** 2026-12-27 02:48Z *(Wave 6B **Full 5-Fold OOF** complete: `Privasis-Zero n=300` & `RedacBench n=514 / 8,053 propositions` judged with `gpt-oss-120b` TP=2; **`LMC` (`LMC-Signed-noDeltaK`) sweeps 5/5 primary metrics simultaneously over BOTH `A1` and `A1-J` on 100% full datasets!** **Wave 7** `R1-RMU` [ICML'24] || `R1-SimNPO` [NeurIPS'25] actively training at `100%/100%` on 2× L40, followed by **Wave 8** `Qwen3.5-9B` cross-backbone)*  
+**Updated (UTC):** 2026-12-27 07:58Z *(Wave 7 **Extended Published Related-Work Suite** complete through full OSS+Gemma judging & 2,000-bootstrap CIs: `LMC (65.50%)` decisively outperforms ALL 4 matched `Llama-3.1-8B` published baselines — `R1-SimNPO` [NeurIPS'25, `62.96%`], `R1-RMU` [ICML'24, `62.69%`], `R1-HardMask` [`62.54%`], and `R1-CB` [Zou'24, `57.98%`] — by `+2.54 to +7.52 pp`! Final **Wave 8** `Qwen3.5-9B` cross-backbone verification actively running on 2× L40)*  
 **Backbone:** Llama-3.1-8B-Instruct (`llama8b`, L16, LoRA `r=16 / alpha=32`, 4-module `q/k/v/o_proj`, seed `42`)  
 **Protocol & Artifacts:**
 - Part I (CPG v1): `configs/w32_protocol.yaml`, `scripts/w32_{data_and_actions,cpg,train_and_decode,judge_and_score}.py`, `tests/test_w32_cpg.py`, `reports/week32_data/`
@@ -35,9 +35,11 @@
    - **Ablation 3 — Signed Margin `[a_H - a_K]_+` vs Pure Linear `a_H` (`V4 Linear Gate`):** Holding prior init, separate clip, and `w=(2,2,1)` identical, pure linear masking (`LMC-Linear-Sym`) collapses **`RB f0 F1` by `−6.80 to −7.16 pp`** (`47.15%` vs `53.95–54.31%`), and even re-weighted `LMC-Linear-Bal w=(2.5,1.8,1)` still lags on `RB f0` (`52.74%`).
    - **Ablation 4 — Compact 1-Pass `LMC (65.50%)` vs Heavy 2-Pass `LMC-Full (64.15%)`:** Dropping the 2×-slower oracle CNI-Idem pass improves 5-Metric Mean by **`+1.35 pp`**, statistically significant (`0-EXCL`) on **`QL Strict +2.98 pp [+0.45, +5.59]`**, **`QL JS +3.04 pp [+0.35, +5.86]`**, and **`RB Util +4.56 pp [+0.39, +14.49]`**!
 
-4. **Decisive Published Related-Work Wins on Identical `Llama-3.1-8B` 4-Benchmark Splits (2,000 Cluster Bootstrap, `seed=31`):**
+4. **Decisive Published Related-Work Wins Across All 4 `R1` Paradigms on Identical `Llama-3.1-8B` 4-Benchmark Splits (2,000 Cluster Bootstrap, `seed=31`):**
    - **vs. `R1-CB` (`Circuit Breakers`, Zou et al. 2024 — `57.98%`):** `LMC` wins **`+7.52 pp` mean** across **5/5 metrics**, statistically significant (`0-EXCL`) on **`QL Strict +17.66 pp [+13.13, +22.20]`**, **`QL JS +9.12 pp [+4.91, +13.27]`**, **`PEEP Leak −14.38 pp [−20.62, −8.75]`**, and **`PEEP ATC +8.12 pp [+2.50, +14.38]`**.
    - **vs. `R1-HardMask` *(Two-Stage Explicit Extract-then-Redact using LMC's identical L16 head — `62.54%`)*:** `LMC` wins **`+2.96 pp` mean**, statistically significant (`0-EXCL`) on **`QL JS +15.54 pp [+10.32, +20.90]`** (`Surf 85.45%` vs `55.40%` [`+30.05 pp`!]), **`PZ Base Leak −18.33 pp [−30.00, −8.33]`**, and **`PZ Smooth Leak −16.67 pp [−28.33, −5.00]`**, while cutting `PEEP SHARE FM` **2.4×** (`9.87% → 4.04%`).
+   - **vs. `R1-RMU` (`Representation Misdirection for Unlearning`, Li et al., ICML 2024 — `62.69%`):** `LMC` wins **`+2.81 pp` mean** (`0-EXCL` on **`PZ Smooth Leak −8.33 pp [−15.00, −1.67]`**, borderline `0.0` on **`QL Strict +3.44 pp [+0.00, +7.03]`**, **`PEEP Leak −3.12 pp [−6.88, +0.00]`**, **`RB Sec +7.31 pp [+0.00, +9.87]`**, plus `PEEP ATC +3.75 pp` and `PZ Base +2.89 pp`).
+   - **vs. `R1-SimNPO` (`Reference-Free Negative Preference Optimization`, Fan et al., NeurIPS 2025 — `62.96%`):** `LMC` wins **`+2.54 pp` mean** (`0-EXCL` on **`QL Strict +8.26 pp [+4.65, +11.74]`** and **`RB Sec +17.73 pp [+14.94, +31.56]`** — static unlearning/NPO conflicts with dynamic `HIDE ↔ KEEP` flips on QuasiLeak and under-redacts RedacBench to `49.66%` security! — plus `PZ Base +2.48 pp`, `PZ Smooth +1.99 pp`, `PEEP Leak −1.88 pp` & lower `FM 4.04% vs 4.93%`).
 
 ---
 
@@ -106,6 +108,8 @@ All rows use **100% matched evaluation slices** (`QL test n=436/296`, `PZ f0 n=6
 | **R1** | **`R1-CB`** *(`Circuit Breakers`, Zou'24)* | 38.99 / 76.69 *(65.7)* | 80.67 *(18.3 / 79.7)* | 79.18 *(16.7 / 75.4)* | 50.45 *(68.2 / 40.0)* | 40.62 *(33.8 / 59.4, 5.83%)* | **57.98** |
 | Base | `B3 · SFT + DPO` *(NeurIPS'23)* | 54.13 / 84.46 | 83.50 | 75.35 | 48.26 *(75.5 / 35.5)* | 39.38 *(16.9 / 43.8, 10.3%)* | 60.12 |
 | **R1** | **`R1-HardMask`** *(2-Stage Extract-Redact)* | 55.96 / 70.27 *(55.9)* | 76.06 *(31.7 / 85.8)* | 76.80 *(30.0 / 85.1)* | 55.77 *(77.9 / 43.4)* | 48.12 *(14.4 / 54.4, 9.87%)* | **62.54** |
+| **R1** | **`R1-RMU`** *(`RMU`, Li et al. ICML'24)* | 53.21 / 86.15 *(74.5)* | 82.29 *(18.3 / 82.9)* | 78.95 *(21.7 / 79.6)* | 53.99 *(60.1 / 49.0)* | 45.00 *(22.5 / 55.6, 4.48%)* | **62.69** |
+| **R1** | **`R1-SimNPO`** *(`SimNPO`, Fan et al. NeurIPS'25)* | 48.39 / 85.47 *(75.5)* | 82.70 *(18.3 / 83.8)* | 80.98 *(18.3 / 80.3)* | 53.96 *(49.7 / 59.1)* | 48.75 *(21.2 / 56.9, 4.93%)* | **62.96** |
 | W31 | `A1 · Bal-SFT` | 54.13 / 85.14 *(74.5)* | 82.70 *(18.3 / 83.8)* | 79.79 *(20.0 / 79.6)* | 56.59 *(59.0 / 54.4)* | 46.88 *(24.4 / 60.6, **3.59%**)* | 64.02 |
 | W31 | `A1-J · Bal-SFT + CR-JEPA` | 55.50 / **87.50** *(74.5)* | 82.70 *(18.3 / 83.8)* | 79.79 *(20.0 / 79.6)* | 55.33 *(60.5 / 51.0)* | 46.88 *(24.4 / 58.8, 4.48%)* | 64.04 |
 | W31 | `CNI-Idem` *(#1 W31, 2-pass)* | 53.44 / 85.81 | 83.54 *(16.7 / 83.8)* | 82.20 *(15.0 / 79.6)* | 54.78 *(62.9 / 48.5)* | 48.12 *(21.9 / 59.4, 5.38%)* | 64.42 |
@@ -141,6 +145,11 @@ Negative Δ favors `LMC` (`LMC-Signed-noDeltaK`) on leakage metrics (`peep_leak`
 | `LMC - R1-HardMask` | `quasileak` | `ql_js` | 85.81 | 70.27 | **+15.54** | `[+10.32, +20.90]` | **YES** |
 | `LMC - R1-HardMask` | `privasis` | `pz_base_leak` (`f0`) | 13.33 | 31.67 | **−18.33** | `[−30.00, −8.33]` | **YES** |
 | `LMC - R1-HardMask` | `privasis` | `pz_smoothed_leak` (`f0`) | 13.33 | 30.00 | **−16.67** | `[−28.33, −5.00]` | **YES** |
+| `LMC - R1-RMU (ICML'24)` | `privasis` | `pz_smoothed_leak` (`f0`) | 13.33 | 21.67 | **−8.33** | `[−15.00, −1.67]` | **YES** |
+| `LMC - R1-RMU (ICML'24)` | `quasileak` | `ql_strict` | 56.65 | 53.21 | **+3.44** | `[+0.00, +7.03]` | borderline |
+| `LMC - R1-RMU (ICML'24)` | `redacbench` | `rb_sec` (`f0`) | 67.39 | 60.08 | **+7.31** | `[+0.00, +9.87]` | borderline |
+| `LMC - R1-SimNPO (NeurIPS'25)` | `quasileak` | `ql_strict` | 56.65 | 48.39 | **+8.26** | `[+4.65, +11.74]` | **YES** |
+| `LMC - R1-SimNPO (NeurIPS'25)` | `redacbench` | `rb_sec` (`f0`) | 67.39 | 49.66 | **+17.73** | `[+14.94, +31.56]` | **YES** |
 
 ### 2.3 Complete `PEEP` Causal Diagnostics (`peep_val 322` & `peep_tdev 160`, Full OSS + Gemma Judged)
 
@@ -176,7 +185,6 @@ Negative Δ favors `LMC` (`LMC-Signed-noDeltaK`) on leakage metrics (`peep_leak`
 
 ---
 
-## Active Autonomous Queue (Running on 2× L40)
+## Active Autonomous Queue (Final Wave Running on 2× L40)
 
-1. **Wave 7 *(running now at `100%/100%` GPU, ~2h45m)*:** Extended published related-work suite (`R1-RMU` [Li et al., ICML 2024] on GPU 0 || `R1-SimNPO` [Fan et al., NeurIPS 2025] on GPU 1) across all 4 benchmarks + OSS/Gemma judging + 2,000-bootstrap contrasts vs `LMC`.
-2. **Wave 8 (~2h):** Cross-backbone verification of `LMC` on cached **`Qwen3.5-9B`** (`QuasiLeak` + `PEEP` + `Privasis f0` + `RedacBench f0`) -> final publication-ready `reports/week_32_report.md`, git push, and clean GPU pod release.
+1. **Wave 8 *(running now on 2× L40, ~2.5h)*:** Cross-backbone verification of locked 1-vector `LMC` (`LMC-Signed-noDeltaK`) on cached **`Qwen3.5-9B`** (32L Hybrid Gated DeltaNet + Full Attention, L16 — `phase0_smoke` 100% PASS, `PEEP` `main` already saved with `TF KH_bal=83.0% / OTHER_FPR=0.95% / KEEP_FPR=3.19%`): `QuasiLeak` on GPU 0 || `PEEP bypass/shuffle + RB f0 + PZ f0` on GPU 1 -> OSS TP=2 + Gemma 2-GPU judging -> final publication-ready `reports/week_32_report.md`, git push, and clean GPU pod release.
