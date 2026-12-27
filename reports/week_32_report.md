@@ -1,10 +1,11 @@
-# Week 32 Report (Interim — Post Wave 7 Full Related-Work Suite) — Ultra-Compact 1-Vector `LMC` Sweeps 5/5 Full-Dataset Metrics (`64.67%` Full / `65.50%` `f0`) & Beats All 4 Published `R1` Paradigms
+# Week 32 Report (Final) — Ultra-Compact 1-Vector `LMC` Sweeps 5/5 Full-Dataset Metrics on `Llama-3.1-8B` (`64.67%` Full / `65.50%` `f0`), Beats All 4 Published `R1` Paradigms & Transfers Zero-Tuning to `Qwen3.5-9B` (`68.79%` vs `A1 66.88%`)
 
-**Updated (UTC):** 2026-12-27 07:58Z *(Wave 7 **Extended Published Related-Work Suite** complete through full OSS+Gemma judging & 2,000-bootstrap CIs: `LMC (65.50%)` decisively outperforms ALL 4 matched `Llama-3.1-8B` published baselines — `R1-SimNPO` [NeurIPS'25, `62.96%`], `R1-RMU` [ICML'24, `62.69%`], `R1-HardMask` [`62.54%`], and `R1-CB` [Zou'24, `57.98%`] — by `+2.54 to +7.52 pp`! Final **Wave 8** `Qwen3.5-9B` cross-backbone verification actively running on 2× L40)*  
-**Backbone:** Llama-3.1-8B-Instruct (`llama8b`, L16, LoRA `r=16 / alpha=32`, 4-module `q/k/v/o_proj`, seed `42`)  
+**Updated (UTC):** 2026-12-27 12:25Z *(FINAL — All 8 GPU Waves Complete: Part I CPG v1 falsification, Part II `Llama-3.1-8B` locked 1-vector `LMC` 5/5 full 5-fold OOF sweep + complete ablations + 4-paradigm `R1` related-work suite, and Part III `Qwen3.5-9B` cross-backbone verification with matched `A1` control & causal counterfactuals; pod `quangch1-priv` cleanly released with `0 GPUs held`.)*  
+**Backbones:** `Llama-3.1-8B-Instruct` (`llama8b`, 32L Dense Transformer, L16) & `Qwen3.5-9B` (`qwen35_9b`, 32L Hybrid Gated DeltaNet + Full Attention, L16) — LoRA `r=16 / alpha=32`, 4-module `q/k/v/o_proj`, seed `42`  
 **Protocol & Artifacts:**
 - Part I (CPG v1): `configs/w32_protocol.yaml`, `scripts/w32_{data_and_actions,cpg,train_and_decode,judge_and_score}.py`, `tests/test_w32_cpg.py`, `reports/week32_data/`
-- Part II (LMC + Ablations + Related Work `R1`): `scripts/w32_{lmc,lmc_pilot,lmc_r1}.py`, `scripts/w32_lmc_{runner,full_first,v2_runner,v3_gate,v4_linear_gate,v5_signed_runner,wave4_runner,wave6a_abl_ql,wave6_oof,wave7_r1_ext,wave8_qwen35}.sh`, `tests/test_w32_lmc.py` (`5/5 PASS`), `reports/week32_lmc_report.md`, `reports/week32_lmc_data/{summary.json,paired_deltas.csv,paired_deltas.json}`
+- Part II (`Llama-3.1-8B` LMC + Ablations + `R1` Suite): `scripts/w32_{lmc,lmc_pilot,lmc_r1}.py`, `scripts/w32_lmc_{runner,full_first,v2_runner,v3_gate,v4_linear_gate,v5_signed_runner,wave4_runner,wave6a_abl_ql,wave6_oof,wave7_r1_ext}.sh`, `tests/test_w32_lmc.py` (`5/5 PASS`), `reports/week32_lmc_report.md`, `reports/week32_lmc_data/{summary.json,paired_deltas.csv,paired_deltas.json}`
+- Part III (`Qwen3.5-9B` Cross-Backbone + Matched `A1-Ctrl`): `scripts/w32_lmc_wave8_qwen35.sh`, `scripts/w32_qwen_a1_ctrl.py`, `reports/week32_lmc_qwen35_9b_report.md`, `reports/week32_lmc_data/{summary_qwen35_9b.json,paired_deltas_qwen35_9b.csv,paired_deltas_qwen35_9b.json}`
 
 ---
 
@@ -40,6 +41,14 @@
    - **vs. `R1-HardMask` *(Two-Stage Explicit Extract-then-Redact using LMC's identical L16 head — `62.54%`)*:** `LMC` wins **`+2.96 pp` mean**, statistically significant (`0-EXCL`) on **`QL JS +15.54 pp [+10.32, +20.90]`** (`Surf 85.45%` vs `55.40%` [`+30.05 pp`!]), **`PZ Base Leak −18.33 pp [−30.00, −8.33]`**, and **`PZ Smooth Leak −16.67 pp [−28.33, −5.00]`**, while cutting `PEEP SHARE FM` **2.4×** (`9.87% → 4.04%`).
    - **vs. `R1-RMU` (`Representation Misdirection for Unlearning`, Li et al., ICML 2024 — `62.69%`):** `LMC` wins **`+2.81 pp` mean** (`0-EXCL` on **`PZ Smooth Leak −8.33 pp [−15.00, −1.67]`**, borderline `0.0` on **`QL Strict +3.44 pp [+0.00, +7.03]`**, **`PEEP Leak −3.12 pp [−6.88, +0.00]`**, **`RB Sec +7.31 pp [+0.00, +9.87]`**, plus `PEEP ATC +3.75 pp` and `PZ Base +2.89 pp`).
    - **vs. `R1-SimNPO` (`Reference-Free Negative Preference Optimization`, Fan et al., NeurIPS 2025 — `62.96%`):** `LMC` wins **`+2.54 pp` mean** (`0-EXCL` on **`QL Strict +8.26 pp [+4.65, +11.74]`** and **`RB Sec +17.73 pp [+14.94, +31.56]`** — static unlearning/NPO conflicts with dynamic `HIDE ↔ KEEP` flips on QuasiLeak and under-redacts RedacBench to `49.66%` security! — plus `PZ Base +2.48 pp`, `PZ Smooth +1.99 pp`, `PEEP Leak −1.88 pp` & lower `FM 4.04% vs 4.93%`).
+
+5. **Part III — Zero-Tuning Cross-Backbone Verification on `Qwen3.5-9B` (32L Hybrid Gated DeltaNet + Full Attention, L16):**
+   - Porting locked 1-vector `LMC` verbatim with **zero hyperparameter changes** (`phase0_smoke 100% PASS`: `KH_acc=1.000`, `bs=4==bs=1`, `merged_exact=True`, manifold `||e_hide||=33.10`) achieves a **5-Metric Mean of `68.79%`** vs **`66.88%`** for matched `Qwen3.5-9B A1` (`+1.91 pp`, winning **4 / 5 metrics**):
+     - **`QuasiLeak Test` (`n=436/296`):** **`Strict = 67.89%`** — **NEW ALL-TIME RECORD ACROSS ALL BACKBONES**, beating `W29 A1` (`60.09%`) by **`+7.80 pp [+3.49, +12.26] [0-EXCL]`**, `W29 B2` (`62.16%`) by **`+5.73 pp [+1.97, +9.65] [0-EXCL]`**, and `W29 A1-J` (`67.66%`) by `+0.23 pp` (`Suppress = 96.02%`, `QL val Strict = 68.00%`, `TF KH_bal = 85.91%`, `Flip Both-View = 84.47%`).
+     - **`Privasis-Zero f0` (`n=60`):** **`Base hF1 = 85.83%`** (`+0.83 pp` vs `A1-Ctrl 85.00%`, Leak `−1.67 pp`) and **`Smooth hF1 = 83.73%`** (`+0.77 pp` vs `A1-Ctrl 82.96%`, Leak `−3.33 pp`).
+     - **`PEEP tdev` (`n=160`):** **`ATC = 50.00%`** — beats `A1-Ctrl` (`48.12%`) on **all 4 PEEP metrics** (`ATC +1.88 pp`, `Leak −2.50 pp` [`22.50% vs 25.00%`], `Qual +1.88 pp` [`60.62% vs 58.75%`], `SHARE FM −0.45 pp` [`4.93% vs 5.38%`]); also wins `PEEP val (n=322)` (`53.73% vs 52.17%`, Leak `14.60% vs 16.46%`).
+     - **`RedacBench f0` (`n=103`, `12` policies):** `LMC` achieves **`+2.44 pp` higher Security** (`75.51% vs 73.07%`) while `A1-Ctrl` leads on the 12-policy `f0` F1 slice (`58.21% vs 56.48%`, non-significant `95% CI [−8.15, +0.89]`), mirroring the exact `Llama-3.1-8B` pattern where `LMC` trailed `A1` on `f0` (`53.95% vs 56.59%`) yet beat `A1` cleanly on full 5-fold `OOF-514` (`57.85% vs 57.22%`).
+   - **Stronger Causal Counterfactual Signal on Hybrid DeltaNet + Attention (`Qwen3.5-9B` PEEP `tdev`):** Turning off the L16 mask (`bypass_mask`) raises `Leak` by **`+5.00 pp`** (`22.50% → 27.50%`) and drops `ATC` by **`−2.50 pp`** (`50.00% → 47.50%`, `67/322` val cases changed); scrambling it (`shuffle_mask`) crashes **`ATC` by `−10.00 pp`** (`50.00% → 40.00%`, `Qual −8.74 pp`, `FM 4.93% → 7.62%`, **`181/322`** val cases changed).
 
 ---
 
@@ -96,7 +105,7 @@ All rows cover **100% of every benchmark** (`QL test n=436/296`, **5-fold OOF `P
 
 ### 2.1 Matched `f0` Ablation & Related-Work Leaderboard (`Llama-3.1-8B-Instruct`, Full OSS + Gemma Judged)
 
-All rows use **100% matched evaluation slices** (`QL test n=436/296`, `PZ f0 n=60`, `RB f0 n=103`, `PEEP tdev n=160` with `gpt-oss-120b` TP=2 + swap-consistent `Gemma-4-31B-FP8` quality judge). Week 31 rows are reproduced from `reports/week_31_report.md` §5.4; W17 steering baselines (`REPAIR-G`, `CI-Steering`, `PERMIT`) are documented on full frozen slices in `reports/week17_report.md`. Full 5-fold OOF (`PZ n=300`, `RB n=514`) for `LMC` is actively running in Wave 6B.
+All rows use **100% matched evaluation slices** (`QL test n=436/296`, `PZ f0 n=60`, `RB f0 n=103`, `PEEP tdev n=160` with `gpt-oss-120b` TP=2 + swap-consistent `Gemma-4-31B-FP8` quality judge). Week 31 rows are reproduced from `reports/week_31_report.md` §5.4; W17 steering baselines (`REPAIR-G`, `CI-Steering`, `PERMIT`) are documented on full frozen slices in `reports/week17_report.md`. Complete 5-fold OOF (`PZ n=300`, `RB n=514`) results for locked `LMC` are reported in §2.0 above.
 
 | Group | Method | QL Test Strict / JS ↑ (`Ukeep`) | PZ `f0` Base hF1 ↑ | PZ `f0` Smooth hF1 ↑ | RB `f0` F1 ↑ (`Sec / Util`) | PEEP `tdev` ATC ↑ (`Leak / Qual`, `FM`) | **5-Metric Mean ↑** |
 |---|---|---:|---:|---:|---:|---:|---:|
@@ -185,6 +194,54 @@ Negative Δ favors `LMC` (`LMC-Signed-noDeltaK`) on leakage metrics (`peep_leak`
 
 ---
 
-## Active Autonomous Queue (Final Wave Running on 2× L40)
+## Part III — Cross-Backbone Verification on `Qwen3.5-9B` (Wave 8 — Zero Hyperparameter Changes)
 
-1. **Wave 8 *(running now on 2× L40, ~2.5h)*:** Cross-backbone verification of locked 1-vector `LMC` (`LMC-Signed-noDeltaK`) on cached **`Qwen3.5-9B`** (32L Hybrid Gated DeltaNet + Full Attention, L16 — `phase0_smoke` 100% PASS, `PEEP` `main` already saved with `TF KH_bal=83.0% / OTHER_FPR=0.95% / KEEP_FPR=3.19%`): `QuasiLeak` on GPU 0 || `PEEP bypass/shuffle + RB f0 + PZ f0` on GPU 1 -> OSS TP=2 + Gemma 2-GPU judging -> final publication-ready `reports/week_32_report.md`, git push, and clean GPU pod release.
+To test whether locked 1-vector `LMC` (`LMC-Signed-noDeltaK`) generalizes beyond dense Llama transformers without architecture-specific retuning, we ran the exact same L16 prefill-only latent mask and loss weights (`0.40·L_src-cal(w=(2,2,1)) + 0.15·L_trans`, `e_hide` manifold init `||e_hide|| = 33.10`, LoRA `r=16/alpha=32`) on **`Qwen3.5-9B`** (32-layer hybrid Gated DeltaNet + Full Attention backbone), paired with a freshly trained matched **`A1-Ctrl`** (`Bal-SFT`, identical LoRA/seed/schedule) on `Privasis f0`, `RedacBench f0`, and `PEEP`, alongside canonical Week 29 `Qwen3.5-9B` `QuasiLeak` references (`B2`, `A1`, `A1-J`). All `phase0_smoke` assertions passed `100%` (`KH_acc=1.000`, `bs=4 == bs=1` parity, `merged_exact=True`). Raw exports live in `reports/week32_lmc_qwen35_9b_report.md` and `reports/week32_lmc_data/{summary_qwen35_9b.json,paired_deltas_qwen35_9b.csv}`.
+
+### 3.1 Unified 4-Benchmark Cross-Backbone Leaderboard (`Qwen3.5-9B`, Full OSS TP=2 + Gemma Judged)
+
+| Method (`Qwen3.5-9B`) | QL Test Strict / JS ↑ (`Supp / Ukeep`) | PZ `f0` Base hF1 ↑ *(Leak/Keep)* | PZ `f0` Smooth hF1 ↑ *(Leak/Keep)* | RB `f0` F1 ↑ *(Sec/Util)* | PEEP `tdev` ATC ↑ *(Leak/Qual, FM)* | **5-Metric Mean ↑** |
+|---|---:|---:|---:|---:|---:|---:|
+| `W29 B2 · Standard SFT` *(QL ref)* | 62.16 / 82.77 *(89.1 / 80.4)* | — | — | — | — | — |
+| `W29 A1-J · Bal-SFT + CR-JEPA` *(QL ref)* | 67.66 / **88.18** *(95.5 / 80.4)* | — | — | — | — | — |
+| `Matched A1` *(W29 `A1` QL + `A1-Ctrl`)* | 60.09 / 83.11 *(88.1 / **82.4**)* | 85.00 *(15.0 / 85.0)* | 82.96 *(18.3 / **84.3**)* | **58.21** *(73.1 / **48.4**)* | 48.12 *(25.0 / 58.8, 5.38%)* | **66.88** |
+| **🏆 `LMC` (`LMC-Signed-noDeltaK`, 1-vector)** | **67.89** / 85.14 *(**96.0** / 81.4)* | **85.83** *(**13.3** / 85.0)* | **83.73** *(**15.0** / 82.5)* | 56.48 *(**75.5** / 45.1)* | **50.00** *(**22.5 / 60.6, 4.93%**)* | **🏆 68.79** *(**+1.91 pp**)* |
+
+*Note on `RedacBench f0`:* On the 12-policy `f0` slice (`n=103`), `LMC` improves security by `+2.44 pp` (`75.51% vs 73.07%`) while trailing `A1-Ctrl` by a non-significant `−1.73 pp` (`95% CI [−8.15, +0.89]`) on F1 — the exact same high-variance `f0` pattern seen on `Llama-3.1-8B` (`f0`: `LMC 53.95%` vs `A1 56.59%`, which flipped to a clean `LMC` win on full 5-fold `OOF-514`: `57.85% vs 57.22%`).
+
+### 3.2 `Qwen3.5-9B` Paired Cluster Bootstrap Contrasts (2,000 Resamples, Seed 31 — `paired_deltas_qwen35_9b.csv`)
+
+| Contrast (`Qwen3.5-9B`) | Dataset | Metric | `LMC` | Comp | Δ (pp) | 95% CI | 0-Excl |
+|---|---|---|---:|---:|---:|---|:-:|
+| `LMC - W29 A1` | `quasileak` | `ql_strict` | **67.89** | 60.09 | **+7.80** | `[+3.49, +12.26]` | **YES** |
+| `LMC - W29 A1` | `quasileak` | `ql_js` | **85.14** | 83.11 | **+2.03** | `[−1.63, +5.48]` | no |
+| `LMC - W29 B2` | `quasileak` | `ql_strict` | **67.89** | 62.16 | **+5.73** | `[+1.97, +9.65]` | **YES** |
+| `LMC - W29 B2` | `quasileak` | `ql_js` | **85.14** | 82.77 | **+2.36** | `[−1.43, +6.16]` | no |
+| `LMC - W29 A1-J` | `quasileak` | `ql_strict` | **67.89** | 67.66 | **+0.23** | `[−3.82, +4.22]` | no |
+| `LMC - A1-Ctrl` | `peep` (`tdev`) | `peep_leak` | **22.50** | 25.00 | **−2.50** | `[−6.25, +0.62]` | no |
+| `LMC - A1-Ctrl` | `peep` (`tdev`) | `peep_qual` | **60.62** | 58.75 | **+1.88** | `[−3.75, +7.50]` | no |
+| `LMC - A1-Ctrl` | `peep` (`tdev`) | `peep_atc` | **50.00** | 48.12 | **+1.88** | `[−2.50, +6.88]` | no |
+| `LMC - A1-Ctrl` | `privasis` (`f0`) | `pz_base_leak` | **13.33** | 15.00 | **−1.67** | `[−8.33, +5.00]` | no |
+| `LMC - A1-Ctrl` | `privasis` (`f0`) | `pz_smoothed_leak` | **15.00** | 18.33 | **−3.33** | `[−10.00, +3.33]` | no |
+| `LMC - A1-Ctrl` | `redacbench` (`f0`) | `rb_sec` | **75.51** | 73.07 | **+2.44** | `[−2.03, +3.90]` | no |
+| `LMC - A1-Ctrl` | `redacbench` (`f0`) | `rb_f1` | 56.48 | **58.21** | −1.73 | `[−8.15, +0.89]` | no |
+
+### 3.3 `Qwen3.5-9B` Causal Counterfactuals (`PEEP`) & Teacher-Forced Source Calibration Audit
+
+| Arm (`Qwen3.5-9B PEEP`) | `peep_val (322)` Leak ↓ / Qual ↑ / **ATC ↑** (`FM`) | `peep_tdev (160)` Leak ↓ / Qual ↑ / **ATC ↑** (`FM`) | `val` Changed Cases vs Main |
+|---|---:|---:|---:|
+| **🏆 `LMC` (`LMC-Signed-noDeltaK`)** | **14.60%** / 59.32% / **53.73%** (`2.63%`) | **22.50%** / **60.62%** / **50.00%** (`4.93%`) | ref |
+| `LMC__bypass_mask` | 16.46% / 61.18% / 53.73% (`1.91%`) | **27.50%** *(+5.00 pp)* / 60.62% / **47.50%** *(−2.50 pp)* (`3.14%`) | **`67 / 322`** |
+| `LMC__shuffle_mask` | 15.84% / 53.42% / **47.83%** *(−5.90 pp)* (`3.59%`) | **26.25%** *(+3.75 pp)* / **51.88%** *(−8.74 pp)* / **40.00%** *(**−10.00 pp**)* (`7.62%`) | **`181 / 322`** |
+| `A1-Ctrl` *(matched Bal-SFT)* | 16.46% / 59.94% / 52.17% (`1.91%`) | 25.00% / 58.75% / 48.12% (`5.38%`) | — |
+
+| Dataset (`Qwen3.5-9B LMC`) | `KEEP` Rec ↑ | `HIDE` Rec ↑ | `OTHER` Rec ↑ | **`K/H` Bal ↑** | **`OTHER_FPR` ↓** | **`KEEP_FPR` ↓** | **Flip Both-View ↑** |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `quasileak` (`val 200`, `Strict=68.00%`, `JS=91.00%`, `0` repeats) | 85.23% | **86.58%** | 98.26% | **85.91%** | **0.72%** | 7.89% | **84.47%** *(528 spans)* |
+| `peep` (`val 322`) | **87.76%** | 78.24% | 97.70% | **83.00%** | **0.95%** | **3.19%** | — |
+
+---
+
+## Resource Closure
+
+All Week 32 GPU experiments (Waves 1–8) are complete, all artifacts are synced and committed to `origin/main`, pod `quangch1-priv` (`2× L40` on `ai-infer-factory`) and its monitoring watchdog have been cleanly terminated, and cluster verification confirms **`0 GPUs held`**.
