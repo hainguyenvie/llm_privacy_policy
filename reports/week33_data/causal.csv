@@ -1,0 +1,12 @@
+backbone,base_arm,diagnostic,method,ql_strict,ql_js,ql_supp,ql_surf,ql_unch_keep,pz_base_hf1,pz_base_leak,pz_base_keep,pz_smooth_hf1,pz_smooth_leak,pz_smooth_keep,rb_f1,rb_sec,rb_util,peep_atc,peep_leak,peep_qual,peep_fm,mean_5m,cov_ql,cov_pz,cov_rb,cov_peep
+llama8b,O,main,O,56.65,85.81,93.53,85.45,74.51,81.17,21.0,83.47,78.93,24.0,82.1,57.85,65.44,51.84,48.75,19.38,56.88,4.04,64.67,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+llama8b,O,bypass_mask,O__bypass_mask,57.57,85.47,93.03,85.45,76.47,,,,,,,,,,48.12,20.62,59.38,3.14,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,O,shuffle_mask_s31,O__shuffle_mask_s31,56.19,84.8,93.03,84.98,75.49,,,,,,,,,,45.62,20.0,53.12,6.28,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,O,shuffle_mask_s32,O__shuffle_mask_s32,56.42,85.14,93.03,84.51,76.47,,,,,,,,,,41.88,21.88,54.37,4.04,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,O,shuffle_mask_s33,O__shuffle_mask_s33,55.96,84.8,93.03,84.51,75.49,,,,,,,,,,45.0,20.0,53.75,4.04,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,O,explicit_hardmask,O__explicit_hardmask,55.28,73.99,98.01,61.97,57.84,,,,,,,,,,51.25,16.88,60.62,6.73,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,A4,main,A4,55.5,86.15,92.04,86.85,74.51,80.7,21.67,83.22,77.54,27.0,82.68,57.44,64.36,51.86,45.62,23.12,56.88,4.48,63.36,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+llama8b,A4,bypass_mask,A4__bypass_mask,56.19,87.5,93.03,87.79,74.51,,,,,,,,,,44.38,24.38,55.62,4.48,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,A4,shuffle_mask_s31,A4__shuffle_mask_s31,55.73,87.16,93.03,87.79,74.51,,,,,,,,,,43.12,24.38,53.12,4.93,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+qwen35_9b,O,main,O,67.89,85.14,96.02,81.69,81.37,82.81,18.67,84.35,81.56,20.0,83.18,55.14,80.84,41.84,50.0,22.5,60.62,4.93,67.48,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+qwen4_35b,O,main,O,64.45,84.8,93.03,84.51,76.47,,,,,,,,,,53.75,17.5,61.88,5.38,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE

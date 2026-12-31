@@ -1,0 +1,13 @@
+backbone,method,ql_strict,ql_js,ql_supp,ql_surf,ql_unch_keep,pz_base_hf1,pz_base_leak,pz_base_keep,pz_smooth_hf1,pz_smooth_leak,pz_smooth_keep,rb_f1,rb_sec,rb_util,peep_atc,peep_leak,peep_qual,peep_fm,mean_5m,cov_ql,cov_pz,cov_rb,cov_peep
+llama8b,M-Linear,57.11,83.45,90.55,84.04,76.47,81.46,20.0,82.97,77.82,25.0,80.85,59.16,66.14,53.52,48.12,19.38,56.88,5.38,64.73,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+llama8b,M-HardLatent,54.13,74.32,97.01,64.32,50.98,,,,,,,,,,2.5,10.0,2.5,56.95,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE
+llama8b,M-SignedKeep,54.13,84.46,90.05,86.38,84.31,81.11,20.67,82.97,79.6,23.0,82.38,58.1,65.14,52.44,47.5,19.38,55.0,6.28,64.09,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+llama8b,O,56.65,85.81,93.53,85.45,74.51,81.17,21.0,83.47,78.93,24.0,82.1,57.85,65.44,51.84,48.75,19.38,56.88,4.04,64.67,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+qwen35_9b,M-Linear,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen35_9b,M-HardLatent,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen35_9b,M-SignedKeep,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen35_9b,O,67.89,85.14,96.02,81.69,81.37,82.81,18.67,84.35,81.56,20.0,83.18,55.14,80.84,41.84,50.0,22.5,60.62,4.93,67.48,COMPLETE,COMPLETE,COMPLETE,COMPLETE
+qwen4_35b,M-Linear,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen4_35b,M-HardLatent,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen4_35b,M-SignedKeep,,,,,,,,,,,,,,,,,,,,PENDING,PENDING(0/5),PENDING(0/5),PENDING
+qwen4_35b,O,64.45,84.8,93.03,84.51,76.47,,,,,,,,,,53.75,17.5,61.88,5.38,,COMPLETE,PENDING(0/5),PENDING(0/5),COMPLETE

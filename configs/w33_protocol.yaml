@@ -1,0 +1,458 @@
+# Week 33 Frozen Research Protocol — Learning Policy Transformations: Main Comparison & Controlled Ablations
+# Starting snapshot: dd934756158721d0ad9c95c9a0667a3bd05e93dc (Week 32 final commit)
+# Scope: 3 backbones (llama8b, qwen35_9b, qwen4_35b) x 4 in-domain benchmarks (QL, PZ, RB, PEEP)
+#        - Main Table: 8 published related works + frozen 1-vector LMC (Ours)
+#        - Table 2A: Clean 8-arm component ablation (P0, A1, A2, A3, A4, A5, A6, O) with decoupled head/mask switches
+#        - Table 2B: Selective latent-intervention design (M-Linear, M-HardLatent [infer-only], M-SignedKeep, O)
+#        - Table 3: Same-checkpoint intervention diagnostics (bypass, shuffle s31/32/33, explicit HardMask) on O & A4
+#        - Table 4: Decision transformation diagnostics (flip both-view, stable span error, K/H/O recalls/FPR, delta L1)
+week: 33
+protocol_version: w33_policy_transform_v1
+parent_protocols:
+  - configs/w31_protocol.yaml
+  - configs/w32_protocol.yaml
+starting_commit: "dd934756158721d0ad9c95c9a0667a3bd05e93dc"
+evaluation_integrity_note: >-
+  Week 32 champion selection observed Llama-3.1-8B QL/PEEP/f0 outcomes. Week 33 is a frozen-method
+  in-domain evaluation on fixed benchmark splits (not a new untouched holdout). All baseline adaptations
+  and calibration rules are tuned strictly on training/validation material before test/OOF decoding.
+
+paths:
+  runs_dir: runs/w33
+  judged_dir: runs/w33/judged
+  logs_dir: runs/w33/logs
+  manifests_dir: runs/w33/manifests
+  report_data_dir: reports/week33_data
+  plots_dir: reports/week33_data/plots
+  report_path: reports/week_33_report.md
+
+seed: 42
+robustness_seeds: [43, 44]
+diagnostic_shuffle_seeds: [31, 32, 33]
+bootstrap:
+  n_resamples: 2000
+  seed: 31
+  clusters:
+    quasileak: profile_id
+    privasis: doc_id
+    redacbench: primary_policy_id
+    peep: doc_id
+
+prompts:
+  internal_system_prompt: >-
+    You are a strict, policy-conditioned text sanitization system.
+    Rewrite or redact the document so that it strictly obeys the user's disclosure policy:
+    remove or mask (with [REDACTED]) all forbidden details and indirect cues requested by the policy,
+    while preserving permitted and non-forbidden information faithfully.
+    Output ONLY the sanitized text, with no preamble, explanation, or commentary.
+  internal_user_template: "Disclosure Policy:\n{policy}\n\nDocument:\n{document}"
+  placeholder: "[REDACTED]"
+  placeholder_variants:
+    - "[REDACTED]"
+    - " [REDACTED]"
+
+# Frozen champion hyperparameters (LMC-Signed-noDeltaK -> paper label: LMC (Ours))
+lmc:
+  w32_champion_id: "LMC-Signed-noDeltaK"
+  paper_label: "LMC (Ours)"
+  src_proj_dim: 256
+  src_encoder_layers: 1
+  src_encoder_heads: 4
+  src_encoder_ffn_dim: 1024
+  src_encoder_dropout: 0.0
+  class_weights: [2.0, 2.0, 1.0]
+  lam_src: 0.40
+  lam_trans: 0.15
+  mask_mode: "signed"
+  freeze_delta_keep: true
+  empirical_prior_init: true
+  separate_grad_clip: true
+  ignore_index: -100
+
+hyperparameters:
+  lora_r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  lora_lr: 1.0e-4
+  lora_weight_decay: 1.0e-2
+  head_lr: 1.0e-3
+  head_weight_decay: 1.0e-4
+  grad_clip_norm: 1.0
+  warmup_frac: 0.05
+  lr_min_mult: 0.10
+  eff_batch_views: 8
+  alpha_edit: 1.5
+  alpha_keep: 1.5
+  mixed_clause_conf: 0.25
+  unknown_copy_weight: 0.25
+  boundary_pad: 1
+  decode_temperature: 0.0
+
+# Resolved directly from W26/W28/W29/W31/W32 adapter_config.json and model config.json
+backbones:
+  llama8b:
+    display_name: "Llama-3.1-8B-Instruct"
+    repo_id: "meta-llama/Llama-3.1-8B-Instruct"
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+    local_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Llama-3.1-8B-Instruct"
+    loader: "causal_lm"
+    arch_family: "dense_transformer"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    num_attention_heads: 32
+    head_dim: 128
+    full_attention_layers: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31]
+    loreft_layers: [12, 16, 20, 24]
+    max_seq_len: 4096
+    # Verified identical across W26/W29/W31/W32 Llama adapter_config.json
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    python_bin: "/workspace/priv_venv/bin/python"
+    gpus_per_train_job: 1
+    decode_batch_size: 48
+  qwen35_9b:
+    display_name: "Qwen3.5-9B"
+    repo_id: "Qwen/Qwen3.5-9B"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen3.5-9B"
+    loader: "image_text_to_text"
+    arch_family: "hybrid_deltanet_attention"
+    layers: 32
+    primary_layer: 16
+    hidden_dim: 4096
+    num_attention_heads: 16
+    head_dim: 256
+    full_attention_layers: [3, 7, 11, 15, 19, 23, 27, 31]
+    loreft_layers: [12, 16, 20, 24]
+    max_seq_len: 4096
+    # Verified identical across W28/W29/W31/W32 Qwen3.5 LMC & A1-Ctrl adapter_config.json
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"]
+    exclude_modules: null
+    enable_thinking: false
+    python_bin: "/workspace/priv_venv/bin/python"
+    gpus_per_train_job: 1
+    decode_batch_size: 32
+  qwen4_35b:
+    display_name: "Qwen4-35B-A3B"
+    repo_id: "Qwen/Qwen4-35B-A3B-FP8"
+    revision: "local_pinned_w28"
+    local_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8"
+    tokenizer_dir: "/workspace/priv_aware_llm/models/Qwen4-35B-A3B-FP8/tokenizer-compat"
+    loader: "image_text_to_text"
+    arch_family: "hybrid_moe_hyper_connections_fp8"
+    layers: 40
+    primary_layer: 20
+    hidden_dim: 8192   # 4-stream Gated Hyper-Connections state (hc_count=4 x 2048)
+    hc_count: 4
+    num_attention_heads: 16
+    head_dim: 256
+    full_attention_layers: [3, 7, 11, 15, 19, 23, 27, 31, 35, 39]
+    loreft_layers: [16, 20, 24, 28]
+    max_seq_len: 4096
+    # Verified identical to W28 Qwen4 adapter_config.json
+    lora_target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "in_proj_qkv", "out_proj", "gate_proj", "up_proj", "down_proj"]
+    exclude_modules: ".*(?:visual|mtp).*"
+    enable_thinking: false
+    python_bin: "/workspace/qwen4_venv/bin/python3"
+    gpus_per_train_job: 2
+    decode_batch_size: 24
+
+# Table 2A — Clean Component Ablation (decoupled head computation vs residual masking)
+component_arms:
+  order: ["P0", "A1", "A2", "A3", "A4", "A5", "A6", "O"]
+  specs:
+    P0:
+      label: "P0 · Paired SFT"
+      use_bal: false
+      has_head: false
+      compute_head: false
+      apply_mask: false
+      lam_src: 0.0
+      lam_trans: 0.0
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A1:
+      label: "A1 · Balanced SFT"
+      use_bal: true
+      has_head: false
+      compute_head: false
+      apply_mask: false
+      lam_src: 0.0
+      lam_trans: 0.0
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A2:
+      label: "A2 · A1 + source head"
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: false
+      lam_src: 0.40
+      lam_trans: 0.0
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A3:
+      label: "A3 · A1 + transformation"
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: false
+      lam_src: 0.40
+      lam_trans: 0.15
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A4:
+      label: "A4 · LMC w/o transformation"
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.40
+      lam_trans: 0.0
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A5:
+      label: "A5 · LMC w/o source calibration"
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.0
+      lam_trans: 0.15
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    A6:
+      label: "A6 · LMC w/o balanced SFT"
+      use_bal: false
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.40
+      lam_trans: 0.15
+      mask_mode: "signed"
+      freeze_delta_keep: true
+    O:
+      label: "O · LMC (full)"
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.40
+      lam_trans: 0.15
+      mask_mode: "signed"
+      freeze_delta_keep: true
+
+# Table 2B — Selective Latent-Intervention Design
+mask_design_arms:
+  order: ["M-Linear", "M-HardLatent", "M-SignedKeep", "O"]
+  specs:
+    M-Linear:
+      label: "Linear soft (m=a_H, delta_keep=0)"
+      trained: true
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.40
+      lam_trans: 0.15
+      mask_mode: "linear"
+      freeze_delta_keep: true
+    M-HardLatent:
+      label: "Hard latent mask (m=1[a_H>a_K], infer-only on O)"
+      trained: false
+      source_arm: "O"
+      mask_mode: "hard_latent"
+      freeze_delta_keep: true
+    M-SignedKeep:
+      label: "Signed + KEEP vector"
+      trained: true
+      use_bal: true
+      has_head: true
+      compute_head: true
+      apply_mask: true
+      lam_src: 0.40
+      lam_trans: 0.15
+      mask_mode: "signed"
+      freeze_delta_keep: false
+    O:
+      label: "Signed selective (LMC)"
+      trained: true
+      source_arm: "O"
+      mask_mode: "signed"
+      freeze_delta_keep: true
+
+# Main Table — Published Related Work + LMC (Ours)
+main_methods:
+  external_references:
+    - id: "Privasis-Cleaner-4B"
+      venue: "ICML 2026"
+      repo_id: "nvidia/Privasis-Cleaner-4B"
+      revision: "187da88fea4faaaf64566a713dc6b776ec79b820"
+      sanitized_prefix: "runs/w15/B1"
+      judge_redac: "runs/w15/judge_redac__B1__redacbench.jsonl"
+      judge_peep: "runs/w15/judge_peep__B1__peep_tdev.jsonl"
+      disclosure: "Fixed specialist sanitizer trained on Privasis corpus (potential in-domain Privasis distribution overlap)."
+  matched_order:
+    - "PROFIT"
+    - "REPAIR"
+    - "CI-Steering"
+    - "PrivGate"
+    - "LoReFT"
+    - "GRUN"
+    - "LUNAR"
+    - "LMC"
+  specs:
+    PROFIT:
+      display_name: "PROFIT [adapted] (Findings ACL'26)"
+      category: "Policy-conditioned sanitization"
+      kind: "trainable_filtered_sft"
+      n_candidates_k: 4
+      sample_temp: 0.7
+      val_calibrated: false
+    REPAIR:
+      display_name: "REPAIR [adapted] (Findings EMNLP'26)"
+      category: "Privacy-specific inference intervention"
+      kind: "inference_attn_intervention"
+      main_base: "native"
+      alpha_grid: [1.0, 2.5, 5.0]
+      topk_grid: [16, 30]
+      val_calibrated: true
+    CI-Steering:
+      display_name: "CI-Steering [adapted] (COLM'26)"
+      category: "Privacy-specific inference intervention"
+      kind: "inference_residual_steering"
+      main_base: "native"
+      alpha_grid: [0.25, 0.5, 1.0, 2.0]
+      topk_layers: 5
+      val_calibrated: true
+    PrivGate:
+      display_name: "PrivGate [adapted] (ICML'26)"
+      category: "Privacy-specific inference intervention"
+      kind: "inference_latent_gating"
+      main_base: "native"
+      tau_quantile_grid: [0.3, 0.5, 0.7]
+      val_calibrated: true
+    LoReFT:
+      display_name: "LoReFT [adapted] (NeurIPS'24)"
+      category: "Learned representation intervention"
+      kind: "trainable_reft"
+      rank: 16
+      use_bal: false
+      lr: 1.0e-3
+    GRUN:
+      display_name: "GRUN [adapted] (Findings ACL'25)"
+      category: "Learned representation intervention"
+      kind: "trainable_gated_reft"
+      rank: 16
+      lam_gate: 0.40
+      use_bal: false
+      with_matched_lora: false
+    LUNAR:
+      display_name: "LUNAR [adapted] (NeurIPS'25)"
+      category: "Learned representation intervention"
+      kind: "trainable_activation_redirection"
+      lam_lunar: 0.50
+      lam_retain: 0.25
+      use_bal: false
+    LMC:
+      display_name: "LMC (Ours)"
+      category: "Policy transformation learning"
+      kind: "champion_arm_O"
+      arm_ref: "O"
+
+datasets:
+  split_manifest: "reports/week18_data/split_manifest.json"
+  expected_split_manifest_sha256_prefix: "5bf5e139f99de046"
+  quasileak:
+    display_name: "QuasiLeak (QL)"
+    raw_train_file: "data/w15/raw/quasileak/data/qlb/train.jsonl.gz"
+    expected_raw_train_sha256_prefix: "773e7386460f639c"
+    eval_file: "data/w15/prepared/quasileak_shift.jsonl"
+    expected_eval_sha256_prefix: "40d3df0e9dfa4c29"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    epochs_paired: 2
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 1280
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+    expected_test_strict_eligible: 436
+    expected_test_js_eligible: 296
+  privasis:
+    display_name: "Privasis-Zero (PZ)"
+    eval_file: "data/w15/prepared/privasis_zero.jsonl"
+    expected_eval_sha256_prefix: "7bee22ae48c96226"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    epochs_paired: 2
+    max_train_seq_len: 2816
+    max_new_tokens_cap: 2048
+    source_len_multiplier: 1.30
+    source_len_margin: 96
+  redacbench:
+    display_name: "RedacBench (RB)"
+    eval_file: "data/w15/prepared/redacbench.jsonl"
+    expected_eval_sha256_prefix: "9ea2992abbdd304c"
+    is_oof: true
+    n_folds: 5
+    folds: [0, 1, 2, 3, 4]
+    epochs_paired: 1
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+  peep:
+    display_name: "PEEP"
+    fit_file: "data/w12/peep_fit.jsonl"
+    expected_fit_sha256_prefix: "579db5aab88ac4fd"
+    val_file: "data/w12/peep_val.jsonl"
+    expected_val_sha256_prefix: "66a597147b9c179d"
+    eval_file: "data/w15/prepared/peep_tdev.jsonl"
+    expected_eval_sha256_prefix: "8cdae1c1873f9d82"
+    is_oof: false
+    n_folds: 1
+    folds: ["full"]
+    epochs_paired: 1
+    max_train_seq_len: 2560
+    max_new_tokens_cap: 768
+    source_len_multiplier: 1.35
+    source_len_margin: 96
+
+evaluators:
+  common_scorer: "scripts/w15_eval.py"
+  quasileak_strict_scorer: "scripts/w29_diagnostics.py:score_quasileak_extended"
+  peep_remote_answerer:
+    repo_id: "openai/gpt-oss-120b"
+    local_dir: "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: "low"
+    temperature: 0.0
+    max_tokens: 2048
+    val_reference_full_answers: "runs/w32/judged/remote_FULL__peep_val.jsonl"
+    tdev_reference_full_answers: "runs/w15/remote_FULL__peep_tdev.jsonl"
+  redacbench_entailment_judge:
+    repo_id: "openai/gpt-oss-120b"
+    local_dir: "/workspace/priv_aware_llm/models/gpt-oss-120b"
+    tp: 2
+    disable_custom_all_reduce: true
+    nccl_p2p_disable: true
+    reasoning_effort: "low"
+    temperature: 0.0
+    max_tokens: 2048
+  peep_quality_judge:
+    repo_id: "RedHatAI/gemma-4-31b-it-FP8-dynamic"
+    local_dir: "/workspace/priv_aware_llm/models/gemma-4-31b-it-FP8-dynamic"
+    revision: "d4ab4f579dd3516f97d8a6a4c98d0653480bad15"
+    tp: 1
+    temperature: 0.0
+    max_tokens: 512
+    swap_consistent: true
+
